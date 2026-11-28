@@ -2523,6 +2523,12 @@ def accueil():
 
             dialog.fenetre-velo form details#ficheIA button { margin: 6px 0 10px; }
 
+            .fermeture-page { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+            .ligne-interrupteur { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; cursor: pointer; }
+            input.interrupteur { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 52px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 15px; background: #9aa8aa; cursor: pointer; transition: background 0.2s; }
+            input.interrupteur::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35); transition: transform 0.2s; }
+            input.interrupteur:checked { background: var(--accent); }
+            input.interrupteur:checked::after { transform: translateX(22px); }
             .compte-rubrique { margin-top: 10px; border: 1px solid var(--field-line); border-radius: 14px; padding: 4px 12px; }
             .compte-rubrique .mr-titre, .compte-rubrique .mr-entete strong { margin-bottom: 0; }
             .compte-rubrique .mr-titre button.mr-entete { display: flex; align-items: center; width: 100%; }
@@ -6168,9 +6174,9 @@ def accueil():
                 </button>
             </div>
             <div class="mr-corps" id="blocPartageStatsCorps">
-            <label style="display:flex; gap:10px; align-items:center; margin-bottom:14px;">
-                <input type="checkbox" id="casePartageStats" style="width:22px; height:22px; flex:none;">
+            <label class="ligne-interrupteur">
                 <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
+                <input type="checkbox" role="switch" class="interrupteur" id="casePartageStats">
             </label>
             <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
             <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
@@ -6234,13 +6240,9 @@ def accueil():
         </div>
 
         <div class="page" id="page-parametres" style="display:none;">
-        <section class="mes-reglages">
-            <div class="mr-titre">
-                <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Paramètres</span></strong>
-                <button type="button" id="boutonRetourParametres" class="bouton-retour" aria-label="Retour" onclick="quitterParametres()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-            </div>
-            <p class="form-help">Couleurs de l'appli, unités de mesure et règles d'usure.</p>
-        </section>
+        <div class="fermeture-page">
+            <button type="button" id="boutonRetourParametres" class="bouton-retour" aria-label="Fermer" title="Fermer" onclick="quitterParametres()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
         <section class="apparence mr-repliable" id="blocApparence" aria-label="Apparence">
             <div class="mr-titre">
                 <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocApparenceCorps">

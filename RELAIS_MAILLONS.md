@@ -1,3 +1,10 @@
+# Mise à jour — 28/11/2026 — Paramètres et interrupteur (version test)
+
+- Demande de Math : croix à la place de la flèche dans Paramètres, bloc de titre « Paramètres » supprimé, interrupteur à droite pour le partage des statistiques d'usure.
+- En discussion : interrupteur de notifications (vraies notifications : `requirements.txt` + clé sur Render, pas commencé), interrupteur Bosch ; déconnexion du compte laissée en bouton (conseil).
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 28/11/2026 — croix pour fermer « Mon compte » (version test)
 
 - Demande de Math : une croix à la place de la flèche retour en haut de « Mon compte » (même action).
