@@ -1,3 +1,11 @@
+# Mise à jour — 28/11/2026 — section « Connexions » (version test)
+
+- Demande de Math : section dans Mon compte avec de beaux boutons Bosch et Strava, logos fournis par lui, et « Comment faire ». Des photos pour la section sont encore à recevoir.
+- `main.py` : section « Connexions » (bloc Bosch déplacé, mêmes identifiants ; logos intégrés en images dans la page ; bouton Strava = import d'archive existant, pas de connexion directe à Strava).
+- Strava en direct : non fait (abonnement Strava exigé pour une application API). Script de 19 h sur le PC de Math : hors dépôt, demandé à voir.
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 28/11/2026 — annonce « Statistiques d'usure » (version test)
 
 - Demande de Math (« Ajoute ») : nouvelle annonce « Quoi de neuf » (`id` 2026-11-28), qui remplace la précédente.
