@@ -1,7 +1,34 @@
+# Mise à jour — 28/11/2026 — croix pour fermer « Mon compte » (version test)
+
+- Demande de Math : une croix à la place de la flèche retour en haut de « Mon compte » (même action).
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
+
+
+# Mise à jour — 28/11/2026 — rubriques repliables dans « Mon compte » (version test)
+
+- Demande de Math : une flèche vers le bas pour déployer chaque rubrique, sauf la connexion Bosch.
+- `main.py` : « Mon profil », « Mot de passe », « Statistiques d'usure » et « Personnes » repliés au départ (même système que les Paramètres) ; « Connexions » reste ouverte. Mot de passe provisoire : rubrique ouverte d'office.
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
+
+
+# Mise à jour — 28/11/2026 — Strava retiré de « Connexions » (version test)
+
+- Demande de Math : « Enlevez Strava sans intérêt ». Bloc Strava retiré de la section « Connexions » ; l'import d'archive Strava de l'onglet Sorties est conservé. Pas de connexion directe à prévoir.
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
+
+
+# Mise à jour — 28/11/2026 — section « Connexions » (version test)
+
+- Demande de Math : section dans Mon compte avec de beaux boutons Bosch et Strava, logos fournis par lui, et « Comment faire ». Des photos pour la section sont encore à recevoir.
+- `main.py` : section « Connexions » (bloc Bosch déplacé, mêmes identifiants ; logos intégrés en images dans la page ; bouton Strava = import d'archive existant, pas de connexion directe à Strava).
+- Strava en direct : non fait (abonnement Strava exigé pour une application API). Script de 19 h sur le PC de Math : hors dépôt, demandé à voir.
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
+
+
 # Mise à jour — 28/11/2026 — annonce « Statistiques d'usure » (version test)
 
 - Demande de Math (« Ajoute ») : nouvelle annonce « Quoi de neuf » (`id` 2026-11-28), qui remplace la précédente.
-- Déployé sur la version test, puis « Deploie et envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
 
 
 # Mise à jour — 28/11/2026 — statistiques d'usure (version test)
