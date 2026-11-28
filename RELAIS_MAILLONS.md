@@ -1,3 +1,9 @@
+# Mise à jour — 28/11/2026 — Strava retiré de « Connexions » (version test)
+
+- Demande de Math : « Enlevez Strava sans intérêt ». Bloc Strava retiré de la section « Connexions » ; l'import d'archive Strava de l'onglet Sorties est conservé. Pas de connexion directe à prévoir.
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 28/11/2026 — section « Connexions » (version test)
 
 - Demande de Math : section dans Mon compte avec de beaux boutons Bosch et Strava, logos fournis par lui, et « Comment faire ». Des photos pour la section sont encore à recevoir.
