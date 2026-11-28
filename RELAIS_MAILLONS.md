@@ -1,3 +1,10 @@
+# Mise à jour — 28/11/2026 — rubriques repliables dans « Mon compte » (version test)
+
+- Demande de Math : une flèche vers le bas pour déployer chaque rubrique, sauf la connexion Bosch.
+- `main.py` : « Mon profil », « Mot de passe », « Statistiques d'usure » et « Personnes » repliés au départ (même système que les Paramètres) ; « Connexions » reste ouverte. Mot de passe provisoire : rubrique ouverte d'office.
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 28/11/2026 — Strava retiré de « Connexions » (version test)
 
 - Demande de Math : « Enlevez Strava sans intérêt ». Bloc Strava retiré de la section « Connexions » ; l'import d'archive Strava de l'onglet Sorties est conservé. Pas de connexion directe à prévoir.

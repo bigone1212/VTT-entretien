@@ -2523,6 +2523,10 @@ def accueil():
 
             dialog.fenetre-velo form details#ficheIA button { margin: 6px 0 10px; }
 
+            .compte-rubrique { margin-top: 10px; border: 1px solid var(--field-line); border-radius: 14px; padding: 4px 12px; }
+            .compte-rubrique .mr-titre, .compte-rubrique .mr-entete strong { margin-bottom: 0; }
+            .compte-rubrique .mr-titre button.mr-entete { display: flex; align-items: center; width: 100%; }
+            #blocCompte .compte-version { margin-top: 10px; }
             .connexion-carte { margin-top: 12px; padding: 14px; border: 1px solid var(--field-line); border-radius: 16px; background: var(--field); border-top-width: 4px; }
             .connexion-bosch { border-top-color: #ea1d25; }
             .connexion-nom { font-weight: 700; margin-bottom: 6px; }
@@ -6050,6 +6054,14 @@ def accueil():
                     <p class="form-help" id="compteDepuis"></p>
                 </div>
             </div>
+            <div class="compte-rubrique mr-repliable" id="rubriqueProfil">
+                <div class="mr-titre">
+                    <button type="button" class="mr-entete" aria-expanded="false" aria-controls="rubriqueProfilCorps">
+                        <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/></svg><span>Mon profil</span></strong>
+                        <span class="mr-chevron"></span>
+                    </button>
+                </div>
+                <div class="mr-corps" id="rubriqueProfilCorps">
             <div class="compte-photo-actions">
                 <button type="button" id="boutonPhotoCompte">Changer la photo</button>
                 <button type="button" id="boutonPhotoCompteRetirer" style="display:none;">Retirer la photo</button>
@@ -6068,6 +6080,16 @@ def accueil():
                 <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;">Enregistrer mon profil</button>
                 <p class="form-help" id="messageProfil" aria-live="polite"></p>
             </form>
+                </div>
+            </div>
+            <div class="compte-rubrique mr-repliable" id="rubriqueMdp" style="display:none;">
+                <div class="mr-titre">
+                    <button type="button" class="mr-entete" aria-expanded="false" aria-controls="rubriqueMdpCorps">
+                        <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Mot de passe</span></strong>
+                        <span class="mr-chevron"></span>
+                    </button>
+                </div>
+                <div class="mr-corps" id="rubriqueMdpCorps">
             <p class="form-help" id="compteProvisoire" style="display:none; color: var(--danger);">Ton mot de passe est provisoire : choisis-en un nouveau ci-dessous.</p>
             <form id="formMotDePasse" style="display:none;">
                 <label for="mdpAncien">Mot de passe actuel</label>
@@ -6079,6 +6101,8 @@ def accueil():
                 <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;">Changer mon mot de passe</button>
             </form>
             <p class="form-help" id="messageCompte" aria-live="polite"></p>
+                </div>
+            </div>
             <dialog id="fenetreBosch" class="fenetre-velo" aria-labelledby="titreFenetreBosch">
                 <div class="fenetre-velo-entete">
                     <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span id="titreFenetreBosch">Données de mon vélo Bosch</span></strong>
@@ -6136,10 +6160,14 @@ def accueil():
             </div>
         </section>
 
-        <section class="mes-reglages" id="blocPartageStats">
+        <section class="mes-reglages mr-repliable" id="blocPartageStats">
             <div class="mr-titre">
-                <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques d’usure</span></strong>
+                <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPartageStatsCorps">
+                    <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques d’usure</span></strong>
+                    <span class="mr-chevron"></span>
+                </button>
             </div>
+            <div class="mr-corps" id="blocPartageStatsCorps">
             <label style="display:flex; gap:10px; align-items:center; margin-bottom:14px;">
                 <input type="checkbox" id="casePartageStats" style="width:22px; height:22px; flex:none;">
                 <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
@@ -6151,12 +6179,17 @@ def accueil():
                 <div id="listeStatsUsure"></div>
                 <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
             </div>
+            </div>
         </section>
 
-        <section class="mes-reglages" id="blocPersonnes" style="display:none;">
+        <section class="mes-reglages mr-repliable" id="blocPersonnes" style="display:none;">
             <div class="mr-titre">
-                <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9 0 5 2.2 5 5.2"/></svg><span>Personnes</span></strong>
+                <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPersonnesCorps">
+                    <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9 0 5 2.2 5 5.2"/></svg><span>Personnes</span></strong>
+                    <span class="mr-chevron"></span>
+                </button>
             </div>
+            <div class="mr-corps" id="blocPersonnesCorps">
             <p class="form-help">Chaque personne a son code secret, ses vélos et ses réglages. Seul toi vois ce bloc.</p>
             <div id="listePersonnes"></div>
             <div class="code-affiche" id="codeAffiche" style="display:none;">
@@ -6196,6 +6229,7 @@ def accueil():
                 <div id="listeInvitations"></div>
             </div>
             <p class="form-help" id="messagePersonnes" aria-live="polite"></p>
+            </div>
         </section>
         </div>
 
@@ -8795,8 +8829,12 @@ def accueil():
                 const aSession = (sessionStorage.getItem('vtt_code') || '').startsWith('ses_');
                 document.getElementById('compteIdentite').textContent = nom ? 'Connecté : ' + nom : '';
                 document.getElementById('formMotDePasse').style.display = aSession ? '' : 'none';
+                document.getElementById('rubriqueMdp').style.display = aSession ? '' : 'none';
                 const provisoire = aSession && sessionStorage.getItem('maillons_mdp_provisoire') === '1';
                 document.getElementById('compteProvisoire').style.display = provisoire ? '' : 'none';
+                // Mot de passe provisoire : la rubrique s'ouvre toute seule.
+                const rubriqueMdp = document.getElementById('rubriqueMdp');
+                if (provisoire && !rubriqueMdp.classList.contains('ouverte')) basculerSection(rubriqueMdp);
                 if (provisoire && location.hash !== '#compte') location.hash = '#compte';
             }
 
