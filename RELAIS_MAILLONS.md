@@ -1,3 +1,9 @@
+# Mise à jour — 28/11/2026 — croix pour fermer « Mon compte » (version test)
+
+- Demande de Math : une croix à la place de la flèche retour en haut de « Mon compte » (même action).
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 28/11/2026 — rubriques repliables dans « Mon compte » (version test)
 
 - Demande de Math : une flèche vers le bas pour déployer chaque rubrique, sauf la connexion Bosch.

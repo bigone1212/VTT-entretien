@@ -6040,7 +6040,7 @@ def accueil():
         <section class="mes-reglages" id="blocCompte">
             <div class="mr-titre">
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/></svg><span>Mon compte</span></strong>
-                <button type="button" id="boutonRetourCompte" class="bouton-retour" aria-label="Retour" onclick="quitterParametres()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <button type="button" id="boutonRetourCompte" class="bouton-retour" aria-label="Fermer" title="Fermer" onclick="quitterParametres()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div class="compte-entete">
                 <div class="compte-avatar" id="compteAvatar">
