@@ -2,7 +2,7 @@
 
 - Accord de Math : le bouton « Relier » n'apparaît que sur un vélo électrique dont le moteur est un Bosch ou n'est pas précisé.
 - Essais : navigateur simulant un téléphone, réponses Bosch simulées (électrique sans moteur précisé, sans moteur, Shimano).
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 29/11/2026 — Liaison Bosch selon le vélo affiché (version test)
@@ -10,7 +10,7 @@
 - Demande de Math : la liaison Bosch doit correspondre au vélo choisi sous le logo. Liaison automatique écartée (elle remplacerait le kilométrage du vélo affiché) ; accord de Math pour une liaison avec confirmation, en version test.
 - `main.py` : dans la carte Bosch et la fenêtre Bosch, état de la liaison pour le vélo affiché + bouton « Relier (plutôt) à ce vélo : nom » avec confirmation ; deuxième liste de vélos supprimée ; gros bouton logo remplacé par « Gérer mon vélo Bosch » ; « Copier le détail brut » retiré.
 - Essais : navigateur simulant un téléphone, avec des réponses Bosch simulées (aucun appel réel à Bosch).
-- Déployé sur la version test (avec le changement de photo ci-dessous). Pas envoyé sur `main`.
+- Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 29/11/2026 — Mon compte : changer la photo en touchant la photo (version test)
@@ -18,7 +18,7 @@
 - Demande de Math : le changement de photo de profil se fait en appuyant sur la photo.
 - `main.py` : la photo ronde est devenue un bouton (petit appareil photo en repère) ; bouton « Changer la photo » retiré ; « Retirer la photo » gardé dans « Mon profil » ; message affiché sous la photo.
 - Essais : choix d'une image, enregistrement et retrait dans un navigateur simulant un téléphone ; tests fichier par fichier.
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 29/11/2026 — « Quoi de neuf » : notifications (version test)
