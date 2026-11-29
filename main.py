@@ -2322,6 +2322,11 @@ def accueil():
                 background: rgba(var(--ac-rgb),0.12);
                 border: 1px solid rgba(var(--ac-rgb),0.3);
             }
+            button.compte-avatar { padding: 0; margin: 0; cursor: pointer; }
+            .compte-avatar-zone { position: relative; flex: none; }
+            .compte-avatar-pastille { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--card-bg); border: 1px solid var(--accent); color: var(--accent); pointer-events: none; }
+            .compte-avatar-pastille svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+            #messagePhoto:empty { display: none; }
             .compte-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
             .compte-avatar svg {
                 width: 44px;
@@ -6096,9 +6101,13 @@ def accueil():
                 <button type="button" id="boutonRetourCompte" class="bouton-retour" aria-label="Fermer" title="Fermer" onclick="quitterParametres()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div class="compte-entete">
-                <div class="compte-avatar" id="compteAvatar">
-                    <svg id="compteAvatarIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/></svg>
-                    <img id="compteAvatarImg" alt="Ma photo de profil" style="display:none;">
+                <div class="compte-avatar-zone">
+                    <button type="button" class="compte-avatar" id="compteAvatar" aria-label="Changer ma photo de profil" title="Changer la photo">
+                        <svg id="compteAvatarIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/></svg>
+                        <img id="compteAvatarImg" alt="" style="display:none;">
+                    </button>
+                    <span class="compte-avatar-pastille" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span>
+                    <input type="file" id="fichierPhotoCompte" accept="image/*" style="display:none;">
                 </div>
                 <div class="compte-qui">
                     <strong id="compteNomComplet"></strong>
@@ -6107,6 +6116,7 @@ def accueil():
                     <p class="form-help" id="compteDepuis"></p>
                 </div>
             </div>
+            <p class="form-help" id="messagePhoto" aria-live="polite"></p>
             <div class="compte-rubrique mr-repliable" id="rubriqueProfil">
                 <div class="mr-titre">
                     <button type="button" class="mr-entete" aria-expanded="false" aria-controls="rubriqueProfilCorps">
@@ -6116,9 +6126,7 @@ def accueil():
                 </div>
                 <div class="mr-corps" id="rubriqueProfilCorps">
             <div class="compte-photo-actions">
-                <button type="button" id="boutonPhotoCompte">Changer la photo</button>
                 <button type="button" id="boutonPhotoCompteRetirer" style="display:none;">Retirer la photo</button>
-                <input type="file" id="fichierPhotoCompte" accept="image/*" style="display:none;">
             </div>
             <form id="formProfil">
                 <label for="profilPrenom">Prénom</label>
@@ -9981,7 +9989,7 @@ def accueil():
                 });
             }
 
-            document.getElementById('boutonPhotoCompte').addEventListener('click', () => {
+            document.getElementById('compteAvatar').addEventListener('click', () => {
                 document.getElementById('fichierPhotoCompte').click();
             });
 
@@ -9990,7 +9998,7 @@ def accueil():
                 const fichier = champ.files && champ.files[0];
                 champ.value = '';
                 if (!fichier) return;
-                const message = document.getElementById('messageProfil');
+                const message = document.getElementById('messagePhoto');
                 message.textContent = 'Enregistrement de la photo…';
                 try {
                     const photo = await reduirePhotoCarree(fichier, 256);
@@ -10013,7 +10021,7 @@ def accueil():
             });
 
             document.getElementById('boutonPhotoCompteRetirer').addEventListener('click', async () => {
-                const message = document.getElementById('messageProfil');
+                const message = document.getElementById('messagePhoto');
                 try {
                     const res = await fetch('/api/moi/photo', { method: 'DELETE', headers: getHeaders() });
                     if (!res.ok) {

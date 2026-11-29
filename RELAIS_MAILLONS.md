@@ -1,3 +1,11 @@
+# Mise à jour — 29/11/2026 — Mon compte : changer la photo en touchant la photo (version test)
+
+- Demande de Math : le changement de photo de profil se fait en appuyant sur la photo.
+- `main.py` : la photo ronde est devenue un bouton (petit appareil photo en repère) ; bouton « Changer la photo » retiré ; « Retirer la photo » gardé dans « Mon profil » ; message affiché sous la photo.
+- Essais : choix d'une image, enregistrement et retrait dans un navigateur simulant un téléphone ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 29/11/2026 — « Quoi de neuf » : notifications (version test)
 
 - Accord de Math : annonce des notifications dans la fenêtre « Quoi de neuf » (remplace l'annonce des statistiques d'usure).
