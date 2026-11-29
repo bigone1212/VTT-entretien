@@ -1,9 +1,9 @@
 # Mise à jour — 29/11/2026 — Statistiques d'usure dans Paramètres (version test)
 
 - Demande de Math : la rubrique « Statistiques d'usure » va dans Paramètres, avec les réglages de l'usure.
-- `main.py` : rubrique déplacée de Mon compte vers Paramètres, juste sous « Réglages de l'usure » (fonctionnement inchangé).
+- `main.py` : contenu déplacé de Mon compte vers Paramètres, **tout en haut dans** la rubrique « Réglages de l'usure » (précision de Math après un premier essai en rubrique séparée ; fonctionnement inchangé).
 - Essais : affichage, interrupteur et conservation du choix dans un navigateur simulant un téléphone ; tests fichier par fichier.
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Enregistré sur la branche test. Pas encore envoyé sur `main`.
 
 
 # Mise à jour — 29/11/2026 — Bouton « Relier » seulement sur les vélos Bosch (version test)
