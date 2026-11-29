@@ -1,3 +1,10 @@
+# Mise à jour — 29/11/2026 — Bouton « Relier » seulement sur les vélos Bosch (version test)
+
+- Accord de Math : le bouton « Relier » n'apparaît que sur un vélo électrique dont le moteur est un Bosch ou n'est pas précisé.
+- Essais : navigateur simulant un téléphone, réponses Bosch simulées (électrique sans moteur précisé, sans moteur, Shimano).
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 29/11/2026 — Liaison Bosch selon le vélo affiché (version test)
 
 - Demande de Math : la liaison Bosch doit correspondre au vélo choisi sous le logo. Liaison automatique écartée (elle remplacerait le kilométrage du vélo affiché) ; accord de Math pour une liaison avec confirmation, en version test.

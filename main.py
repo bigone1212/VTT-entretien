@@ -9126,6 +9126,14 @@ def accueil():
                 return typeof metres === 'number' ? Math.round(metres / 1000) : null;
             }
 
+            // Seul un vélo électrique dont le moteur est un Bosch, ou n'est pas précisé, peut être relié.
+            function veloReliableBosch(id) {
+                const v = velosDisponibles.find(x => Number(x.id) === Number(id));
+                if (!v || String(v.type || '').indexOf('electri') === -1) return false;
+                const moteur = String(v.moteur || '').trim();
+                return !moteur || /bosch|performance line|active line|cargo line/i.test(moteur + ' ' + String(v.modele || ''));
+            }
+
             function afficherLiensBosch() {
                 const velos = boschVelosDetail().slice();
                 Object.keys(boschLiaisons).forEach(id => {
@@ -9151,6 +9159,10 @@ def accueil():
                         if (!prefixe) ligne.textContent = ligne.textContent.charAt(0).toUpperCase() + ligne.textContent.slice(1);
                         zone.appendChild(ligne);
                         if (relie === veloActifId) return;
+                        if (!veloReliableBosch(veloActifId)) {
+                            if (!relie) ligne.textContent += ' Choisis ton vélo électrique Bosch sous le logo pour le relier.';
+                            return;
+                        }
                         const bouton = document.createElement('button');
                         bouton.type = 'button';
                         bouton.className = 'btn-primary bosch-relier';
