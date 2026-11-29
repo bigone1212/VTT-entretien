@@ -7,34 +7,35 @@ Demande de Math : un interrupteur (à droite) pour la connexion Bosch et pour de
 - Se déconnecter du compte désabonne le téléphone.
 - Serveur : tables `notifications_cle` (clé d'envoi créée toute seule, rien à régler sur Render) et `abonnements_notif` ; routes `/api/notifications/...` ; service worker : `push` et `notificationclick`.
 - Fichiers touchés : `main.py`, `requirements.txt` (ajout de `pywebpush`), `tests/test_notifications.py` (nouveau).
-- Essais : tests fichier par fichier réussis ; interrupteurs essayés dans un navigateur avec abonnement simulé ; affichage d'une notification vérifié dans Chromium. **Pas encore essayé avec un vrai envoi sur un téléphone.**
+- Essais : tests fichier par fichier réussis ; interrupteurs essayés dans un navigateur avec abonnement simulé ; affichage d'une notification vérifié dans Chromium. Vrai envoi essayé par Math le 29/11/2026 sur Android, avec Maillons installée comme application : reçu. Dans le navigateur simple, l'interrupteur n'a pas marché chez lui (cause non identifiée). iPhone non essayé.
 
-Enregistré et déployé sur la version test seulement. Pas envoyé sur `main`.
+Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqué sur `main` (déploiement automatique).
+
 
 # Mise à jour — 28/11/2026 — Paramètres et interrupteur (version test)
 
 - Demande de Math : croix à la place de la flèche dans Paramètres, bloc de titre « Paramètres » supprimé, interrupteur à droite pour le partage des statistiques d'usure.
-- En discussion : interrupteur de notifications (vraies notifications : `requirements.txt` + clé sur Render, pas commencé), interrupteur Bosch ; déconnexion du compte laissée en bouton (conseil).
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Interrupteurs Bosch et notifications : voir l’entrée du 29/11 ; déconnexion du compte laissée en bouton (conseil).
+- Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 28/11/2026 — croix pour fermer « Mon compte » (version test)
 
 - Demande de Math : une croix à la place de la flèche retour en haut de « Mon compte » (même action).
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 28/11/2026 — rubriques repliables dans « Mon compte » (version test)
 
 - Demande de Math : une flèche vers le bas pour déployer chaque rubrique, sauf la connexion Bosch.
 - `main.py` : « Mon profil », « Mot de passe », « Statistiques d'usure » et « Personnes » repliés au départ (même système que les Paramètres) ; « Connexions » reste ouverte. Mot de passe provisoire : rubrique ouverte d'office.
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 28/11/2026 — Strava retiré de « Connexions » (version test)
 
 - Demande de Math : « Enlevez Strava sans intérêt ». Bloc Strava retiré de la section « Connexions » ; l'import d'archive Strava de l'onglet Sorties est conservé. Pas de connexion directe à prévoir.
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 28/11/2026 — section « Connexions » (version test)
@@ -42,7 +43,7 @@ Enregistré et déployé sur la version test seulement. Pas envoyé sur `main`.
 - Demande de Math : section dans Mon compte avec de beaux boutons Bosch et Strava, logos fournis par lui, et « Comment faire ». Des photos pour la section sont encore à recevoir.
 - `main.py` : section « Connexions » (bloc Bosch déplacé, mêmes identifiants ; logos intégrés en images dans la page ; bouton Strava = import d'archive existant, pas de connexion directe à Strava).
 - Strava en direct : non fait (abonnement Strava exigé pour une application API). Script de 19 h sur le PC de Math : hors dépôt, demandé à voir.
-- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+- Déployé sur la version test, puis « Envoie » de Math le 28/11/2026 : appliqué sur `main` (déploiement automatique).
 
 
 # Mise à jour — 28/11/2026 — annonce « Statistiques d'usure » (version test)
