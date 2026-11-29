@@ -1,3 +1,9 @@
+# Mise à jour — 29/11/2026 — « Quoi de neuf » : notifications (version test)
+
+- Accord de Math : annonce des notifications dans la fenêtre « Quoi de neuf » (remplace l'annonce des statistiques d'usure).
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 29/11/2026 — proposer d'installer Maillons (version test)
 
 - Demande de Math : proposer aux personnes d'installer Maillons comme une application (il ne connaît pas iOS).

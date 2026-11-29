@@ -10128,9 +10128,9 @@ def accueil():
             // ---- Fenêtre « Quoi de neuf » : affichée une fois par appareil à chaque nouvelle annonce ----
             // Pour annoncer une nouveauté : changer le numéro (id) et la liste des points.
             const NOUVEAUTES = {
-                id: '2026-11-28',
+                id: '2026-11-29',
                 points: [
-                    'Nouveau : dans Mon compte, cochez « Statistiques d’usure » pour que vos remplacements de pièces aident à rendre les alertes plus justes.'
+                    'Nouveau : vous pouvez recevoir les notifications de Maillons. Installez l’appli, puis activez-les dans Paramètres → Notifications.'
                 ]
             };
 
