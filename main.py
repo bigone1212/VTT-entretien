@@ -1974,6 +1974,11 @@ def accueil():
         <meta name="theme-color" content="#0b171c">
         <link rel="manifest" href="/manifest.webmanifest">
         <script>
+            window.addEventListener('beforeinstallprompt', function (event) {
+                event.preventDefault();
+                window.invitationInstallation = event;
+                window.dispatchEvent(new Event('maillons-installable'));
+            });
             (function () {
                 try {
                     var t = localStorage.getItem('maillon_theme');
@@ -3812,6 +3817,16 @@ def accueil():
                     gap: 4px;
                 }
             }
+
+            .carte-installation { position: fixed; left: 12px; right: 12px; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px); z-index: 60; max-width: 460px; max-height: 60vh; overflow: auto; margin: 0 auto; padding: 16px; border-radius: 18px; background: var(--card-bg); color: var(--text-color); border: 2px solid var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+            .carte-installation[hidden] { display: none; }
+            .carte-installation p { margin: 6px 0 0; color: var(--text-muted); }
+            .carte-installation ol { margin: 10px 0 0; padding-left: 20px; }
+            .carte-installation li { margin-bottom: 6px; }
+            .installation-boutons { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 12px; }
+            .installation-boutons button { width: auto; margin: 0; padding: 10px 18px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+            #boutonInstallationPlusTard { background: none; border: 0; color: var(--text-muted); }
+            .installation-boutons button[hidden] { display: none; }
 
             .onglets {
                 position: fixed;
@@ -5681,6 +5696,16 @@ def accueil():
             <button type="button" class="bouton-parametres" id="boutonParametres" aria-label="Paramètres" title="Paramètres" onclick="location.hash='parametres'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         </header>
 
+        <div class="carte-installation" id="carteInstallation" role="region" aria-label="Installer Maillons" hidden>
+            <strong>Installe Maillons comme une application</strong>
+            <p>Tu l’ouvriras depuis une icône, et tu pourras recevoir les notifications.</p>
+            <ol id="etapesInstallation" hidden></ol>
+            <div class="installation-boutons">
+                <button type="button" id="boutonInstallationPlusTard">Plus tard</button>
+                <button type="button" id="boutonInstaller" class="btn-primary" hidden>Installer</button>
+            </div>
+        </div>
+
         <nav class="onglets" id="onglets" aria-label="Pages de l'application">
             <button type="button" class="onglet" id="onglet-entretien" onclick="location.hash='entretien'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Entretien</button>
             <button type="button" class="onglet" id="onglet-historique" onclick="location.hash='historique'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
@@ -6353,6 +6378,7 @@ def accueil():
             </label>
             <p class="form-help">Pour être prévenu des nouveautés et des informations importantes.</p>
             <p class="form-help" id="messageNotifications" aria-live="polite"></p>
+            <button type="button" id="boutonRevoirInstallation" class="btn-primary" style="width:100%; margin-bottom:12px;" hidden>Installer Maillons sur ce téléphone</button>
             <div class="envoi-notification" id="zoneEnvoiNotification" style="display:none;">
                 <label for="texteNotification">Envoyer un message à tous les abonnés</label>
                 <textarea id="texteNotification" maxlength="200"></textarea>
@@ -10218,6 +10244,88 @@ def accueil():
                 }
             });
 
+            // ----- Proposer d'installer Maillons comme une application (téléphones) -----
+            const ETAPES_INSTALLATION = {
+                iphone: [
+                    'Ouvre Maillons dans Safari.',
+                    'Touche le bouton Partager (le carré avec une flèche). Selon l’iPhone, il est dans le menu de la page.',
+                    'Choisis « Sur l’écran d’accueil ».',
+                    'Si tu le vois, active « Ouvrir comme app web », puis touche « Ajouter ».',
+                    'Ouvre Maillons depuis la nouvelle icône et connecte-toi.'
+                ],
+                android: [
+                    'Ouvre Maillons dans Chrome.',
+                    'Touche les trois points en haut à droite.',
+                    'Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
+                    'Si Maillons est déjà installée, ouvre-la depuis son icône.'
+                ]
+            };
+
+            function appliInstallee() {
+                return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+            }
+
+            function sorteTelephone() {
+                const agent = navigator.userAgent;
+                if (/iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return 'iphone';
+                return /Android/.test(agent) ? 'android' : '';
+            }
+
+            function remplirCarteInstallation() {
+                const direct = Boolean(window.invitationInstallation);
+                const etapes = document.getElementById('etapesInstallation');
+                document.getElementById('boutonInstaller').hidden = !direct;
+                etapes.hidden = direct;
+                etapes.textContent = '';
+                if (direct) return;
+                (ETAPES_INSTALLATION[sorteTelephone()] || []).forEach(texte => {
+                    const ligne = document.createElement('li');
+                    ligne.textContent = texte;
+                    etapes.appendChild(ligne);
+                });
+            }
+
+            function proposerInstallation(demandee) {
+                const possible = !appliInstallee() && sorteTelephone() !== '';
+                document.getElementById('boutonRevoirInstallation').hidden = !possible;
+                if (!possible) return;
+                if (!demandee) {
+                    // « Plus tard » : on ne redemande pas avant 7 jours.
+                    try {
+                        const refus = Number(localStorage.getItem('maillons_installation_plus_tard') || 0);
+                        if (Date.now() - refus < 7 * 24 * 3600 * 1000) return;
+                    } catch (e) { return; }
+                }
+                remplirCarteInstallation();
+                document.getElementById('carteInstallation').hidden = false;
+            }
+
+            function fermerCarteInstallation() {
+                document.getElementById('carteInstallation').hidden = true;
+            }
+
+            window.addEventListener('maillons-installable', () => {
+                if (!document.getElementById('carteInstallation').hidden) remplirCarteInstallation();
+            });
+            window.addEventListener('appinstalled', () => {
+                window.invitationInstallation = null;
+                fermerCarteInstallation();
+                document.getElementById('boutonRevoirInstallation').hidden = true;
+            });
+            document.getElementById('boutonRevoirInstallation').addEventListener('click', () => proposerInstallation(true));
+            document.getElementById('boutonInstallationPlusTard').addEventListener('click', () => {
+                try { localStorage.setItem('maillons_installation_plus_tard', String(Date.now())); } catch (e) {}
+                fermerCarteInstallation();
+            });
+            document.getElementById('boutonInstaller').addEventListener('click', async () => {
+                const invitation = window.invitationInstallation;
+                if (!invitation) return;
+                window.invitationInstallation = null;
+                invitation.prompt();
+                await invitation.userChoice;
+                fermerCarteInstallation();
+            });
+
             // ----- Paramètres : notifications sur ce téléphone -----
             function notificationsPossibles() {
                 return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -10349,6 +10457,7 @@ def accueil():
                     majProfilCompte(moi);
                     if (moi) afficherNouveautes();
                     if (moi) etatNotifications();
+                    if (moi) proposerInstallation(false);
                     document.getElementById('casePartageStats').checked = Boolean(moi && moi.partage_stats);
                 } catch (e) {
                     admin = false;
