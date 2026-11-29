@@ -1,3 +1,11 @@
+# Mise à jour — 29/11/2026 — proposer d'installer Maillons (version test)
+
+- Demande de Math : proposer aux personnes d'installer Maillons comme une application (il ne connaît pas iOS).
+- `main.py` : carte en bas d'écran après connexion, sur téléphone et si Maillons n'est pas installée. Android : bouton « Installer » quand le navigateur le permet, sinon les étapes ; iPhone : les étapes Safari (d'après l'assistance Apple). « Plus tard » : pas redemandé avant 7 jours. Bouton pour la revoir dans Paramètres → Notifications.
+- Essais : navigateur simulant Android, iPhone, ordinateur et appli installée. **Non essayé sur un vrai iPhone.**
+- Enregistré sur la branche test. Pas déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 29/11/2026 — Interrupteur Bosch et notifications (version test)
 
 Demande de Math : un interrupteur (à droite) pour la connexion Bosch et pour des notifications sur le téléphone.
