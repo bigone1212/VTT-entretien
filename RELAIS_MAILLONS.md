@@ -1,3 +1,24 @@
+# Mise à jour — 29/11/2026 — Interrupteur Bosch et notifications (version test)
+
+Demande de Math : un interrupteur (à droite) pour la connexion Bosch et pour des notifications sur le téléphone.
+
+- Bosch : logo + interrupteur ; confirmation avant de déconnecter. Le lien « Déconnecter Bosch » est retiré.
+- Paramètres : rubrique « Notifications » (interrupteur par téléphone). L'administrateur y écrit un message et l'envoie à tous les abonnés (confirmation demandée).
+- Se déconnecter du compte désabonne le téléphone.
+- Serveur : tables `notifications_cle` (clé d'envoi créée toute seule, rien à régler sur Render) et `abonnements_notif` ; routes `/api/notifications/...` ; service worker : `push` et `notificationclick`.
+- Fichiers touchés : `main.py`, `requirements.txt` (ajout de `pywebpush`), `tests/test_notifications.py` (nouveau).
+- Essais : tests fichier par fichier réussis ; interrupteurs essayés dans un navigateur avec abonnement simulé ; affichage d'une notification vérifié dans Chromium. Vrai envoi essayé par Math le 29/11/2026 sur Android, avec Maillons installée comme application : reçu. Dans le navigateur simple, l'interrupteur n'a pas marché chez lui (cause non identifiée). iPhone non essayé.
+
+Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqué sur `main` (déploiement automatique).
+
+
+# Mise à jour — 28/11/2026 — Paramètres et interrupteur (version test)
+
+- Demande de Math : croix à la place de la flèche dans Paramètres, bloc de titre « Paramètres » supprimé, interrupteur à droite pour le partage des statistiques d'usure.
+- Interrupteurs Bosch et notifications : voir l’entrée du 29/11 ; déconnexion du compte laissée en bouton (conseil).
+- Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqué sur `main` (déploiement automatique).
+
+
 # Mise à jour — 28/11/2026 — croix pour fermer « Mon compte » (version test)
 
 - Demande de Math : une croix à la place de la flèche retour en haut de « Mon compte » (même action).
