@@ -6223,28 +6223,6 @@ def accueil():
             </div>
         </section>
 
-        <section class="mes-reglages mr-repliable" id="blocPartageStats">
-            <div class="mr-titre">
-                <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPartageStatsCorps">
-                    <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques d’usure</span></strong>
-                    <span class="mr-chevron"></span>
-                </button>
-            </div>
-            <div class="mr-corps" id="blocPartageStatsCorps">
-            <label class="ligne-interrupteur">
-                <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
-                <input type="checkbox" role="switch" class="interrupteur" id="casePartageStats">
-            </label>
-            <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
-            <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
-            <div id="zoneStatsUsure" style="display:none;">
-                <p class="form-help">Visible par toi seul. Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
-                <div id="listeStatsUsure"></div>
-                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
-            </div>
-            </div>
-        </section>
-
         <section class="mes-reglages mr-repliable" id="blocPersonnes" style="display:none;">
             <div class="mr-titre">
                 <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPersonnesCorps">
@@ -6488,6 +6466,28 @@ def accueil():
 
                     <p class="form-help" id="coefsPiecesMessage" style="margin-top: 10px;"></p>
                 </details>
+            </div>
+        </section>
+
+        <section class="mes-reglages mr-repliable" id="blocPartageStats">
+            <div class="mr-titre">
+                <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPartageStatsCorps">
+                    <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques d’usure</span></strong>
+                    <span class="mr-chevron"></span>
+                </button>
+            </div>
+            <div class="mr-corps" id="blocPartageStatsCorps">
+            <label class="ligne-interrupteur">
+                <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
+                <input type="checkbox" role="switch" class="interrupteur" id="casePartageStats">
+            </label>
+            <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
+            <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
+            <div id="zoneStatsUsure" style="display:none;">
+                <p class="form-help">Visible par toi seul. Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
+                <div id="listeStatsUsure"></div>
+                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
+            </div>
             </div>
         </section>
         </div>
