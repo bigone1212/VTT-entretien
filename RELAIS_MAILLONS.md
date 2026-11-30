@@ -1,3 +1,18 @@
+# Mise à jour — 30/11/2026 — Onglet « Accueil » (version test)
+
+- Demande de Math (liste validée par « Oui ») : un accueil qui résume les autres onglets pour le vélo choisi : à faire maintenant, mon vélo (km, heures, batterie), dernière sortie et mois, dernier entretien, nouveautés.
+- `main.py` : onglet et page `accueil`, affichée par défaut à l'ouverture ; aucun changement du serveur ni de la base.
+- Le niveau de charge actuel de la batterie n'est pas affiché : l'appli ne le reçoit pas.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 30/11/2026 — Statistiques d'usure dans Paramètres envoyées sur `main`
+
+- « Envoie » de Math le 30/11/2026 : `main.py` identique à la version test (commit 57e9fdd), appliqué sur `main` (déploiement automatique).
+- Essais avant envoi : tests fichier par fichier réussis ; syntaxe JavaScript et ouverture de la page sans erreur dans un navigateur de test. Pas de nouvel essai sur téléphone par Claude.
+
+
 # Mise à jour — 29/11/2026 — Statistiques d'usure dans Paramètres (version test)
 
 - Demande de Math : la rubrique « Statistiques d'usure » va dans Paramètres, avec les réglages de l'usure.

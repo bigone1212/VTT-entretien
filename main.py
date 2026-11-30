@@ -3835,6 +3835,16 @@ def accueil():
             #boutonInstallationPlusTard { background: none; border: 0; color: var(--text-muted); }
             .installation-boutons button[hidden] { display: none; }
 
+            .accueil-bloc { background: var(--card-bg); border: 1px solid var(--field-line); border-radius: 16px; padding: 6px 14px 10px; margin-bottom: 12px; }
+            .accueil-bloc button { font: inherit; background: none; border: none; width: 100%; cursor: pointer; }
+            .accueil-bloc button.accueil-titre { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; color: var(--accent); font-weight: 700; font-size: 0.95rem; }
+            .accueil-bloc .accueil-ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; color: var(--text-muted); font-size: 0.9rem; text-align: left; border-top: 1px solid var(--field-line); }
+            .accueil-bloc .accueil-ligne strong { color: var(--text-color); text-align: right; }
+            .accueil-bloc .accueil-ligne.retard strong, .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
+            .accueil-bloc .accueil-ligne.retard strong { color: #e5534b; }
+            .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
+            .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
+
             .onglets {
                 position: fixed;
                 left: 0;
@@ -5714,11 +5724,16 @@ def accueil():
         </div>
 
         <nav class="onglets" id="onglets" aria-label="Pages de l'application">
+            <button type="button" class="onglet" id="onglet-accueil" onclick="location.hash='accueil'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Accueil</button>
             <button type="button" class="onglet" id="onglet-entretien" onclick="location.hash='entretien'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Entretien</button>
             <button type="button" class="onglet" id="onglet-historique" onclick="location.hash='historique'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
             <button type="button" class="onglet" id="onglet-reglages" onclick="location.hash='reglages'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7M9 6h3"/></svg>Mon vélo</button>
             <button type="button" class="onglet" id="onglet-sorties" onclick="location.hash='sorties'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>Sorties</button>
         </nav>
+
+        <div class="page" id="page-accueil" style="display:none;">
+            <div id="accueilContenu"><div class="loading">Chargement…</div></div>
+        </div>
 
         <div class="page" id="page-entretien">
         <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Afficher">
@@ -6752,20 +6767,20 @@ def accueil():
         </dialog>
 
         <script>
-            const PAGES = ['entretien', 'historique', 'reglages', 'sorties', 'parametres', 'compte'];
+            const PAGES = ['accueil', 'entretien', 'historique', 'reglages', 'sorties', 'parametres', 'compte'];
 
             // Bouton « retour » des paramètres : revient à la page d'avant (Entretien si on n'en connaît pas).
-            let pageAvantParametres = 'entretien';
+            let pageAvantParametres = 'accueil';
 
             function quitterParametres() {
-                location.hash = pageAvantParametres === 'parametres' ? 'entretien' : pageAvantParametres;
+                location.hash = pageAvantParametres === 'parametres' ? 'accueil' : pageAvantParametres;
             }
 
             function afficherPage() {
                 let nom = (location.hash || '').replace('#', '');
 
                 if (!PAGES.includes(nom)) {
-                    nom = 'entretien';
+                    nom = 'accueil';
                 }
 
                 if (nom !== 'parametres' && nom !== 'compte') pageAvantParametres = nom;
@@ -6786,10 +6801,13 @@ def accueil():
 
                 window.scrollTo(0, 0);
                 viderPastilleOnglet(nom);
+                if (nom === 'accueil') dessinerAccueil();
             }
 
             // ---- Pastilles rouges : nouveautés depuis la dernière visite (mémorisées sur cet appareil) ----
             var etatComposants = null;
+            // Dernière réponse de /api/etat, reprise par la page d'accueil.
+            var etatResume = null;
             // Heure de ma dernière modification faite dans l'appli (ajout, changement, suppression) :
             // ce que je viens de faire moi-même ne doit pas allumer de pastille rouge.
             var derniereModifLocale = 0;
@@ -6827,7 +6845,7 @@ def accueil():
 
             function pageCourante() {
                 const nom = (location.hash || '').replace('#', '');
-                return PAGES.includes(nom) ? nom : 'entretien';
+                return PAGES.includes(nom) ? nom : 'accueil';
             }
 
             function dessinerPastilles() {
@@ -6922,6 +6940,7 @@ def accueil():
 
                 ecrireVus(v);
                 dessinerPastilles();
+                dessinerAccueil();
                 derniereVerifExterne = Date.now();
 
                 // Réaffiche la liste des sorties pour y poser la pastille « Nouveau ».
@@ -8070,6 +8089,8 @@ def accueil():
                 sortiesConnues = [];
                 historiqueDonnees = [];
                 etatComposants = [];
+                etatResume = null;
+                dessinerAccueil();
                 histSelection.clear();
                 await chargerVelos();
                 await chargerEtat();
@@ -12322,6 +12343,135 @@ def accueil():
                     bloc.appendChild(l);
                 });
                 boite.appendChild(bloc);
+                dessinerAccueil();
+            }
+
+            // ---- Page d'accueil : résumé des autres onglets pour le vélo affiché ----
+            function blocAccueil(titre, page) {
+                const bloc = document.createElement('section');
+                bloc.className = 'accueil-bloc';
+                const entete = document.createElement('button');
+                entete.type = 'button';
+                entete.className = 'accueil-titre';
+                const nom = document.createElement('span');
+                nom.textContent = titre;
+                const fleche = document.createElement('span');
+                fleche.textContent = '›';
+                fleche.setAttribute('aria-hidden', 'true');
+                entete.append(nom, fleche);
+                entete.addEventListener('click', () => { location.hash = page; });
+                bloc.appendChild(entete);
+                return bloc;
+            }
+
+            function ligneAccueil(bloc, gauche, droite, action, classe) {
+                const ligne = document.createElement(action ? 'button' : 'div');
+                if (action) { ligne.type = 'button'; ligne.addEventListener('click', action); }
+                ligne.className = 'accueil-ligne' + (classe ? ' ' + classe : '');
+                const g = document.createElement('span');
+                g.textContent = gauche;
+                const d = document.createElement('strong');
+                d.textContent = droite;
+                ligne.append(g, d);
+                bloc.appendChild(ligne);
+            }
+
+            function texteAccueil(bloc, texte) {
+                const p = document.createElement('p');
+                p.className = 'accueil-vide';
+                p.textContent = texte;
+                bloc.appendChild(p);
+            }
+
+            function ouvrirPieceAccueil(c) {
+                location.hash = 'entretien';
+                setTimeout(() => {
+                    choisirMode(c.verification ? 'verifs' : 'entretien');
+                    const carte = document.getElementById('card-' + c.id);
+                    if (carte) carte.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 80);
+            }
+
+            function dessinerAccueil() {
+                const zone = document.getElementById('accueilContenu');
+                if (!zone) return;
+                if (!etatResume) {
+                    // Pas encore de données (ouverture ou changement de vélo).
+                    zone.innerHTML = '<div class="loading">Chargement…</div>';
+                    return;
+                }
+                zone.replaceChildren();
+                const nombre = (n, dec) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: dec || 0 });
+
+                // 1. À faire maintenant : en retard (100 % et plus), puis bientôt (85 % et plus).
+                const urgent = blocAccueil('À faire maintenant', 'entretien');
+                const pieces = (etatResume.composants || []).filter(c => c.pourcentage_usure >= 85);
+                const retard = pieces.filter(c => c.pourcentage_usure >= 100).length;
+                if (!pieces.length) {
+                    texteAccueil(urgent, '✓ Tout va bien : rien à faire pour le moment.');
+                } else {
+                    texteAccueil(urgent, retard + ' en retard · ' + (pieces.length - retard) + ' bientôt');
+                    pieces.slice(0, 5).forEach(c => {
+                        const tard = c.pourcentage_usure >= 100;
+                        const pct = c.pourcentage_usure > 999 ? '999%+' : c.pourcentage_usure + ' %';
+                        ligneAccueil(urgent, c.nom, (tard ? 'En retard · ' : 'Bientôt · ') + pct,
+                            () => ouvrirPieceAccueil(c), tard ? 'retard' : 'bientot');
+                    });
+                    if (pieces.length > 5) ligneAccueil(urgent, 'Voir les autres', '+ ' + (pieces.length - 5), () => { location.hash = 'entretien'; });
+                }
+                zone.appendChild(urgent);
+
+                // 2. Mon vélo : kilomètres, heures, batterie.
+                const velo = blocAccueil('Mon vélo', 'reglages');
+                ligneAccueil(velo, 'Kilomètres', fmtDistance(etatResume.km_total).complet);
+                if (typeof etatResume.heures_total === 'number' && etatResume.heures_total > 0) {
+                    ligneAccueil(velo, 'Temps roulé', nombre(etatResume.heures_total) + ' h');
+                }
+                if (etatResume.batterie) {
+                    // La santé affichée dans l'encadré batterie (estimée, ou mesurée si un vélociste l'a faite).
+                    const nom = document.querySelector('#batterieBosch .sante-nom');
+                    const valeur = document.querySelector('#batterieBosch .sante-valeur');
+                    if (nom && valeur) ligneAccueil(velo, 'Batterie : ' + nom.textContent.toLowerCase(), valeur.textContent);
+                    if (typeof etatResume.batterie.cycles === 'number') ligneAccueil(velo, 'Cycles de charge', nombre(etatResume.batterie.cycles, 1));
+                }
+                zone.appendChild(velo);
+
+                // 3. Sorties : la dernière et le total du mois.
+                const sorties = blocAccueil('Dernière sortie', 'sorties');
+                const triees = sortiesConnues.slice().sort((a, b) => String(b.debut || '').localeCompare(String(a.debut || '')));
+                if (!triees.length) {
+                    texteAccueil(sorties, 'Aucune sortie importée pour ce vélo.');
+                } else {
+                    const s = triees[0];
+                    ligneAccueil(sorties, 'Date', s.debut ? dateFrancaise(String(s.debut).slice(0, 10)) : '—');
+                    ligneAccueil(sorties, 'Distance', fmtDistance(s.distance_km).complet);
+                    if (s.denivele_pos !== null && s.denivele_pos !== undefined) ligneAccueil(sorties, 'Dénivelé positif', nombre(s.denivele_pos) + ' m');
+                    const jour = new Date();
+                    const mois = jour.getFullYear() + '-' + String(jour.getMonth() + 1).padStart(2, '0');
+                    const duMois = triees.filter(x => String(x.debut || '').startsWith(mois));
+                    const km = duMois.reduce((t, x) => t + (Number(x.distance_km) || 0), 0);
+                    ligneAccueil(sorties, 'Ce mois-ci (' + duMois.length + ' sortie' + (duMois.length > 1 ? 's' : '') + ')', fmtDistance(km).complet);
+                }
+                zone.appendChild(sorties);
+
+                // 4. Dernier entretien noté dans le carnet (par date, puis par ordre de saisie).
+                const carnet = blocAccueil('Dernier entretien', 'historique');
+                const faits = historiqueDonnees.slice().sort((a, b) => String(b.date_remplacement || '').localeCompare(String(a.date_remplacement || '')) || b.id - a.id);
+                if (!faits.length) {
+                    texteAccueil(carnet, 'Aucun entretien noté pour ce vélo.');
+                } else {
+                    ligneAccueil(carnet, faits[0].composant_nom, faits[0].date_remplacement ? dateFrancaise(String(faits[0].date_remplacement).slice(0, 10)) : '—');
+                }
+                zone.appendChild(carnet);
+
+                // 5. Nouveautés : sorties à vérifier ou arrivées depuis la dernière visite.
+                const neuf = blocAccueil('Nouveautés', 'sorties');
+                const aVerifier = sortiesConnues.filter(x => Number(x.a_verifier) === 1).length;
+                const nouvelles = sortiesConnues.filter(x => sortieEstNouvelle(x.id)).length;
+                if (aVerifier) ligneAccueil(neuf, 'Sorties à vérifier (bon vélo ?)', String(aVerifier), () => { location.hash = 'sorties'; }, 'bientot');
+                if (nouvelles) ligneAccueil(neuf, 'Nouvelles sorties', String(nouvelles), () => { location.hash = 'sorties'; });
+                if (!aVerifier && !nouvelles) texteAccueil(neuf, 'Rien de nouveau.');
+                zone.appendChild(neuf);
             }
 
             async function chargerEtat() {
@@ -12340,6 +12490,7 @@ def accueil():
                     const data = await res.json();
                     kmTotalActuel = Number(data.km_total) || 0;
                     etatComposants = data.composants;
+                    etatResume = data;
 
                     // Temps total du vélo Bosch affiché à côté des km (seulement si le vélo est relié à Bosch).
                     const pastilleKm = document.getElementById('veloInfo');
