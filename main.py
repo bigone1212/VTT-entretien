@@ -3843,6 +3843,26 @@ def accueil():
             .accueil-bloc .accueil-ligne.retard strong, .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.retard strong { color: #e5534b; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
+            .accueil-compteur { text-align: center; padding: 16px 8px 12px; margin-bottom: 10px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 5px; }
+            .accueil-chiffre { display: block; width: 2.3rem; height: 3.4rem; overflow: hidden; border-radius: 9px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: 2.2rem; font-weight: 800; line-height: 3.4rem; font-variant-numeric: tabular-nums; }
+            .accueil-bande { display: block; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+            .accueil-bande span { display: block; height: 3.4rem; }
+            .accueil-signe { font-size: 2rem; font-weight: 800; line-height: 1.4; }
+            .accueil-unite { margin-top: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+            .accueil-tuiles { display: flex; gap: 8px; margin-bottom: 4px; }
+            .accueil-tuile { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 10px 4px; border: 1px solid var(--field-line); border-radius: 14px; text-align: center; }
+            .accueil-tuile strong { font-size: 1.05rem; color: var(--text-color); }
+            .accueil-tuile span { font-size: 0.72rem; color: var(--text-muted); }
+            .accueil-anneau { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 2px; }
+            .accueil-anneau span { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--card-bg); font-size: 0.78rem; font-weight: 800; color: var(--text-color); }
+            .accueil-bloc button.accueil-ligne { flex-wrap: wrap; row-gap: 5px; }
+            .accueil-bloc button.accueil-ligne > span:first-child { flex: 1; min-width: 0; }
+            .accueil-bloc .accueil-ligne .accueil-jauge { flex-basis: 100%; height: 6px; border-radius: 999px; overflow: hidden; background: var(--field-line); }
+            .accueil-jauge span { display: block; height: 100%; border-radius: 999px; background: #e5534b; }
+            .accueil-ligne.bientot .accueil-jauge span { background: #e07b00; }
+            .accueil-ok .accueil-vide { color: #2e9d5b; font-weight: 700; }
+            @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
             .onglets {
@@ -12383,6 +12403,89 @@ def accueil():
                 bloc.appendChild(p);
             }
 
+            // Compteur kilométrique : un rouleau par chiffre, qui tourne jusqu'à la valeur.
+            let compteurAccueilVu = '';
+            function compteurAccueil(bloc, km) {
+                const texte = fmtDistance(km).complet;
+                const coupe = texte.lastIndexOf(' ');
+                const valeur = texte.slice(0, coupe);
+                const cadre = document.createElement('div');
+                cadre.className = 'accueil-compteur';
+                cadre.setAttribute('role', 'img');
+                cadre.setAttribute('aria-label', 'Kilométrage total : ' + texte);
+                const rouleaux = document.createElement('div');
+                rouleaux.className = 'accueil-rouleaux';
+                const anime = compteurAccueilVu !== veloActifId + ':' + valeur
+                    && document.getElementById('page-accueil').style.display !== 'none';
+                const aTourner = [];
+                Array.from(valeur).forEach(car => {
+                    const chiffre = '0123456789'.indexOf(car);
+                    if (chiffre < 0) {
+                        if (!car.trim()) return;
+                        const signe = document.createElement('span');
+                        signe.className = 'accueil-signe';
+                        signe.textContent = car;
+                        rouleaux.appendChild(signe);
+                        return;
+                    }
+                    const case_ = document.createElement('span');
+                    case_.className = 'accueil-chiffre';
+                    const bande = document.createElement('span');
+                    bande.className = 'accueil-bande';
+                    for (let n = 0; n <= 9; n++) {
+                        const x = document.createElement('span');
+                        x.textContent = n;
+                        bande.appendChild(x);
+                    }
+                    const arrivee = 'translateY(' + (-10 * chiffre) + '%)';
+                    if (anime) aTourner.push([bande, arrivee]); else bande.style.transform = arrivee;
+                    case_.appendChild(bande);
+                    rouleaux.appendChild(case_);
+                });
+                const unite = document.createElement('div');
+                unite.className = 'accueil-unite';
+                unite.textContent = texte.slice(coupe + 1) + ' au compteur';
+                cadre.append(rouleaux, unite);
+                bloc.appendChild(cadre);
+                if (aTourner.length) {
+                    compteurAccueilVu = veloActifId + ':' + valeur;
+                    setTimeout(() => aTourner.forEach(a => { a[0].style.transform = a[1]; }), 60);
+                }
+            }
+
+            function tuilesAccueil(bloc) {
+                const rangee = document.createElement('div');
+                rangee.className = 'accueil-tuiles';
+                bloc.appendChild(rangee);
+                return rangee;
+            }
+
+            function tuileAccueil(rangee, valeur, nom) {
+                const tuile = document.createElement('div');
+                tuile.className = 'accueil-tuile';
+                const v = document.createElement('strong');
+                v.textContent = valeur;
+                const n = document.createElement('span');
+                n.textContent = nom;
+                tuile.append(v, n);
+                rangee.appendChild(tuile);
+                return tuile;
+            }
+
+            // Anneau de santé de la batterie : repris de l'encadré batterie (même valeur, même couleur).
+            function anneauAccueil(rangee, barre, valeur, nom) {
+                const pct = parseFloat(barre.style.width) || 0;
+                const morceaux = valeur.split(' : ');
+                const tuile = tuileAccueil(rangee, morceaux[1] || '', nom);
+                const anneau = document.createElement('div');
+                anneau.className = 'accueil-anneau';
+                anneau.style.background = 'conic-gradient(' + barre.style.background + ' ' + pct + '%, var(--field-line) 0)';
+                const centre = document.createElement('span');
+                centre.textContent = morceaux[0];
+                anneau.appendChild(centre);
+                tuile.prepend(anneau);
+            }
+
             function ouvrirPieceAccueil(c) {
                 location.hash = 'entretien';
                 setTimeout(() => {
@@ -12409,6 +12512,7 @@ def accueil():
                 const retard = pieces.filter(c => c.pourcentage_usure >= 100).length;
                 if (!pieces.length) {
                     texteAccueil(urgent, '✓ Tout va bien : rien à faire pour le moment.');
+                    urgent.classList.add('accueil-ok');
                 } else {
                     texteAccueil(urgent, retard + ' en retard · ' + (pieces.length - retard) + ' bientôt');
                     pieces.slice(0, 5).forEach(c => {
@@ -12416,6 +12520,12 @@ def accueil():
                         const pct = c.pourcentage_usure > 999 ? '999%+' : c.pourcentage_usure + ' %';
                         ligneAccueil(urgent, c.nom, (tard ? 'En retard · ' : 'Bientôt · ') + pct,
                             () => ouvrirPieceAccueil(c), tard ? 'retard' : 'bientot');
+                        const jauge = document.createElement('span');
+                        jauge.className = 'accueil-jauge';
+                        const plein = document.createElement('span');
+                        plein.style.width = Math.min(100, c.pourcentage_usure) + '%';
+                        jauge.appendChild(plein);
+                        urgent.lastElementChild.appendChild(jauge);
                     });
                     if (pieces.length > 5) ligneAccueil(urgent, 'Voir les autres', '+ ' + (pieces.length - 5), () => { location.hash = 'entretien'; });
                 }
@@ -12423,17 +12533,20 @@ def accueil():
 
                 // 2. Mon vélo : kilomètres, heures, batterie.
                 const velo = blocAccueil('Mon vélo', 'reglages');
-                ligneAccueil(velo, 'Kilomètres', fmtDistance(etatResume.km_total).complet);
+                compteurAccueil(velo, etatResume.km_total);
+                const mesures = tuilesAccueil(velo);
                 if (typeof etatResume.heures_total === 'number' && etatResume.heures_total > 0) {
-                    ligneAccueil(velo, 'Temps roulé', nombre(etatResume.heures_total) + ' h');
+                    tuileAccueil(mesures, nombre(etatResume.heures_total) + ' h', 'Temps roulé');
                 }
                 if (etatResume.batterie) {
                     // La santé affichée dans l'encadré batterie (estimée, ou mesurée si un vélociste l'a faite).
                     const nom = document.querySelector('#batterieBosch .sante-nom');
                     const valeur = document.querySelector('#batterieBosch .sante-valeur');
-                    if (nom && valeur) ligneAccueil(velo, 'Batterie : ' + nom.textContent.toLowerCase(), valeur.textContent);
-                    if (typeof etatResume.batterie.cycles === 'number') ligneAccueil(velo, 'Cycles de charge', nombre(etatResume.batterie.cycles, 1));
+                    const barre = document.querySelector('#batterieBosch .sante-barre');
+                    if (nom && valeur && barre) anneauAccueil(mesures, barre, valeur.textContent, 'Batterie : ' + nom.textContent.toLowerCase());
+                    if (typeof etatResume.batterie.cycles === 'number') tuileAccueil(mesures, nombre(etatResume.batterie.cycles, 1), 'Cycles de charge');
                 }
+                if (!mesures.children.length) mesures.remove();
                 zone.appendChild(velo);
 
                 // 3. Sorties : la dernière et le total du mois.
@@ -12443,9 +12556,10 @@ def accueil():
                     texteAccueil(sorties, 'Aucune sortie importée pour ce vélo.');
                 } else {
                     const s = triees[0];
-                    ligneAccueil(sorties, 'Date', s.debut ? dateFrancaise(String(s.debut).slice(0, 10)) : '—');
-                    ligneAccueil(sorties, 'Distance', fmtDistance(s.distance_km).complet);
-                    if (s.denivele_pos !== null && s.denivele_pos !== undefined) ligneAccueil(sorties, 'Dénivelé positif', nombre(s.denivele_pos) + ' m');
+                    texteAccueil(sorties, s.debut ? 'Le ' + dateFrancaise(String(s.debut).slice(0, 10)) : 'Date inconnue');
+                    const chiffres = tuilesAccueil(sorties);
+                    tuileAccueil(chiffres, fmtDistance(s.distance_km).complet, 'Distance');
+                    if (s.denivele_pos !== null && s.denivele_pos !== undefined) tuileAccueil(chiffres, nombre(s.denivele_pos) + ' m', 'Dénivelé +');
                     const jour = new Date();
                     const mois = jour.getFullYear() + '-' + String(jour.getMonth() + 1).padStart(2, '0');
                     const duMois = triees.filter(x => String(x.debut || '').startsWith(mois));

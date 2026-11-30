@@ -1,3 +1,11 @@
+# Mise à jour — 30/11/2026 — Accueil plus visuel (version test)
+
+- Demande de Math : un accueil plus agréable à l'œil, avec un compteur pour le kilométrage total, au design de l'appli.
+- `main.py` : apparence seulement ; compteur à rouleaux animés, tuiles (heures, batterie en anneau, cycles, dernière sortie), jauges sur les pièces à faire.
+- Essais : navigateur au format téléphone (390 et 320 px, thèmes sombre et clair) avec des données inventées ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 30/11/2026 — Onglet « Accueil » (version test)
 
 - Demande de Math (liste validée par « Oui ») : un accueil qui résume les autres onglets pour le vélo choisi : à faire maintenant, mon vélo (km, heures, batterie), dernière sortie et mois, dernier entretien, nouveautés.
