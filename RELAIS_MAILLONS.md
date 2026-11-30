@@ -1,3 +1,11 @@
+# Mise à jour — 30/11/2026 — Accueil sans rappel des km et heures en haut (version test)
+
+- Demande de Math : pas besoin de rappeler le kilométrage et les heures en haut à droite.
+- `main.py` : la case en haut à droite est masquée sur l'Accueil seulement (elle reste sur les autres onglets).
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 30/11/2026 — Accueil en tableau de bord (version test)
 
 - Demande de Math : pas plusieurs encarts, un tableau de bord.

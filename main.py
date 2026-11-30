@@ -2365,6 +2365,8 @@ def accueil():
             .mr-conseil a { display: block; margin-top: 4px; color: var(--accent); font-weight: 700; }
             .compte-version { margin: 14px 0 0; text-align: center; font-size: 0.75rem; }
 
+            body.sur-accueil .km-pill { display: none; }
+            body.sur-accueil .header-titres { margin-right: auto; }
             .km-pill {
                 flex-shrink: 0;
                 font-size: 0.85rem;
@@ -6827,6 +6829,8 @@ def accueil():
 
                 window.scrollTo(0, 0);
                 viderPastilleOnglet(nom);
+                // Sur l'accueil, le compteur donne déjà les km et les heures : pas de rappel en haut.
+                document.body.classList.toggle('sur-accueil', nom === 'accueil');
                 if (nom === 'accueil') dessinerAccueil();
             }
 
