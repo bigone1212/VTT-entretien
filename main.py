@@ -2557,6 +2557,8 @@ def accueil():
             input.interrupteur::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35); transition: transform 0.2s; }
             input.interrupteur:checked { background: var(--accent); }
             input.interrupteur:checked::after { transform: translateX(22px); }
+            .stats-usure { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--field-line); }
+            .stats-usure h4 { margin: 8px 0 6px; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
             .compte-rubrique { margin-top: 10px; border: 1px solid var(--field-line); border-radius: 14px; padding: 4px 12px; }
             .compte-rubrique .mr-titre, .compte-rubrique .mr-entete strong { margin-bottom: 0; }
             .compte-rubrique .mr-titre button.mr-entete { display: flex; align-items: center; width: 100%; }
@@ -6223,28 +6225,6 @@ def accueil():
             </div>
         </section>
 
-        <section class="mes-reglages mr-repliable" id="blocPartageStats">
-            <div class="mr-titre">
-                <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPartageStatsCorps">
-                    <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques d’usure</span></strong>
-                    <span class="mr-chevron"></span>
-                </button>
-            </div>
-            <div class="mr-corps" id="blocPartageStatsCorps">
-            <label class="ligne-interrupteur">
-                <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
-                <input type="checkbox" role="switch" class="interrupteur" id="casePartageStats">
-            </label>
-            <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
-            <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
-            <div id="zoneStatsUsure" style="display:none;">
-                <p class="form-help">Visible par toi seul. Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
-                <div id="listeStatsUsure"></div>
-                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
-            </div>
-            </div>
-        </section>
-
         <section class="mes-reglages mr-repliable" id="blocPersonnes" style="display:none;">
             <div class="mr-titre">
                 <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPersonnesCorps">
@@ -6404,6 +6384,21 @@ def accueil():
                 </button>
             </div>
             <div class="mr-corps" id="reglagesUsureCorps">
+                <div class="stats-usure" id="blocPartageStats">
+                <h4>Statistiques d’usure</h4>
+            <label class="ligne-interrupteur">
+                <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
+                <input type="checkbox" role="switch" class="interrupteur" id="casePartageStats">
+            </label>
+            <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
+            <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
+            <div id="zoneStatsUsure" style="display:none;">
+                <p class="form-help">Visible par toi seul. Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
+                <div id="listeStatsUsure"></div>
+                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
+            </div>
+                </div>
+
                 <details class="guide">
                     <summary>Comment ça marche</summary>
                     <p>

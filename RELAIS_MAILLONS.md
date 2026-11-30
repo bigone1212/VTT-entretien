@@ -1,3 +1,17 @@
+# Mise à jour — 30/11/2026 — Statistiques d'usure dans Paramètres envoyées sur `main`
+
+- « Envoie » de Math le 30/11/2026 : `main.py` identique à la version test (commit 57e9fdd), appliqué sur `main` (déploiement automatique).
+- Essais avant envoi : tests fichier par fichier réussis ; syntaxe JavaScript et ouverture de la page sans erreur dans un navigateur de test. Pas de nouvel essai sur téléphone par Claude.
+
+
+# Mise à jour — 29/11/2026 — Statistiques d'usure dans Paramètres (version test)
+
+- Demande de Math : la rubrique « Statistiques d'usure » va dans Paramètres, avec les réglages de l'usure.
+- `main.py` : contenu déplacé de Mon compte vers Paramètres, **tout en haut dans** la rubrique « Réglages de l'usure » (précision de Math après un premier essai en rubrique séparée ; fonctionnement inchangé).
+- Essais : affichage, interrupteur et conservation du choix dans un navigateur simulant un téléphone ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore envoyé sur `main`.
+
+
 # Mise à jour — 29/11/2026 — Bouton « Relier » seulement sur les vélos Bosch (version test)
 
 - Accord de Math : le bouton « Relier » n'apparaît que sur un vélo électrique dont le moteur est un Bosch ou n'est pas précisé.
