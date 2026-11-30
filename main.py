@@ -3840,8 +3840,7 @@ def accueil():
             .accueil-bloc button.accueil-titre { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; color: var(--accent); font-weight: 700; font-size: 0.95rem; }
             .accueil-bloc .accueil-ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; color: var(--text-muted); font-size: 0.9rem; text-align: left; border-top: 1px solid var(--field-line); }
             .accueil-bloc .accueil-ligne strong { color: var(--text-color); text-align: right; }
-            .accueil-bloc .accueil-ligne.retard strong, .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
-            .accueil-bloc .accueil-ligne.retard strong { color: #e5534b; }
+            .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
             .accueil-compteur { text-align: center; padding: 16px 8px 12px; margin-bottom: 10px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 5px; }
@@ -3856,11 +3855,11 @@ def accueil():
             .accueil-tuile span { font-size: 0.72rem; color: var(--text-muted); }
             .accueil-anneau { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 2px; }
             .accueil-anneau span { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--card-bg); font-size: 0.78rem; font-weight: 800; color: var(--text-color); }
-            .accueil-bloc button.accueil-ligne { flex-wrap: wrap; row-gap: 5px; }
-            .accueil-bloc button.accueil-ligne > span:first-child { flex: 1; min-width: 0; }
-            .accueil-bloc .accueil-ligne .accueil-jauge { flex-basis: 100%; height: 6px; border-radius: 999px; overflow: hidden; background: var(--field-line); }
-            .accueil-jauge span { display: block; height: 100%; border-radius: 999px; background: #e5534b; }
-            .accueil-ligne.bientot .accueil-jauge span { background: #e07b00; }
+            .accueil-bloc button.accueil-total { display: flex; flex-direction: column; align-items: center; padding: 2px 0 6px; color: var(--text-muted); font-size: 0.85rem; }
+            .accueil-total strong { font-size: 3.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+            .accueil-total.retard strong { color: #e5534b; }
+            .accueil-total.bientot strong { color: #e07b00; }
+            .accueil-total.retard + .accueil-vide { text-align: center; color: #e07b00; }
             .accueil-ok .accueil-vide { color: #2e9d5b; font-weight: 700; }
             @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
@@ -12486,15 +12485,6 @@ def accueil():
                 tuile.prepend(anneau);
             }
 
-            function ouvrirPieceAccueil(c) {
-                location.hash = 'entretien';
-                setTimeout(() => {
-                    choisirMode(c.verification ? 'verifs' : 'entretien');
-                    const carte = document.getElementById('card-' + c.id);
-                    if (carte) carte.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 80);
-            }
-
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone) return;
@@ -12514,20 +12504,19 @@ def accueil():
                     texteAccueil(urgent, '✓ Tout va bien : rien à faire pour le moment.');
                     urgent.classList.add('accueil-ok');
                 } else {
-                    texteAccueil(urgent, retard + ' en retard · ' + (pieces.length - retard) + ' bientôt');
-                    pieces.slice(0, 5).forEach(c => {
-                        const tard = c.pourcentage_usure >= 100;
-                        const pct = c.pourcentage_usure > 999 ? '999%+' : c.pourcentage_usure + ' %';
-                        ligneAccueil(urgent, c.nom, (tard ? 'En retard · ' : 'Bientôt · ') + pct,
-                            () => ouvrirPieceAccueil(c), tard ? 'retard' : 'bientot');
-                        const jauge = document.createElement('span');
-                        jauge.className = 'accueil-jauge';
-                        const plein = document.createElement('span');
-                        plein.style.width = Math.min(100, c.pourcentage_usure) + '%';
-                        jauge.appendChild(plein);
-                        urgent.lastElementChild.appendChild(jauge);
-                    });
-                    if (pieces.length > 5) ligneAccueil(urgent, 'Voir les autres', '+ ' + (pieces.length - 5), () => { location.hash = 'entretien'; });
+                    // Seulement le nombre : en rouge s'il y a du retard, sinon en orange pour « bientôt ».
+                    const bientot = pieces.length - retard;
+                    const total = document.createElement('button');
+                    total.type = 'button';
+                    total.className = 'accueil-total ' + (retard ? 'retard' : 'bientot');
+                    const chiffre = document.createElement('strong');
+                    chiffre.textContent = retard || bientot;
+                    const legende = document.createElement('span');
+                    legende.textContent = retard ? 'en retard' : 'à prévoir bientôt';
+                    total.append(chiffre, legende);
+                    total.addEventListener('click', () => { location.hash = 'entretien'; });
+                    urgent.appendChild(total);
+                    if (retard && bientot) texteAccueil(urgent, '+ ' + bientot + ' à prévoir bientôt');
                 }
                 zone.appendChild(urgent);
 

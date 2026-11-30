@@ -1,3 +1,11 @@
+# Mise à jour — 30/11/2026 — Accueil : seulement le nombre à faire (version test)
+
+- Demande de Math : « À faire maintenant » n'affiche plus la liste, juste le nombre en rouge.
+- `main.py` : nombre en retard en rouge (en orange s'il n'y a que du « bientôt ») ; le toucher ouvre Entretien.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 30/11/2026 — Accueil plus visuel (version test)
 
 - Demande de Math : un accueil plus agréable à l'œil, avec un compteur pour le kilométrage total, au design de l'appli.
