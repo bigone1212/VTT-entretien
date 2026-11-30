@@ -3835,14 +3835,17 @@ def accueil():
             #boutonInstallationPlusTard { background: none; border: 0; color: var(--text-muted); }
             .installation-boutons button[hidden] { display: none; }
 
-            .accueil-bloc { background: var(--card-bg); border: 1px solid var(--field-line); border-radius: 16px; padding: 6px 14px 10px; margin-bottom: 12px; }
+            .accueil-tableau { background: var(--card-bg); border: 1px solid rgba(var(--ac-rgb),0.35); border-radius: 26px; padding: 10px 12px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+            .accueil-bloc { padding: 2px 0 4px; }
+            .accueil-bloc + .accueil-bloc { border-top: 1px solid var(--field-line); margin-top: 4px; }
             .accueil-bloc button { font: inherit; background: none; border: none; width: 100%; cursor: pointer; }
-            .accueil-bloc button.accueil-titre { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; color: var(--accent); font-weight: 700; font-size: 0.95rem; }
-            .accueil-bloc .accueil-ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; color: var(--text-muted); font-size: 0.9rem; text-align: left; border-top: 1px solid var(--field-line); }
+            .accueil-bloc button.accueil-titre { display: flex; justify-content: space-between; align-items: center; padding: 6px 2px; color: var(--accent); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+            .accueil-bloc .accueil-ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 2px; color: var(--text-muted); font-size: 0.85rem; text-align: left; }
             .accueil-bloc .accueil-ligne strong { color: var(--text-color); text-align: right; }
             .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
-            .accueil-compteur { text-align: center; padding: 16px 8px 12px; margin-bottom: 10px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-sans-titre .accueil-titre { display: none !important; }
+            .accueil-compteur { cursor: pointer; text-align: center; padding: 12px 8px 8px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 5px; }
             .accueil-chiffre { display: block; width: 2.3rem; height: 3.4rem; overflow: hidden; border-radius: 9px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: 2.2rem; font-weight: 800; line-height: 3.4rem; font-variant-numeric: tabular-nums; }
             .accueil-bande { display: block; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -3850,21 +3853,21 @@ def accueil():
             .accueil-signe { font-size: 2rem; font-weight: 800; line-height: 1.4; }
             .accueil-unite { margin-top: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
             .accueil-tuiles { display: flex; gap: 8px; margin-bottom: 4px; }
-            .accueil-tuile { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 10px 4px; border: 1px solid var(--field-line); border-radius: 14px; text-align: center; }
+            .accueil-tuile { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 4px; text-align: center; }
+            .accueil-tuile + .accueil-tuile { border-left: 1px solid var(--field-line); }
             .accueil-tuile strong { font-size: 1.05rem; color: var(--text-color); }
             .accueil-tuile span { font-size: 0.72rem; color: var(--text-muted); }
-            .accueil-anneau { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 2px; }
-            .accueil-anneau span { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--card-bg); font-size: 0.78rem; font-weight: 800; color: var(--text-color); }
-            .accueil-jauges { display: flex; gap: 8px; padding-bottom: 4px; }
-            .accueil-bloc button.accueil-jauge-ronde { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border: 1px solid var(--field-line); border-radius: 14px; color: var(--text-muted); font-size: 0.74rem; }
-            .accueil-cadran { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 104px; height: 104px; }
-            .accueil-arc { position: absolute; inset: 0; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 40px, #000 41px); mask: radial-gradient(circle, transparent 40px, #000 41px); }
-            .accueil-cadran strong { font-size: 2.2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+            .accueil-jauges { display: flex; gap: 2px; }
+            .accueil-bloc button.accueil-jauge-ronde { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 2px 0; color: var(--text-muted); font-size: 0.68rem; line-height: 1.25; text-align: center; }
+            .accueil-cadran { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(96px, 23vw); aspect-ratio: 1; }
+            .accueil-arc { position: absolute; inset: 0; border-radius: 50%; -webkit-mask: radial-gradient(circle closest-side, transparent 76%, #000 78%); mask: radial-gradient(circle closest-side, transparent 76%, #000 78%); }
+            .accueil-cadran strong.accueil-sante { font-size: 1.15rem; color: var(--text-color); }
+            .accueil-cadran strong { font-size: 1.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
             .accueil-cadran small { font-size: 0.68rem; color: var(--text-muted); }
             .accueil-jauge-ronde.retard strong { color: #e5534b; }
             .accueil-jauge-ronde.bientot strong { color: #e07b00; }
             .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
-            .accueil-jauge-nom { font-size: 0.9rem; font-weight: 700; color: var(--text-color); }
+            .accueil-jauge-nom { font-size: 0.8rem; font-weight: 700; color: var(--text-color); }
             @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
@@ -12475,18 +12478,34 @@ def accueil():
                 return tuile;
             }
 
-            // Anneau de santé de la batterie : repris de l'encadré batterie (même valeur, même couleur).
+            // Cadran de santé de la batterie : repris de l'encadré batterie (même valeur, même couleur).
             function anneauAccueil(rangee, barre, valeur, nom) {
-                const pct = parseFloat(barre.style.width) || 0;
+                const pct = Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
                 const morceaux = valeur.split(' : ');
-                const tuile = tuileAccueil(rangee, morceaux[1] || '', nom);
-                const anneau = document.createElement('div');
-                anneau.className = 'accueil-anneau';
-                anneau.style.background = 'conic-gradient(' + barre.style.background + ' ' + pct + '%, var(--field-line) 0)';
-                const centre = document.createElement('span');
-                centre.textContent = morceaux[0];
-                anneau.appendChild(centre);
-                tuile.prepend(anneau);
+                const jauge = document.createElement('button');
+                jauge.type = 'button';
+                jauge.className = 'accueil-jauge-ronde';
+                jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur);
+                const cadran = document.createElement('span');
+                cadran.className = 'accueil-cadran';
+                const arc = document.createElement('span');
+                arc.className = 'accueil-arc';
+                arc.style.background = 'conic-gradient(from 225deg, ' + barre.style.background + ' 0 ' + (0.75 * pct)
+                    + '%, var(--field-line) ' + (0.75 * pct) + '% 75%, transparent 75%)';
+                const chiffre = document.createElement('strong');
+                chiffre.className = 'accueil-sante';
+                chiffre.textContent = morceaux[0].split(' ').join('').replace('≈', '');
+                const sur = document.createElement('small');
+                sur.textContent = nom.indexOf('estim') >= 0 ? 'estimée' : 'mesurée';
+                cadran.append(arc, chiffre, sur);
+                const titre = document.createElement('span');
+                titre.className = 'accueil-jauge-nom';
+                titre.textContent = 'Batterie';
+                const sous = document.createElement('span');
+                sous.textContent = morceaux[1] || 'santé';
+                jauge.append(cadran, titre, sous);
+                jauge.addEventListener('click', () => { location.hash = 'entretien'; });
+                rangee.appendChild(jauge);
             }
 
             // Jauge ronde (façon moniteur de processeur) : au centre le nombre à faire,
@@ -12539,10 +12558,14 @@ def accueil():
                     return;
                 }
                 zone.replaceChildren();
+                const tableau = document.createElement('div');
+                tableau.className = 'accueil-tableau';
+                zone.appendChild(tableau);
                 const nombre = (n, dec) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: dec || 0 });
 
                 // 1. À faire maintenant : une jauge pour l'entretien, une pour les vérifications.
                 const urgent = blocAccueil('À faire maintenant', 'entretien');
+                urgent.classList.add('accueil-sans-titre');
                 const jauges = document.createElement('div');
                 jauges.className = 'accueil-jauges';
                 const tous = etatResume.composants || [];
@@ -12550,10 +12573,11 @@ def accueil():
                 const verifications = tous.filter(c => c.verification);
                 if (verifications.length) jauges.appendChild(jaugeAccueil('Vérifications', verifications, 'verifs'));
                 urgent.appendChild(jauges);
-                zone.appendChild(urgent);
 
                 // 2. Mon vélo : kilomètres, heures, batterie.
                 const velo = blocAccueil('Mon vélo', 'reglages');
+                velo.classList.add('accueil-sans-titre');
+                velo.addEventListener('click', e => { if (e.target.closest('.accueil-compteur')) location.hash = 'reglages'; });
                 compteurAccueil(velo, etatResume.km_total);
                 const mesures = tuilesAccueil(velo);
                 if (typeof etatResume.heures_total === 'number' && etatResume.heures_total > 0) {
@@ -12564,11 +12588,13 @@ def accueil():
                     const nom = document.querySelector('#batterieBosch .sante-nom');
                     const valeur = document.querySelector('#batterieBosch .sante-valeur');
                     const barre = document.querySelector('#batterieBosch .sante-barre');
-                    if (nom && valeur && barre) anneauAccueil(mesures, barre, valeur.textContent, 'Batterie : ' + nom.textContent.toLowerCase());
+                    // Troisième cadran, à côté de l'entretien et des vérifications.
+                    if (nom && valeur && barre) anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
                     if (typeof etatResume.batterie.cycles === 'number') tuileAccueil(mesures, nombre(etatResume.batterie.cycles, 1), 'Cycles de charge');
                 }
                 if (!mesures.children.length) mesures.remove();
-                zone.appendChild(velo);
+                // Ordre à l'écran : le compteur en haut, puis les cadrans.
+                tableau.append(velo, urgent);
 
                 // 3. Sorties : la dernière et le total du mois.
                 const sorties = blocAccueil('Dernière sortie', 'sorties');
@@ -12587,7 +12613,7 @@ def accueil():
                     const km = duMois.reduce((t, x) => t + (Number(x.distance_km) || 0), 0);
                     ligneAccueil(sorties, 'Ce mois-ci (' + duMois.length + ' sortie' + (duMois.length > 1 ? 's' : '') + ')', fmtDistance(km).complet);
                 }
-                zone.appendChild(sorties);
+                tableau.appendChild(sorties);
 
                 // 4. Dernier entretien noté dans le carnet (par date, puis par ordre de saisie).
                 const carnet = blocAccueil('Dernier entretien', 'historique');
@@ -12597,7 +12623,7 @@ def accueil():
                 } else {
                     ligneAccueil(carnet, faits[0].composant_nom, faits[0].date_remplacement ? dateFrancaise(String(faits[0].date_remplacement).slice(0, 10)) : '—');
                 }
-                zone.appendChild(carnet);
+                tableau.appendChild(carnet);
 
                 // 5. Nouveautés : sorties à vérifier ou arrivées depuis la dernière visite.
                 const neuf = blocAccueil('Nouveautés', 'sorties');
@@ -12605,8 +12631,7 @@ def accueil():
                 const nouvelles = sortiesConnues.filter(x => sortieEstNouvelle(x.id)).length;
                 if (aVerifier) ligneAccueil(neuf, 'Sorties à vérifier (bon vélo ?)', String(aVerifier), () => { location.hash = 'sorties'; }, 'bientot');
                 if (nouvelles) ligneAccueil(neuf, 'Nouvelles sorties', String(nouvelles), () => { location.hash = 'sorties'; });
-                if (!aVerifier && !nouvelles) texteAccueil(neuf, 'Rien de nouveau.');
-                zone.appendChild(neuf);
+                if (aVerifier || nouvelles) tableau.appendChild(neuf);
             }
 
             async function chargerEtat() {

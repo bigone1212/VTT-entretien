@@ -1,3 +1,11 @@
+# Mise à jour — 30/11/2026 — Accueil en tableau de bord (version test)
+
+- Demande de Math : pas plusieurs encarts, un tableau de bord.
+- `main.py` : apparence seulement ; un seul cadre : compteur, heures et cycles, trois cadrans (Entretien, Vérifications, Batterie santé), puis dernière sortie, dernier entretien et nouveautés (masquées s'il n'y en a pas).
+- Essais : navigateur au format téléphone (390 px sombre, 320 px clair) avec des données inventées ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 30/11/2026 — Accueil : jauges Entretien et Vérifications (version test)
 
 - Demande de Math : les vérifications à côté, en synthèse comme les cadrans de processeur d'un ordinateur.
