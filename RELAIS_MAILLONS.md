@@ -1,3 +1,11 @@
+# Mise à jour — 30/11/2026 — Accueil : jauges Entretien et Vérifications (version test)
+
+- Demande de Math : les vérifications à côté, en synthèse comme les cadrans de processeur d'un ordinateur.
+- `main.py` : deux jauges rondes côte à côte (nombre en retard au centre, arc rouge / orange sur le total) ; toucher une jauge ouvre Entretien dans le bon mode.
+- Essais : navigateur au format téléphone (390 et 320 px) avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 30/11/2026 — Accueil : seulement le nombre à faire (version test)
 
 - Demande de Math : « À faire maintenant » n'affiche plus la liste, juste le nombre en rouge.

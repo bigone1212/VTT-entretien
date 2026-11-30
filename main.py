@@ -3855,12 +3855,16 @@ def accueil():
             .accueil-tuile span { font-size: 0.72rem; color: var(--text-muted); }
             .accueil-anneau { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 2px; }
             .accueil-anneau span { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--card-bg); font-size: 0.78rem; font-weight: 800; color: var(--text-color); }
-            .accueil-bloc button.accueil-total { display: flex; flex-direction: column; align-items: center; padding: 2px 0 6px; color: var(--text-muted); font-size: 0.85rem; }
-            .accueil-total strong { font-size: 3.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
-            .accueil-total.retard strong { color: #e5534b; }
-            .accueil-total.bientot strong { color: #e07b00; }
-            .accueil-total.retard + .accueil-vide { text-align: center; color: #e07b00; }
-            .accueil-ok .accueil-vide { color: #2e9d5b; font-weight: 700; }
+            .accueil-jauges { display: flex; gap: 8px; padding-bottom: 4px; }
+            .accueil-bloc button.accueil-jauge-ronde { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border: 1px solid var(--field-line); border-radius: 14px; color: var(--text-muted); font-size: 0.74rem; }
+            .accueil-cadran { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 104px; height: 104px; }
+            .accueil-arc { position: absolute; inset: 0; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 40px, #000 41px); mask: radial-gradient(circle, transparent 40px, #000 41px); }
+            .accueil-cadran strong { font-size: 2.2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+            .accueil-cadran small { font-size: 0.68rem; color: var(--text-muted); }
+            .accueil-jauge-ronde.retard strong { color: #e5534b; }
+            .accueil-jauge-ronde.bientot strong { color: #e07b00; }
+            .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
+            .accueil-jauge-nom { font-size: 0.9rem; font-weight: 700; color: var(--text-color); }
             @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
@@ -12485,6 +12489,47 @@ def accueil():
                 tuile.prepend(anneau);
             }
 
+            // Jauge ronde (façon moniteur de processeur) : au centre le nombre à faire,
+            // autour la part que cela représente (rouge : en retard, orange : bientôt).
+            function jaugeAccueil(nom, liste, mode) {
+                const retard = liste.filter(c => c.pourcentage_usure >= 100).length;
+                const bientot = liste.filter(c => c.pourcentage_usure >= 85 && c.pourcentage_usure < 100).length;
+                const total = Math.max(1, liste.length);
+                const finRouge = 75 * retard / total;
+                const finOrange = finRouge + 75 * bientot / total;
+                const etat = retard ? 'retard' : (bientot ? 'bientot' : 'ok');
+                const detail = retard ? (bientot ? 'en retard · ' + bientot + ' bientôt' : 'en retard')
+                    : (bientot ? 'bientôt' : 'tout va bien');
+                const jauge = document.createElement('button');
+                jauge.type = 'button';
+                jauge.className = 'accueil-jauge-ronde ' + etat;
+                jauge.setAttribute('aria-label', nom + ' : ' + retard + ' en retard, ' + bientot + ' bientôt, sur ' + liste.length);
+                const cadran = document.createElement('span');
+                cadran.className = 'accueil-cadran';
+                const arc = document.createElement('span');
+                arc.className = 'accueil-arc';
+                // Arc de 270 degrés (75 % du tour) ; le reste du fond montre ce qui est en bon état.
+                arc.style.background = 'conic-gradient(from 225deg, #e5534b 0 ' + finRouge + '%, #e07b00 '
+                    + finRouge + '% ' + finOrange + '%, ' + (etat === 'ok' ? '#2e9d5b' : 'var(--field-line)') + ' '
+                    + finOrange + '% 75%, transparent 75%)';
+                const chiffre = document.createElement('strong');
+                chiffre.textContent = retard || bientot || '✓';
+                const sur = document.createElement('small');
+                sur.textContent = 'sur ' + liste.length;
+                cadran.append(arc, chiffre, sur);
+                const titre = document.createElement('span');
+                titre.className = 'accueil-jauge-nom';
+                titre.textContent = nom;
+                const sous = document.createElement('span');
+                sous.textContent = detail;
+                jauge.append(cadran, titre, sous);
+                jauge.addEventListener('click', () => {
+                    location.hash = 'entretien';
+                    choisirMode(mode);
+                });
+                return jauge;
+            }
+
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone) return;
@@ -12496,28 +12541,15 @@ def accueil():
                 zone.replaceChildren();
                 const nombre = (n, dec) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: dec || 0 });
 
-                // 1. À faire maintenant : en retard (100 % et plus), puis bientôt (85 % et plus).
+                // 1. À faire maintenant : une jauge pour l'entretien, une pour les vérifications.
                 const urgent = blocAccueil('À faire maintenant', 'entretien');
-                const pieces = (etatResume.composants || []).filter(c => c.pourcentage_usure >= 85);
-                const retard = pieces.filter(c => c.pourcentage_usure >= 100).length;
-                if (!pieces.length) {
-                    texteAccueil(urgent, '✓ Tout va bien : rien à faire pour le moment.');
-                    urgent.classList.add('accueil-ok');
-                } else {
-                    // Seulement le nombre : en rouge s'il y a du retard, sinon en orange pour « bientôt ».
-                    const bientot = pieces.length - retard;
-                    const total = document.createElement('button');
-                    total.type = 'button';
-                    total.className = 'accueil-total ' + (retard ? 'retard' : 'bientot');
-                    const chiffre = document.createElement('strong');
-                    chiffre.textContent = retard || bientot;
-                    const legende = document.createElement('span');
-                    legende.textContent = retard ? 'en retard' : 'à prévoir bientôt';
-                    total.append(chiffre, legende);
-                    total.addEventListener('click', () => { location.hash = 'entretien'; });
-                    urgent.appendChild(total);
-                    if (retard && bientot) texteAccueil(urgent, '+ ' + bientot + ' à prévoir bientôt');
-                }
+                const jauges = document.createElement('div');
+                jauges.className = 'accueil-jauges';
+                const tous = etatResume.composants || [];
+                jauges.appendChild(jaugeAccueil('Entretien', tous.filter(c => !c.verification), 'entretien'));
+                const verifications = tous.filter(c => c.verification);
+                if (verifications.length) jauges.appendChild(jaugeAccueil('Vérifications', verifications, 'verifs'));
+                urgent.appendChild(jauges);
                 zone.appendChild(urgent);
 
                 // 2. Mon vélo : kilomètres, heures, batterie.
