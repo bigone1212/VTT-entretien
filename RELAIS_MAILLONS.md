@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : heures à côté du compteur (version test)
+
+- Demande de Math : heures totales à côté du compteur kilométrique, plus de cycles de recharge, plus de commentaires sous les trois cadrans.
+- `main.py` : apparence seulement.
+- Essais : navigateur au format téléphone (390 et 320 px) avec des données inventées, y compris de grands nombres ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 30/11/2026 — Accueil sans rappel des km et heures en haut (version test)
 
 - Demande de Math : pas besoin de rappeler le kilométrage et les heures en haut à droite.

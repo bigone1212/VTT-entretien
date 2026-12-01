@@ -3847,13 +3847,15 @@ def accueil():
             .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
             .accueil-sans-titre .accueil-titre { display: none !important; }
-            .accueil-compteur { cursor: pointer; text-align: center; padding: 12px 8px 8px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
-            .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 5px; }
-            .accueil-chiffre { display: block; width: 2.3rem; height: 3.4rem; overflow: hidden; border-radius: 9px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: 2.2rem; font-weight: 800; line-height: 3.4rem; font-variant-numeric: tabular-nums; }
+            .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: center; align-items: flex-end; gap: 12px; padding: 12px 6px 8px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
+            .accueil-groupe.h { padding-left: 12px; border-left: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-chiffre { display: block; width: min(2.1rem, 8.4vw); height: 3.2rem; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: min(2.1rem, 8.4vw); font-weight: 800; line-height: 3.2rem; font-variant-numeric: tabular-nums; }
             .accueil-bande { display: block; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-            .accueil-bande span { display: block; height: 3.4rem; }
+            .accueil-bande span { display: block; height: 3.2rem; }
+            .accueil-groupe.h .accueil-chiffre { width: min(1.5rem, 6vw); font-size: min(1.4rem, 5.6vw); }
             .accueil-signe { font-size: 2rem; font-weight: 800; line-height: 1.4; }
-            .accueil-unite { margin-top: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+            .accueil-unite { margin-top: 8px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
             .accueil-tuiles { display: flex; gap: 8px; margin-bottom: 4px; }
             .accueil-tuile { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 4px; text-align: center; }
             .accueil-tuile + .accueil-tuile { border-left: 1px solid var(--field-line); }
@@ -12415,50 +12417,59 @@ def accueil():
 
             // Compteur kilométrique : un rouleau par chiffre, qui tourne jusqu'à la valeur.
             let compteurAccueilVu = '';
-            function compteurAccueil(bloc, km) {
+            function compteurAccueil(bloc, km, heures) {
                 const texte = fmtDistance(km).complet;
                 const coupe = texte.lastIndexOf(' ');
                 const valeur = texte.slice(0, coupe);
+                const temps = typeof heures === 'number' && heures > 0 ? String(Math.round(heures)) : '';
                 const cadre = document.createElement('div');
                 cadre.className = 'accueil-compteur';
                 cadre.setAttribute('role', 'img');
-                cadre.setAttribute('aria-label', 'Kilométrage total : ' + texte);
-                const rouleaux = document.createElement('div');
-                rouleaux.className = 'accueil-rouleaux';
-                const anime = compteurAccueilVu !== veloActifId + ':' + valeur
+                cadre.setAttribute('aria-label', 'Kilométrage total : ' + texte + (temps ? ', temps roulé : ' + temps + ' h' : ''));
+                const cle = veloActifId + ':' + valeur + ':' + temps;
+                const anime = compteurAccueilVu !== cle
                     && document.getElementById('page-accueil').style.display !== 'none';
                 const aTourner = [];
-                Array.from(valeur).forEach(car => {
-                    const chiffre = '0123456789'.indexOf(car);
-                    if (chiffre < 0) {
-                        if (!car.trim()) return;
-                        const signe = document.createElement('span');
-                        signe.className = 'accueil-signe';
-                        signe.textContent = car;
-                        rouleaux.appendChild(signe);
-                        return;
-                    }
-                    const case_ = document.createElement('span');
-                    case_.className = 'accueil-chiffre';
-                    const bande = document.createElement('span');
-                    bande.className = 'accueil-bande';
-                    for (let n = 0; n <= 9; n++) {
-                        const x = document.createElement('span');
-                        x.textContent = n;
-                        bande.appendChild(x);
-                    }
-                    const arrivee = 'translateY(' + (-10 * chiffre) + '%)';
-                    if (anime) aTourner.push([bande, arrivee]); else bande.style.transform = arrivee;
-                    case_.appendChild(bande);
-                    rouleaux.appendChild(case_);
-                });
-                const unite = document.createElement('div');
-                unite.className = 'accueil-unite';
-                unite.textContent = texte.slice(coupe + 1) + ' au compteur';
-                cadre.append(rouleaux, unite);
+                const groupe = (chiffres, legende, classe) => {
+                    const boite = document.createElement('div');
+                    boite.className = 'accueil-groupe ' + classe;
+                    const rouleaux = document.createElement('div');
+                    rouleaux.className = 'accueil-rouleaux';
+                    Array.from(chiffres).forEach(car => {
+                        const chiffre = '0123456789'.indexOf(car);
+                        if (chiffre < 0) {
+                            if (!car.trim()) return;
+                            const signe = document.createElement('span');
+                            signe.className = 'accueil-signe';
+                            signe.textContent = car;
+                            rouleaux.appendChild(signe);
+                            return;
+                        }
+                        const case_ = document.createElement('span');
+                        case_.className = 'accueil-chiffre';
+                        const bande = document.createElement('span');
+                        bande.className = 'accueil-bande';
+                        for (let n = 0; n <= 9; n++) {
+                            const x = document.createElement('span');
+                            x.textContent = n;
+                            bande.appendChild(x);
+                        }
+                        const arrivee = 'translateY(' + (-10 * chiffre) + '%)';
+                        if (anime) aTourner.push([bande, arrivee]); else bande.style.transform = arrivee;
+                        case_.appendChild(bande);
+                        rouleaux.appendChild(case_);
+                    });
+                    const unite = document.createElement('div');
+                    unite.className = 'accueil-unite';
+                    unite.textContent = legende;
+                    boite.append(rouleaux, unite);
+                    cadre.appendChild(boite);
+                };
+                groupe(valeur, texte.slice(coupe + 1) + ' au compteur', 'km');
+                if (temps) groupe(temps, 'heures', 'h');
                 bloc.appendChild(cadre);
                 if (aTourner.length) {
-                    compteurAccueilVu = veloActifId + ':' + valeur;
+                    compteurAccueilVu = cle;
                     setTimeout(() => aTourner.forEach(a => { a[0].style.transform = a[1]; }), 60);
                 }
             }
@@ -12505,9 +12516,7 @@ def accueil():
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = 'Batterie';
-                const sous = document.createElement('span');
-                sous.textContent = morceaux[1] || 'santé';
-                jauge.append(cadran, titre, sous);
+                jauge.append(cadran, titre);
                 jauge.addEventListener('click', () => { location.hash = 'entretien'; });
                 rangee.appendChild(jauge);
             }
@@ -12521,8 +12530,6 @@ def accueil():
                 const finRouge = 75 * retard / total;
                 const finOrange = finRouge + 75 * bientot / total;
                 const etat = retard ? 'retard' : (bientot ? 'bientot' : 'ok');
-                const detail = retard ? (bientot ? 'en retard · ' + bientot + ' bientôt' : 'en retard')
-                    : (bientot ? 'bientôt' : 'tout va bien');
                 const jauge = document.createElement('button');
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde ' + etat;
@@ -12543,9 +12550,7 @@ def accueil():
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = nom;
-                const sous = document.createElement('span');
-                sous.textContent = detail;
-                jauge.append(cadran, titre, sous);
+                jauge.append(cadran, titre);
                 jauge.addEventListener('click', () => {
                     location.hash = 'entretien';
                     choisirMode(mode);
@@ -12582,11 +12587,7 @@ def accueil():
                 const velo = blocAccueil('Mon vélo', 'reglages');
                 velo.classList.add('accueil-sans-titre');
                 velo.addEventListener('click', e => { if (e.target.closest('.accueil-compteur')) location.hash = 'reglages'; });
-                compteurAccueil(velo, etatResume.km_total);
-                const mesures = tuilesAccueil(velo);
-                if (typeof etatResume.heures_total === 'number' && etatResume.heures_total > 0) {
-                    tuileAccueil(mesures, nombre(etatResume.heures_total) + ' h', 'Temps roulé');
-                }
+                compteurAccueil(velo, etatResume.km_total, etatResume.heures_total);
                 if (etatResume.batterie) {
                     // La santé affichée dans l'encadré batterie (estimée, ou mesurée si un vélociste l'a faite).
                     const nom = document.querySelector('#batterieBosch .sante-nom');
@@ -12594,9 +12595,7 @@ def accueil():
                     const barre = document.querySelector('#batterieBosch .sante-barre');
                     // Troisième cadran, à côté de l'entretien et des vérifications.
                     if (nom && valeur && barre) anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
-                    if (typeof etatResume.batterie.cycles === 'number') tuileAccueil(mesures, nombre(etatResume.batterie.cycles, 1), 'Cycles de charge');
                 }
-                if (!mesures.children.length) mesures.remove();
                 // Ordre à l'écran : le compteur en haut, puis les cadrans.
                 tableau.append(velo, urgent);
 
