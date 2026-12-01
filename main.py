@@ -3904,8 +3904,9 @@ def accueil():
             .accueil-bloc button.activite-jour.aujourdhui { border: 2px solid var(--accent); }
             .accueil-bloc button.activite-jour.choisi { outline: 2px solid var(--text-color); }
             .activite-detail { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
-            .accueil-organiser { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
-            .accueil-organiser button { font: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--ac-rgb),0.35); background: var(--card-bg); color: var(--accent); cursor: pointer; }
+            .accueil-organiser { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding-right: 42px; margin-bottom: 4px; }
+            .accueil-organiser .menu-sortie-btn { top: 0; }
+            .accueil-organiser > button:not(.menu-sortie-btn) { font: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--ac-rgb),0.35); background: var(--card-bg); color: var(--accent); cursor: pointer; }
             .accueil-tableau.en-rangement > .accueil-bloc > :not(.accueil-poignee) { display: none; }
             .accueil-aide { margin: 0 0 8px; font-size: 0.8rem; color: var(--text-color); opacity: 0.75; text-align: center; }
             .accueil-tableau.en-rangement > .accueil-bloc.glisse { position: relative; z-index: 5; }
@@ -12877,8 +12878,13 @@ def accueil():
                     parent.appendChild(b);
                     return b;
                 };
-                if (accueilOrganise) bouton(barre, 'Ordre d’origine', () => ecrireOrdreAccueil(null));
-                bouton(barre, accueilOrganise ? '✓ Terminer' : '⇅ Organiser', () => { accueilOrganise = !accueilOrganise; });
+                const basculer = () => { accueilOrganise = !accueilOrganise; };
+                if (accueilOrganise) bouton(barre, '✓ Terminer', basculer);
+                // Menu « trois points », comme dans les autres onglets.
+                ajouterMenuPoints(barre, 'Actions de l’accueil', [
+                    { icone: accueilOrganise ? 'valider' : 'echange', texte: accueilOrganise ? 'Terminer' : 'Organiser ma page', action: () => { basculer(); dessinerAccueil(); } },
+                    { icone: 'reinit', texte: 'Ordre d’origine', action: () => { ecrireOrdreAccueil(null); dessinerAccueil(); } }
+                ]);
                 zone.insertBefore(barre, tableau);
 
                 if (!accueilOrganise) return;

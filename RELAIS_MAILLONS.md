@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : menu trois points (version test)
+
+- Demande de Math : un menu à trois petits points à la place du bouton « Organiser ».
+- `main.py` : menu ⋮ sur l'Accueil (« Organiser ma page », « Ordre d’origine ») ; bouton « Terminer » visible pendant le rangement.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : faire glisser les parties au doigt (version test)
 
 - Demande de Math : pouvoir déplacer les parties en les faisant glisser sur le smartphone.
