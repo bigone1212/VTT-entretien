@@ -3914,10 +3914,10 @@ def accueil():
             .accueil-bloc.glisse .accueil-poignee { border-style: solid; background: var(--card-bg); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
             .accueil-poignee { display: flex; align-items: center; gap: 8px; margin: 4px 0; padding: 8px 8px 8px 12px; border-radius: 12px; border: 1px dashed var(--accent); font-size: 0.9rem; font-weight: 700; color: var(--text-color); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
             .accueil-poignee span { flex: 1; white-space: pre; }
-            .accueil-bloc .accueil-poignee button { width: 42px; height: 36px; border-radius: 9px; background: rgba(var(--ac-rgb),0.18); color: var(--accent); }
+            .accueil-bloc .accueil-poignee button { flex: none; width: 42px; height: 36px; border-radius: 9px; background: rgba(var(--ac-rgb),0.18); color: var(--accent); }
             .accueil-bloc .accueil-poignee button:disabled { opacity: 0.25; cursor: default; }
             #segmentsAccueil { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
-            .accueil-aiguille, .accueil-ecran, .accueil-voyants, .accueil-barre { display: none; }
+            .accueil-aiguille, .accueil-ecran, .accueil-voyants, .accueil-barre, .accueil-roue { display: none; }
             .accueil-seg { display: block; max-width: 100%; }
             .accueil-seg path { fill: none; stroke-width: 3.8; stroke-linecap: round; stroke: currentColor; }
             .accueil-seg path.eteint { opacity: 0.09; }
@@ -3974,6 +3974,48 @@ def accueil():
             [data-style="epure"] .accueil-cadran strong.accueil-sante { font-size: 1.8rem; }
             [data-style="epure"] .accueil-barre { display: block; grid-column: 1 / span 2; grid-row: 3; height: 3px; margin-top: 4px; border-radius: 2px; background: var(--field-line); overflow: hidden; }
             [data-style="epure"] .accueil-barre i { display: block; height: 100%; width: calc(100% * var(--part)); background: var(--couleur); }
+            /* Style Montagne : paysage au coucher du soleil, cadrans en roues de vélo */
+            [data-style="montagne"] .accueil-compteur { position: relative; display: block; padding: 0; border: none; overflow: hidden; aspect-ratio: 344 / 210; background: #14202b; }
+            [data-style="montagne"] .accueil-compteur > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+            [data-style="montagne"] .accueil-groupe, [data-style="montagne"] .accueil-temps { position: absolute; top: 12px; width: auto; color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
+            [data-style="montagne"] .accueil-groupe { left: 14px; text-align: left; }
+            [data-style="montagne"] .accueil-temps { right: 14px; text-align: right; }
+            [data-style="montagne"] .accueil-compteur strong { display: block; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+            [data-style="montagne"] .accueil-groupe strong { font-size: min(2.4rem, 10vw); }
+            [data-style="montagne"] .accueil-temps strong { font-size: min(1.9rem, 8vw); }
+            [data-style="montagne"] .accueil-unite { margin-top: 2px; color: #ffe9c7; }
+            [data-style="montagne"] .accueil-cadran { width: min(100px, 24vw); margin-bottom: 4px; }
+            [data-style="montagne"] .accueil-arc { display: none; }
+            [data-style="montagne"] .accueil-roue { display: block; position: absolute; inset: 0; }
+            [data-style="montagne"] .accueil-roue svg { display: block; width: 100%; height: 100%; }
+            [data-style="montagne"] .accueil-roue .part, [data-style="montagne"] .accueil-roue .moyeu { stroke: var(--couleur); }
+            [data-style="montagne"] .accueil-bloc button.accueil-jauge-ronde { position: relative; padding-bottom: 1.1rem; }
+            [data-style="montagne"] .accueil-cadran strong { position: relative; font-size: 1.35rem; color: #ffffff; }
+            [data-style="montagne"] .accueil-cadran strong.accueil-sante { font-size: 0.95rem; }
+            [data-style="montagne"] .accueil-cadran { position: static; height: auto; }
+            [data-style="montagne"] .accueil-cadran small { position: absolute; left: 0; right: 0; bottom: 0; }
+            [data-style="montagne"] .accueil-roue { inset: auto; top: 2px; left: 50%; width: min(100px, 24vw); height: min(100px, 24vw); transform: translateX(-50%); }
+
+            /* Style Anneaux : anneaux lumineux sur fond de nuit */
+            [data-style="anneaux"] .accueil-tableau:not(.en-rangement) > [data-partie="compteur"] { background: radial-gradient(circle at 50% 38%, #1b2250, #07091a 80%); border-radius: 18px; padding: 8px; }
+            [data-style="anneaux"] .accueil-compteur { display: block; background: none; border: none; padding: 0; margin: 0 0 6px; }
+            [data-style="anneaux"] .accueil-compteur svg { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto; overflow: visible; filter: drop-shadow(0 0 5px rgba(120,160,255,0.35)); }
+            [data-style="anneaux"] .accueil-compteur text { text-anchor: middle; font-weight: 800; }
+            [data-style="anneaux"] .accueil-compteur .km { fill: #ffffff; font-size: 40px; font-weight: 900; }
+            [data-style="anneaux"] .accueil-compteur .unite { fill: #a9b8d6; font-size: 10px; letter-spacing: 2.5px; }
+            [data-style="anneaux"] .accueil-compteur .heures { fill: #8be9ff; font-size: 22px; }
+            [data-style="anneaux"] .accueil-jauges { gap: 6px; }
+            [data-style="anneaux"] .accueil-bloc button.accueil-jauge-ronde { position: relative; background: rgba(255,255,255,0.07); border-radius: 14px; padding: 6px 2px; color: #8f9cc0; }
+            [data-style="anneaux"] .accueil-jauge-ronde::before { content: ""; position: absolute; top: 6px; left: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--identite); }
+            [data-style="anneaux"] [data-type="entretien"] { --identite: #ff4d7d; }
+            [data-style="anneaux"] [data-type="verifs"] { --identite: #ffb02e; }
+            [data-style="anneaux"] [data-type="batterie"] { --identite: #35e8a0; }
+            [data-style="anneaux"] .accueil-cadran { display: contents; }
+            [data-style="anneaux"] .accueil-jauge-nom { order: -1; }
+            [data-style="anneaux"] .accueil-arc { display: none; }
+            [data-style="anneaux"] .accueil-cadran strong, [data-style="anneaux"] .accueil-cadran strong.accueil-sante { font-size: min(1.35rem, 5.6vw); color: var(--identite); order: -2; }
+            [data-style="anneaux"] .accueil-cadran small { color: #8f9cc0; font-size: 0.62rem; }
+            [data-style="anneaux"] .accueil-jauge-nom { color: #ffffff; font-size: min(0.72rem, 2.9vw); }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
             .onglets {
@@ -6445,6 +6487,8 @@ def accueil():
                 <button type="button" data-style-accueil="sportif">Sportif</button>
                 <button type="button" data-style-accueil="numerique">Numérique</button>
                 <button type="button" data-style-accueil="epure">Épuré</button>
+                <button type="button" data-style-accueil="montagne">Montagne</button>
+                <button type="button" data-style-accueil="anneaux">Anneaux</button>
             </div>
             <div class="palettes-titre">Couleurs de l'appli</div>
             <div class="palettes" id="palettesChoix">
@@ -11196,7 +11240,7 @@ def accueil():
             appliquerTheme(themeChoisi());
 
             // Style des compteurs et des cadrans de l'accueil (apparence seulement, gardé sur le téléphone).
-            const STYLES_ACCUEIL = ['maillons', 'sportif', 'numerique', 'epure'];
+            const STYLES_ACCUEIL = ['maillons', 'sportif', 'numerique', 'epure', 'montagne', 'anneaux'];
             var styleAccueilMemoire = null;   // si le téléphone refuse l'enregistrement
             function styleAccueil() {
                 let choix = styleAccueilMemoire;
@@ -12588,6 +12632,58 @@ def accueil():
                     + '<g class="valeur" transform="translate(' + (50 - (debut + largeur - 2) * echelle / 2) + ' ' + (64 - 18 * echelle) + ') scale(' + echelle + ')">' + chiffres + '</g>'
                     + '<text x="50" y="90">HEURES</text></svg>';
             }
+            // Style Montagne : coucher de soleil, reliefs et vététiste.
+            function sceneMontagne() {
+                return '<svg viewBox="8 8 344 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+                    + '<defs><linearGradient id="cielAccueil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a63"/><stop offset="0.45" stop-color="#b4487a"/>'
+                    + '<stop offset="0.75" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffb25c"/></linearGradient></defs>'
+                    + '<rect x="8" y="8" width="344" height="210" fill="url(#cielAccueil)"/><circle cx="268" cy="118" r="38" fill="#ffd166"/>'
+                    + '<path d="M8 150L60 98L98 132L150 78L212 150L260 112L310 146L352 118V218H8Z" fill="#7b4b94" opacity="0.85"/>'
+                    + '<path d="M8 168L52 138L108 176L176 124L246 180L300 150L352 172V218H8Z" fill="#3d2c63"/>'
+                    + '<path d="M8 192Q90 160 180 188T352 182V218H8Z" fill="#14202b"/>'
+                    + '<path d="M20 214Q120 186 188 200T350 190" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 6"/>'
+                    + '<g transform="translate(150 168)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+                    + '<circle cx="0" cy="18" r="12"/><circle cx="42" cy="18" r="12"/><path d="M0 18L13 2H33L42 18M13 2L21 18H0M21 18L33 2L30 -4H36M10 -2H17"/>'
+                    + '<path d="M13 -3L22 -17L33 -5M22 -17L19 -3L24 8"/><circle cx="28" cy="-22" r="4.5" fill="#ffffff"/></g></svg>';
+            }
+
+            // Style Montagne : un cadran en forme de roue de vélo.
+            function roueAccueil(part) {
+                let crampons = '', rayons = '';
+                const point = (r, deg) => {
+                    const a = deg * Math.PI / 180;
+                    return (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1);
+                };
+                for (let n = 0; n < 44; n++) crampons += 'M' + point(54, n * 360 / 44) + 'L' + point(58, n * 360 / 44);
+                for (let n = 0; n < 16; n++) rayons += 'M0 0L' + point(42, n * 22.5 + 8);
+                return '<svg viewBox="-61 -61 122 122" aria-hidden="true"><circle r="50" fill="none" stroke="#10181d" stroke-width="10"/>'
+                    + '<path d="' + crampons + '" stroke="#3a474e" stroke-width="3.4" stroke-linecap="round"/>'
+                    + '<circle r="43" fill="none" stroke="#8d9aa1" stroke-width="2.5"/><path d="' + rayons + '" stroke="#667780" stroke-width="1"/>'
+                    + (part > 0 ? '<circle class="part" r="50" fill="none" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * part) + ' 100" transform="rotate(-90)"/>' : '')
+                    + '<circle class="moyeu" r="28" fill="#0d171c" stroke-width="2"/></svg>';
+            }
+
+            // Style Anneaux : un anneau par cadran, kilomètres et heures au centre.
+            function dessinerAnneaux(cadre, jauges) {
+                const anneaux = { entretien: [138, '#ff7a59', '#ff2d87', '#3a1626'], verifs: [115, '#ffe259', '#ff8c1a', '#3a2a10'], batterie: [92, '#7dffb3', '#17c3d6', '#0f3328'] };
+                let degrades = '', traits = '';
+                Array.from(jauges.children).forEach(j => {
+                    const a = anneaux[j.dataset.type];
+                    if (!a) return;
+                    const id = 'anneau-' + j.dataset.type;
+                    const part = parseFloat(j.style.getPropertyValue('--part')) || 0;
+                    degrades += '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="320" y2="300"><stop offset="0" stop-color="' + a[1] + '"/><stop offset="1" stop-color="' + a[2] + '"/></linearGradient>';
+                    traits += '<circle cx="180" cy="152" r="' + a[0] + '" fill="none" stroke="' + a[3] + '" stroke-width="18"/>';
+                    if (part > 0) traits += '<circle cx="180" cy="152" r="' + a[0] + '" fill="none" stroke="url(#' + id + ')" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * Math.max(0.04, part)) + ' 100" transform="rotate(-90 180 152)"/>';
+                });
+                cadre.innerHTML = '<svg viewBox="30 2 300 300" aria-hidden="true"><defs>' + degrades + '</defs>' + traits
+                    + '<text class="km" x="180" y="150"></text><text class="unite" x="180" y="170"></text>'
+                    + '<path d="M146 182H214" stroke="#35406a" stroke-width="1.5"/><text class="heures" x="180" y="208"></text></svg>';
+                cadre.querySelector('.km').textContent = cadre.dataset.km;
+                cadre.querySelector('.unite').textContent = cadre.dataset.unite.toUpperCase();
+                cadre.querySelector('.heures').textContent = cadre.dataset.heures ? cadre.dataset.heures + ' h' : '';
+            }
+
             function compteurAccueil(bloc, km, heures) {
                 const texte = fmtDistance(km).complet;
                 const coupe = texte.lastIndexOf(' ');
@@ -12650,7 +12746,16 @@ def accueil():
                     cadre.appendChild(boite);
                     return boite;
                 };
-                if (style === 'numerique') {
+                if (style === 'anneaux') {
+                    // Dessiné ensuite, quand les cadrans sont connus.
+                    cadre.dataset.km = valeur;
+                    cadre.dataset.unite = unite;
+                    cadre.dataset.heures = temps;
+                } else if (style === 'montagne') {
+                    cadre.innerHTML = sceneMontagne();
+                    ajouter('accueil-groupe km', '<strong></strong>', unite).querySelector('strong').textContent = valeur;
+                    if (temps) ajouter('accueil-temps', '<strong></strong>', 'heures').querySelector('strong').textContent = temps;
+                } else if (style === 'numerique') {
                     ajouter('accueil-groupe km', ecranSegments(seulementChiffres), unite);
                     if (temps) ajouter('accueil-temps', ecranSegments(temps), 'heures');
                 } else if (style === 'epure') {
@@ -12702,6 +12807,10 @@ def accueil():
                 const aiguille = document.createElement('span');
                 aiguille.className = 'accueil-aiguille';
                 jauge.querySelector('.accueil-cadran').appendChild(aiguille);
+                const roue = document.createElement('span');
+                roue.className = 'accueil-roue';
+                roue.innerHTML = roueAccueil(part);
+                jauge.querySelector('.accueil-cadran').prepend(roue);
                 const ecran = document.createElement('span');
                 ecran.className = 'accueil-ecran';
                 ecran.innerHTML = ecranSegments(valeur);
@@ -12729,6 +12838,7 @@ def accueil():
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde';
                 jauge.classList.add('batterie');
+                jauge.dataset.type = 'batterie';
                 jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur);
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
@@ -12763,6 +12873,7 @@ def accueil():
                 const jauge = document.createElement('button');
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde ' + etat;
+                jauge.dataset.type = mode;
                 jauge.setAttribute('aria-label', nom + ' : ' + retard + ' en retard, ' + bientot + ' bientôt, sur ' + liste.length);
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
@@ -13050,7 +13161,7 @@ def accueil():
                     const poignee = document.createElement('div');
                     poignee.className = 'accueil-poignee';
                     const nom = document.createElement('span');
-                    nom.textContent = '☰  ' + ACCUEIL_NOMS[cle];
+                    nom.textContent = '☰  ' + (cle === 'compteur' && styleAccueil() === 'anneaux' ? 'Compteurs et cadrans' : ACCUEIL_NOMS[cle]);
                     poignee.appendChild(nom);
                     [['▲', -1, 'Monter'], ['▼', 1, 'Descendre']].forEach(sens => {
                         const voisin = visibles[rang + sens[1]];
@@ -13108,10 +13219,17 @@ def accueil():
                     // Troisième cadran, à côté de l'entretien et des vérifications.
                     if (nom && valeur && barre) anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
                 }
+                // Anneaux : compteurs et cadrans forment un seul bloc.
+                const unSeulBloc = styleAccueil() === 'anneaux';
+                if (unSeulBloc) {
+                    dessinerAnneaux(velo.querySelector('.accueil-compteur'), jauges);
+                    velo.appendChild(jauges);
+                }
                 // Ordre d'origine : le compteur en haut, puis les cadrans (modifiable avec « Organiser »).
                 velo.dataset.partie = 'compteur';
                 urgent.dataset.partie = 'cadrans';
-                tableau.append(velo, urgent);
+                tableau.append(velo);
+                if (!unSeulBloc) tableau.append(urgent);
 
                 // 3. Sorties : synthèse par semaine, mois ou année, avec graphique ou calendrier.
                 const sorties = blocAccueil('Mon activité', 'sorties');

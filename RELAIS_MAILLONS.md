@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : styles « Montagne » et « Anneaux » (version test)
+
+- Demande de Math : deux styles de plus, très graphiques ; validés sur images (« Oui très chouette »).
+- `main.py` : apparence seulement. Montagne (paysage, vététiste, cadrans en roues) ; Anneaux (compteurs et cadrans en un seul bloc). Aucun changement serveur ni base.
+- Essais : navigateur 390 px sombre et 320 px clair, données inventées (aussi 23 140 km / 1 182 h) ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Envoi des styles de l'Accueil sur la vraie version
 
 - Math a dit « Deploie et envoie » : le choix entre 4 styles (Maillons, Sportif, Numérique, Épuré) passe sur `main`.
