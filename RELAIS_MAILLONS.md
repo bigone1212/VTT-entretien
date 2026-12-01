@@ -1,3 +1,12 @@
+# Mise à jour — 01/12/2026 — Accueil : cadran d'heures à aiguille (version test)
+
+- Demandes de Math : (1) un affichage des heures digne d'un tableau de bord ; (2) choix entre plusieurs styles dans Paramètres ; (3) déplacer les parties de l'accueil comme des widgets.
+- Fait : (1) seulement, apparence ; cadran rond à aiguille (un tour d'arc toutes les 100 h).
+- Reste : (2) et (3), pas commencés.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : heures sans rouleaux (version test)
 
 - Demande de Math : le temps total ne doit pas avoir le même compteur que le kilométrage.

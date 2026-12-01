@@ -3847,12 +3847,15 @@ def accueil():
             .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
             .accueil-sans-titre .accueil-titre { display: none !important; }
-            .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: center; align-items: flex-end; gap: 12px; padding: 12px 6px 8px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 10px 6px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
-            .accueil-temps { display: flex; flex-direction: column; align-items: center; align-self: stretch; justify-content: flex-end; padding-left: 12px; border-left: 1px solid rgba(var(--ac-rgb),0.35); }
-            .accueil-temps svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
-            .accueil-temps strong { margin-top: 3px; font-size: 1.15rem; font-weight: 800; color: var(--text-color); white-space: nowrap; }
-            .accueil-temps .accueil-unite { margin-top: 3px; }
+            .accueil-temps { position: relative; flex: none; width: min(88px, 23vw); aspect-ratio: 1; }
+            .accueil-temps svg { width: 100%; height: 100%; }
+            .accueil-temps .fond { fill: #04141a; stroke: rgb(var(--ac-rgb)); stroke-width: 2.5; }
+            .accueil-temps .traits line { stroke: #eefffb; stroke-width: 2; opacity: 0.7; }
+            .accueil-temps .aiguille { stroke: #ff6b4a; stroke-width: 3.5; stroke-linecap: round; transform-origin: 50px 50px; transform: rotate(-135deg); transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+            .accueil-temps .axe { fill: #ff6b4a; }
+            .accueil-temps strong { position: absolute; left: 0; right: 0; bottom: 10%; text-align: center; font-size: 0.82rem; font-weight: 800; color: #eefffb; white-space: nowrap; }
             .accueil-chiffre { display: block; width: min(2.1rem, 8.4vw); height: 3.2rem; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: min(2.1rem, 8.4vw); font-weight: 800; line-height: 3.2rem; font-variant-numeric: tabular-nums; }
             .accueil-bande { display: block; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
             .accueil-bande span { display: block; height: 3.2rem; }
@@ -3874,7 +3877,7 @@ def accueil():
             .accueil-jauge-ronde.bientot strong { color: #e07b00; }
             .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
             .accueil-jauge-nom { font-size: 0.8rem; font-weight: 700; color: var(--text-color); }
-            @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
+            @media (prefers-reduced-motion: reduce) { .accueil-bande, .accueil-temps .aiguille { transition: none; } }
             .accueil-bloc .activite-seg { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--field-line); }
             .accueil-bloc .activite-seg button { flex: 1; padding: 5px 0; border-radius: 999px; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
             .accueil-bloc .activite-seg button[aria-pressed="true"] { background: rgba(var(--ac-rgb),0.2); color: var(--accent); }
@@ -12495,16 +12498,21 @@ def accueil():
                 };
                 groupe(valeur, texte.slice(coupe + 1) + ' au compteur', 'km');
                 if (temps) {
-                    // Le temps roulé n'a pas de rouleaux : une horloge et un chiffre simple.
+                    // Cadran d'heures à aiguille, comme sur un tableau de bord : l'aiguille fait un tour d'arc toutes les 100 h.
                     const boite = document.createElement('div');
                     boite.className = 'accueil-temps';
-                    boite.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+                    let traits = '';
+                    for (let n = 0; n <= 10; n++) {
+                        traits += '<line x1="50" y1="8" x2="50" y2="' + (n % 5 === 0 ? 18 : 14) + '" transform="rotate(' + (-135 + 27 * n) + ' 50 50)"/>';
+                    }
+                    boite.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fond" cx="50" cy="50" r="47"/><g class="traits">' + traits
+                        + '</g><line class="aiguille" x1="50" y1="50" x2="50" y2="17"/><circle class="axe" cx="50" cy="50" r="5"/></svg>';
                     const h = document.createElement('strong');
                     h.textContent = Number(temps).toLocaleString('fr-FR') + ' h';
-                    const legende = document.createElement('div');
-                    legende.className = 'accueil-unite';
-                    legende.textContent = 'roulées';
-                    boite.append(h, legende);
+                    boite.appendChild(h);
+                    const aiguille = boite.querySelector('.aiguille');
+                    const arrivee = 'rotate(' + (-135 + 2.7 * (Number(temps) % 100)) + 'deg)';
+                    if (anime) aTourner.push([aiguille, arrivee]); else aiguille.style.transform = arrivee;
                     cadre.appendChild(boite);
                 }
                 bloc.appendChild(cadre);
