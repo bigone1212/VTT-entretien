@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : choix entre 4 styles (version test)
+
+- Demande de Math : choisir dans les Paramètres entre plusieurs styles ; il a validé « Les 3 » sur images.
+- `main.py` : Paramètres > Apparence > « Style de l'accueil » : Maillons (inchangé, par défaut), Sportif, Numérique, Épuré. Compteurs et cadrans seulement ; gardé sur le téléphone ; aucun changement serveur ni base.
+- Essais : navigateur 390 px sombre et 320 px clair, données inventées (aussi 23 140 km / 1 182 h) ; choix gardé après rechargement ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Envoi de l'onglet Accueil sur la vraie version
 
 - Math a dit « Deploie et envoie » : l'onglet Accueil (tableau de bord, activité, organisation au doigt, menu trois points) passe sur `main`.

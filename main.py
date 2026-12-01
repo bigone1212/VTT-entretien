@@ -3852,9 +3852,10 @@ def accueil():
             .accueil-temps { flex: none; width: min(106px, 28vw); }
             .accueil-temps svg { display: block; width: 100%; height: auto; }
             .accueil-temps .tirets { fill: none; stroke: rgb(var(--ac-rgb)); stroke-width: 2.5; stroke-dasharray: 7 2.2 2.2 2.2; }
-            .accueil-temps path { fill: none; stroke-width: 3.6; stroke-linecap: round; }
-            .accueil-temps path.allume { stroke: #4fe3ff; filter: drop-shadow(0 0 2px #1fb8e0); }
-            .accueil-temps path.eteint { stroke: #4fe3ff; opacity: 0.09; }
+            .accueil-temps.chrono .accueil-unite { display: none; }
+            .accueil-temps.chrono path { fill: none; stroke-width: 3.6; stroke-linecap: round; }
+            .accueil-temps.chrono path.allume { stroke: #4fe3ff; filter: drop-shadow(0 0 2px #1fb8e0); }
+            .accueil-temps.chrono path.eteint { stroke: #4fe3ff; opacity: 0.09; }
             .accueil-temps text { fill: #4fe3ff; font-size: 7.5px; font-weight: 700; letter-spacing: 1.5px; text-anchor: middle; }
             .accueil-chiffre { display: block; width: min(2.1rem, 8.4vw); height: 3.2rem; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: min(2.1rem, 8.4vw); font-weight: 800; line-height: 3.2rem; font-variant-numeric: tabular-nums; }
             .accueil-bande { display: block; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -3915,6 +3916,64 @@ def accueil():
             .accueil-poignee span { flex: 1; white-space: pre; }
             .accueil-bloc .accueil-poignee button { width: 42px; height: 36px; border-radius: 9px; background: rgba(var(--ac-rgb),0.18); color: var(--accent); }
             .accueil-bloc .accueil-poignee button:disabled { opacity: 0.25; cursor: default; }
+            #segmentsAccueil { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
+            .accueil-aiguille, .accueil-ecran, .accueil-voyants, .accueil-barre { display: none; }
+            .accueil-seg { display: block; max-width: 100%; }
+            .accueil-seg path { fill: none; stroke-width: 3.8; stroke-linecap: round; stroke: currentColor; }
+            .accueil-seg path.eteint { opacity: 0.09; }
+
+            /* Style Sportif : cadrans à aiguille, compteur à rouleaux, écran orange pour les heures */
+            [data-style="sportif"] .accueil-compteur { background: #0b0e11; border: 4px solid #a9b4ba; border-color: #e8edf0 #8d999f #77838a #cfd6da; padding: 10px 8px; gap: 6px; }
+            [data-style="sportif"] .accueil-chiffre { width: min(1.7rem, 6.4vw); height: 2.8rem; border-radius: 4px; background: linear-gradient(180deg, #050607, #30363b 50%, #050607); box-shadow: none; color: #ffffff; font-size: min(1.8rem, 6.8vw); line-height: 2.8rem; font-style: italic; }
+            [data-style="sportif"] .accueil-bande span { height: 2.8rem; }
+            [data-style="sportif"] .accueil-rouleaux { gap: 2px; }
+            [data-style="sportif"] .accueil-unite { color: #ff8a65; }
+            [data-style="sportif"] .accueil-temps { width: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+            [data-style="sportif"] .accueil-lcd { display: flex; justify-content: center; padding: 8px 8px; border-radius: 8px; background: #ffb74d; border: 3px solid #b9c2c7; color: #1b1200; }
+            [data-style="sportif"] .accueil-lcd .accueil-seg { height: min(1.9rem, 7vw); width: auto; }
+            [data-style="sportif"] .accueil-cadran { border-radius: 50%; background: #07090b; box-shadow: 0 0 0 3px #b9c2c7, 0 0 0 4px #5b666b, 0 4px 10px rgba(0,0,0,0.35); width: min(92px, 22vw); margin: 4px 0; }
+            [data-style="sportif"] .accueil-arc { inset: 3px; -webkit-mask: radial-gradient(circle closest-side, transparent 86%, #000 88%); mask: radial-gradient(circle closest-side, transparent 86%, #000 88%); background: conic-gradient(from 225deg, #455a64 0 52%, #f59e0b 52% 64%, #ef5350 64% 75%, transparent 75%) !important; }
+            [data-style="sportif"] .accueil-jauge-ronde.batterie .accueil-arc { background: conic-gradient(from 225deg, #ef5350 0 15%, #f59e0b 15% 30%, #34a853 30% 75%, transparent 75%) !important; }
+            [data-style="sportif"] .accueil-aiguille { display: block; position: absolute; left: calc(50% - 2px); bottom: 50%; width: 4px; height: 38%; border-radius: 3px; background: #ff5a36; transform-origin: 50% 100%; transform: rotate(calc(-135deg + 270deg * var(--part))); }
+            [data-style="sportif"] .accueil-aiguille::after { content: ""; position: absolute; left: -5px; bottom: -7px; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #f5f7f8, #6f7a81); }
+            [data-style="sportif"] .accueil-cadran strong { position: absolute; top: 20%; font-size: 1rem; color: #ffffff; }
+            [data-style="sportif"] .accueil-cadran small { position: absolute; bottom: 12%; font-size: 0.6rem; color: #9fb0b6; }
+
+            /* Style Numérique : chiffres lumineux sur fond noir */
+            [data-style="numerique"] .accueil-compteur, [data-style="numerique"] .accueil-jauges { background: #020405; border: 2px solid #1d3b42; border-radius: 16px; }
+            [data-style="numerique"] .accueil-compteur { align-items: flex-end; padding: 14px 12px; color: #4ee6ff; }
+            [data-style="numerique"] .accueil-compteur .accueil-seg { height: min(3.4rem, 12.5vw); width: auto; filter: drop-shadow(0 0 4px #1fb8e0); }
+            [data-style="numerique"] .accueil-temps { width: auto; flex: 0 1 auto; }
+            [data-style="numerique"] .accueil-temps .accueil-seg { height: min(2.4rem, 8.6vw); }
+            [data-style="numerique"] .accueil-groupe, [data-style="numerique"] .accueil-temps { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+            [data-style="numerique"] .accueil-unite { color: #7fb8c2; }
+            [data-style="numerique"] .accueil-jauges { padding: 10px 4px; }
+            [data-style="numerique"] .accueil-cadran { display: none; }
+            [data-style="numerique"] .accueil-ecran { display: flex; justify-content: center; margin-bottom: 8px; color: var(--couleur); filter: drop-shadow(0 0 4px var(--couleur)); }
+            [data-style="numerique"] .accueil-ecran .accueil-seg { height: 2.3rem; width: auto; }
+            [data-style="numerique"] .accueil-voyants { display: flex; gap: 2px; margin-bottom: 6px; }
+            [data-style="numerique"] .accueil-voyants i { width: min(5px, 1.5vw); height: 16px; border-radius: 2px; background: var(--couleur); opacity: 0.14; }
+            [data-style="numerique"] .accueil-voyants i.allume { opacity: 1; }
+            [data-style="numerique"] .accueil-jauge-nom { color: #7fb8c2; font-size: min(0.68rem, 2.8vw); letter-spacing: 0.03em; text-transform: uppercase; }
+
+            /* Style Épuré : grands chiffres simples et barres fines */
+            [data-style="epure"] .accueil-compteur { background: none; border: none; align-items: flex-end; padding: 10px 4px; color: var(--text-color); }
+            [data-style="epure"] .accueil-compteur strong { display: block; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+            [data-style="epure"] .accueil-groupe { text-align: left; }
+            [data-style="epure"] .accueil-groupe strong { font-size: min(3.8rem, 15vw); }
+            [data-style="epure"] .accueil-temps { width: auto; text-align: right; }
+            [data-style="epure"] .accueil-temps strong { font-size: min(2.6rem, 10vw); }
+            [data-style="epure"] .accueil-unite { color: var(--text-muted); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+            [data-style="epure"] .accueil-jauges { flex-direction: column; gap: 4px; }
+            [data-style="epure"] .accueil-bloc button.accueil-jauge-ronde { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; text-align: left; padding: 4px; }
+            [data-style="epure"] .accueil-cadran { display: contents; }
+            [data-style="epure"] .accueil-arc { display: none; }
+            [data-style="epure"] .accueil-jauge-nom { grid-column: 1; grid-row: 1; font-size: 0.95rem; }
+            [data-style="epure"] .accueil-cadran small { grid-column: 1; grid-row: 2; }
+            [data-style="epure"] .accueil-cadran strong { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.8rem; font-weight: 300; }
+            [data-style="epure"] .accueil-cadran strong.accueil-sante { font-size: 1.8rem; }
+            [data-style="epure"] .accueil-barre { display: block; grid-column: 1 / span 2; grid-row: 3; height: 3px; margin-top: 4px; border-radius: 2px; background: var(--field-line); overflow: hidden; }
+            [data-style="epure"] .accueil-barre i { display: block; height: 100%; width: calc(100% * var(--part)); background: var(--couleur); }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
             .onglets {
@@ -6379,6 +6438,13 @@ def accueil():
                 <button type="button" data-theme-choix="auto"></button>
                 <button type="button" data-theme-choix="light"></button>
                 <button type="button" data-theme-choix="dark"></button>
+            </div>
+            <div class="palettes-titre">Style de l'accueil</div>
+            <div class="segments" id="segmentsAccueil">
+                <button type="button" data-style-accueil="maillons">Maillons</button>
+                <button type="button" data-style-accueil="sportif">Sportif</button>
+                <button type="button" data-style-accueil="numerique">Numérique</button>
+                <button type="button" data-style-accueil="epure">Épuré</button>
             </div>
             <div class="palettes-titre">Couleurs de l'appli</div>
             <div class="palettes" id="palettesChoix">
@@ -11129,6 +11195,31 @@ def accueil():
             });
             appliquerTheme(themeChoisi());
 
+            // Style des compteurs et des cadrans de l'accueil (apparence seulement, gardé sur le téléphone).
+            const STYLES_ACCUEIL = ['maillons', 'sportif', 'numerique', 'epure'];
+            var styleAccueilMemoire = null;   // si le téléphone refuse l'enregistrement
+            function styleAccueil() {
+                let choix = styleAccueilMemoire;
+                try { choix = choix || localStorage.getItem('maillons_accueil_style'); } catch (e) {}
+                return STYLES_ACCUEIL.indexOf(choix) >= 0 ? choix : 'maillons';
+            }
+            function marquerStyleAccueil() {
+                const choix = styleAccueil();
+                document.querySelectorAll('#segmentsAccueil button').forEach(b => {
+                    b.classList.toggle('actif', b.dataset.styleAccueil === choix);
+                    b.setAttribute('aria-pressed', b.dataset.styleAccueil === choix ? 'true' : 'false');
+                });
+            }
+            document.querySelectorAll('#segmentsAccueil button').forEach(b => {
+                b.addEventListener('click', () => {
+                    styleAccueilMemoire = b.dataset.styleAccueil;
+                    try { localStorage.setItem('maillons_accueil_style', styleAccueilMemoire); } catch (e) {}
+                    marquerStyleAccueil();
+                    if (etatResume) dessinerAccueil();
+                });
+            });
+            marquerStyleAccueil();
+
             const PALETTES = ['turquoise', 'bleu', 'vert', 'orange', 'rose', 'violet'];
 
             function paletteChoisie() {
@@ -12460,23 +12551,30 @@ def accueil():
 
             // Compteur kilométrique : un rouleau par chiffre, qui tourne jusqu'à la valeur.
             let compteurAccueilVu = '';
-            // Chronomètre à écran noir et chiffres lumineux (7 segments) pour le temps roulé.
-            function chronoAccueil(temps) {
+            function chiffresSegments(texte) {
                 // Segments d'un chiffre de 20 sur 36 : haut, haut droit, bas droit, bas, bas gauche, haut gauche, milieu.
                 const segments = ['M4 2H16', 'M18 4V16', 'M18 20V32', 'M4 34H16', 'M2 20V32', 'M2 4V16', 'M4 18H16'];
                 const allumes = ['012345', '12', '01643', '01623', '5612', '05623', '056234', '012', '0123456', '012356'];
-                const largeur = 26 * temps.length - 6;
-                const echelle = Math.min(0.8, 52 / largeur);
-                // Un « 1 » en tête n'allume que sa droite : on centre sur ce qui est réellement allumé.
-                const debut = temps.charAt(0) === '1' ? 18 : 2;
                 let chiffres = '';
-                Array.from(temps).forEach((c, rang) => {
+                Array.from(texte).forEach((c, rang) => {
                     chiffres += '<g transform="translate(' + (26 * rang) + ' 0)">';
                     segments.forEach((trace, n) => {
                         chiffres += '<path class="' + (allumes[Number(c)].indexOf(String(n)) >= 0 ? 'allume' : 'eteint') + '" d="' + trace + '"/>';
                     });
                     chiffres += '</g>';
                 });
+                return chiffres;
+            }
+            function ecranSegments(texte) {
+                return '<svg class="accueil-seg" viewBox="-1 -1 ' + (26 * texte.length - 4) + ' 38" aria-hidden="true">' + chiffresSegments(texte) + '</svg>';
+            }
+            // Chronomètre à écran noir et chiffres lumineux (7 segments) pour le temps roulé.
+            function chronoAccueil(temps) {
+                const largeur = 26 * temps.length - 6;
+                const echelle = Math.min(0.8, 52 / largeur);
+                // Un « 1 » en tête n'allume que sa droite : on centre sur ce qui est réellement allumé.
+                const debut = temps.charAt(0) === '1' ? 18 : 2;
+                const chiffres = chiffresSegments(temps);
                 return '<svg viewBox="0 0 100 112" aria-hidden="true">'
                     + '<defs><linearGradient id="chromeAccueil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
                     + '<stop offset="0.45" stop-color="#9aa6ad"/><stop offset="0.7" stop-color="#eef2f4"/><stop offset="1" stop-color="#6f7a81"/></linearGradient></defs>'
@@ -12499,7 +12597,8 @@ def accueil():
                 cadre.className = 'accueil-compteur';
                 cadre.setAttribute('role', 'img');
                 cadre.setAttribute('aria-label', 'Kilométrage total : ' + texte + (temps ? ', temps roulé : ' + temps + ' h' : ''));
-                const cle = veloActifId + ':' + valeur + ':' + temps;
+                const style = styleAccueil();
+                const cle = veloActifId + ':' + valeur + ':' + temps + ':' + style;
                 const anime = compteurAccueilVu !== cle
                     && document.getElementById('page-accueil').style.display !== 'none';
                 const aTourner = [];
@@ -12538,12 +12637,36 @@ def accueil():
                     boite.append(rouleaux, unite);
                     cadre.appendChild(boite);
                 };
-                groupe(valeur, texte.slice(coupe + 1) + ' au compteur', 'km');
-                if (temps) {
+                const unite = texte.slice(coupe + 1);
+                const seulementChiffres = Array.from(valeur).filter(c => '0123456789'.indexOf(c) >= 0).join('');
+                const ajouter = (classe, contenu, legende) => {
                     const boite = document.createElement('div');
-                    boite.className = 'accueil-temps';
-                    boite.innerHTML = chronoAccueil(temps);
+                    boite.className = classe;
+                    boite.innerHTML = contenu;
+                    const nom = document.createElement('div');
+                    nom.className = 'accueil-unite';
+                    nom.textContent = legende;
+                    boite.appendChild(nom);
                     cadre.appendChild(boite);
+                    return boite;
+                };
+                if (style === 'numerique') {
+                    ajouter('accueil-groupe km', ecranSegments(seulementChiffres), unite);
+                    if (temps) ajouter('accueil-temps', ecranSegments(temps), 'heures');
+                } else if (style === 'epure') {
+                    ajouter('accueil-groupe km', '<strong></strong>', unite + ' au compteur').querySelector('strong').textContent = valeur;
+                    if (temps) ajouter('accueil-temps', '<strong></strong>', 'heures').querySelector('strong').textContent = temps;
+                } else if (style === 'sportif') {
+                    groupe(seulementChiffres.padStart(6, '0'), unite, 'km');
+                    if (temps) ajouter('accueil-temps', '<div class="accueil-lcd">' + ecranSegments(temps) + '</div>', 'heures');
+                } else {
+                    groupe(valeur, unite + ' au compteur', 'km');
+                    if (temps) {
+                        const boite = document.createElement('div');
+                        boite.className = 'accueil-temps chrono';
+                        boite.innerHTML = chronoAccueil(temps);
+                        cadre.appendChild(boite);
+                    }
                 }
                 bloc.appendChild(cadre);
                 if (aTourner.length) {
@@ -12571,6 +12694,33 @@ def accueil():
                 return tuile;
             }
 
+            // Aiguille (Sportif), chiffres lumineux et voyants (Numérique), barre (Épuré).
+            function habillerJauge(jauge, part, couleur, valeur) {
+                part = Math.max(0, Math.min(1, part));
+                jauge.style.setProperty('--part', part);
+                jauge.style.setProperty('--couleur', couleur);
+                const aiguille = document.createElement('span');
+                aiguille.className = 'accueil-aiguille';
+                jauge.querySelector('.accueil-cadran').appendChild(aiguille);
+                const ecran = document.createElement('span');
+                ecran.className = 'accueil-ecran';
+                ecran.innerHTML = ecranSegments(valeur);
+                jauge.insertBefore(ecran, jauge.firstChild);
+                const voyants = document.createElement('span');
+                voyants.className = 'accueil-voyants';
+                const allumes = part > 0 ? Math.max(1, Math.round(part * 12)) : 0;
+                for (let n = 0; n < 12; n++) {
+                    const v = document.createElement('i');
+                    if (n < allumes) v.className = 'allume';
+                    voyants.appendChild(v);
+                }
+                const barre = document.createElement('span');
+                barre.className = 'accueil-barre';
+                barre.appendChild(document.createElement('i'));
+                jauge.insertBefore(voyants, jauge.querySelector('.accueil-jauge-nom'));
+                jauge.appendChild(barre);
+            }
+
             // Cadran de santé de la batterie : repris de l'encadré batterie (même valeur, même couleur).
             function anneauAccueil(rangee, barre, valeur, nom) {
                 const pct = Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
@@ -12578,6 +12728,7 @@ def accueil():
                 const jauge = document.createElement('button');
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde';
+                jauge.classList.add('batterie');
                 jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur);
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
@@ -12595,6 +12746,7 @@ def accueil():
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = 'Batterie';
                 jauge.append(cadran, titre);
+                habillerJauge(jauge, pct / 100, barre.style.background, String(Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct)));
                 jauge.addEventListener('click', () => { location.hash = 'entretien'; });
                 rangee.appendChild(jauge);
             }
@@ -12629,6 +12781,7 @@ def accueil():
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = nom;
                 jauge.append(cadran, titre);
+                habillerJauge(jauge, (retard || bientot) / total, etat === 'retard' ? '#e5534b' : (etat === 'bientot' ? '#e07b00' : '#2e9d5b'), String(retard || bientot));
                 jauge.addEventListener('click', () => {
                     location.hash = 'entretien';
                     choisirMode(mode);
@@ -12925,6 +13078,7 @@ def accueil():
                     return;
                 }
                 zone.replaceChildren();
+                zone.dataset.style = styleAccueil();
                 const tableau = document.createElement('div');
                 tableau.className = 'accueil-tableau';
                 zone.appendChild(tableau);
