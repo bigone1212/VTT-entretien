@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Envoi de l'onglet Accueil sur la vraie version
+
+- Math a dit « Deploie et envoie » : l'onglet Accueil (tableau de bord, activité, organisation au doigt, menu trois points) passe sur `main`.
+- Aucun changement de base de données ni de `db.py`. L'Accueil devient la page d'ouverture de l'appli.
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+- Reste à faire : choix entre plusieurs styles dans les Paramètres ; estimation du % de batterie (en attente d'un relevé à 100 %).
+
+
 # Mise à jour — 01/12/2026 — Accueil : menu trois points (version test)
 
 - Demande de Math : un menu à trois petits points à la place du bouton « Organiser ».
