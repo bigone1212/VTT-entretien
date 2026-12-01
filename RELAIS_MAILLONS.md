@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : « Mon activité » (version test)
+
+- Demande de Math : à la place de « Dernière sortie », la synthèse de l'onglet Sorties avec graphiques et calendrier (semaine, mois, année).
+- `main.py` : bloc « Mon activité » (barres par jour ou par mois, calendrier du mois, flèches pour les périodes d'avant, km, sorties, dénivelé, temps) ; mêmes sources que le bilan des Sorties (Bosch si relié, sinon sorties importées). Aucun changement du serveur ni de la base.
+- Essais : navigateur au format téléphone avec des données inventées (dont de fausses sorties Bosch) ; tests fichier par fichier. Non essayé sur un vrai téléphone ni avec les vraies données Bosch.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : heures à côté du compteur (version test)
 
 - Demande de Math : heures totales à côté du compteur kilométrique, plus de cycles de recharge, plus de commentaires sous les trois cadrans.

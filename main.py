@@ -3873,6 +3873,32 @@ def accueil():
             .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
             .accueil-jauge-nom { font-size: 0.8rem; font-weight: 700; color: var(--text-color); }
             @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
+            .accueil-bloc .activite-seg { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--field-line); }
+            .accueil-bloc .activite-seg button { flex: 1; padding: 5px 0; border-radius: 999px; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
+            .accueil-bloc .activite-seg button[aria-pressed="true"] { background: rgba(var(--ac-rgb),0.2); color: var(--accent); }
+            .activite-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+            .accueil-bloc button.activite-fleche { width: 34px; flex: none; font-size: 1.4rem; color: var(--accent); }
+            .accueil-bloc button.activite-fleche:disabled { opacity: 0.25; cursor: default; }
+            .activite-periode { font-size: 0.78rem; color: var(--text-muted); text-align: center; }
+            .activite-total { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin: 2px 0; }
+            .activite-total strong { font-size: 2rem; font-weight: 800; color: var(--text-color); }
+            .activite-evo { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+            .activite-evo.haut { color: #2e9d5b; }
+            .activite-graphe { display: flex; align-items: stretch; gap: 6px; margin-top: 8px; }
+            .activite-graphe.annee { gap: 2px; }
+            .accueil-bloc button.activite-colonne { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; color: var(--text-muted); font-size: 0.66rem; }
+            .activite-valeur { height: 0.9rem; color: var(--text-color); font-weight: 700; }
+            .activite-piste { display: flex; align-items: flex-end; width: 100%; max-width: 26px; height: 74px; border-radius: 7px; overflow: hidden; background: rgba(var(--ac-rgb),0.1); }
+            .activite-piste span { display: block; width: 100%; border-radius: 7px 7px 0 0; background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); }
+            .activite-colonne.aujourdhui { color: var(--accent); font-weight: 800; }
+            .activite-colonne.choisi .activite-piste { box-shadow: inset 0 0 0 2px var(--accent); }
+            .activite-calendrier { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+            .activite-entete { text-align: center; font-size: 0.66rem; color: var(--text-muted); }
+            .accueil-bloc button.activite-jour { height: 30px; padding: 0; border-radius: 8px; border: 1px solid var(--field-line); color: var(--text-muted); font-size: 0.74rem; }
+            .accueil-bloc button.activite-jour.roule { color: var(--text-color); font-weight: 800; border-color: transparent; }
+            .accueil-bloc button.activite-jour.aujourdhui { border: 2px solid var(--accent); }
+            .accueil-bloc button.activite-jour.choisi { outline: 2px solid var(--text-color); }
+            .activite-detail { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
             .onglets {
@@ -12558,6 +12584,158 @@ def accueil():
                 return jauge;
             }
 
+            // ---- Synthèse des sorties sur l'accueil : mêmes chiffres que le bilan de l'onglet Sorties ----
+            let activiteType = 'semaine';
+            let activiteRecul = 0;   // 0 = période en cours, 1 = celle d'avant...
+            let activiteChoix = '';  // jour (ou mois) touché dans le graphique
+
+            function periodeActivite(type, recul) {
+                const j = new Date();
+                if (type === 'annee') {
+                    const a = j.getFullYear() - recul;
+                    return { debut: new Date(a, 0, 1, 12), fin: new Date(a, 11, 31, 12) };
+                }
+                if (type === 'mois') {
+                    const d = new Date(j.getFullYear(), j.getMonth() - recul, 1, 12);
+                    return { debut: d, fin: new Date(d.getFullYear(), d.getMonth() + 1, 0, 12) };
+                }
+                const lundi = new Date(j.getFullYear(), j.getMonth(), j.getDate() - ((j.getDay() + 6) % 7) - 7 * recul, 12);
+                return { debut: lundi, fin: new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + 6, 12) };
+            }
+
+            function totauxActivite(elements, periode, depuisBosch) {
+                const debut = bilanJourIso(periode.debut);
+                const fin = bilanJourIso(periode.fin);
+                const t = { n: 0, km: 0, dplus: 0, duree: 0 };
+                elements.forEach(e => {
+                    if (!e.jour || e.jour < debut || e.jour > fin) return;
+                    t.n += 1;
+                    t.km += Number(e.km || 0);
+                    t.dplus += Number(e.dplus || 0);
+                    t.duree += Number(e.duree || 0);
+                });
+                if (depuisBosch) {
+                    const compteur = bilanKmCompteur(periode, elements, bilanBosch.compteurM);
+                    if (compteur !== null && compteur > t.km) t.km = compteur;
+                }
+                return t;
+            }
+
+            function dessinerActivite(zone) {
+                const depuisBosch = !!(bilanBosch && bilanBosch.velo === veloActifId && bilanBosch.items.length);
+                const elements = depuisBosch ? bilanBosch.items : bilanElementsMaillons(sortiesConnues);
+                zone.replaceChildren();
+                const bouton = (parent, texte, classe, action) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = classe;
+                    b.textContent = texte;
+                    b.addEventListener('click', () => { action(); dessinerActivite(zone); });
+                    parent.appendChild(b);
+                    return b;
+                };
+                const bloc = (parent, classe, texte) => {
+                    const d = document.createElement('div');
+                    d.className = classe;
+                    if (texte !== undefined) d.textContent = texte;
+                    parent.appendChild(d);
+                    return d;
+                };
+                const type = activiteType;
+                const choix = bloc(zone, 'activite-seg');
+                [['semaine', 'Semaine'], ['mois', 'Mois'], ['annee', 'Année']].forEach(c => {
+                    bouton(choix, c[1], '', () => { activiteType = c[0]; activiteRecul = 0; activiteChoix = ''; })
+                        .setAttribute('aria-pressed', c[0] === type ? 'true' : 'false');
+                });
+
+                const periode = periodeActivite(type, activiteRecul);
+                const nav = bloc(zone, 'activite-nav');
+                bouton(nav, '‹', 'activite-fleche', () => { activiteRecul += 1; activiteChoix = ''; }).setAttribute('aria-label', 'Période précédente');
+                bloc(nav, 'activite-periode', bilanEtiquetteLongue(periode, type, activiteRecul === 0));
+                const suivant = bouton(nav, '›', 'activite-fleche', () => { activiteRecul -= 1; activiteChoix = ''; });
+                suivant.setAttribute('aria-label', 'Période suivante');
+                suivant.disabled = activiteRecul === 0;
+
+                const t = totauxActivite(elements, periode, depuisBosch);
+                const avant = totauxActivite(elements, periodeActivite(type, activiteRecul + 1), depuisBosch);
+                const grand = bloc(zone, 'activite-total');
+                const km = document.createElement('strong');
+                km.textContent = bilanTexteKm(t.km);
+                grand.appendChild(km);
+                const evo = bilanEvolution(t.km, avant.km);
+                if (evo) {
+                    const e = document.createElement('span');
+                    e.className = 'activite-evo ' + evo.classe;
+                    e.textContent = evo.texte;
+                    e.title = 'Par rapport à la période précédente';
+                    grand.appendChild(e);
+                }
+                const tuiles = tuilesAccueil(zone);
+                tuileAccueil(tuiles, String(t.n), t.n > 1 ? 'Sorties' : 'Sortie');
+                tuileAccueil(tuiles, fmtAltitude(t.dplus).complet, 'Dénivelé +');
+                tuileAccueil(tuiles, t.duree > 0 ? formaterDuree(t.duree) : '—', 'En selle');
+
+                // Kilomètres des sorties enregistrées, jour par jour (ou mois par mois pour l'année).
+                const parCle = {};
+                elements.forEach(e => {
+                    if (!e.jour) return;
+                    const cle = type === 'annee' ? e.jour.slice(0, 7) : e.jour;
+                    parCle[cle] = (parCle[cle] || 0) + Number(e.km || 0);
+                });
+                const cases = [];
+                const d = new Date(periode.debut);
+                while (d <= periode.fin) {
+                    const iso = bilanJourIso(d);
+                    const cle = type === 'annee' ? iso.slice(0, 7) : iso;
+                    const nom = type === 'annee' ? d.toLocaleDateString('fr-FR', { month: 'long' })
+                        : d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+                    cases.push({ cle: cle, km: parCle[cle] || 0, nom: nom, date: new Date(d) });
+                    if (type === 'annee') d.setMonth(d.getMonth() + 1); else d.setDate(d.getDate() + 1);
+                }
+                const max = Math.max(1, ...cases.map(c => c.km));
+                const aujourdhui = bilanJourIso(new Date()).slice(0, type === 'annee' ? 7 : 10);
+                const toucher = (parent, c, classe) => {
+                    const b = bouton(parent, '', classe + (c.cle === aujourdhui ? ' aujourdhui' : '') + (c.cle === activiteChoix ? ' choisi' : ''),
+                        () => { activiteChoix = activiteChoix === c.cle ? '' : c.cle; });
+                    b.setAttribute('aria-label', c.nom + ' : ' + bilanTexteKm(c.km));
+                    return b;
+                };
+
+                if (type === 'mois') {
+                    const calendrier = bloc(zone, 'activite-calendrier');
+                    ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(j => bloc(calendrier, 'activite-entete', j));
+                    for (let i = 0; i < (periode.debut.getDay() + 6) % 7; i++) bloc(calendrier, '');
+                    cases.forEach(c => {
+                        const b = toucher(calendrier, c, 'activite-jour');
+                        b.textContent = c.date.getDate();
+                        if (c.km > 0) {
+                            b.classList.add('roule');
+                            b.style.background = 'rgba(var(--ac-rgb),' + (0.3 + 0.7 * c.km / max).toFixed(2) + ')';
+                        }
+                    });
+                } else {
+                    const graphe = bloc(zone, 'activite-graphe ' + type);
+                    cases.forEach(c => {
+                        const col = toucher(graphe, c, 'activite-colonne');
+                        const valeur = document.createElement('span');
+                        valeur.className = 'activite-valeur';
+                        valeur.textContent = type === 'semaine' && c.km > 0 ? Math.round(fmtDistance(c.km).valeur || c.km) : '';
+                        const piste = document.createElement('span');
+                        piste.className = 'activite-piste';
+                        const barre = document.createElement('span');
+                        barre.style.height = (c.km > 0 ? Math.max(6, 100 * c.km / max) : 0) + '%';
+                        piste.appendChild(barre);
+                        const nom = document.createElement('span');
+                        nom.textContent = (type === 'annee' ? c.date.toLocaleDateString('fr-FR', { month: 'narrow' })
+                            : c.date.toLocaleDateString('fr-FR', { weekday: 'narrow' })).toUpperCase();
+                        col.append(valeur, piste, nom);
+                    });
+                }
+                const choisi = cases.find(c => c.cle === activiteChoix);
+                bloc(zone, 'activite-detail', choisi ? choisi.nom + ' : ' + bilanTexteKm(choisi.km)
+                    : (type === 'annee' ? 'Touche un mois pour voir ses km' : 'Touche un jour pour voir ses km'));
+            }
+
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone) return;
@@ -12599,24 +12777,12 @@ def accueil():
                 // Ordre à l'écran : le compteur en haut, puis les cadrans.
                 tableau.append(velo, urgent);
 
-                // 3. Sorties : la dernière et le total du mois.
-                const sorties = blocAccueil('Dernière sortie', 'sorties');
-                const triees = sortiesConnues.slice().sort((a, b) => String(b.debut || '').localeCompare(String(a.debut || '')));
-                if (!triees.length) {
-                    texteAccueil(sorties, 'Aucune sortie importée pour ce vélo.');
-                } else {
-                    const s = triees[0];
-                    texteAccueil(sorties, s.debut ? 'Le ' + dateFrancaise(String(s.debut).slice(0, 10)) : 'Date inconnue');
-                    const chiffres = tuilesAccueil(sorties);
-                    tuileAccueil(chiffres, fmtDistance(s.distance_km).complet, 'Distance');
-                    if (s.denivele_pos !== null && s.denivele_pos !== undefined) tuileAccueil(chiffres, nombre(s.denivele_pos) + ' m', 'Dénivelé +');
-                    const jour = new Date();
-                    const mois = jour.getFullYear() + '-' + String(jour.getMonth() + 1).padStart(2, '0');
-                    const duMois = triees.filter(x => String(x.debut || '').startsWith(mois));
-                    const km = duMois.reduce((t, x) => t + (Number(x.distance_km) || 0), 0);
-                    ligneAccueil(sorties, 'Ce mois-ci (' + duMois.length + ' sortie' + (duMois.length > 1 ? 's' : '') + ')', fmtDistance(km).complet);
-                }
+                // 3. Sorties : synthèse par semaine, mois ou année, avec graphique ou calendrier.
+                const sorties = blocAccueil('Mon activité', 'sorties');
+                const activite = document.createElement('div');
+                sorties.appendChild(activite);
                 tableau.appendChild(sorties);
+                dessinerActivite(activite);
 
                 // 4. Dernier entretien noté dans le carnet (par date, puis par ordre de saisie).
                 const carnet = blocAccueil('Dernier entretien', 'historique');
@@ -15881,7 +16047,7 @@ def accueil():
                     const items = d && d.lie && Array.isArray(d.activites) ? d.activites : [];
                     const premiereLecture = !bilanBosch || bilanBosch.velo !== velo;
                     bilanBosch = { velo: velo, t: Date.now(), items: items, compteurM: d && d.compteur_m ? Number(d.compteur_m) : 0, releves: d && Array.isArray(d.releves) ? d.releves : [] };
-                    if (items.length && velo === veloActifId) afficherBilanSorties(bilanSorties);
+                    if (items.length && velo === veloActifId) { afficherBilanSorties(bilanSorties); dessinerAccueil(); }
                     if (velo === veloActifId) afficherRecordsSorties();
                     // Les chiffres de la liste passent à ceux de Bosch dès qu'ils sont connus.
                     if (items.length && premiereLecture && velo === veloActifId && sortiesConnues.length) chargerSorties(true);
