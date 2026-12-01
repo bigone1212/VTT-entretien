@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Envoi des styles de l'Accueil sur la vraie version
+
+- Math a dit « Deploie et envoie » : le choix entre 4 styles (Maillons, Sportif, Numérique, Épuré) passe sur `main`.
+- `main.py` seulement ; aucun changement de base de données. Le style par défaut reste « Maillons ».
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+- Reste à faire : estimation du % de batterie (en attente d'un relevé à 100 %).
+
+
 # Mise à jour — 01/12/2026 — Accueil : choix entre 4 styles (version test)
 
 - Demande de Math : choisir dans les Paramètres entre plusieurs styles ; il a validé « Les 3 » sur images.
