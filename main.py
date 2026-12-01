@@ -3849,13 +3849,13 @@ def accueil():
             .accueil-sans-titre .accueil-titre { display: none !important; }
             .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 10px 6px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
-            .accueil-temps { position: relative; flex: none; width: min(88px, 23vw); aspect-ratio: 1; }
-            .accueil-temps svg { width: 100%; height: 100%; }
-            .accueil-temps .fond { fill: #04141a; stroke: rgb(var(--ac-rgb)); stroke-width: 2.5; }
-            .accueil-temps .traits line { stroke: #eefffb; stroke-width: 2; opacity: 0.7; }
-            .accueil-temps .aiguille { stroke: #ff6b4a; stroke-width: 3.5; stroke-linecap: round; transform-origin: 50px 50px; transform: rotate(-135deg); transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-            .accueil-temps .axe { fill: #ff6b4a; }
-            .accueil-temps strong { position: absolute; left: 0; right: 0; bottom: 10%; text-align: center; font-size: 0.82rem; font-weight: 800; color: #eefffb; white-space: nowrap; }
+            .accueil-temps { flex: none; width: min(106px, 28vw); }
+            .accueil-temps svg { display: block; width: 100%; height: auto; }
+            .accueil-temps .tirets { fill: none; stroke: rgb(var(--ac-rgb)); stroke-width: 2.5; stroke-dasharray: 7 2.2 2.2 2.2; }
+            .accueil-temps path { fill: none; stroke-width: 3.6; stroke-linecap: round; }
+            .accueil-temps path.allume { stroke: #4fe3ff; filter: drop-shadow(0 0 2px #1fb8e0); }
+            .accueil-temps path.eteint { stroke: #4fe3ff; opacity: 0.09; }
+            .accueil-temps text { fill: #4fe3ff; font-size: 7.5px; font-weight: 700; letter-spacing: 1.5px; text-anchor: middle; }
             .accueil-chiffre { display: block; width: min(2.1rem, 8.4vw); height: 3.2rem; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: min(2.1rem, 8.4vw); font-weight: 800; line-height: 3.2rem; font-variant-numeric: tabular-nums; }
             .accueil-bande { display: block; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
             .accueil-bande span { display: block; height: 3.2rem; }
@@ -3877,7 +3877,7 @@ def accueil():
             .accueil-jauge-ronde.bientot strong { color: #e07b00; }
             .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
             .accueil-jauge-nom { font-size: 0.8rem; font-weight: 700; color: var(--text-color); }
-            @media (prefers-reduced-motion: reduce) { .accueil-bande, .accueil-temps .aiguille { transition: none; } }
+            @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-bloc .activite-seg { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--field-line); }
             .accueil-bloc .activite-seg button { flex: 1; padding: 5px 0; border-radius: 999px; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
             .accueil-bloc .activite-seg button[aria-pressed="true"] { background: rgba(var(--ac-rgb),0.2); color: var(--accent); }
@@ -12448,6 +12448,34 @@ def accueil():
 
             // Compteur kilométrique : un rouleau par chiffre, qui tourne jusqu'à la valeur.
             let compteurAccueilVu = '';
+            // Chronomètre à écran noir et chiffres lumineux (7 segments) pour le temps roulé.
+            function chronoAccueil(temps) {
+                // Segments d'un chiffre de 20 sur 36 : haut, haut droit, bas droit, bas, bas gauche, haut gauche, milieu.
+                const segments = ['M4 2H16', 'M18 4V16', 'M18 20V32', 'M4 34H16', 'M2 20V32', 'M2 4V16', 'M4 18H16'];
+                const allumes = ['012345', '12', '01643', '01623', '5612', '05623', '056234', '012', '0123456', '012356'];
+                const largeur = 26 * temps.length - 6;
+                const echelle = Math.min(0.8, 52 / largeur);
+                let chiffres = '';
+                Array.from(temps).forEach((c, rang) => {
+                    chiffres += '<g transform="translate(' + (26 * rang) + ' 0)">';
+                    segments.forEach((trace, n) => {
+                        chiffres += '<path class="' + (allumes[Number(c)].indexOf(String(n)) >= 0 ? 'allume' : 'eteint') + '" d="' + trace + '"/>';
+                    });
+                    chiffres += '</g>';
+                });
+                return '<svg viewBox="0 0 100 112" aria-hidden="true">'
+                    + '<defs><linearGradient id="chromeAccueil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+                    + '<stop offset="0.45" stop-color="#9aa6ad"/><stop offset="0.7" stop-color="#eef2f4"/><stop offset="1" stop-color="#6f7a81"/></linearGradient></defs>'
+                    + '<circle cx="50" cy="8" r="6.5" fill="none" stroke="url(#chromeAccueil)" stroke-width="3"/>'
+                    + '<rect x="44" y="13" width="12" height="9" rx="2" fill="url(#chromeAccueil)"/>'
+                    + '<rect x="14" y="21" width="9" height="10" rx="2" fill="url(#chromeAccueil)" transform="rotate(-45 18.5 26)"/>'
+                    + '<rect x="77" y="21" width="9" height="10" rx="2" fill="url(#chromeAccueil)" transform="rotate(45 81.5 26)"/>'
+                    + '<circle cx="50" cy="64" r="46" fill="url(#chromeAccueil)"/>'
+                    + '<circle cx="50" cy="64" r="39" fill="#05090c" stroke="#59646b" stroke-width="1.5"/>'
+                    + '<circle class="tirets" cx="50" cy="64" r="34.5"/>'
+                    + '<g transform="translate(' + (50 - largeur * echelle / 2) + ' ' + (61 - 18 * echelle) + ') scale(' + echelle + ')">' + chiffres + '</g>'
+                    + '<text x="50" y="88">HEURES</text></svg>';
+            }
             function compteurAccueil(bloc, km, heures) {
                 const texte = fmtDistance(km).complet;
                 const coupe = texte.lastIndexOf(' ');
@@ -12498,21 +12526,9 @@ def accueil():
                 };
                 groupe(valeur, texte.slice(coupe + 1) + ' au compteur', 'km');
                 if (temps) {
-                    // Cadran d'heures à aiguille, comme sur un tableau de bord : l'aiguille fait un tour d'arc toutes les 100 h.
                     const boite = document.createElement('div');
                     boite.className = 'accueil-temps';
-                    let traits = '';
-                    for (let n = 0; n <= 10; n++) {
-                        traits += '<line x1="50" y1="8" x2="50" y2="' + (n % 5 === 0 ? 18 : 14) + '" transform="rotate(' + (-135 + 27 * n) + ' 50 50)"/>';
-                    }
-                    boite.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fond" cx="50" cy="50" r="47"/><g class="traits">' + traits
-                        + '</g><line class="aiguille" x1="50" y1="50" x2="50" y2="17"/><circle class="axe" cx="50" cy="50" r="5"/></svg>';
-                    const h = document.createElement('strong');
-                    h.textContent = Number(temps).toLocaleString('fr-FR') + ' h';
-                    boite.appendChild(h);
-                    const aiguille = boite.querySelector('.aiguille');
-                    const arrivee = 'rotate(' + (-135 + 2.7 * (Number(temps) % 100)) + 'deg)';
-                    if (anime) aTourner.push([aiguille, arrivee]); else aiguille.style.transform = arrivee;
+                    boite.innerHTML = chronoAccueil(temps);
                     cadre.appendChild(boite);
                 }
                 bloc.appendChild(cadre);

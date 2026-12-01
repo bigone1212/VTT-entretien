@@ -1,3 +1,12 @@
+# Mise à jour — 01/12/2026 — Accueil : chronomètre numérique pour les heures (version test)
+
+- Math a envoyé une image d'exemple : chronomètre chromé à écran noir et chiffres lumineux.
+- `main.py` : apparence seulement ; chronomètre dessiné pour Maillons (SVG, chiffres à 7 segments) à la place du cadran à aiguille.
+- Essais : navigateur au format téléphone (390 et 320 px, dont de grands nombres) avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+- Reste : déplacement des blocs (widgets) et choix de styles dans Paramètres.
+
+
 # Mise à jour — 01/12/2026 — Accueil : cadran d'heures à aiguille (version test)
 
 - Demandes de Math : (1) un affichage des heures digne d'un tableau de bord ; (2) choix entre plusieurs styles dans Paramètres ; (3) déplacer les parties de l'accueil comme des widgets.
