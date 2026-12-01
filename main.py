@@ -3847,7 +3847,7 @@ def accueil():
             .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
             .accueil-sans-titre .accueil-titre { display: none !important; }
-            .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 10px 6px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px clamp(6px, 3.5vw, 18px); margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
             .accueil-temps { flex: none; width: min(106px, 28vw); }
             .accueil-temps svg { display: block; width: 100%; height: auto; }
@@ -12455,6 +12455,8 @@ def accueil():
                 const allumes = ['012345', '12', '01643', '01623', '5612', '05623', '056234', '012', '0123456', '012356'];
                 const largeur = 26 * temps.length - 6;
                 const echelle = Math.min(0.8, 52 / largeur);
+                // Un « 1 » en tête n'allume que sa droite : on centre sur ce qui est réellement allumé.
+                const debut = temps.charAt(0) === '1' ? 18 : 2;
                 let chiffres = '';
                 Array.from(temps).forEach((c, rang) => {
                     chiffres += '<g transform="translate(' + (26 * rang) + ' 0)">';
@@ -12473,8 +12475,8 @@ def accueil():
                     + '<circle cx="50" cy="64" r="46" fill="url(#chromeAccueil)"/>'
                     + '<circle cx="50" cy="64" r="39" fill="#05090c" stroke="#59646b" stroke-width="1.5"/>'
                     + '<circle class="tirets" cx="50" cy="64" r="34.5"/>'
-                    + '<g transform="translate(' + (50 - largeur * echelle / 2) + ' ' + (61 - 18 * echelle) + ') scale(' + echelle + ')">' + chiffres + '</g>'
-                    + '<text x="50" y="88">HEURES</text></svg>';
+                    + '<g class="valeur" transform="translate(' + (50 - (debut + largeur - 2) * echelle / 2) + ' ' + (64 - 18 * echelle) + ') scale(' + echelle + ')">' + chiffres + '</g>'
+                    + '<text x="50" y="90">HEURES</text></svg>';
             }
             function compteurAccueil(bloc, km, heures) {
                 const texte = fmtDistance(km).complet;

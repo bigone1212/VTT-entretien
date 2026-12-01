@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : compteurs écartés, heures centrées (version test)
+
+- Demande de Math : écarter davantage les deux compteurs et centrer la valeur des heures.
+- `main.py` : apparence seulement. Centrage de la valeur mesuré dans le navigateur de test.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : chronomètre numérique pour les heures (version test)
 
 - Math a envoyé une image d'exemple : chronomètre chromé à écran noir et chiffres lumineux.
