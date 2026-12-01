@@ -1,3 +1,135 @@
+# Mise à jour — 01/12/2026 — Envoi de l'onglet Accueil sur la vraie version
+
+- Math a dit « Deploie et envoie » : l'onglet Accueil (tableau de bord, activité, organisation au doigt, menu trois points) passe sur `main`.
+- Aucun changement de base de données ni de `db.py`. L'Accueil devient la page d'ouverture de l'appli.
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+- Reste à faire : choix entre plusieurs styles dans les Paramètres ; estimation du % de batterie (en attente d'un relevé à 100 %).
+
+
+# Mise à jour — 01/12/2026 — Accueil : menu trois points (version test)
+
+- Demande de Math : un menu à trois petits points à la place du bouton « Organiser ».
+- `main.py` : menu ⋮ sur l'Accueil (« Organiser ma page », « Ordre d’origine ») ; bouton « Terminer » visible pendant le rangement.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : faire glisser les parties au doigt (version test)
+
+- Demande de Math : pouvoir déplacer les parties en les faisant glisser sur le smartphone.
+- `main.py` : en mode « Organiser », les parties se réduisent à leur titre et se glissent au doigt ; les flèches restent. Apparence et ordre local seulement (aucun changement serveur ni base).
+- Essais : navigateur au format téléphone avec événements tactiles simulés et données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : organiser les parties comme des widgets (version test)
+
+- Demande de Math : pouvoir déplacer les parties du tableau de bord pour organiser sa page.
+- `main.py` : bouton « Organiser » sur l'Accueil, flèches pour monter ou descendre chaque partie, « Ordre d’origine », « Terminer ». Ordre gardé sur le téléphone (aucun changement serveur ni base).
+- Essais : navigateur au format téléphone avec des données inventées (ordre gardé après rechargement) ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Reste à faire : choix entre plusieurs styles dans les Paramètres.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : compteurs écartés, heures centrées (version test)
+
+- Demande de Math : écarter davantage les deux compteurs et centrer la valeur des heures.
+- `main.py` : apparence seulement. Centrage de la valeur mesuré dans le navigateur de test.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : chronomètre numérique pour les heures (version test)
+
+- Math a envoyé une image d'exemple : chronomètre chromé à écran noir et chiffres lumineux.
+- `main.py` : apparence seulement ; chronomètre dessiné pour Maillons (SVG, chiffres à 7 segments) à la place du cadran à aiguille.
+- Essais : navigateur au format téléphone (390 et 320 px, dont de grands nombres) avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+- Reste : déplacement des blocs (widgets) et choix de styles dans Paramètres.
+
+
+# Mise à jour — 01/12/2026 — Accueil : cadran d'heures à aiguille (version test)
+
+- Demandes de Math : (1) un affichage des heures digne d'un tableau de bord ; (2) choix entre plusieurs styles dans Paramètres ; (3) déplacer les parties de l'accueil comme des widgets.
+- Fait : (1) seulement, apparence ; cadran rond à aiguille (un tour d'arc toutes les 100 h).
+- Reste : (2) et (3), pas commencés.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : heures sans rouleaux (version test)
+
+- Demande de Math : le temps total ne doit pas avoir le même compteur que le kilométrage.
+- `main.py` : apparence seulement ; horloge et chiffre simple à côté du compteur kilométrique.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : « Mon activité » (version test)
+
+- Demande de Math : à la place de « Dernière sortie », la synthèse de l'onglet Sorties avec graphiques et calendrier (semaine, mois, année).
+- `main.py` : bloc « Mon activité » (barres par jour ou par mois, calendrier du mois, flèches pour les périodes d'avant, km, sorties, dénivelé, temps) ; mêmes sources que le bilan des Sorties (Bosch si relié, sinon sorties importées). Aucun changement du serveur ni de la base.
+- Essais : navigateur au format téléphone avec des données inventées (dont de fausses sorties Bosch) ; tests fichier par fichier. Non essayé sur un vrai téléphone ni avec les vraies données Bosch.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : heures à côté du compteur (version test)
+
+- Demande de Math : heures totales à côté du compteur kilométrique, plus de cycles de recharge, plus de commentaires sous les trois cadrans.
+- `main.py` : apparence seulement.
+- Essais : navigateur au format téléphone (390 et 320 px) avec des données inventées, y compris de grands nombres ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 30/11/2026 — Accueil sans rappel des km et heures en haut (version test)
+
+- Demande de Math : pas besoin de rappeler le kilométrage et les heures en haut à droite.
+- `main.py` : la case en haut à droite est masquée sur l'Accueil seulement (elle reste sur les autres onglets).
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 30/11/2026 — Accueil en tableau de bord (version test)
+
+- Demande de Math : pas plusieurs encarts, un tableau de bord.
+- `main.py` : apparence seulement ; un seul cadre : compteur, heures et cycles, trois cadrans (Entretien, Vérifications, Batterie santé), puis dernière sortie, dernier entretien et nouveautés (masquées s'il n'y en a pas).
+- Essais : navigateur au format téléphone (390 px sombre, 320 px clair) avec des données inventées ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 30/11/2026 — Accueil : jauges Entretien et Vérifications (version test)
+
+- Demande de Math : les vérifications à côté, en synthèse comme les cadrans de processeur d'un ordinateur.
+- `main.py` : deux jauges rondes côte à côte (nombre en retard au centre, arc rouge / orange sur le total) ; toucher une jauge ouvre Entretien dans le bon mode.
+- Essais : navigateur au format téléphone (390 et 320 px) avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 30/11/2026 — Accueil : seulement le nombre à faire (version test)
+
+- Demande de Math : « À faire maintenant » n'affiche plus la liste, juste le nombre en rouge.
+- `main.py` : nombre en retard en rouge (en orange s'il n'y a que du « bientôt ») ; le toucher ouvre Entretien.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 30/11/2026 — Accueil plus visuel (version test)
+
+- Demande de Math : un accueil plus agréable à l'œil, avec un compteur pour le kilométrage total, au design de l'appli.
+- `main.py` : apparence seulement ; compteur à rouleaux animés, tuiles (heures, batterie en anneau, cycles, dernière sortie), jauges sur les pièces à faire.
+- Essais : navigateur au format téléphone (390 et 320 px, thèmes sombre et clair) avec des données inventées ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 30/11/2026 — Onglet « Accueil » (version test)
+
+- Demande de Math (liste validée par « Oui ») : un accueil qui résume les autres onglets pour le vélo choisi : à faire maintenant, mon vélo (km, heures, batterie), dernière sortie et mois, dernier entretien, nouveautés.
+- `main.py` : onglet et page `accueil`, affichée par défaut à l'ouverture ; aucun changement du serveur ni de la base.
+- Le niveau de charge actuel de la batterie n'est pas affiché : l'appli ne le reçoit pas.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Non essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 30/11/2026 — Statistiques d'usure dans Paramètres envoyées sur `main`
 
 - « Envoie » de Math le 30/11/2026 : `main.py` identique à la version test (commit 57e9fdd), appliqué sur `main` (déploiement automatique).
