@@ -1,3 +1,12 @@
+# Mise à jour — 01/12/2026 — Accueil : organiser les parties comme des widgets (version test)
+
+- Demande de Math : pouvoir déplacer les parties du tableau de bord pour organiser sa page.
+- `main.py` : bouton « Organiser » sur l'Accueil, flèches pour monter ou descendre chaque partie, « Ordre d’origine », « Terminer ». Ordre gardé sur le téléphone (aucun changement serveur ni base).
+- Essais : navigateur au format téléphone avec des données inventées (ordre gardé après rechargement) ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Reste à faire : choix entre plusieurs styles dans les Paramètres.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : compteurs écartés, heures centrées (version test)
 
 - Demande de Math : écarter davantage les deux compteurs et centrer la valeur des heures.

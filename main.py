@@ -3904,6 +3904,13 @@ def accueil():
             .accueil-bloc button.activite-jour.aujourdhui { border: 2px solid var(--accent); }
             .accueil-bloc button.activite-jour.choisi { outline: 2px solid var(--text-color); }
             .activite-detail { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
+            .accueil-organiser { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
+            .accueil-organiser button { font: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--ac-rgb),0.35); background: var(--card-bg); color: var(--accent); cursor: pointer; }
+            .accueil-tableau.en-rangement > .accueil-bloc > :not(.accueil-poignee) { pointer-events: none; opacity: 0.45; }
+            .accueil-poignee { display: flex; align-items: center; gap: 8px; margin: 4px 0; padding: 4px 6px 4px 12px; border-radius: 12px; border: 1px dashed var(--accent); font-size: 0.85rem; font-weight: 700; color: var(--text-color); }
+            .accueil-poignee span { flex: 1; }
+            .accueil-bloc .accueil-poignee button { width: 42px; height: 36px; border-radius: 9px; background: rgba(var(--ac-rgb),0.18); color: var(--accent); }
+            .accueil-bloc .accueil-poignee button:disabled { opacity: 0.25; cursor: default; }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
             .onglets {
@@ -6864,6 +6871,7 @@ def accueil():
                 viderPastilleOnglet(nom);
                 // Sur l'accueil, le compteur donne déjà les km et les heures : pas de rappel en haut.
                 document.body.classList.toggle('sur-accueil', nom === 'accueil');
+                if (nom !== 'accueil' && etatResume && accueilOrganise) accueilOrganise = false;
                 if (nom === 'accueil') dessinerAccueil();
             }
 
@@ -12776,6 +12784,74 @@ def accueil():
                     : (type === 'annee' ? 'Touche un mois pour voir ses km' : 'Touche un jour pour voir ses km'));
             }
 
+            // ---- Organiser l'accueil : chacun place les parties dans l'ordre qu'il veut (gardé sur le téléphone) ----
+            const ACCUEIL_PARTIES = ['compteur', 'cadrans', 'activite', 'carnet', 'nouveautes'];
+            const ACCUEIL_NOMS = { compteur: 'Compteurs', cadrans: 'Cadrans', activite: 'Mon activité', carnet: 'Dernier entretien', nouveautes: 'Nouveautés' };
+            let accueilOrganise = false;
+
+            function ordreAccueil() {
+                let ordre = [];
+                try { ordre = JSON.parse(localStorage.getItem('maillons_accueil_ordre') || '[]'); } catch (e) { ordre = []; }
+                if (!Array.isArray(ordre)) ordre = [];
+                ordre = ordre.filter((c, i) => ACCUEIL_PARTIES.includes(c) && ordre.indexOf(c) === i);
+                return ordre.concat(ACCUEIL_PARTIES.filter(c => !ordre.includes(c)));
+            }
+
+            let ordreAccueilMemoire = null;   // si le téléphone refuse l'enregistrement
+
+            function ecrireOrdreAccueil(ordre) {
+                ordreAccueilMemoire = ordre;
+                try {
+                    if (ordre) localStorage.setItem('maillons_accueil_ordre', JSON.stringify(ordre));
+                    else localStorage.removeItem('maillons_accueil_ordre');
+                } catch (e) { /* l'ordre reste valable jusqu'à la fermeture */ }
+            }
+
+            function rangerAccueil(zone, tableau) {
+                const ordre = ordreAccueilMemoire || ordreAccueil();
+                const parties = {};
+                tableau.querySelectorAll(':scope > [data-partie]').forEach(b => { parties[b.dataset.partie] = b; });
+                const visibles = ordre.filter(c => parties[c]);
+                visibles.forEach(c => tableau.appendChild(parties[c]));
+
+                const barre = document.createElement('div');
+                barre.className = 'accueil-organiser';
+                const bouton = (parent, texte, action) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = texte;
+                    b.addEventListener('click', e => { e.stopPropagation(); action(); dessinerAccueil(); });
+                    parent.appendChild(b);
+                    return b;
+                };
+                if (accueilOrganise) bouton(barre, 'Ordre d’origine', () => ecrireOrdreAccueil(null));
+                bouton(barre, accueilOrganise ? '✓ Terminer' : '⇅ Organiser', () => { accueilOrganise = !accueilOrganise; });
+                zone.insertBefore(barre, tableau);
+
+                if (!accueilOrganise) return;
+                tableau.classList.add('en-rangement');
+                visibles.forEach((cle, rang) => {
+                    const poignee = document.createElement('div');
+                    poignee.className = 'accueil-poignee';
+                    const nom = document.createElement('span');
+                    nom.textContent = ACCUEIL_NOMS[cle];
+                    poignee.appendChild(nom);
+                    [['▲', -1, 'Monter'], ['▼', 1, 'Descendre']].forEach(sens => {
+                        const voisin = visibles[rang + sens[1]];
+                        const b = bouton(poignee, sens[0], () => {
+                            const nouveau = ordre.slice();
+                            const i = nouveau.indexOf(cle), j = nouveau.indexOf(voisin);
+                            nouveau[i] = voisin;
+                            nouveau[j] = cle;
+                            ecrireOrdreAccueil(nouveau);
+                        });
+                        b.disabled = !voisin;
+                        b.setAttribute('aria-label', sens[2] + ' ' + ACCUEIL_NOMS[cle]);
+                    });
+                    parties[cle].prepend(poignee);
+                });
+            }
+
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone) return;
@@ -12814,13 +12890,16 @@ def accueil():
                     // Troisième cadran, à côté de l'entretien et des vérifications.
                     if (nom && valeur && barre) anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
                 }
-                // Ordre à l'écran : le compteur en haut, puis les cadrans.
+                // Ordre d'origine : le compteur en haut, puis les cadrans (modifiable avec « Organiser »).
+                velo.dataset.partie = 'compteur';
+                urgent.dataset.partie = 'cadrans';
                 tableau.append(velo, urgent);
 
                 // 3. Sorties : synthèse par semaine, mois ou année, avec graphique ou calendrier.
                 const sorties = blocAccueil('Mon activité', 'sorties');
                 const activite = document.createElement('div');
                 sorties.appendChild(activite);
+                sorties.dataset.partie = 'activite';
                 tableau.appendChild(sorties);
                 dessinerActivite(activite);
 
@@ -12832,6 +12911,7 @@ def accueil():
                 } else {
                     ligneAccueil(carnet, faits[0].composant_nom, faits[0].date_remplacement ? dateFrancaise(String(faits[0].date_remplacement).slice(0, 10)) : '—');
                 }
+                carnet.dataset.partie = 'carnet';
                 tableau.appendChild(carnet);
 
                 // 5. Nouveautés : sorties à vérifier ou arrivées depuis la dernière visite.
@@ -12840,7 +12920,9 @@ def accueil():
                 const nouvelles = sortiesConnues.filter(x => sortieEstNouvelle(x.id)).length;
                 if (aVerifier) ligneAccueil(neuf, 'Sorties à vérifier (bon vélo ?)', String(aVerifier), () => { location.hash = 'sorties'; }, 'bientot');
                 if (nouvelles) ligneAccueil(neuf, 'Nouvelles sorties', String(nouvelles), () => { location.hash = 'sorties'; });
+                neuf.dataset.partie = 'nouveautes';
                 if (aVerifier || nouvelles) tableau.appendChild(neuf);
+                rangerAccueil(zone, tableau);
             }
 
             async function chargerEtat() {
