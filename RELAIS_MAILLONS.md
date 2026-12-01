@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : faire glisser les parties au doigt (version test)
+
+- Demande de Math : pouvoir déplacer les parties en les faisant glisser sur le smartphone.
+- `main.py` : en mode « Organiser », les parties se réduisent à leur titre et se glissent au doigt ; les flèches restent. Apparence et ordre local seulement (aucun changement serveur ni base).
+- Essais : navigateur au format téléphone avec événements tactiles simulés et données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : organiser les parties comme des widgets (version test)
 
 - Demande de Math : pouvoir déplacer les parties du tableau de bord pour organiser sa page.

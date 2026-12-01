@@ -3906,9 +3906,12 @@ def accueil():
             .activite-detail { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
             .accueil-organiser { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
             .accueil-organiser button { font: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--ac-rgb),0.35); background: var(--card-bg); color: var(--accent); cursor: pointer; }
-            .accueil-tableau.en-rangement > .accueil-bloc > :not(.accueil-poignee) { pointer-events: none; opacity: 0.45; }
-            .accueil-poignee { display: flex; align-items: center; gap: 8px; margin: 4px 0; padding: 4px 6px 4px 12px; border-radius: 12px; border: 1px dashed var(--accent); font-size: 0.85rem; font-weight: 700; color: var(--text-color); }
-            .accueil-poignee span { flex: 1; }
+            .accueil-tableau.en-rangement > .accueil-bloc > :not(.accueil-poignee) { display: none; }
+            .accueil-aide { margin: 0 0 8px; font-size: 0.8rem; color: var(--text-color); opacity: 0.75; text-align: center; }
+            .accueil-tableau.en-rangement > .accueil-bloc.glisse { position: relative; z-index: 5; }
+            .accueil-bloc.glisse .accueil-poignee { border-style: solid; background: var(--card-bg); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
+            .accueil-poignee { display: flex; align-items: center; gap: 8px; margin: 4px 0; padding: 8px 8px 8px 12px; border-radius: 12px; border: 1px dashed var(--accent); font-size: 0.9rem; font-weight: 700; color: var(--text-color); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+            .accueil-poignee span { flex: 1; white-space: pre; }
             .accueil-bloc .accueil-poignee button { width: 42px; height: 36px; border-radius: 9px; background: rgba(var(--ac-rgb),0.18); color: var(--accent); }
             .accueil-bloc .accueil-poignee button:disabled { opacity: 0.25; cursor: default; }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
@@ -12807,6 +12810,56 @@ def accueil():
                 } catch (e) { /* l'ordre reste valable jusqu'à la fermeture */ }
             }
 
+            var accueilGlisse = false;   // vrai pendant qu'une partie suit le doigt
+
+            // Faire glisser une partie avec le doigt (ou la souris) : les voisines lui font de la place.
+            function glisserAccueil(partie, poignee) {
+                poignee.addEventListener('pointerdown', depart => {
+                    if (accueilGlisse || depart.button !== 0 || depart.target.closest('button')) return;
+                    depart.preventDefault();
+                    accueilGlisse = true;
+                    const tableau = partie.parentElement;
+                    const prise = depart.clientY - partie.getBoundingClientRect().top;
+                    let decalage = 0;
+                    partie.classList.add('glisse');
+                    const suivre = e => {
+                        if (e.pointerId !== depart.pointerId) return;
+                        const milieu = b => { const c = b.getBoundingClientRect(); return c.top + c.height / 2; };
+                        const centre = e.clientY - prise + partie.offsetHeight / 2;
+                        // On déplace la voisine et jamais la partie tenue : le doigt ne la perd pas.
+                        let voisine = partie.previousElementSibling;
+                        while (voisine && centre < milieu(voisine)) {
+                            tableau.insertBefore(voisine, partie.nextSibling);
+                            voisine = partie.previousElementSibling;
+                        }
+                        voisine = partie.nextElementSibling;
+                        while (voisine && centre > milieu(voisine)) {
+                            tableau.insertBefore(voisine, partie);
+                            voisine = partie.nextElementSibling;
+                        }
+                        const place = partie.getBoundingClientRect().top - decalage;
+                        decalage = e.clientY - prise - place;
+                        partie.style.transform = 'translateY(' + decalage + 'px)';
+                    };
+                    const lacher = e => {
+                        if (e.pointerId !== depart.pointerId) return;
+                        window.removeEventListener('pointermove', suivre);
+                        window.removeEventListener('pointerup', lacher);
+                        window.removeEventListener('pointercancel', lacher);
+                        accueilGlisse = false;
+                        const places = Array.from(tableau.children).map(b => b.dataset.partie);
+                        // Les parties absentes aujourd'hui (nouveautés) gardent leur rang.
+                        let suivante = 0;
+                        const ordre = (ordreAccueilMemoire || ordreAccueil()).map(c => places.includes(c) ? places[suivante++] : c);
+                        ecrireOrdreAccueil(ordre);
+                        dessinerAccueil();
+                    };
+                    window.addEventListener('pointermove', suivre);
+                    window.addEventListener('pointerup', lacher);
+                    window.addEventListener('pointercancel', lacher);
+                });
+            }
+
             function rangerAccueil(zone, tableau) {
                 const ordre = ordreAccueilMemoire || ordreAccueil();
                 const parties = {};
@@ -12830,11 +12883,15 @@ def accueil():
 
                 if (!accueilOrganise) return;
                 tableau.classList.add('en-rangement');
+                const aide = document.createElement('p');
+                aide.className = 'accueil-aide';
+                aide.textContent = 'Faites glisser une partie vers le haut ou vers le bas.';
+                zone.insertBefore(aide, tableau);
                 visibles.forEach((cle, rang) => {
                     const poignee = document.createElement('div');
                     poignee.className = 'accueil-poignee';
                     const nom = document.createElement('span');
-                    nom.textContent = ACCUEIL_NOMS[cle];
+                    nom.textContent = '☰  ' + ACCUEIL_NOMS[cle];
                     poignee.appendChild(nom);
                     [['▲', -1, 'Monter'], ['▼', 1, 'Descendre']].forEach(sens => {
                         const voisin = visibles[rang + sens[1]];
@@ -12849,12 +12906,13 @@ def accueil():
                         b.setAttribute('aria-label', sens[2] + ' ' + ACCUEIL_NOMS[cle]);
                     });
                     parties[cle].prepend(poignee);
+                    glisserAccueil(parties[cle], poignee);
                 });
             }
 
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
-                if (!zone) return;
+                if (!zone || accueilGlisse) return;
                 if (!etatResume) {
                     // Pas encore de données (ouverture ou changement de vélo).
                     zone.innerHTML = '<div class="loading">Chargement…</div>';
