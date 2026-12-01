@@ -1,3 +1,11 @@
+# Mise à jour — 01/12/2026 — Accueil : heures sans rouleaux (version test)
+
+- Demande de Math : le temps total ne doit pas avoir le même compteur que le kilométrage.
+- `main.py` : apparence seulement ; horloge et chiffre simple à côté du compteur kilométrique.
+- Essais : navigateur au format téléphone avec des données inventées ; tests fichier par fichier.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : « Mon activité » (version test)
 
 - Demande de Math : à la place de « Dernière sortie », la synthèse de l'onglet Sorties avec graphiques et calendrier (semaine, mois, année).

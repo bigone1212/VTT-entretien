@@ -3849,11 +3849,13 @@ def accueil():
             .accueil-sans-titre .accueil-titre { display: none !important; }
             .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: center; align-items: flex-end; gap: 12px; padding: 12px 6px 8px; margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
-            .accueil-groupe.h { padding-left: 12px; border-left: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-temps { display: flex; flex-direction: column; align-items: center; align-self: stretch; justify-content: flex-end; padding-left: 12px; border-left: 1px solid rgba(var(--ac-rgb),0.35); }
+            .accueil-temps svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+            .accueil-temps strong { margin-top: 3px; font-size: 1.15rem; font-weight: 800; color: var(--text-color); white-space: nowrap; }
+            .accueil-temps .accueil-unite { margin-top: 3px; }
             .accueil-chiffre { display: block; width: min(2.1rem, 8.4vw); height: 3.2rem; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, #04141a, #123039 50%, #04141a); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.45), 0 3px 8px rgba(0,0,0,0.25); color: #eefffb; font-size: min(2.1rem, 8.4vw); font-weight: 800; line-height: 3.2rem; font-variant-numeric: tabular-nums; }
             .accueil-bande { display: block; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
             .accueil-bande span { display: block; height: 3.2rem; }
-            .accueil-groupe.h .accueil-chiffre { width: min(1.5rem, 6vw); font-size: min(1.4rem, 5.6vw); }
             .accueil-signe { font-size: 2rem; font-weight: 800; line-height: 1.4; }
             .accueil-unite { margin-top: 8px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
             .accueil-tuiles { display: flex; gap: 8px; margin-bottom: 4px; }
@@ -12492,7 +12494,19 @@ def accueil():
                     cadre.appendChild(boite);
                 };
                 groupe(valeur, texte.slice(coupe + 1) + ' au compteur', 'km');
-                if (temps) groupe(temps, 'heures', 'h');
+                if (temps) {
+                    // Le temps roulé n'a pas de rouleaux : une horloge et un chiffre simple.
+                    const boite = document.createElement('div');
+                    boite.className = 'accueil-temps';
+                    boite.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+                    const h = document.createElement('strong');
+                    h.textContent = Number(temps).toLocaleString('fr-FR') + ' h';
+                    const legende = document.createElement('div');
+                    legende.className = 'accueil-unite';
+                    legende.textContent = 'roulées';
+                    boite.append(h, legende);
+                    cadre.appendChild(boite);
+                }
                 bloc.appendChild(cadre);
                 if (aTourner.length) {
                     compteurAccueilVu = cle;
