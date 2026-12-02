@@ -1985,6 +1985,10 @@ def accueil():
                     if (t === 'light' || t === 'dark') {
                         document.documentElement.setAttribute('data-theme', t);
                     }
+                    var amb = localStorage.getItem('maillons_accueil_style');
+                    if (amb && amb !== 'maillons' && /^[a-z]+$/.test(amb)) {
+                        document.documentElement.setAttribute('data-amb', amb);
+                    }
                     var pal = localStorage.getItem('maillon_palette');
                     if (pal && pal !== 'turquoise' && /^[a-z]+$/.test(pal)) {
                         document.documentElement.setAttribute('data-palette', pal);
@@ -5057,6 +5061,71 @@ def accueil():
                 --strong: #0b171c;
                 color-scheme: light;
             }
+
+            /* ---- Thèmes de l'appli (choix dans Paramètres > Apparence) : vert = bon, orange = bientôt, rouge = à faire dans tous les thèmes ---- */
+            :root[data-amb] { --success: #35e0c8; --amb-bord: var(--line2); --amb-haut: var(--line2); --amb-ombre: var(--sh); }
+            :root[data-theme="light"][data-amb] { --success: #0a8f9c; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb] { --success: #0a8f9c; } }
+            :root[data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff;--on-accent:#fff; }
+            :root[data-theme="light"][data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff; } }
+            :root[data-theme="dark"][data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff;--on-accent:#fff;--bg-color:#0b0c0e;--card-bg:#16181c;--text-color:#f4f5f6;--text-muted:#9aa1a8;--field:#0e1013;--field-line:#33373d;--nav-bg:rgba(14,15,17,0.96);--bg-fade:rgba(11,12,14,0);--amb-bord:#3a3f46;--amb-haut:#cfd6da;--amb-ombre:none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff;--on-accent:#fff;--bg-color:#0b0c0e;--card-bg:#16181c;--text-color:#f4f5f6;--text-muted:#9aa1a8;--field:#0e1013;--field-line:#33373d;--nav-bg:rgba(14,15,17,0.96);--bg-fade:rgba(11,12,14,0);--amb-bord:#3a3f46;--amb-haut:#cfd6da;--amb-ombre:none; } }
+            :root[data-amb="sportif"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 8px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="sportif"] button { border-radius: 6px; }
+            :root[data-amb="numerique"] { --ac1:#4ee6ff;--ac2:#0aa6c8;--ac3:#22c6e4;--ac1-hover:#8af0ff;--ac2-hover:#0888a6;--ac-rgb:78,230,255;--ac2-rgb:10,166,200;--on-grad:#00181d;--on-accent:#00181d; }
+            :root[data-theme="light"][data-amb="numerique"] { --ac1:#22c6e4;--ac2:#0a7f9c;--ac3:#1aa8c4;--ac1-hover:#4ee6ff;--ac2-hover:#076a84;--ac-rgb:34,198,228;--ac2-rgb:10,127,156;--on-grad:#00181d; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="numerique"] { --ac1:#22c6e4;--ac2:#0a7f9c;--ac3:#1aa8c4;--ac1-hover:#4ee6ff;--ac2-hover:#076a84;--ac-rgb:34,198,228;--ac2-rgb:10,127,156;--on-grad:#00181d; } }
+            :root[data-theme="dark"][data-amb="numerique"] { --ac1:#4ee6ff;--ac2:#0aa6c8;--ac3:#22c6e4;--ac1-hover:#8af0ff;--ac2-hover:#0888a6;--ac-rgb:78,230,255;--ac2-rgb:10,166,200;--on-grad:#00181d;--on-accent:#00181d;--bg-color:#000;--card-bg:#04090b;--text-color:#d9fbff;--text-muted:#6f9ea8;--field:#010405;--field-line:#12333b;--nav-bg:rgba(0,0,0,0.96);--bg-fade:rgba(0,0,0,0);--amb-bord:rgba(78,230,255,0.45);--amb-haut:rgba(78,230,255,0.45);--amb-ombre:0 0 12px rgba(78,230,255,0.18); }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="numerique"] { --ac1:#4ee6ff;--ac2:#0aa6c8;--ac3:#22c6e4;--ac1-hover:#8af0ff;--ac2-hover:#0888a6;--ac-rgb:78,230,255;--ac2-rgb:10,166,200;--on-grad:#00181d;--on-accent:#00181d;--bg-color:#000;--card-bg:#04090b;--text-color:#d9fbff;--text-muted:#6f9ea8;--field:#010405;--field-line:#12333b;--nav-bg:rgba(0,0,0,0.96);--bg-fade:rgba(0,0,0,0);--amb-bord:rgba(78,230,255,0.45);--amb-haut:rgba(78,230,255,0.45);--amb-ombre:0 0 12px rgba(78,230,255,0.18); } }
+            :root[data-amb="numerique"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 4px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="numerique"] button { border-radius: 4px; }
+            :root[data-amb="epure"] { --ac1:#e8e8e8;--ac2:#bdbdbd;--ac3:#d4d4d4;--ac1-hover:#ffffff;--ac2-hover:#d8d8d8;--ac-rgb:232,232,232;--ac2-rgb:189,189,189;--on-grad:#111;--on-accent:#111; }
+            :root[data-theme="light"][data-amb="epure"] { --ac1:#444;--ac2:#222;--ac3:#333;--ac1-hover:#666;--ac2-hover:#000;--ac-rgb:68,68,68;--ac2-rgb:34,34,34;--on-grad:#fff; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="epure"] { --ac1:#444;--ac2:#222;--ac3:#333;--ac1-hover:#666;--ac2-hover:#000;--ac-rgb:68,68,68;--ac2-rgb:34,34,34;--on-grad:#fff; } }
+            :root[data-theme="dark"][data-amb="epure"] { --ac1:#e8e8e8;--ac2:#bdbdbd;--ac3:#d4d4d4;--ac1-hover:#ffffff;--ac2-hover:#d8d8d8;--ac-rgb:232,232,232;--ac2-rgb:189,189,189;--on-grad:#111;--on-accent:#111;--bg-color:#111214;--card-bg:#111214;--text-color:#f2f2f2;--text-muted:#8b8f94;--field:#1a1c1f;--field-line:#2a2d31;--nav-bg:rgba(17,18,20,0.97);--bg-fade:rgba(17,18,20,0);--sh:none;--amb-bord:#2a2d31;--amb-haut:#2a2d31;--amb-ombre:none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="epure"] { --ac1:#e8e8e8;--ac2:#bdbdbd;--ac3:#d4d4d4;--ac1-hover:#ffffff;--ac2-hover:#d8d8d8;--ac-rgb:232,232,232;--ac2-rgb:189,189,189;--on-grad:#111;--on-accent:#111;--bg-color:#111214;--card-bg:#111214;--text-color:#f2f2f2;--text-muted:#8b8f94;--field:#1a1c1f;--field-line:#2a2d31;--nav-bg:rgba(17,18,20,0.97);--bg-fade:rgba(17,18,20,0);--sh:none;--amb-bord:#2a2d31;--amb-haut:#2a2d31;--amb-ombre:none; } }
+            :root[data-amb="epure"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 0; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="montagne"] { --ac1:#ffb25c;--ac2:#d9532f;--ac3:#ff8f5e;--ac1-hover:#ffc88a;--ac2-hover:#b84322;--ac-rgb:255,178,92;--ac2-rgb:217,83,47;--on-grad:#33160a;--on-accent:#33160a; }
+            :root[data-theme="light"][data-amb="montagne"] { --ac1:#ff9a3c;--ac2:#c2410c;--ac3:#ea6a2a;--ac1-hover:#ffb25c;--ac2-hover:#9a3412;--ac-rgb:255,154,60;--ac2-rgb:194,65,12;--on-grad:#33160a; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="montagne"] { --ac1:#ff9a3c;--ac2:#c2410c;--ac3:#ea6a2a;--ac1-hover:#ffb25c;--ac2-hover:#9a3412;--ac-rgb:255,154,60;--ac2-rgb:194,65,12;--on-grad:#33160a; } }
+            :root[data-theme="dark"][data-amb="montagne"] { --ac1:#ffb25c;--ac2:#d9532f;--ac3:#ff8f5e;--ac1-hover:#ffc88a;--ac2-hover:#b84322;--ac-rgb:255,178,92;--ac2-rgb:217,83,47;--on-grad:#33160a;--on-accent:#33160a;--bg-color:#241c46;--card-bg:#33285a;--text-color:#fff6ec;--text-muted:#c4b4d8;--field:#1c1538;--field-line:#4c3f78;--nav-bg:rgba(20,32,43,0.96);--bg-fade:rgba(36,28,70,0);--amb-bord:rgba(255,178,92,0.28);--amb-haut:rgba(255,178,92,0.28);--amb-ombre:none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="montagne"] { --ac1:#ffb25c;--ac2:#d9532f;--ac3:#ff8f5e;--ac1-hover:#ffc88a;--ac2-hover:#b84322;--ac-rgb:255,178,92;--ac2-rgb:217,83,47;--on-grad:#33160a;--on-accent:#33160a;--bg-color:#241c46;--card-bg:#33285a;--text-color:#fff6ec;--text-muted:#c4b4d8;--field:#1c1538;--field-line:#4c3f78;--nav-bg:rgba(20,32,43,0.96);--bg-fade:rgba(36,28,70,0);--amb-bord:rgba(255,178,92,0.28);--amb-haut:rgba(255,178,92,0.28);--amb-ombre:none; } }
+            :root[data-amb="montagne"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 20px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="anneaux"] { --ac1:#ff6a9a;--ac2:#7b5cff;--ac3:#c063cc;--ac1-hover:#ff94b6;--ac2-hover:#6444e6;--ac-rgb:255,106,154;--ac2-rgb:123,92,255;--on-grad:#fff;--on-accent:#fff; }
+            :root[data-theme="light"][data-amb="anneaux"] { --ac1:#e0457c;--ac2:#6a4be0;--ac3:#a64fc0;--ac1-hover:#ff6a9a;--ac2-hover:#5538c4;--ac-rgb:224,69,124;--ac2-rgb:106,75,224;--on-grad:#fff; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="anneaux"] { --ac1:#e0457c;--ac2:#6a4be0;--ac3:#a64fc0;--ac1-hover:#ff6a9a;--ac2-hover:#5538c4;--ac-rgb:224,69,124;--ac2-rgb:106,75,224;--on-grad:#fff; } }
+            :root[data-theme="dark"][data-amb="anneaux"] { --ac1:#ff6a9a;--ac2:#7b5cff;--ac3:#c063cc;--ac1-hover:#ff94b6;--ac2-hover:#6444e6;--ac-rgb:255,106,154;--ac2-rgb:123,92,255;--on-grad:#fff;--on-accent:#fff;--bg-color:#07091a;--card-bg:#141a3d;--text-color:#f1f3ff;--text-muted:#8f9cc0;--field:#0c1030;--field-line:#2b3466;--nav-bg:rgba(9,11,32,0.96);--bg-fade:rgba(7,9,26,0);--amb-bord:rgba(255,255,255,0.08);--amb-haut:rgba(255,255,255,0.08);--amb-ombre:0 0 22px rgba(123,92,255,0.22); }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="anneaux"] { --ac1:#ff6a9a;--ac2:#7b5cff;--ac3:#c063cc;--ac1-hover:#ff94b6;--ac2-hover:#6444e6;--ac-rgb:255,106,154;--ac2-rgb:123,92,255;--on-grad:#fff;--on-accent:#fff;--bg-color:#07091a;--card-bg:#141a3d;--text-color:#f1f3ff;--text-muted:#8f9cc0;--field:#0c1030;--field-line:#2b3466;--nav-bg:rgba(9,11,32,0.96);--bg-fade:rgba(7,9,26,0);--amb-bord:rgba(255,255,255,0.08);--amb-haut:rgba(255,255,255,0.08);--amb-ombre:0 0 22px rgba(123,92,255,0.22); } }
+            :root[data-amb="anneaux"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 24px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="sportif"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs) { border-top: 2px solid var(--amb-haut); }
+            :root[data-amb="sportif"] h1, :root[data-amb="sportif"] .onglet { font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; }
+            :root[data-amb="numerique"] body { font-family: ui-monospace, "SF Mono", "Roboto Mono", "DejaVu Sans Mono", monospace; }
+            :root[data-amb="numerique"] h1 { text-shadow: 0 0 8px rgba(34,198,228,0.7); color: var(--ac1); }
+            :root[data-amb="epure"] h1 { font-weight: 300; }
+            :root[data-amb="epure"] :is(.card,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.accueil-tableau) { background: none; border-width: 0 0 1px 0; }
+            :root[data-theme="dark"][data-amb="epure"] .titre-pastille.titre-pastille, :root[data-theme="dark"][data-amb="epure"] .titre-pastille.titre-pastille *, :root[data-theme="dark"][data-amb="epure"] .segments button.actif, :root[data-theme="dark"][data-amb="epure"] .mode-switch button[aria-selected="true"], :root[data-theme="dark"][data-amb="epure"] .mode-switch button[aria-selected="true"] * { color: #111214; -webkit-text-stroke: 0; text-shadow: none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="epure"] .titre-pastille.titre-pastille, :root:not([data-theme="light"])[data-amb="epure"] .titre-pastille.titre-pastille *, :root:not([data-theme="light"])[data-amb="epure"] .segments button.actif, :root:not([data-theme="light"])[data-amb="epure"] .mode-switch button[aria-selected="true"], :root:not([data-theme="light"])[data-amb="epure"] .mode-switch button[aria-selected="true"] * { color: #111214; -webkit-text-stroke: 0; text-shadow: none; } }
+            :root[data-theme="dark"][data-amb="sportif"] body, :root[data-theme="dark"][data-amb="numerique"] body, :root[data-theme="dark"][data-amb="montagne"] body, :root[data-theme="dark"][data-amb="anneaux"] body { background-attachment: fixed; }
+            :root[data-theme="dark"][data-amb="sportif"] body { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 6px); }
+            :root[data-theme="dark"][data-amb="numerique"] body { background-image: linear-gradient(rgba(78,230,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(78,230,255,0.05) 1px, transparent 1px); background-size: 24px 24px; }
+            :root[data-theme="dark"][data-amb="montagne"] body { background-image: linear-gradient(180deg, #1b2a63 0, #7b4b94 150px, #3d2c63 300px, #241c46 460px); }
+            :root[data-theme="dark"][data-amb="anneaux"] body { background-image: radial-gradient(circle at 50% 18%, #222a66, #07091a 65%); }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"])[data-amb="sportif"] body { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 6px); }
+                :root:not([data-theme="light"])[data-amb="numerique"] body { background-image: linear-gradient(rgba(78,230,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(78,230,255,0.05) 1px, transparent 1px); background-size: 24px 24px; }
+                :root:not([data-theme="light"])[data-amb="montagne"] body { background-image: linear-gradient(180deg, #1b2a63 0, #7b4b94 150px, #3d2c63 300px, #241c46 460px); }
+                :root:not([data-theme="light"])[data-amb="anneaux"] body { background-image: radial-gradient(circle at 50% 18%, #222a66, #07091a 65%); }
+                :root:not([data-theme="light"])[data-amb="sportif"] body, :root:not([data-theme="light"])[data-amb="numerique"] body, :root:not([data-theme="light"])[data-amb="montagne"] body, :root:not([data-theme="light"])[data-amb="anneaux"] body { background-attachment: fixed; }
+            }
+            :root[data-amb="montagne"] .header { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 110' preserveAspectRatio='none'%3E%3Cpath d='M0 90L60 60L110 88L180 52L250 96L310 70L390 100V110H0Z' fill='%237b4b94' opacity='.65'/%3E%3Cpath d='M0 102L70 84L130 106L220 80L300 108L360 94L390 102V110H0Z' fill='%233d2c63'/%3E%3C/svg%3E"); background-size: 100% 100%; }
+            :root[data-theme="light"][data-amb="montagne"] .header { background-image: none; }
+            @media (prefers-color-scheme: light) { :root[data-amb="montagne"]:not([data-theme="dark"]) .header { background-image: none; } }
+            :root[data-amb] :is(.hotspot,.component-name .num):not(.warning):not(.near-warning) { background: linear-gradient(135deg, #35e0c8, #0a8f9c); color: #ffffff; }
+            :root[data-amb] .card:not(.warning):not(.near-warning)::before { background: linear-gradient(180deg, #35e0c8, #0a8f9c); }
+            :root[data-amb] .bar-fill:not(.warning):not(.near-warning) { background: linear-gradient(90deg, #0a8f9c, #35e0c8); box-shadow: 0 0 10px rgba(53,224,200,0.45); }
+            :root[data-amb] .badge.ok { background: rgba(53,224,200,0.15); color: var(--success); }
+
             /* ---- Téléphone à l'horizontale : barre de navigation sur le côté ---- */
             /* appliqué par le script (classe « paysage ») : suit aussi la rotation de l'écran */
             :root.paysage { --nav-w: 78px; }
@@ -6481,7 +6550,7 @@ def accueil():
                 <button type="button" data-theme-choix="light"></button>
                 <button type="button" data-theme-choix="dark"></button>
             </div>
-            <div class="palettes-titre">Style de l'accueil</div>
+            <div class="palettes-titre">Thème de l'appli</div>
             <div class="segments" id="segmentsAccueil">
                 <button type="button" data-style-accueil="maillons">Maillons</button>
                 <button type="button" data-style-accueil="sportif">Sportif</button>
@@ -6490,7 +6559,7 @@ def accueil():
                 <button type="button" data-style-accueil="montagne">Montagne</button>
                 <button type="button" data-style-accueil="anneaux">Anneaux</button>
             </div>
-            <div class="palettes-titre">Couleurs de l'appli</div>
+            <div class="palettes-titre">Couleurs de l'appli (thème Maillons)</div>
             <div class="palettes" id="palettesChoix">
                 <button type="button" data-palette-choix="turquoise" title="Turquoise" aria-label="Turquoise" style="background-image: linear-gradient(135deg, #35e0c8, #0a8f9c)"></button>
                 <button type="button" data-palette-choix="bleu" title="Bleu" aria-label="Bleu" style="background-image: linear-gradient(135deg, #5ab4ff, #2a82e6)"></button>
@@ -11249,6 +11318,8 @@ def accueil():
             }
             function marquerStyleAccueil() {
                 const choix = styleAccueil();
+                if (choix === 'maillons') document.documentElement.removeAttribute('data-amb');
+                else document.documentElement.setAttribute('data-amb', choix);
                 document.querySelectorAll('#segmentsAccueil button').forEach(b => {
                     b.classList.toggle('actif', b.dataset.styleAccueil === choix);
                     b.setAttribute('aria-pressed', b.dataset.styleAccueil === choix ? 'true' : 'false');

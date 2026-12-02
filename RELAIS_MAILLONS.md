@@ -1,3 +1,11 @@
+# Mise à jour — 02/12/2026 — Les 6 thèmes appliqués à toute l'appli (version test)
+
+- Demande de Math : le choix de style est un thème, à appliquer à tous les onglets ; pastilles et listes d'entretien dans le vert du thème Maillons quand tout va bien.
+- `main.py` : apparence seulement. Paramètres > Apparence > « Thème de l'appli » (Maillons, Sportif, Numérique, Épuré, Montagne, Anneaux) change couleurs, fonds, cartes et boutons de tous les onglets, en mode jour comme en mode nuit. Vert (Maillons) = bon, orange = bientôt, rouge = à faire dans tous les thèmes. « Couleurs de l'appli » ne joue que pour le thème Maillons. Même mémoire sur le téléphone que le style de l'accueil (`maillons_accueil_style`) ; aucun changement serveur ni base.
+- Essais : navigateur 390 px, 7 pages x 6 thèmes x jour/nuit, données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Accueil : styles « Montagne » et « Anneaux » (version test)
 
 - Demande de Math : deux styles de plus, très graphiques ; validés sur images (« Oui très chouette »).
