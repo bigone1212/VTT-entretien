@@ -1,3 +1,11 @@
+# Mise à jour — 02/12/2026 — Décors du haut de page pour les thèmes (version test)
+
+- Demande de Math : des images ou fonds comme Montagne pour les autres thèmes ; a dit « Oui » sur images d'essai.
+- `main.py` : décors SVG en en-tête pour Sportif, Numérique, Épuré, Anneaux (mode nuit seulement, comme Montagne). Apparence seulement, aucun changement serveur ni base.
+- Essais : navigateur 390 px, 6 thèmes, jour et nuit, données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 02/12/2026 — Les 6 thèmes appliqués à toute l'appli (version test)
 
 - Demande de Math : le choix de style est un thème, à appliquer à tous les onglets ; pastilles et listes d'entretien dans le vert du thème Maillons quand tout va bien.
