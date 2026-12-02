@@ -1,3 +1,35 @@
+# Mise à jour — 02/12/2026 — Envoi des thèmes de l'appli sur la vraie version
+
+- Math a dit « Deploie et envoie » : les 6 thèmes (Maillons, Sportif, Numérique, Épuré, Montagne, Anneaux) appliqués à tous les onglets, avec décors du haut de page, passent sur `main`.
+- `main.py` seulement ; aucun changement de base de données. Thème par défaut : Maillons.
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+- Reste à faire : estimation du % de batterie (en attente d'un relevé à 100 %) ; éventuellement import de thèmes par fichier.
+
+
+# Mise à jour — 02/12/2026 — Décors du haut de page pour les thèmes (version test)
+
+- Demande de Math : des images ou fonds comme Montagne pour les autres thèmes ; a dit « Oui » sur images d'essai.
+- `main.py` : décors SVG en en-tête pour Sportif, Numérique, Épuré, Anneaux (mode nuit seulement, comme Montagne). Apparence seulement, aucun changement serveur ni base.
+- Essais : navigateur 390 px, 6 thèmes, jour et nuit, données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 02/12/2026 — Les 6 thèmes appliqués à toute l'appli (version test)
+
+- Demande de Math : le choix de style est un thème, à appliquer à tous les onglets ; pastilles et listes d'entretien dans le vert du thème Maillons quand tout va bien.
+- `main.py` : apparence seulement. Paramètres > Apparence > « Thème de l'appli » (Maillons, Sportif, Numérique, Épuré, Montagne, Anneaux) change couleurs, fonds, cartes et boutons de tous les onglets, en mode jour comme en mode nuit. Vert (Maillons) = bon, orange = bientôt, rouge = à faire dans tous les thèmes. « Couleurs de l'appli » ne joue que pour le thème Maillons. Même mémoire sur le téléphone que le style de l'accueil (`maillons_accueil_style`) ; aucun changement serveur ni base.
+- Essais : navigateur 390 px, 7 pages x 6 thèmes x jour/nuit, données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
+# Mise à jour — 01/12/2026 — Accueil : styles « Montagne » et « Anneaux » (version test)
+
+- Demande de Math : deux styles de plus, très graphiques ; validés sur images (« Oui très chouette »).
+- `main.py` : apparence seulement. Montagne (paysage, vététiste, cadrans en roues) ; Anneaux (compteurs et cadrans en un seul bloc). Aucun changement serveur ni base.
+- Essais : navigateur 390 px sombre et 320 px clair, données inventées (aussi 23 140 km / 1 182 h) ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 01/12/2026 — Envoi des styles de l'Accueil sur la vraie version
 
 - Math a dit « Deploie et envoie » : le choix entre 4 styles (Maillons, Sportif, Numérique, Épuré) passe sur `main`.

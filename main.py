@@ -1985,6 +1985,10 @@ def accueil():
                     if (t === 'light' || t === 'dark') {
                         document.documentElement.setAttribute('data-theme', t);
                     }
+                    var amb = localStorage.getItem('maillons_accueil_style');
+                    if (amb && amb !== 'maillons' && /^[a-z]+$/.test(amb)) {
+                        document.documentElement.setAttribute('data-amb', amb);
+                    }
                     var pal = localStorage.getItem('maillon_palette');
                     if (pal && pal !== 'turquoise' && /^[a-z]+$/.test(pal)) {
                         document.documentElement.setAttribute('data-palette', pal);
@@ -3914,10 +3918,10 @@ def accueil():
             .accueil-bloc.glisse .accueil-poignee { border-style: solid; background: var(--card-bg); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
             .accueil-poignee { display: flex; align-items: center; gap: 8px; margin: 4px 0; padding: 8px 8px 8px 12px; border-radius: 12px; border: 1px dashed var(--accent); font-size: 0.9rem; font-weight: 700; color: var(--text-color); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
             .accueil-poignee span { flex: 1; white-space: pre; }
-            .accueil-bloc .accueil-poignee button { width: 42px; height: 36px; border-radius: 9px; background: rgba(var(--ac-rgb),0.18); color: var(--accent); }
+            .accueil-bloc .accueil-poignee button { flex: none; width: 42px; height: 36px; border-radius: 9px; background: rgba(var(--ac-rgb),0.18); color: var(--accent); }
             .accueil-bloc .accueil-poignee button:disabled { opacity: 0.25; cursor: default; }
             #segmentsAccueil { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
-            .accueil-aiguille, .accueil-ecran, .accueil-voyants, .accueil-barre { display: none; }
+            .accueil-aiguille, .accueil-ecran, .accueil-voyants, .accueil-barre, .accueil-roue { display: none; }
             .accueil-seg { display: block; max-width: 100%; }
             .accueil-seg path { fill: none; stroke-width: 3.8; stroke-linecap: round; stroke: currentColor; }
             .accueil-seg path.eteint { opacity: 0.09; }
@@ -3974,6 +3978,48 @@ def accueil():
             [data-style="epure"] .accueil-cadran strong.accueil-sante { font-size: 1.8rem; }
             [data-style="epure"] .accueil-barre { display: block; grid-column: 1 / span 2; grid-row: 3; height: 3px; margin-top: 4px; border-radius: 2px; background: var(--field-line); overflow: hidden; }
             [data-style="epure"] .accueil-barre i { display: block; height: 100%; width: calc(100% * var(--part)); background: var(--couleur); }
+            /* Style Montagne : paysage au coucher du soleil, cadrans en roues de vélo */
+            [data-style="montagne"] .accueil-compteur { position: relative; display: block; padding: 0; border: none; overflow: hidden; aspect-ratio: 344 / 210; background: #14202b; }
+            [data-style="montagne"] .accueil-compteur > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+            [data-style="montagne"] .accueil-groupe, [data-style="montagne"] .accueil-temps { position: absolute; top: 12px; width: auto; color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
+            [data-style="montagne"] .accueil-groupe { left: 14px; text-align: left; }
+            [data-style="montagne"] .accueil-temps { right: 14px; text-align: right; }
+            [data-style="montagne"] .accueil-compteur strong { display: block; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+            [data-style="montagne"] .accueil-groupe strong { font-size: min(2.4rem, 10vw); }
+            [data-style="montagne"] .accueil-temps strong { font-size: min(1.9rem, 8vw); }
+            [data-style="montagne"] .accueil-unite { margin-top: 2px; color: #ffe9c7; }
+            [data-style="montagne"] .accueil-cadran { width: min(100px, 24vw); margin-bottom: 4px; }
+            [data-style="montagne"] .accueil-arc { display: none; }
+            [data-style="montagne"] .accueil-roue { display: block; position: absolute; inset: 0; }
+            [data-style="montagne"] .accueil-roue svg { display: block; width: 100%; height: 100%; }
+            [data-style="montagne"] .accueil-roue .part, [data-style="montagne"] .accueil-roue .moyeu { stroke: var(--couleur); }
+            [data-style="montagne"] .accueil-bloc button.accueil-jauge-ronde { position: relative; padding-bottom: 1.1rem; }
+            [data-style="montagne"] .accueil-cadran strong { position: relative; font-size: 1.35rem; color: #ffffff; }
+            [data-style="montagne"] .accueil-cadran strong.accueil-sante { font-size: 0.95rem; }
+            [data-style="montagne"] .accueil-cadran { position: static; height: auto; }
+            [data-style="montagne"] .accueil-cadran small { position: absolute; left: 0; right: 0; bottom: 0; }
+            [data-style="montagne"] .accueil-roue { inset: auto; top: 2px; left: 50%; width: min(100px, 24vw); height: min(100px, 24vw); transform: translateX(-50%); }
+
+            /* Style Anneaux : anneaux lumineux sur fond de nuit */
+            [data-style="anneaux"] .accueil-tableau:not(.en-rangement) > [data-partie="compteur"] { background: radial-gradient(circle at 50% 38%, #1b2250, #07091a 80%); border-radius: 18px; padding: 8px; }
+            [data-style="anneaux"] .accueil-compteur { display: block; background: none; border: none; padding: 0; margin: 0 0 6px; }
+            [data-style="anneaux"] .accueil-compteur svg { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto; overflow: visible; filter: drop-shadow(0 0 5px rgba(120,160,255,0.35)); }
+            [data-style="anneaux"] .accueil-compteur text { text-anchor: middle; font-weight: 800; }
+            [data-style="anneaux"] .accueil-compteur .km { fill: #ffffff; font-size: 40px; font-weight: 900; }
+            [data-style="anneaux"] .accueil-compteur .unite { fill: #a9b8d6; font-size: 10px; letter-spacing: 2.5px; }
+            [data-style="anneaux"] .accueil-compteur .heures { fill: #8be9ff; font-size: 22px; }
+            [data-style="anneaux"] .accueil-jauges { gap: 6px; }
+            [data-style="anneaux"] .accueil-bloc button.accueil-jauge-ronde { position: relative; background: rgba(255,255,255,0.07); border-radius: 14px; padding: 6px 2px; color: #8f9cc0; }
+            [data-style="anneaux"] .accueil-jauge-ronde::before { content: ""; position: absolute; top: 6px; left: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--identite); }
+            [data-style="anneaux"] [data-type="entretien"] { --identite: #ff4d7d; }
+            [data-style="anneaux"] [data-type="verifs"] { --identite: #ffb02e; }
+            [data-style="anneaux"] [data-type="batterie"] { --identite: #35e8a0; }
+            [data-style="anneaux"] .accueil-cadran { display: contents; }
+            [data-style="anneaux"] .accueil-jauge-nom { order: -1; }
+            [data-style="anneaux"] .accueil-arc { display: none; }
+            [data-style="anneaux"] .accueil-cadran strong, [data-style="anneaux"] .accueil-cadran strong.accueil-sante { font-size: min(1.35rem, 5.6vw); color: var(--identite); order: -2; }
+            [data-style="anneaux"] .accueil-cadran small { color: #8f9cc0; font-size: 0.62rem; }
+            [data-style="anneaux"] .accueil-jauge-nom { color: #ffffff; font-size: min(0.72rem, 2.9vw); }
             .accueil-vide { margin: 0; padding: 4px 0 6px; color: var(--text-muted); font-size: 0.9rem; }
 
             .onglets {
@@ -5015,6 +5061,80 @@ def accueil():
                 --strong: #0b171c;
                 color-scheme: light;
             }
+
+            /* ---- Thèmes de l'appli (choix dans Paramètres > Apparence) : vert = bon, orange = bientôt, rouge = à faire dans tous les thèmes ---- */
+            :root[data-amb] { --success: #35e0c8; --amb-bord: var(--line2); --amb-haut: var(--line2); --amb-ombre: var(--sh); }
+            :root[data-theme="light"][data-amb] { --success: #0a8f9c; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb] { --success: #0a8f9c; } }
+            :root[data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff;--on-accent:#fff; }
+            :root[data-theme="light"][data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff; } }
+            :root[data-theme="dark"][data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff;--on-accent:#fff;--bg-color:#0b0c0e;--card-bg:#16181c;--text-color:#f4f5f6;--text-muted:#9aa1a8;--field:#0e1013;--field-line:#33373d;--nav-bg:rgba(14,15,17,0.96);--bg-fade:rgba(11,12,14,0);--amb-bord:#3a3f46;--amb-haut:#cfd6da;--amb-ombre:none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="sportif"] { --ac1:#ff6a3d;--ac2:#d62f12;--ac3:#ee4a24;--ac1-hover:#ff8f6b;--ac2-hover:#b32409;--ac-rgb:255,106,61;--ac2-rgb:214,47,18;--on-grad:#fff;--on-accent:#fff;--bg-color:#0b0c0e;--card-bg:#16181c;--text-color:#f4f5f6;--text-muted:#9aa1a8;--field:#0e1013;--field-line:#33373d;--nav-bg:rgba(14,15,17,0.96);--bg-fade:rgba(11,12,14,0);--amb-bord:#3a3f46;--amb-haut:#cfd6da;--amb-ombre:none; } }
+            :root[data-amb="sportif"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 8px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="sportif"] button { border-radius: 6px; }
+            :root[data-amb="numerique"] { --ac1:#4ee6ff;--ac2:#0aa6c8;--ac3:#22c6e4;--ac1-hover:#8af0ff;--ac2-hover:#0888a6;--ac-rgb:78,230,255;--ac2-rgb:10,166,200;--on-grad:#00181d;--on-accent:#00181d; }
+            :root[data-theme="light"][data-amb="numerique"] { --ac1:#22c6e4;--ac2:#0a7f9c;--ac3:#1aa8c4;--ac1-hover:#4ee6ff;--ac2-hover:#076a84;--ac-rgb:34,198,228;--ac2-rgb:10,127,156;--on-grad:#00181d; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="numerique"] { --ac1:#22c6e4;--ac2:#0a7f9c;--ac3:#1aa8c4;--ac1-hover:#4ee6ff;--ac2-hover:#076a84;--ac-rgb:34,198,228;--ac2-rgb:10,127,156;--on-grad:#00181d; } }
+            :root[data-theme="dark"][data-amb="numerique"] { --ac1:#4ee6ff;--ac2:#0aa6c8;--ac3:#22c6e4;--ac1-hover:#8af0ff;--ac2-hover:#0888a6;--ac-rgb:78,230,255;--ac2-rgb:10,166,200;--on-grad:#00181d;--on-accent:#00181d;--bg-color:#000;--card-bg:#04090b;--text-color:#d9fbff;--text-muted:#6f9ea8;--field:#010405;--field-line:#12333b;--nav-bg:rgba(0,0,0,0.96);--bg-fade:rgba(0,0,0,0);--amb-bord:rgba(78,230,255,0.45);--amb-haut:rgba(78,230,255,0.45);--amb-ombre:0 0 12px rgba(78,230,255,0.18); }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="numerique"] { --ac1:#4ee6ff;--ac2:#0aa6c8;--ac3:#22c6e4;--ac1-hover:#8af0ff;--ac2-hover:#0888a6;--ac-rgb:78,230,255;--ac2-rgb:10,166,200;--on-grad:#00181d;--on-accent:#00181d;--bg-color:#000;--card-bg:#04090b;--text-color:#d9fbff;--text-muted:#6f9ea8;--field:#010405;--field-line:#12333b;--nav-bg:rgba(0,0,0,0.96);--bg-fade:rgba(0,0,0,0);--amb-bord:rgba(78,230,255,0.45);--amb-haut:rgba(78,230,255,0.45);--amb-ombre:0 0 12px rgba(78,230,255,0.18); } }
+            :root[data-amb="numerique"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 4px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="numerique"] button { border-radius: 4px; }
+            :root[data-amb="epure"] { --ac1:#e8e8e8;--ac2:#bdbdbd;--ac3:#d4d4d4;--ac1-hover:#ffffff;--ac2-hover:#d8d8d8;--ac-rgb:232,232,232;--ac2-rgb:189,189,189;--on-grad:#111;--on-accent:#111; }
+            :root[data-theme="light"][data-amb="epure"] { --ac1:#444;--ac2:#222;--ac3:#333;--ac1-hover:#666;--ac2-hover:#000;--ac-rgb:68,68,68;--ac2-rgb:34,34,34;--on-grad:#fff; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="epure"] { --ac1:#444;--ac2:#222;--ac3:#333;--ac1-hover:#666;--ac2-hover:#000;--ac-rgb:68,68,68;--ac2-rgb:34,34,34;--on-grad:#fff; } }
+            :root[data-theme="dark"][data-amb="epure"] { --ac1:#e8e8e8;--ac2:#bdbdbd;--ac3:#d4d4d4;--ac1-hover:#ffffff;--ac2-hover:#d8d8d8;--ac-rgb:232,232,232;--ac2-rgb:189,189,189;--on-grad:#111;--on-accent:#111;--bg-color:#111214;--card-bg:#111214;--text-color:#f2f2f2;--text-muted:#8b8f94;--field:#1a1c1f;--field-line:#2a2d31;--nav-bg:rgba(17,18,20,0.97);--bg-fade:rgba(17,18,20,0);--sh:none;--amb-bord:#2a2d31;--amb-haut:#2a2d31;--amb-ombre:none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="epure"] { --ac1:#e8e8e8;--ac2:#bdbdbd;--ac3:#d4d4d4;--ac1-hover:#ffffff;--ac2-hover:#d8d8d8;--ac-rgb:232,232,232;--ac2-rgb:189,189,189;--on-grad:#111;--on-accent:#111;--bg-color:#111214;--card-bg:#111214;--text-color:#f2f2f2;--text-muted:#8b8f94;--field:#1a1c1f;--field-line:#2a2d31;--nav-bg:rgba(17,18,20,0.97);--bg-fade:rgba(17,18,20,0);--sh:none;--amb-bord:#2a2d31;--amb-haut:#2a2d31;--amb-ombre:none; } }
+            :root[data-amb="epure"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 0; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="montagne"] { --ac1:#ffb25c;--ac2:#d9532f;--ac3:#ff8f5e;--ac1-hover:#ffc88a;--ac2-hover:#b84322;--ac-rgb:255,178,92;--ac2-rgb:217,83,47;--on-grad:#33160a;--on-accent:#33160a; }
+            :root[data-theme="light"][data-amb="montagne"] { --ac1:#ff9a3c;--ac2:#c2410c;--ac3:#ea6a2a;--ac1-hover:#ffb25c;--ac2-hover:#9a3412;--ac-rgb:255,154,60;--ac2-rgb:194,65,12;--on-grad:#33160a; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="montagne"] { --ac1:#ff9a3c;--ac2:#c2410c;--ac3:#ea6a2a;--ac1-hover:#ffb25c;--ac2-hover:#9a3412;--ac-rgb:255,154,60;--ac2-rgb:194,65,12;--on-grad:#33160a; } }
+            :root[data-theme="dark"][data-amb="montagne"] { --ac1:#ffb25c;--ac2:#d9532f;--ac3:#ff8f5e;--ac1-hover:#ffc88a;--ac2-hover:#b84322;--ac-rgb:255,178,92;--ac2-rgb:217,83,47;--on-grad:#33160a;--on-accent:#33160a;--bg-color:#241c46;--card-bg:#33285a;--text-color:#fff6ec;--text-muted:#c4b4d8;--field:#1c1538;--field-line:#4c3f78;--nav-bg:rgba(20,32,43,0.96);--bg-fade:rgba(36,28,70,0);--amb-bord:rgba(255,178,92,0.28);--amb-haut:rgba(255,178,92,0.28);--amb-ombre:none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="montagne"] { --ac1:#ffb25c;--ac2:#d9532f;--ac3:#ff8f5e;--ac1-hover:#ffc88a;--ac2-hover:#b84322;--ac-rgb:255,178,92;--ac2-rgb:217,83,47;--on-grad:#33160a;--on-accent:#33160a;--bg-color:#241c46;--card-bg:#33285a;--text-color:#fff6ec;--text-muted:#c4b4d8;--field:#1c1538;--field-line:#4c3f78;--nav-bg:rgba(20,32,43,0.96);--bg-fade:rgba(36,28,70,0);--amb-bord:rgba(255,178,92,0.28);--amb-haut:rgba(255,178,92,0.28);--amb-ombre:none; } }
+            :root[data-amb="montagne"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 20px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="anneaux"] { --ac1:#ff6a9a;--ac2:#7b5cff;--ac3:#c063cc;--ac1-hover:#ff94b6;--ac2-hover:#6444e6;--ac-rgb:255,106,154;--ac2-rgb:123,92,255;--on-grad:#fff;--on-accent:#fff; }
+            :root[data-theme="light"][data-amb="anneaux"] { --ac1:#e0457c;--ac2:#6a4be0;--ac3:#a64fc0;--ac1-hover:#ff6a9a;--ac2-hover:#5538c4;--ac-rgb:224,69,124;--ac2-rgb:106,75,224;--on-grad:#fff; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"])[data-amb="anneaux"] { --ac1:#e0457c;--ac2:#6a4be0;--ac3:#a64fc0;--ac1-hover:#ff6a9a;--ac2-hover:#5538c4;--ac-rgb:224,69,124;--ac2-rgb:106,75,224;--on-grad:#fff; } }
+            :root[data-theme="dark"][data-amb="anneaux"] { --ac1:#ff6a9a;--ac2:#7b5cff;--ac3:#c063cc;--ac1-hover:#ff94b6;--ac2-hover:#6444e6;--ac-rgb:255,106,154;--ac2-rgb:123,92,255;--on-grad:#fff;--on-accent:#fff;--bg-color:#07091a;--card-bg:#141a3d;--text-color:#f1f3ff;--text-muted:#8f9cc0;--field:#0c1030;--field-line:#2b3466;--nav-bg:rgba(9,11,32,0.96);--bg-fade:rgba(7,9,26,0);--amb-bord:rgba(255,255,255,0.08);--amb-haut:rgba(255,255,255,0.08);--amb-ombre:0 0 22px rgba(123,92,255,0.22); }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="anneaux"] { --ac1:#ff6a9a;--ac2:#7b5cff;--ac3:#c063cc;--ac1-hover:#ff94b6;--ac2-hover:#6444e6;--ac-rgb:255,106,154;--ac2-rgb:123,92,255;--on-grad:#fff;--on-accent:#fff;--bg-color:#07091a;--card-bg:#141a3d;--text-color:#f1f3ff;--text-muted:#8f9cc0;--field:#0c1030;--field-line:#2b3466;--nav-bg:rgba(9,11,32,0.96);--bg-fade:rgba(7,9,26,0);--amb-bord:rgba(255,255,255,0.08);--amb-haut:rgba(255,255,255,0.08);--amb-ombre:0 0 22px rgba(123,92,255,0.22); } }
+            :root[data-amb="anneaux"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.auth-card,.carte-installation,.fp-boite) { border-radius: 24px; border: 1px solid var(--amb-bord); box-shadow: var(--amb-ombre); }
+            :root[data-amb="sportif"] :is(.card,.accueil-tableau,.history-section,.mes-reglages,.apparence,.sync-card,.verifs) { border-top: 2px solid var(--amb-haut); }
+            :root[data-amb="sportif"] h1, :root[data-amb="sportif"] .onglet { font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; }
+            :root[data-amb="numerique"] body { font-family: ui-monospace, "SF Mono", "Roboto Mono", "DejaVu Sans Mono", monospace; }
+            :root[data-amb="numerique"] h1 { text-shadow: 0 0 8px rgba(34,198,228,0.7); color: var(--ac1); }
+            :root[data-amb="epure"] h1 { font-weight: 300; }
+            :root[data-amb="epure"] :is(.card,.history-section,.mes-reglages,.apparence,.sync-card,.verifs,.accueil-tableau) { background: none; border-width: 0 0 1px 0; }
+            :root[data-theme="dark"][data-amb="epure"] .titre-pastille.titre-pastille, :root[data-theme="dark"][data-amb="epure"] .titre-pastille.titre-pastille *, :root[data-theme="dark"][data-amb="epure"] .segments button.actif, :root[data-theme="dark"][data-amb="epure"] .mode-switch button[aria-selected="true"], :root[data-theme="dark"][data-amb="epure"] .mode-switch button[aria-selected="true"] * { color: #111214; -webkit-text-stroke: 0; text-shadow: none; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="epure"] .titre-pastille.titre-pastille, :root:not([data-theme="light"])[data-amb="epure"] .titre-pastille.titre-pastille *, :root:not([data-theme="light"])[data-amb="epure"] .segments button.actif, :root:not([data-theme="light"])[data-amb="epure"] .mode-switch button[aria-selected="true"], :root:not([data-theme="light"])[data-amb="epure"] .mode-switch button[aria-selected="true"] * { color: #111214; -webkit-text-stroke: 0; text-shadow: none; } }
+            :root[data-theme="dark"][data-amb="sportif"] body, :root[data-theme="dark"][data-amb="numerique"] body, :root[data-theme="dark"][data-amb="montagne"] body, :root[data-theme="dark"][data-amb="anneaux"] body { background-attachment: fixed; }
+            :root[data-theme="dark"][data-amb="sportif"] body { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 6px); }
+            :root[data-theme="dark"][data-amb="numerique"] body { background-image: linear-gradient(rgba(78,230,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(78,230,255,0.05) 1px, transparent 1px); background-size: 24px 24px; }
+            :root[data-theme="dark"][data-amb="montagne"] body { background-image: linear-gradient(180deg, #1b2a63 0, #7b4b94 150px, #3d2c63 300px, #241c46 460px); }
+            :root[data-theme="dark"][data-amb="anneaux"] body { background-image: radial-gradient(circle at 50% 18%, #222a66, #07091a 65%); }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"])[data-amb="sportif"] body { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 6px); }
+                :root:not([data-theme="light"])[data-amb="numerique"] body { background-image: linear-gradient(rgba(78,230,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(78,230,255,0.05) 1px, transparent 1px); background-size: 24px 24px; }
+                :root:not([data-theme="light"])[data-amb="montagne"] body { background-image: linear-gradient(180deg, #1b2a63 0, #7b4b94 150px, #3d2c63 300px, #241c46 460px); }
+                :root:not([data-theme="light"])[data-amb="anneaux"] body { background-image: radial-gradient(circle at 50% 18%, #222a66, #07091a 65%); }
+                :root:not([data-theme="light"])[data-amb="sportif"] body, :root:not([data-theme="light"])[data-amb="numerique"] body, :root:not([data-theme="light"])[data-amb="montagne"] body, :root:not([data-theme="light"])[data-amb="anneaux"] body { background-attachment: fixed; }
+            }
+            :root[data-amb="montagne"] .header { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 110' preserveAspectRatio='none'%3E%3Cpath d='M0 90L60 60L110 88L180 52L250 96L310 70L390 100V110H0Z' fill='%237b4b94' opacity='.65'/%3E%3Cpath d='M0 102L70 84L130 106L220 80L300 108L360 94L390 102V110H0Z' fill='%233d2c63'/%3E%3C/svg%3E"); background-size: 100% 100%; }
+            /* Décors du haut de page (nuit) */
+            :root[data-theme="dark"][data-amb="sportif"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22%23ff6a3d%22 opacity=%22.16%22%3E%3Cpath d=%22M-20 110L120 0H160L20 110Z%22/%3E%3Cpath d=%22M60 110L200 0H225L85 110Z%22/%3E%3Cpath d=%22M150 110L290 0H300L160 110Z%22/%3E%3C/g%3E%3Cg opacity=%22.12%22 fill=%22%23fff%22%3E%3Crect x=%22300%22 y=%2220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22300%22 y=%2260%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22320%22 y=%220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22320%22 y=%2240%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22320%22 y=%2280%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22340%22 y=%2220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22340%22 y=%2260%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22360%22 y=%220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22360%22 y=%2240%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22360%22 y=%2280%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22380%22 y=%2220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22380%22 y=%2260%22 width=%2210%22 height=%2210%22/%3E%3C/g%3E%3Cpath d=%22M0 104H390%22 stroke=%22%23ff6a3d%22 stroke-width=%223%22 opacity=%22.7%22/%3E%3C/svg%3E"); background-size: 100% 100%; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="sportif"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22%23ff6a3d%22 opacity=%22.16%22%3E%3Cpath d=%22M-20 110L120 0H160L20 110Z%22/%3E%3Cpath d=%22M60 110L200 0H225L85 110Z%22/%3E%3Cpath d=%22M150 110L290 0H300L160 110Z%22/%3E%3C/g%3E%3Cg opacity=%22.12%22 fill=%22%23fff%22%3E%3Crect x=%22300%22 y=%2220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22300%22 y=%2260%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22320%22 y=%220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22320%22 y=%2240%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22320%22 y=%2280%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22340%22 y=%2220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22340%22 y=%2260%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22360%22 y=%220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22360%22 y=%2240%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22360%22 y=%2280%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22380%22 y=%2220%22 width=%2210%22 height=%2210%22/%3E%3Crect x=%22380%22 y=%2260%22 width=%2210%22 height=%2210%22/%3E%3C/g%3E%3Cpath d=%22M0 104H390%22 stroke=%22%23ff6a3d%22 stroke-width=%223%22 opacity=%22.7%22/%3E%3C/svg%3E"); background-size: 100% 100%; } }
+            :root[data-theme="dark"][data-amb="numerique"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 stroke=%22%234ee6ff%22 stroke-width=%221.2%22 opacity=%22.5%22%3E%3Cpath d=%22M0 80H70L85 60H150L165 85H230L245 40H300L315 70H390%22/%3E%3Cpath d=%22M0 95H40L55 90H120L135 100H210L225 92H390%22 opacity=%22.5%22/%3E%3C/g%3E%3Cg fill=%22%234ee6ff%22 opacity=%22.7%22%3E%3Ccircle cx=%2285%22 cy=%2260%22 r=%222.5%22/%3E%3Ccircle cx=%22245%22 cy=%2240%22 r=%222.5%22/%3E%3Ccircle cx=%22315%22 cy=%2270%22 r=%222.5%22/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 100%; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="numerique"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 stroke=%22%234ee6ff%22 stroke-width=%221.2%22 opacity=%22.5%22%3E%3Cpath d=%22M0 80H70L85 60H150L165 85H230L245 40H300L315 70H390%22/%3E%3Cpath d=%22M0 95H40L55 90H120L135 100H210L225 92H390%22 opacity=%22.5%22/%3E%3C/g%3E%3Cg fill=%22%234ee6ff%22 opacity=%22.7%22%3E%3Ccircle cx=%2285%22 cy=%2260%22 r=%222.5%22/%3E%3Ccircle cx=%22245%22 cy=%2240%22 r=%222.5%22/%3E%3Ccircle cx=%22315%22 cy=%2270%22 r=%222.5%22/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 100%; } }
+            :root[data-theme="dark"][data-amb="epure"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%22.8%22 opacity=%22.14%22%3E%3Cpath d=%22M0 70C70 40 140 100 210 70S330 50 390 72%22/%3E%3Cpath d=%22M0 82C70 52 140 112 210 82S330 62 390 84%22/%3E%3Cpath d=%22M0 94C70 64 140 124 210 94S330 74 390 96%22/%3E%3Cpath d=%22M0 58C70 28 140 88 210 58S330 38 390 60%22/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 100%; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="epure"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%22.8%22 opacity=%22.14%22%3E%3Cpath d=%22M0 70C70 40 140 100 210 70S330 50 390 72%22/%3E%3Cpath d=%22M0 82C70 52 140 112 210 82S330 62 390 84%22/%3E%3Cpath d=%22M0 94C70 64 140 124 210 94S330 74 390 96%22/%3E%3Cpath d=%22M0 58C70 28 140 88 210 58S330 38 390 60%22/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 100%; } }
+            :root[data-theme="dark"][data-amb="anneaux"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient id=%22a%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ff6a9a%22/%3E%3Cstop offset=%221%22 stop-color=%22%237b5cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill=%22none%22 stroke=%22url(%23a)%22 stroke-width=%226%22 opacity=%22.55%22%3E%3Ccircle cx=%22330%22 cy=%2250%22 r=%2262%22/%3E%3Ccircle cx=%22330%22 cy=%2250%22 r=%2244%22 opacity=%22.7%22/%3E%3Ccircle cx=%22330%22 cy=%2250%22 r=%2226%22 opacity=%22.5%22/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 100%; }
+            @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-amb="anneaux"] .header { background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 390 110%22 preserveAspectRatio=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient id=%22a%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ff6a9a%22/%3E%3Cstop offset=%221%22 stop-color=%22%237b5cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill=%22none%22 stroke=%22url(%23a)%22 stroke-width=%226%22 opacity=%22.55%22%3E%3Ccircle cx=%22330%22 cy=%2250%22 r=%2262%22/%3E%3Ccircle cx=%22330%22 cy=%2250%22 r=%2244%22 opacity=%22.7%22/%3E%3Ccircle cx=%22330%22 cy=%2250%22 r=%2226%22 opacity=%22.5%22/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 100%; } }
+            :root[data-theme="light"][data-amb="montagne"] .header { background-image: none; }
+            @media (prefers-color-scheme: light) { :root[data-amb="montagne"]:not([data-theme="dark"]) .header { background-image: none; } }
+            :root[data-amb] :is(.hotspot,.component-name .num):not(.warning):not(.near-warning) { background: linear-gradient(135deg, #35e0c8, #0a8f9c); color: #ffffff; }
+            :root[data-amb] .card:not(.warning):not(.near-warning)::before { background: linear-gradient(180deg, #35e0c8, #0a8f9c); }
+            :root[data-amb] .bar-fill:not(.warning):not(.near-warning) { background: linear-gradient(90deg, #0a8f9c, #35e0c8); box-shadow: 0 0 10px rgba(53,224,200,0.45); }
+            :root[data-amb] .badge.ok { background: rgba(53,224,200,0.15); color: var(--success); }
+
             /* ---- Téléphone à l'horizontale : barre de navigation sur le côté ---- */
             /* appliqué par le script (classe « paysage ») : suit aussi la rotation de l'écran */
             :root.paysage { --nav-w: 78px; }
@@ -6439,14 +6559,16 @@ def accueil():
                 <button type="button" data-theme-choix="light"></button>
                 <button type="button" data-theme-choix="dark"></button>
             </div>
-            <div class="palettes-titre">Style de l'accueil</div>
+            <div class="palettes-titre">Thème de l'appli</div>
             <div class="segments" id="segmentsAccueil">
                 <button type="button" data-style-accueil="maillons">Maillons</button>
                 <button type="button" data-style-accueil="sportif">Sportif</button>
                 <button type="button" data-style-accueil="numerique">Numérique</button>
                 <button type="button" data-style-accueil="epure">Épuré</button>
+                <button type="button" data-style-accueil="montagne">Montagne</button>
+                <button type="button" data-style-accueil="anneaux">Anneaux</button>
             </div>
-            <div class="palettes-titre">Couleurs de l'appli</div>
+            <div class="palettes-titre">Couleurs de l'appli (thème Maillons)</div>
             <div class="palettes" id="palettesChoix">
                 <button type="button" data-palette-choix="turquoise" title="Turquoise" aria-label="Turquoise" style="background-image: linear-gradient(135deg, #35e0c8, #0a8f9c)"></button>
                 <button type="button" data-palette-choix="bleu" title="Bleu" aria-label="Bleu" style="background-image: linear-gradient(135deg, #5ab4ff, #2a82e6)"></button>
@@ -11196,7 +11318,7 @@ def accueil():
             appliquerTheme(themeChoisi());
 
             // Style des compteurs et des cadrans de l'accueil (apparence seulement, gardé sur le téléphone).
-            const STYLES_ACCUEIL = ['maillons', 'sportif', 'numerique', 'epure'];
+            const STYLES_ACCUEIL = ['maillons', 'sportif', 'numerique', 'epure', 'montagne', 'anneaux'];
             var styleAccueilMemoire = null;   // si le téléphone refuse l'enregistrement
             function styleAccueil() {
                 let choix = styleAccueilMemoire;
@@ -11205,6 +11327,8 @@ def accueil():
             }
             function marquerStyleAccueil() {
                 const choix = styleAccueil();
+                if (choix === 'maillons') document.documentElement.removeAttribute('data-amb');
+                else document.documentElement.setAttribute('data-amb', choix);
                 document.querySelectorAll('#segmentsAccueil button').forEach(b => {
                     b.classList.toggle('actif', b.dataset.styleAccueil === choix);
                     b.setAttribute('aria-pressed', b.dataset.styleAccueil === choix ? 'true' : 'false');
@@ -12588,6 +12712,58 @@ def accueil():
                     + '<g class="valeur" transform="translate(' + (50 - (debut + largeur - 2) * echelle / 2) + ' ' + (64 - 18 * echelle) + ') scale(' + echelle + ')">' + chiffres + '</g>'
                     + '<text x="50" y="90">HEURES</text></svg>';
             }
+            // Style Montagne : coucher de soleil, reliefs et vététiste.
+            function sceneMontagne() {
+                return '<svg viewBox="8 8 344 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+                    + '<defs><linearGradient id="cielAccueil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a63"/><stop offset="0.45" stop-color="#b4487a"/>'
+                    + '<stop offset="0.75" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffb25c"/></linearGradient></defs>'
+                    + '<rect x="8" y="8" width="344" height="210" fill="url(#cielAccueil)"/><circle cx="268" cy="118" r="38" fill="#ffd166"/>'
+                    + '<path d="M8 150L60 98L98 132L150 78L212 150L260 112L310 146L352 118V218H8Z" fill="#7b4b94" opacity="0.85"/>'
+                    + '<path d="M8 168L52 138L108 176L176 124L246 180L300 150L352 172V218H8Z" fill="#3d2c63"/>'
+                    + '<path d="M8 192Q90 160 180 188T352 182V218H8Z" fill="#14202b"/>'
+                    + '<path d="M20 214Q120 186 188 200T350 190" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 6"/>'
+                    + '<g transform="translate(150 168)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+                    + '<circle cx="0" cy="18" r="12"/><circle cx="42" cy="18" r="12"/><path d="M0 18L13 2H33L42 18M13 2L21 18H0M21 18L33 2L30 -4H36M10 -2H17"/>'
+                    + '<path d="M13 -3L22 -17L33 -5M22 -17L19 -3L24 8"/><circle cx="28" cy="-22" r="4.5" fill="#ffffff"/></g></svg>';
+            }
+
+            // Style Montagne : un cadran en forme de roue de vélo.
+            function roueAccueil(part) {
+                let crampons = '', rayons = '';
+                const point = (r, deg) => {
+                    const a = deg * Math.PI / 180;
+                    return (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1);
+                };
+                for (let n = 0; n < 44; n++) crampons += 'M' + point(54, n * 360 / 44) + 'L' + point(58, n * 360 / 44);
+                for (let n = 0; n < 16; n++) rayons += 'M0 0L' + point(42, n * 22.5 + 8);
+                return '<svg viewBox="-61 -61 122 122" aria-hidden="true"><circle r="50" fill="none" stroke="#10181d" stroke-width="10"/>'
+                    + '<path d="' + crampons + '" stroke="#3a474e" stroke-width="3.4" stroke-linecap="round"/>'
+                    + '<circle r="43" fill="none" stroke="#8d9aa1" stroke-width="2.5"/><path d="' + rayons + '" stroke="#667780" stroke-width="1"/>'
+                    + (part > 0 ? '<circle class="part" r="50" fill="none" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * part) + ' 100" transform="rotate(-90)"/>' : '')
+                    + '<circle class="moyeu" r="28" fill="#0d171c" stroke-width="2"/></svg>';
+            }
+
+            // Style Anneaux : un anneau par cadran, kilomètres et heures au centre.
+            function dessinerAnneaux(cadre, jauges) {
+                const anneaux = { entretien: [138, '#ff7a59', '#ff2d87', '#3a1626'], verifs: [115, '#ffe259', '#ff8c1a', '#3a2a10'], batterie: [92, '#7dffb3', '#17c3d6', '#0f3328'] };
+                let degrades = '', traits = '';
+                Array.from(jauges.children).forEach(j => {
+                    const a = anneaux[j.dataset.type];
+                    if (!a) return;
+                    const id = 'anneau-' + j.dataset.type;
+                    const part = parseFloat(j.style.getPropertyValue('--part')) || 0;
+                    degrades += '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="320" y2="300"><stop offset="0" stop-color="' + a[1] + '"/><stop offset="1" stop-color="' + a[2] + '"/></linearGradient>';
+                    traits += '<circle cx="180" cy="152" r="' + a[0] + '" fill="none" stroke="' + a[3] + '" stroke-width="18"/>';
+                    if (part > 0) traits += '<circle cx="180" cy="152" r="' + a[0] + '" fill="none" stroke="url(#' + id + ')" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * Math.max(0.04, part)) + ' 100" transform="rotate(-90 180 152)"/>';
+                });
+                cadre.innerHTML = '<svg viewBox="30 2 300 300" aria-hidden="true"><defs>' + degrades + '</defs>' + traits
+                    + '<text class="km" x="180" y="150"></text><text class="unite" x="180" y="170"></text>'
+                    + '<path d="M146 182H214" stroke="#35406a" stroke-width="1.5"/><text class="heures" x="180" y="208"></text></svg>';
+                cadre.querySelector('.km').textContent = cadre.dataset.km;
+                cadre.querySelector('.unite').textContent = cadre.dataset.unite.toUpperCase();
+                cadre.querySelector('.heures').textContent = cadre.dataset.heures ? cadre.dataset.heures + ' h' : '';
+            }
+
             function compteurAccueil(bloc, km, heures) {
                 const texte = fmtDistance(km).complet;
                 const coupe = texte.lastIndexOf(' ');
@@ -12650,7 +12826,16 @@ def accueil():
                     cadre.appendChild(boite);
                     return boite;
                 };
-                if (style === 'numerique') {
+                if (style === 'anneaux') {
+                    // Dessiné ensuite, quand les cadrans sont connus.
+                    cadre.dataset.km = valeur;
+                    cadre.dataset.unite = unite;
+                    cadre.dataset.heures = temps;
+                } else if (style === 'montagne') {
+                    cadre.innerHTML = sceneMontagne();
+                    ajouter('accueil-groupe km', '<strong></strong>', unite).querySelector('strong').textContent = valeur;
+                    if (temps) ajouter('accueil-temps', '<strong></strong>', 'heures').querySelector('strong').textContent = temps;
+                } else if (style === 'numerique') {
                     ajouter('accueil-groupe km', ecranSegments(seulementChiffres), unite);
                     if (temps) ajouter('accueil-temps', ecranSegments(temps), 'heures');
                 } else if (style === 'epure') {
@@ -12702,6 +12887,10 @@ def accueil():
                 const aiguille = document.createElement('span');
                 aiguille.className = 'accueil-aiguille';
                 jauge.querySelector('.accueil-cadran').appendChild(aiguille);
+                const roue = document.createElement('span');
+                roue.className = 'accueil-roue';
+                roue.innerHTML = roueAccueil(part);
+                jauge.querySelector('.accueil-cadran').prepend(roue);
                 const ecran = document.createElement('span');
                 ecran.className = 'accueil-ecran';
                 ecran.innerHTML = ecranSegments(valeur);
@@ -12729,6 +12918,7 @@ def accueil():
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde';
                 jauge.classList.add('batterie');
+                jauge.dataset.type = 'batterie';
                 jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur);
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
@@ -12763,6 +12953,7 @@ def accueil():
                 const jauge = document.createElement('button');
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde ' + etat;
+                jauge.dataset.type = mode;
                 jauge.setAttribute('aria-label', nom + ' : ' + retard + ' en retard, ' + bientot + ' bientôt, sur ' + liste.length);
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
@@ -13050,7 +13241,7 @@ def accueil():
                     const poignee = document.createElement('div');
                     poignee.className = 'accueil-poignee';
                     const nom = document.createElement('span');
-                    nom.textContent = '☰  ' + ACCUEIL_NOMS[cle];
+                    nom.textContent = '☰  ' + (cle === 'compteur' && styleAccueil() === 'anneaux' ? 'Compteurs et cadrans' : ACCUEIL_NOMS[cle]);
                     poignee.appendChild(nom);
                     [['▲', -1, 'Monter'], ['▼', 1, 'Descendre']].forEach(sens => {
                         const voisin = visibles[rang + sens[1]];
@@ -13108,10 +13299,17 @@ def accueil():
                     // Troisième cadran, à côté de l'entretien et des vérifications.
                     if (nom && valeur && barre) anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
                 }
+                // Anneaux : compteurs et cadrans forment un seul bloc.
+                const unSeulBloc = styleAccueil() === 'anneaux';
+                if (unSeulBloc) {
+                    dessinerAnneaux(velo.querySelector('.accueil-compteur'), jauges);
+                    velo.appendChild(jauges);
+                }
                 // Ordre d'origine : le compteur en haut, puis les cadrans (modifiable avec « Organiser »).
                 velo.dataset.partie = 'compteur';
                 urgent.dataset.partie = 'cadrans';
-                tableau.append(velo, urgent);
+                tableau.append(velo);
+                if (!unSeulBloc) tableau.append(urgent);
 
                 // 3. Sorties : synthèse par semaine, mois ou année, avec graphique ou calendrier.
                 const sorties = blocAccueil('Mon activité', 'sorties');
