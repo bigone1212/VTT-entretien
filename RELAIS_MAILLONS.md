@@ -1,3 +1,11 @@
+# Mise à jour — 02/12/2026 — Envoi des thèmes de l'appli sur la vraie version
+
+- Math a dit « Deploie et envoie » : les 6 thèmes (Maillons, Sportif, Numérique, Épuré, Montagne, Anneaux) appliqués à tous les onglets, avec décors du haut de page, passent sur `main`.
+- `main.py` seulement ; aucun changement de base de données. Thème par défaut : Maillons.
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+- Reste à faire : estimation du % de batterie (en attente d'un relevé à 100 %) ; éventuellement import de thèmes par fichier.
+
+
 # Mise à jour — 02/12/2026 — Décors du haut de page pour les thèmes (version test)
 
 - Demande de Math : des images ou fonds comme Montagne pour les autres thèmes ; a dit « Oui » sur images d'essai.
