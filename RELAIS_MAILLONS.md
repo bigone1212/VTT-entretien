@@ -1,3 +1,10 @@
+# Mise à jour — 03/12/2026 — Envoi du thème Noël sur la vraie version
+
+- Math a dit « Deploie et envoie » : le thème Noël (neige qui tombe, guirlande, sapins) passe sur `main`.
+- `main.py` seulement ; aucun changement de base de données.
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+
+
 # Mise à jour — 02/12/2026 — Thème Noël avec flocons qui tombent (version test)
 
 - Demande de Math : un thème Noël ; validé sur image (« Oui »), avec des flocons qui tombent en animation.
