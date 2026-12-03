@@ -1702,3 +1702,11 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - À vérifier avec Math : si Bosch donne les cycles avec décimales (charges partielles) ; sinon la charge n'est comptée qu'à la charge entière et il faudra corriger le % après une charge.
 - Piste suivante : boîtier ESP32 + pont ESPHome de la Live Data Interface Bosch (battery_soc exact, chargeur branché), testé sur CX logiciel 19.54.
 - Pas déployé, pas sur main.
+
+## 03/12/2026 (soir) — Sorties Bosch sans GPS (branche test)
+- Constat sur la vraie version (journaux Render, 22h02) : la sortie du jour avait été lue chez Bosch mais jamais envoyée à Sorties : pas de position GPS (localisation du téléphone de Math coupée). L'ancienne règle la marquait « traitée » et l'abandonnait.
+- Choix de Math : « A » = l'ajouter quand même, sans carte, avec les chiffres Bosch.
+- Fait (main.py + tests/test_sortie_sans_gps.py) : route `POST /api/sorties/import-sans-gps?velo_id=` (trace vide, note « sans GPS », doublons refusés à 10 min près) ; côté page `boschImporterSansGps` : attend 3 h après la fin de la sortie (le tracé peut arriver plus tard), puis ajoute sans carte ; rattrapage unique par appareil (clé `maillons_bosch_sans_gps_v1`) des sorties des 14 derniers jours laissées de côté, uniquement si elles n'ont pas de GPS ; « Tout importer » compte aussi les sorties en attente du GPS.
+- Vérifié dans un navigateur local : la fiche s'ouvre sans erreur (chiffres, pas de profil, Survol 3D grisé) ; la vignette de la liste reste un carré gris vide.
+- Pas déployé, pas sur main.
+
