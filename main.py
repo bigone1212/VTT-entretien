@@ -10481,9 +10481,11 @@ def accueil():
             // ---- Fenêtre « Quoi de neuf » : affichée une fois par appareil à chaque nouvelle annonce ----
             // Pour annoncer une nouveauté : changer le numéro (id) et la liste des points.
             const NOUVEAUTES = {
-                id: '2026-11-29',
+                id: '2026-12-03',
                 points: [
-                    'Nouveau : vous pouvez recevoir les notifications de Maillons. Installez l’appli, puis activez-les dans Paramètres → Notifications.'
+                    'Nouveau : les thèmes ! Sportif, Numérique, Épuré, Montagne, Anneaux et Noël (avec flocons qui tombent) changent l’allure de toute l’appli.',
+                    'Pour choisir le vôtre : roue dentée → Apparence → Thème de l’appli.',
+                    'Astuce : sur l’accueil, le menu ⋮ permet de réorganiser les blocs en les faisant glisser.'
                 ]
             };
 

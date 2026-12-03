@@ -1,3 +1,12 @@
+# Mise à jour — 03/12/2026 — Annonce des thèmes dans « Quoi de neuf »
+
+- Math a demandé une notification pour prévenir des thèmes. La fenêtre « Quoi de neuf » (une fois par téléphone) annonce maintenant les thèmes, où les choisir, et le menu ⋮ de l'accueil.
+- `main.py` seulement (texte et numéro d'annonce 2026-12-03). Pas de changement de base de données.
+- Essai fait : la fenêtre s'ouvre avec le bon texte, ne revient pas après fermeture, aucune erreur. Pas d'essai sur un vrai téléphone.
+- Pas encore déployé : en attente du « Deploie » de Math.
+- La notification « push » à tous les abonnés se tape à la main dans Paramètres → Notifications (zone d'envoi), pas depuis ici.
+
+
 # Mise à jour — 03/12/2026 — Envoi du décor de Noël en mode jour sur la vraie version
 
 - Math a dit « Deploie et envoie » : sapins et guirlande de Noël aussi en mode jour passent sur `main`.
