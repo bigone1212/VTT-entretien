@@ -1325,6 +1325,29 @@ def init_db():
             PRIMARY KEY (velo_id, jour)
         )
     """)
+    # Compteurs de la batterie Bosch (énergie délivrée, cycles) relevés à chaque synchro où ils changent :
+    # servent à estimer le niveau de charge et la consommation réelle (Wh/km).
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS bosch_batterie_releves (
+            velo_id INTEGER NOT NULL,
+            quand TEXT NOT NULL,
+            odometre_m BIGINT,
+            wh DOUBLE PRECISION,
+            cycles DOUBLE PRECISION,
+            PRIMARY KEY (velo_id, quand)
+        )
+    """)
+    # Repère donné par la personne (le % lu dans eBike Flow) avec les compteurs Bosch à ce moment-là.
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS bosch_batterie_repere (
+            velo_id INTEGER PRIMARY KEY,
+            quand TEXT NOT NULL,
+            niveau DOUBLE PRECISION NOT NULL,
+            wh DOUBLE PRECISION,
+            cycles DOUBLE PRECISION,
+            odometre_m BIGINT
+        )
+    """)
 
     # Le CUBE reçoit TOUJOURS l'identifiant 1 : les pièces et les sorties
     # existantes sont rattachées au vélo n° 1 (velo_id par défaut).
@@ -12536,6 +12559,10 @@ def accueil():
                 titre.style.cssText = 'font-weight:700; margin-bottom:8px;';
                 titre.textContent = b.nb > 1 ? 'Batteries Bosch' : 'Batterie Bosch';
                 boite.appendChild(titre);
+                const zoneNiveau = document.createElement('div');
+                zoneNiveau.className = 'niveau-bosch';
+                boite.appendChild(zoneNiveau);
+                chargerNiveauBosch(zoneNiveau);
                 const ligne = (nom, valeur) => {
                     const l = document.createElement('div');
                     l.style.cssText = 'display:flex; justify-content:space-between; gap:12px; padding:4px 0; font-size:0.9rem;';
@@ -12603,6 +12630,128 @@ def accueil():
                 note.textContent = "Chiffres lus chez Bosch, mis à jour à l'ouverture de l'appli.";
                 boite.appendChild(note);
                 chargerCapaciteBosch(boite);
+            }
+
+            // Niveau de charge estimé : repère donné par la personne (% de eBike Flow) puis compteurs Bosch (énergie délivrée, cycles).
+            async function chargerNiveauBosch(zone, donnees) {
+                let d = donnees || null;
+                if (!d) {
+                    try {
+                        const r = await fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() });
+                        if (!r.ok) return;
+                        d = await r.json();
+                    } catch (e) { return; }
+                }
+                dessinerNiveauBosch(zone, d);
+            }
+
+            function dessinerNiveauBosch(zone, d) {
+                zone.replaceChildren();
+                zone.style.cssText = 'margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--line);';
+                const fmt = (n, dec) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: dec, minimumFractionDigits: 0 });
+                const dateHeure = (q) => {
+                    const t = new Date(q);
+                    if (isNaN(t.getTime())) return q || '';
+                    return t.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                };
+                const aide = (texte) => {
+                    const a = document.createElement('div');
+                    a.className = 'form-help';
+                    a.style.marginTop = '6px';
+                    a.textContent = texte;
+                    zone.appendChild(a);
+                };
+                const est = d.estimation;
+                const haut = document.createElement('div');
+                haut.style.cssText = 'display:flex; justify-content:space-between; align-items:baseline; gap:12px;';
+                const g = document.createElement('span');
+                g.style.cssText = 'font-size:0.9rem; opacity:0.75;';
+                g.textContent = 'Niveau de charge estimé';
+                const v = document.createElement('strong');
+                v.style.fontSize = '1.6rem';
+                v.textContent = est ? est.niveau + ' %' : '?';
+                haut.appendChild(g);
+                haut.appendChild(v);
+                zone.appendChild(haut);
+                if (est) {
+                    const piste = document.createElement('div');
+                    piste.style.cssText = 'height:10px; border-radius:999px; background:var(--field); margin-top:6px; overflow:hidden;';
+                    const barre = document.createElement('div');
+                    const coul = est.niveau < 20 ? '#d64545' : (est.niveau < 40 ? '#e07b00' : '#2e9d5b');
+                    barre.style.cssText = 'height:100%; border-radius:999px; width:' + est.niveau + '%; background:' + coul + ';';
+                    piste.appendChild(barre);
+                    zone.appendChild(piste);
+                    if (d.portee_km !== null && d.portee_km !== undefined) {
+                        const p = document.createElement('div');
+                        p.style.cssText = 'margin-top:6px; font-size:0.9rem;';
+                        p.textContent = 'Il te reste environ ' + fmt(d.portee_km, 0) + ' km à ta consommation habituelle (' + fmt(d.conso_wh_km, 1) + ' Wh/km).';
+                        zone.appendChild(p);
+                    }
+                    if (est.charge_detectee) {
+                        aide('Une charge a été détectée depuis ton repère (+' + fmt(est.cycles_depuis, 2) + ' cycle). Si le % ne correspond pas à eBike Flow, corrige-le ci-dessous.');
+                    }
+                    aide('Repère : ' + fmt(d.repere.niveau, 0) + ' % le ' + dateHeure(d.repere.quand) + '. Depuis : ' + fmt(est.wh_depuis, 0) + ' Wh dépensés, sur ' + fmt(est.wh_utile, 0) + ' Wh utiles.');
+                } else if (!d.capacite_wh) {
+                    aide("Capacité de la batterie inconnue : indique-la (par exemple 800 Wh) dans la fiche du vélo.");
+                } else {
+                    aide("Pour démarrer le calcul, indique le % affiché par eBike Flow, juste après avoir ouvert eBike Flow près du vélo.");
+                }
+                if (d.conso_wh_km && !est) {
+                    aide('Ta consommation réelle : ' + fmt(d.conso_wh_km, 1) + ' Wh/km.');
+                }
+                const form = document.createElement('div');
+                form.style.cssText = 'display:flex; gap:8px; margin-top:8px; align-items:center;';
+                const champ = document.createElement('input');
+                champ.type = 'number';
+                champ.min = '0';
+                champ.max = '100';
+                champ.inputMode = 'numeric';
+                champ.placeholder = '% de Flow';
+                champ.style.cssText = 'flex:1; min-width:0;';
+                const bouton = document.createElement('button');
+                bouton.type = 'button';
+                bouton.className = 'btn-primary';
+                bouton.textContent = est ? 'Corriger' : 'Démarrer';
+                bouton.addEventListener('click', async () => {
+                    const n = Number(champ.value);
+                    if (champ.value === '' || !(n >= 0 && n <= 100)) { champ.focus(); return; }
+                    bouton.disabled = true;
+                    bouton.textContent = 'Lecture Bosch...';
+                    try {
+                        const r = await fetch('/api/bosch/niveau?velo_id=' + veloActifId, {
+                            method: 'POST', headers: getHeaders(), body: JSON.stringify({ niveau: n })
+                        });
+                        const rep = await r.json();
+                        if (!r.ok) {
+                            bouton.disabled = false;
+                            bouton.textContent = est ? 'Corriger' : 'Démarrer';
+                            aide((rep && rep.detail) || 'Enregistrement impossible.');
+                            return;
+                        }
+                        dessinerNiveauBosch(zone, rep);
+                    } catch (e) {
+                        bouton.disabled = false;
+                        bouton.textContent = est ? 'Corriger' : 'Démarrer';
+                        aide('Pas de réseau : réessaie.');
+                    }
+                });
+                form.appendChild(champ);
+                form.appendChild(bouton);
+                zone.appendChild(form);
+                if (Array.isArray(d.releves) && d.releves.length) {
+                    const det = document.createElement('details');
+                    det.style.cssText = 'margin-top:8px; font-size:0.85rem;';
+                    const som = document.createElement('summary');
+                    som.textContent = 'Relevés des compteurs Bosch (' + d.releves.length + ')';
+                    det.appendChild(som);
+                    d.releves.forEach(x => {
+                        const l = document.createElement('div');
+                        l.style.cssText = 'padding:3px 0; opacity:0.85;';
+                        l.textContent = dateHeure(x.quand) + ' : ' + (x.odometre_m ? fmt(x.odometre_m / 1000, 1) + ' km · ' : '') + (typeof x.wh === 'number' ? fmt(x.wh, 0) + ' Wh · ' : '') + (typeof x.cycles === 'number' ? fmt(x.cycles, 3) + ' cycles' : '');
+                        det.appendChild(l);
+                    });
+                    zone.appendChild(det);
+                }
             }
 
             // Tendance de la santé de la batterie, d'après les cycles de charge : Bosch annonce 80 % de la capacité d'origine
@@ -23681,7 +23830,194 @@ def resume_batterie_bosch(batteries):
             noms.append(str(bat.get("productName"))[:60])
     if nb == 0:
         return None
-    return {"cycles": round(cycles, 1), "wh": int(round(wh)), "nb": nb, "noms": noms}
+    return {"cycles": round(cycles, 1), "wh": int(round(wh)), "nb": nb, "noms": noms,
+            "cycles_bruts": cycles}
+
+
+def capacite_batterie_wh(noms, batterie_texte=None):
+    """Capacité d'origine (Wh) lue dans le nom des batteries Bosch (« PowerTube 800 » = 800 Wh), sinon dans la fiche du vélo."""
+    total = 0
+    for nom in (noms or []):
+        trouve = re.findall(r"(?<![0-9])([0-9]{3,4})(?![0-9])", str(nom))
+        valeurs = [int(x) for x in trouve if 200 <= int(x) <= 1500]
+        if valeurs:
+            total += valeurs[-1]
+    if total:
+        return total
+    trouve = re.findall(r"([0-9]{3,4}) *[wW][hH]", str(batterie_texte or ""))
+    valeurs = [int(x) for x in trouve if 200 <= int(x) <= 1500]
+    return valeurs[0] if valeurs else None
+
+
+def noter_releve_batterie(cursor, velo_id, odometre_m, batterie):
+    """Garde les compteurs batterie Bosch s'ils ont changé depuis le dernier relevé (400 relevés max par vélo)."""
+    if not isinstance(batterie, dict):
+        return
+    wh = batterie.get("wh")
+    cycles = batterie.get("cycles_bruts", batterie.get("cycles"))
+    if not isinstance(wh, (int, float)) and not isinstance(cycles, (int, float)):
+        return
+    odo = int(odometre_m) if isinstance(odometre_m, (int, float)) and not isinstance(odometre_m, bool) else None
+    cursor.execute(
+        "SELECT odometre_m, wh, cycles FROM bosch_batterie_releves WHERE velo_id = ? ORDER BY quand DESC LIMIT 1",
+        (velo_id,)
+    )
+    dernier = cursor.fetchone()
+    if dernier is not None and dernier[0] == odo and dernier[1] == wh and dernier[2] == cycles:
+        return
+    quand = maintenant_utc()
+    # Deux relevés dans la même seconde : le plus récent remplace l'autre.
+    cursor.execute("DELETE FROM bosch_batterie_releves WHERE velo_id = ? AND quand = ?", (velo_id, quand))
+    cursor.execute(
+        "INSERT INTO bosch_batterie_releves (velo_id, quand, odometre_m, wh, cycles) VALUES (?, ?, ?, ?, ?)",
+        (velo_id, quand, odo, wh, cycles)
+    )
+    cursor.execute(
+        "DELETE FROM bosch_batterie_releves WHERE velo_id = ? AND quand NOT IN "
+        "(SELECT quand FROM bosch_batterie_releves WHERE velo_id = ? ORDER BY quand DESC LIMIT 400)",
+        (velo_id, velo_id)
+    )
+
+
+def consommation_wh_km(releves, wh_total=None, odometre_m=None):
+    """Consommation réelle en Wh/km : sur les relevés (au moins 20 km), sinon sur toute la vie du vélo."""
+    points = [r for r in releves if isinstance(r.get("wh"), (int, float)) and isinstance(r.get("odometre_m"), (int, float))]
+    if len(points) >= 2:
+        premier, dernier = points[0], points[-1]
+        km = (dernier["odometre_m"] - premier["odometre_m"]) / 1000.0
+        wh = dernier["wh"] - premier["wh"]
+        if km >= 20 and wh > 0:
+            return round(wh / km, 1), "releves", round(km)
+    if isinstance(wh_total, (int, float)) and isinstance(odometre_m, (int, float)) and odometre_m > 0 and wh_total > 0:
+        return round(wh_total / (odometre_m / 1000.0), 1), "vie", round(odometre_m / 1000.0)
+    return None, None, 0
+
+
+def estimer_niveau_batterie(repere, dernier, capacite_wh, cycles_total):
+    """Niveau de charge estimé (%) depuis le repère : + l'énergie rechargée (cycles) − l'énergie délivrée.
+
+    Un cycle Bosch = la capacité de la batterie rechargée. Capacité utile = capacité d'origine x santé
+    (Bosch : 80 % après 1 000 cycles)."""
+    if not repere or not dernier or not capacite_wh:
+        return None
+    sante = max(0.5, 1 - 0.0002 * float(cycles_total or 0))
+    utile = capacite_wh * sante
+    dwh = (dernier.get("wh") or 0) - (repere.get("wh") or 0)
+    dcycles = (dernier.get("cycles") or 0) - (repere.get("cycles") or 0)
+    niveau = float(repere["niveau"]) + 100.0 * dcycles - 100.0 * dwh / utile
+    return {
+        "niveau": max(0, min(100, int(round(niveau)))),
+        "brut": round(niveau, 1),
+        "wh_utile": round(utile),
+        "wh_depuis": round(dwh),
+        "cycles_depuis": round(dcycles, 2),
+        "charge_detectee": dcycles > 0,
+    }
+
+
+def lire_niveau_batterie(cursor, velo_id):
+    """Rassemble repère, relevés, capacité et estimation pour un vélo."""
+    cursor.execute("SELECT bosch_batterie, batterie FROM velos WHERE id = ?", (velo_id,))
+    v = cursor.fetchone()
+    try:
+        bat = json.loads(v[0]) if v and v[0] else None
+    except Exception:
+        bat = None
+    capacite = capacite_batterie_wh((bat or {}).get("noms"), v[1] if v else None)
+    cursor.execute(
+        "SELECT quand, odometre_m, wh, cycles FROM bosch_batterie_releves WHERE velo_id = ? ORDER BY quand",
+        (velo_id,)
+    )
+    releves = [{"quand": r[0], "odometre_m": r[1], "wh": r[2], "cycles": r[3]} for r in cursor.fetchall()]
+    cursor.execute("SELECT quand, niveau, wh, cycles, odometre_m FROM bosch_batterie_repere WHERE velo_id = ?", (velo_id,))
+    r = cursor.fetchone()
+    repere = {"quand": r[0], "niveau": r[1], "wh": r[2], "cycles": r[3], "odometre_m": r[4]} if r else None
+    dernier = releves[-1] if releves else None
+    conso, source, km_conso = consommation_wh_km(
+        releves[-60:], (dernier or {}).get("wh"), (dernier or {}).get("odometre_m")
+    )
+    est = estimer_niveau_batterie(repere, dernier, capacite, (dernier or {}).get("cycles"))
+    portee = None
+    if est and conso:
+        portee = int(round(est["niveau"] / 100.0 * est["wh_utile"] / conso))
+    return {
+        "capacite_wh": capacite,
+        "repere": repere,
+        "estimation": est,
+        "conso_wh_km": conso,
+        "conso_source": source,
+        "conso_km": km_conso,
+        "portee_km": portee,
+        "releves": releves[-12:][::-1],
+    }
+
+
+class NiveauBatterieRequest(BaseModel):
+    niveau: float = Field(ge=0, le=100)
+
+
+@app.get("/api/bosch/niveau")
+def bosch_niveau(velo_id: int = 1, x_code_acces: Optional[str] = Header(default=None)):
+    """Niveau de charge estimé de la batterie Bosch, consommation réelle et derniers relevés."""
+    controle_acces(x_code_acces, velo_id)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        return lire_niveau_batterie(cursor, velo_id)
+    finally:
+        conn.close()
+
+
+@app.post("/api/bosch/niveau")
+def bosch_niveau_repere(data: NiveauBatterieRequest, velo_id: int = 1, x_code_acces: Optional[str] = Header(default=None)):
+    """Repère donné par la personne : le % affiché par eBike Flow, avec les compteurs Bosch lus à l'instant."""
+    personne_id = controle_acces(x_code_acces, velo_id)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT bosch_bike_id FROM velos WHERE id = ? AND personne_id = ?", (velo_id, personne_id))
+        ligne = cursor.fetchone()
+    finally:
+        conn.close()
+    bike_id = ligne[0] if ligne else None
+    if not bike_id:
+        raise HTTPException(status_code=409, detail="Ce vélo n'est pas relié à Bosch.")
+    # Lecture fraîche chez Bosch, pour que le repère corresponde au % lu dans eBike Flow.
+    acces = bosch_jeton_valide(personne_id)
+    frais = None
+    if acces:
+        try:
+            _, velos_bosch = bosch_lire_velos(acces)
+            frais = next((x for x in velos_bosch if isinstance(x, dict) and x.get("id") == bike_id), None)
+        except Exception:
+            frais = None
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        if frais:
+            noter_releve_batterie(
+                cursor, velo_id, ((frais.get("driveUnit") or {}).get("odometer")),
+                resume_batterie_bosch(frais.get("batteries"))
+            )
+        cursor.execute(
+            "SELECT odometre_m, wh, cycles FROM bosch_batterie_releves WHERE velo_id = ? ORDER BY quand DESC LIMIT 1",
+            (velo_id,)
+        )
+        d = cursor.fetchone()
+        if d is None:
+            raise HTTPException(status_code=409, detail="Pas encore de compteurs Bosch : ferme et rouvre l'appli, puis réessaie.")
+        cursor.execute("DELETE FROM bosch_batterie_repere WHERE velo_id = ?", (velo_id,))
+        cursor.execute(
+            "INSERT INTO bosch_batterie_repere (velo_id, quand, niveau, wh, cycles, odometre_m) VALUES (?, ?, ?, ?, ?, ?)",
+            (velo_id, maintenant_utc(), float(data.niveau), d[1], d[2], d[0])
+        )
+        conn.commit()
+        return lire_niveau_batterie(cursor, velo_id)
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def bosch_lire_capacite(acces, reference, serie):
@@ -23832,6 +24168,8 @@ def bosch_synchroniser(x_code_acces: Optional[str] = Header(default=None)):
                 "UPDATE velos SET bosch_batterie = ? WHERE id = ?",
                 (json.dumps(batterie) if batterie else None, ligne[0])
             )
+            # Compteurs batterie gardés à chaque changement : niveau de charge estimé et consommation réelle.
+            noter_releve_batterie(cursor, ligne[0], ((velo or {}).get("driveUnit") or {}).get("odometer"), batterie)
             # Références des composants (numéros de série) : gardées pour la fiche technique du vélo.
             composants_bosch = resume_composants_bosch(velo)
             cursor.execute(
