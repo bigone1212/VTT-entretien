@@ -1,3 +1,10 @@
+# Mise à jour — 03/12/2026 — Envoi du décor de Noël en mode jour sur la vraie version
+
+- Math a dit « Deploie et envoie » : sapins et guirlande de Noël aussi en mode jour passent sur `main`.
+- `main.py` seulement ; aucun changement de base de données.
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+
+
 # Mise à jour — 03/12/2026 — Noël : sapins et guirlande aussi en mode jour (version test)
 
 - Demande de Math : il ne voyait ni sapin ni guirlande (décor réservé au mode nuit, il était en mode jour).
