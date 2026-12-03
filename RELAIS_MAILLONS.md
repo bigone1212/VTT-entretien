@@ -1,3 +1,11 @@
+# Mise à jour — 03/12/2026 — Noël : sapins et guirlande aussi en mode jour (version test)
+
+- Demande de Math : il ne voyait ni sapin ni guirlande (décor réservé au mode nuit, il était en mode jour).
+- `main.py` : décor de Noël en haut de page ajouté en mode jour (ciel clair, collines bleutées, sapins, guirlande). Apparence seulement.
+- Essais : navigateur 390 px, jour et nuit, données inventées ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 03/12/2026 — Envoi du thème Noël sur la vraie version
 
 - Math a dit « Deploie et envoie » : le thème Noël (neige qui tombe, guirlande, sapins) passe sur `main`.
