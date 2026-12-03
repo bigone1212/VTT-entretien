@@ -9404,13 +9404,17 @@ def accueil():
                     if (!r.ok) return;
                     const d = await r.json();
                     const deja = boschSortiesTraitees();
+                    // Une fois par appareil : les sorties des 14 derniers jours laissées de côté faute de GPS sont revues (sans carte).
+                    let rattrapage = false;
+                    try { rattrapage = !localStorage.getItem('maillons_bosch_sans_gps_v1'); } catch (e) { rattrapage = false; }
+                    const limiteRattrapage = Date.now() - 14 * 86400 * 1000;
                     // Les plus récentes d'abord : si la page est rechargée en route, ce sont les nouvelles sorties qui sont déjà là.
-                    const nouvelles = (d.sorties || []).filter(x => x && x.id && !deja.includes(x.id))
+                    const nouvelles = (d.sorties || []).filter(x => x && x.id && (!deja.includes(x.id) || (rattrapage && Date.parse(x.startTime) > limiteRattrapage)))
                         .sort((x, y) => String(y.startTime).localeCompare(String(x.startTime)));
                     let ajoutees = 0;
                     let erreurs = 0;
                     for (const a of nouvelles) {
-                        const res = await boschImporterUneSortie(a);
+                        const res = await boschImporterUneSortie(a, deja.includes(a.id));
                         if (res.etat === 'ok') {
                             ajoutees += 1;
                             // La sortie apparaît tout de suite dans Sorties, sans attendre la fin de la vérification des autres.
@@ -9422,7 +9426,10 @@ def accueil():
                         }
                     }
                     // On ne note « vérifié » qu'une fois tout traité : si la page est rechargée en route ou s'il y a des erreurs, on reprendra à la prochaine ouverture.
-                    if (erreurs < 2) sessionStorage.setItem('maillons_bosch_sorties_auto_v2', String(Date.now()));
+                    if (erreurs < 2) {
+                        sessionStorage.setItem('maillons_bosch_sorties_auto_v2', String(Date.now()));
+                        try { localStorage.setItem('maillons_bosch_sans_gps_v1', '1'); } catch (e) { /* tant pis */ }
+                    }
                     if (ajoutees) {
                         if (ajoutees > 1) await boschRafraichirSorties(true);
                         const etat = document.getElementById('boschEtat');
@@ -10025,17 +10032,52 @@ def accueil():
             }
 
             // Renvoie { etat: 'ok' | 'deja' | 'ignoree' | 'erreur', texte }.
-            async function boschImporterUneSortie(a) {
+            // Sortie sans GPS (localisation du téléphone coupée) : ajoutée sans carte, avec les chiffres Bosch.
+            // Juste après la sortie, on attend : eBike Flow envoie parfois le tracé à Bosch après le résumé.
+            async function boschImporterSansGps(a, veloId, titre) {
+                const finMs = Date.parse(a.startTime) + 1000 * Math.max(Number(a.duration) || 0, Number(a.durationWithoutStops) || 0);
+                if (Number.isFinite(finMs) && Date.now() - finMs < 3 * 3600 * 1000) {
+                    return { etat: 'attente', texte: "Pas encore de position GPS chez Bosch : nouvel essai à la prochaine ouverture." };
+                }
+                const km = typeof a.distance === 'number' ? a.distance / 1000 : 0;
+                if (!(km > 0)) { boschMarquerTraitee(a.id); return { etat: 'ignoree', texte: 'Sortie sans distance chez Bosch.' }; }
+                const envoi = await fetch('/api/sorties/import-sans-gps?velo_id=' + encodeURIComponent(veloId), {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify({
+                        debut: a.startTime,
+                        nom: titre.slice(0, 120),
+                        distance_km: km,
+                        denivele_pos: a.elevation && typeof a.elevation.gain === 'number' ? a.elevation.gain : null,
+                        denivele_neg: a.elevation && typeof a.elevation.loss === 'number' ? a.elevation.loss : null,
+                        duree_s: typeof a.durationWithoutStops === 'number' ? a.durationWithoutStops : null,
+                        vitesse_moy: a.speed && typeof a.speed.average === 'number' ? a.speed.average : null,
+                        vitesse_max_kmh: a.speed && typeof a.speed.maximum === 'number' && a.speed.maximum > 0 ? a.speed.maximum : null,
+                        bosch: boschChiffresSortie(a)
+                    })
+                });
+                let rep = null;
+                try { rep = await envoi.json(); } catch (e) { rep = null; }
+                if (envoi.status === 409) { boschMarquerTraitee(a.id); return { etat: 'deja', texte: 'Cette sortie est déjà dans Maillons.' }; }
+                if (envoi.status === 400 || envoi.status === 422) { boschMarquerTraitee(a.id); return { etat: 'ignoree', texte: (rep && rep.detail && typeof rep.detail === 'string') ? rep.detail : 'Sortie ignorée.' }; }
+                if (!envoi.ok) return { etat: 'erreur', texte: (rep && rep.detail) || 'Ajout impossible.' };
+                boschMarquerTraitee(a.id);
+                return { etat: 'ok', texte: 'Sortie ajoutée sans carte : pas de position GPS chez Bosch (localisation du téléphone coupée ?).' };
+            }
+
+            async function boschImporterUneSortie(a, sansGpsSeulement) {
                 try {
                     const veloId = boschVeloPourSortie(a);
                     if (!veloId) return { etat: 'erreur', texte: "Relie d'abord ton vélo Bosch à un vélo de Maillons (menu en haut de cette fenêtre)." };
                     const r = await fetch('/api/bosch/sorties/' + encodeURIComponent(a.id) + '/details', { headers: getHeaders() });
                     const d = await r.json();
                     if (!r.ok) return { etat: 'erreur', texte: d.detail || 'Tracé illisible.' };
-                    if (!d.points || d.points.length < 2) { boschMarquerTraitee(a.id); return { etat: 'ignoree', texte: "Pas de position GPS chez Bosch pour cette sortie." }; }
                     const titre = a.title || ('Sortie Bosch du ' + boschDate(a.startTime));
+                    if (!d.points || d.points.length < 2) return await boschImporterSansGps(a, veloId, titre);
+                    // Rattrapage des anciennes sorties sans GPS : celles qui ont un tracé ne sont pas touchées.
+                    if (sansGpsSeulement) return { etat: 'ignoree', texte: '' };
                     const gpx = boschConstruireGpx(titre, a.startTime, d.points);
-                    if (!gpx) { boschMarquerTraitee(a.id); return { etat: 'ignoree', texte: "Pas assez de positions GPS différentes chez Bosch pour cette sortie." }; }
+                    if (!gpx) return await boschImporterSansGps(a, veloId, titre);
                     const envoi = await fetchOriginal('/api/sorties/import?velo_id=' + encodeURIComponent(veloId), {
                         method: 'POST',
                         headers: getHeaders(),
@@ -10087,7 +10129,7 @@ def accueil():
                     }
                     if (!toutes.length) { msg.textContent = "Bosch ne renvoie aucune sortie."; return; }
                     if (!window.confirm('Ajouter ' + toutes.length + ' sortie(s) Bosch à Maillons ? Celles qui y sont déjà seront ignorées. Cela peut prendre quelques minutes : garde cette fenêtre ouverte.')) { msg.textContent = ''; return; }
-                    const bilan = { ok: 0, deja: 0, ignoree: 0, erreur: 0 };
+                    const bilan = { ok: 0, deja: 0, ignoree: 0, erreur: 0, attente: 0 };
                     let derniereErreur = '';
                     // Les plus anciennes d'abord : le kilométrage et les lieux se mettent dans l'ordre.
                     const ordre = toutes.slice().sort((x, y) => String(x.startTime).localeCompare(String(y.startTime)));
@@ -10102,6 +10144,7 @@ def accueil():
                         }
                     }
                     let texte = bilan.ok + ' ajoutée(s), ' + bilan.deja + ' déjà présente(s), ' + bilan.ignoree + ' ignorée(s)';
+                    if (bilan.attente) texte += ', ' + bilan.attente + ' en attente du GPS';
                     if (bilan.erreur) texte += ', ' + bilan.erreur + ' en erreur (' + derniereErreur + ')';
                     msg.textContent = texte + '.';
                     if (bilan.ok) await boschRafraichirSorties();
@@ -28840,6 +28883,87 @@ def importer_sortie(
     finally:
         conn.close()
 
+
+
+class ImportSansGpsRequest(BaseModel):
+    """Sortie Bosch enregistrée sans position GPS (localisation du téléphone coupée) : chiffres seulement."""
+    debut: str = Field(min_length=10, max_length=40)
+    nom: Optional[str] = None
+    distance_km: float = Field(gt=0, le=1000)
+    denivele_pos: Optional[float] = Field(default=None, ge=0, le=20000)
+    denivele_neg: Optional[float] = Field(default=None, ge=0, le=20000)
+    duree_s: Optional[float] = Field(default=None, ge=0, le=7 * 86400)
+    vitesse_moy: Optional[float] = Field(default=None, ge=0, le=150)
+    vitesse_max_kmh: Optional[float] = Field(default=None, ge=0, le=150)
+    bosch: Optional[dict] = None
+
+
+@app.post("/api/sorties/import-sans-gps")
+def importer_sortie_sans_gps(data: ImportSansGpsRequest, velo_id: int = 1, x_code_acces: Optional[str] = Header(default=None)):
+    """Ajoute à Sorties une sortie Bosch sans tracé : pas de carte, de profil ni de survol 3D, seulement les chiffres Bosch."""
+    personne_id = controle_acces(x_code_acces, velo_id)
+    try:
+        moment = datetime.fromisoformat(data.debut.replace("Z", "+00:00"))
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Date de départ illisible.")
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    moment = moment.astimezone(timezone.utc)
+    debut = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+    distance = round(float(data.distance_km), 2)
+    duree = int(round(data.duree_s)) if data.duree_s else 0
+    vitesse = data.vitesse_moy
+    if not vitesse and duree > 0:
+        vitesse = round(distance / (duree / 3600.0), 1)
+    nom = (data.nom or "Sortie Bosch sans GPS")[:120]
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT km_maj_le FROM velos WHERE id = ? AND actif = 1 AND personne_id = ?", (velo_id, personne_id))
+        velo = cursor.fetchone()
+        if velo is None:
+            raise HTTPException(status_code=404, detail="Vélo introuvable.")
+        # Déjà dans Maillons : même départ, ou départ à 10 min près avec une distance proche.
+        cursor.execute("""
+            SELECT s.distance_km, s.debut FROM sorties s
+            JOIN velos v ON v.id = s.velo_id
+            WHERE v.personne_id = ? AND s.debut >= ? AND s.debut <= ?
+        """, (
+            personne_id,
+            (moment - timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            (moment + timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        ))
+        for proche in cursor.fetchall():
+            if proche[1] == debut or abs((proche[0] or 0) - distance) <= max(0.3, 0.1 * distance):
+                raise HTTPException(status_code=409, detail="Cette sortie est déjà importée.")
+        compte = 1 if (not velo[0] or debut > velo[0]) else 0
+        cursor.execute("""
+            INSERT INTO sorties (
+                velo_id, nom, debut, sport, distance_km, denivele_pos, denivele_neg,
+                duree_s, vitesse_moy, alt_max, pente_moy_montee,
+                terrain, notes, km_compte, trace, photos, a_verifier, vitesse_max_capteur, donnees_bosch
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            velo_id, nom, debut, None, distance,
+            int(round(data.denivele_pos or 0)), int(round(data.denivele_neg or 0)), duree,
+            vitesse, None, None, "mixte",
+            "Sortie enregistrée sans GPS (localisation du téléphone coupée) : pas de carte.",
+            compte, "[]", None, 0,
+            data.vitesse_max_kmh if data.vitesse_max_kmh and data.vitesse_max_kmh > 0 else None,
+            nettoyer_donnees_bosch(data.bosch)
+        ))
+        cursor.execute("SELECT id FROM sorties WHERE velo_id = ? AND debut = ?", (velo_id, debut))
+        sortie_id = int(cursor.fetchone()[0])
+        if compte:
+            ajuster_km_total(cursor, distance, velo_id)
+        conn.commit()
+        return {"statut": "success", "sortie_id": sortie_id, "debut": debut, "distance_km": distance, "sans_gps": True}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 @app.get("/api/sorties/{sortie_id}/lieux/bibliotheque")
