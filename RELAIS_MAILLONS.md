@@ -1695,3 +1695,10 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 
 - Déploiement du correctif Toponymie sur Render test : `dep-dbs3tp6i0phs73c24jsg`, commit déployé `4c0e209c38741542f3cbbdd688f7818db791d989`, statut `live` le 14/11/2026 à 10:59:30 UTC. Build réussi.
 - Le code a été relu après modification. Le test fonctionnel de la nouvelle couche `BDTOPO_V3:toponymie` reste à faire ; vérifier les journaux et les noms retenus avant toute conclusion.
+
+## 03/12/2026 — Niveau de charge estimé de la batterie Bosch (branche test)
+- Demande de Math : estimer le % restant avec l'énergie totale délivrée et les cycles (pas de ConnectModule ; relevés Flow : 77 % puis 60 %, Turbo 12, eMTB+ 12, Tour+ 17, Eco+ 26 km). Son vélo est en logiciel 21.
+- Fait (main.py + tests/test_niveau_batterie.py) : tables `bosch_batterie_releves` (compteurs à chaque synchro où ils changent, 400 max) et `bosch_batterie_repere` ; routes GET/POST `/api/bosch/niveau?velo_id=` ; capacité lue dans le nom de la batterie (PowerTube 800 = 800 Wh) ; capacité utile = capacité x santé (1 - 0,0002 x cycles) ; niveau = repère + 100 x cycles rechargés - 100 x Wh délivrés / Wh utiles ; consommation réelle Wh/km sur les relevés (20 km mini) sinon sur toute la vie ; encadré Batterie Bosch : % estimé, km restants à sa consommation, champ « % de Flow » (Démarrer / Corriger), liste repliable des relevés.
+- À vérifier avec Math : si Bosch donne les cycles avec décimales (charges partielles) ; sinon la charge n'est comptée qu'à la charge entière et il faudra corriger le % après une charge.
+- Piste suivante : boîtier ESP32 + pont ESPHome de la Live Data Interface Bosch (battery_soc exact, chargeur branché), testé sur CX logiciel 19.54.
+- Pas déployé, pas sur main.
