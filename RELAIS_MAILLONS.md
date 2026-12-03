@@ -1,3 +1,18 @@
+# Mise à jour — 03/12/2026 — Envoi du thème Noël sur la vraie version
+
+- Math a dit « Deploie et envoie » : le thème Noël (neige qui tombe, guirlande, sapins) passe sur `main`.
+- `main.py` seulement ; aucun changement de base de données.
+- Essais faits avant envoi : navigateur au format téléphone avec des données inventées ; tests fichier par fichier. Pas d'essai de ma part sur un vrai téléphone.
+
+
+# Mise à jour — 02/12/2026 — Thème Noël avec flocons qui tombent (version test)
+
+- Demande de Math : un thème Noël ; validé sur image (« Oui »), avec des flocons qui tombent en animation.
+- `main.py` : 7e thème « Noël » (Paramètres > Apparence > Thème de l'appli) : fond vert sapin et neige, guirlande, sapins et collines en haut de page (nuit), rouge Noël et liseré doré, jour et nuit ; 38 flocons animés (décor seulement : ne bloquent aucun bouton, coupés si le téléphone demande de réduire les animations). Vert Maillons = bon, orange = bientôt, rouge = à faire. Aucun changement serveur ni base.
+- Essais : navigateur 390 px, jour et nuit, données inventées ; flocons en mouvement vérifiés, clics non gênés ; tests fichier par fichier. Pas essayé sur un vrai téléphone.
+- Enregistré sur la branche test. Pas encore déployé, pas envoyé sur `main`.
+
+
 # Mise à jour — 02/12/2026 — Envoi des thèmes de l'appli sur la vraie version
 
 - Math a dit « Deploie et envoie » : les 6 thèmes (Maillons, Sportif, Numérique, Épuré, Montagne, Anneaux) appliqués à tous les onglets, avec décors du haut de page, passent sur `main`.
