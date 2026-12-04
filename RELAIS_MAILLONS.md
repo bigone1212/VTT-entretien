@@ -1710,3 +1710,8 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Vérifié dans un navigateur local : la fiche s'ouvre sans erreur (chiffres, pas de profil, Survol 3D grisé) ; la vignette de la liste reste un carré gris vide.
 - Pas déployé, pas sur main.
 
+## 04/12/2026 — Km de chaque jour d'après le compteur Bosch (branche test)
+- Constat de Math : semaine à 36,6 km mais barres de 12 km mardi et jeudi seulement. Vérifié dans Neon (lecture seule) : le total est juste (compteur 3 228,1 km le 03/12 moins 3 191,5 km le 30/11) ; les barres ne comptaient que les sorties enregistrées (celle de jeudi sans GPS manquait).
+- Fait (main.py) : `bilanKmCompteur` utilise aussi les relevés quotidiens `bosch_odometre_jours` ; dans « Mon activité » (Accueil), avec Bosch, km d'un jour = compteur à la fin du jour moins compteur à la fin de la veille (mois pour la vue Année). Vérifié en navigateur avec les vrais chiffres : mardi 11,9, mercredi 0,3, jeudi 24,4, total 36,6 km.
+- Pas déployé, pas sur main.
+
