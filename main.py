@@ -13249,7 +13249,7 @@ def accueil():
                     t.duree += Number(e.duree || 0);
                 });
                 if (depuisBosch) {
-                    const compteur = bilanKmCompteur(periode, elements, bilanBosch.compteurM);
+                    const compteur = bilanKmCompteur(periode, elements, bilanBosch.compteurM, bilanBosch.releves);
                     if (compteur !== null && compteur > t.km) t.km = compteur;
                 }
                 return t;
@@ -13325,6 +13325,15 @@ def accueil():
                         : d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
                     cases.push({ cle: cle, km: parCle[cle] || 0, nom: nom, date: new Date(d) });
                     if (type === 'annee') d.setMonth(d.getMonth() + 1); else d.setDate(d.getDate() + 1);
+                }
+                // Avec Bosch : km de chaque jour (ou mois) = compteur total à la fin du jour moins compteur à la fin de la veille.
+                if (depuisBosch) {
+                    cases.forEach(c => {
+                        const debutCase = new Date(c.date);
+                        const finCase = type === 'annee' ? new Date(debutCase.getFullYear(), debutCase.getMonth() + 1, 0, 12) : new Date(debutCase);
+                        const km = bilanKmCompteur({ debut: debutCase, fin: finCase }, elements, bilanBosch.compteurM, bilanBosch.releves);
+                        if (km !== null && km >= 0) c.km = Math.round(km * 10) / 10;
+                    });
                 }
                 const max = Math.max(1, ...cases.map(c => c.km));
                 const aujourdhui = bilanJourIso(new Date()).slice(0, type === 'annee' ? 7 : 10);
@@ -16618,7 +16627,9 @@ def accueil():
 
             // Kilomètres d'une période d'après le compteur total : compteur à la fin de la dernière sortie de la période,
             // moins compteur à la fin de la dernière sortie d'avant. Les sorties non enregistrées sont donc comptées aussi.
-            function bilanKmCompteur(periode, elements, compteurActuelM) {
+            // Les relevés du compteur Bosch notés chaque jour (dernière ouverture de la journée) servent aussi de repères :
+            // les km faits sans eBike Flow (ou sans GPS) tombent ainsi sur le bon jour.
+            function bilanKmCompteur(periode, elements, compteurActuelM, releves) {
                 const debutIso = bilanJourIso(periode.debut);
                 const finIso = bilanJourIso(periode.fin);
                 const aujourdhui = bilanJourIso(new Date());
@@ -16628,6 +16639,11 @@ def accueil():
                     if (e.jour < debutIso) avant = Math.max(avant, e.fin_m);
                     if (e.jour <= finIso) fin = Math.max(fin, e.fin_m);
                     if (e.jour >= debutIso && e.jour <= finIso && e.debut_m > 0) premierDepart = premierDepart ? Math.min(premierDepart, e.debut_m) : e.debut_m;
+                });
+                (releves || []).forEach(r => {
+                    if (!r || !r.jour || !(r.m > 0)) return;
+                    if (r.jour < debutIso) avant = Math.max(avant, r.m);
+                    if (r.jour <= finIso) fin = Math.max(fin, r.m);
                 });
                 // Période en cours : le compteur actuel du vélo compte aussi (sortie pas encore envoyée à Bosch).
                 if (debutIso <= aujourdhui && finIso >= aujourdhui && compteurActuelM > fin) fin = compteurActuelM;
@@ -16851,7 +16867,7 @@ def accueil():
                 const donnees = bilanListePeriodes(type, premiere).map(p => Object.assign({}, p, par[p.cle] || vide));
                 if (depuisBosch) {
                     donnees.forEach(p => {
-                        const kmCompteur = bilanKmCompteur(p, elements, bilanBosch.compteurM);
+                        const kmCompteur = bilanKmCompteur(p, elements, bilanBosch.compteurM, bilanBosch.releves);
                         if (kmCompteur !== null && kmCompteur > p.km) {
                             p.kmNonEnregistres = kmCompteur - p.km;
                             p.km = kmCompteur;
