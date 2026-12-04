@@ -1715,3 +1715,13 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Fait (main.py) : `bilanKmCompteur` utilise aussi les relevés quotidiens `bosch_odometre_jours` ; dans « Mon activité » (Accueil), avec Bosch, km d'un jour = compteur à la fin du jour moins compteur à la fin de la veille (mois pour la vue Année). Vérifié en navigateur avec les vrais chiffres : mardi 11,9, mercredi 0,3, jeudi 24,4, total 36,6 km.
 - Pas déployé, pas sur main.
 
+## 04/12/2026 — Suivi du compteur au jour le jour (branche test)
+- Constat de Math : il a fait 12,2 km le mercredi 02/12 (eBike Flow a mal marché ce jour-là), mais ils tombaient sur jeudi : le relevé du jour était celui de la dernière ouverture de l'appli, avant la sortie.
+- Fait (main.py, tests/test_releve_nuit.py, .github/workflows/releve-nuit.yml) :
+  - mise à jour Bosch d'un vélo regroupée dans `bosch_mettre_a_jour_velos` (synchro de l'appli et relevé du soir) ;
+  - `POST /api/bosch/releve-nuit` (sans code, au plus une fois par 20 min, ne renvoie aucune donnée personnelle) relit le compteur de tous les vélos reliés ;
+  - tâche planifiée GitHub à 21h40 et 22h40 UTC (23h40 à Paris été comme hiver) qui appelle les deux versions. ATTENTION : GitHub ne lance les tâches planifiées que depuis la branche main, donc elle ne tournera qu'après « Envoie » ;
+  - `POST /api/bosch/odometre-jour?velo_id=` + dans « Mon activité », jour choisi : champ « km » et bouton « Mettre sur la veille » (pour les km transmis en retard à Bosch). Vérifié en navigateur : 12,2 km remis de jeudi sur mercredi → mercredi 12,5, jeudi 12,2.
+- Limite : si eBike Flow n'a rien transmis à Bosch le jour même, seul le bouton permet de corriger.
+- Pas déployé, pas sur main.
+
