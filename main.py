@@ -13377,6 +13377,66 @@ def accueil():
                 const choisi = cases.find(c => c.cle === activiteChoix);
                 bloc(zone, 'activite-detail', choisi ? choisi.nom + ' : ' + bilanTexteKm(choisi.km)
                     : (type === 'annee' ? 'Touche un mois pour voir ses km' : 'Touche un jour pour voir ses km'));
+                // Jour choisi (passé ou aujourd'hui) : des km transmis en retard à Bosch peuvent être remis sur la veille.
+                if (choisi && type !== 'annee' && depuisBosch && choisi.km > 0) {
+                    ajouterDeplacementVeille(zone, choisi);
+                }
+            }
+
+            // Compteur Bosch connu à la fin d'un jour : le plus grand des relevés et des fins de sorties jusqu'à ce jour.
+            function compteurFinJour(iso) {
+                let m = 0;
+                (bilanBosch.items || []).forEach(e => { if (e.jour && e.jour <= iso && e.fin_m > m) m = e.fin_m; });
+                (bilanBosch.releves || []).forEach(r => { if (r.jour && r.jour <= iso && r.m > m) m = r.m; });
+                return m;
+            }
+
+            function ajouterDeplacementVeille(zone, choisi) {
+                const veille = new Date(choisi.date);
+                veille.setDate(veille.getDate() - 1);
+                const veilleIso = bilanJourIso(veille);
+                const ligne = document.createElement('div');
+                ligne.className = 'activite-veille';
+                ligne.style.cssText = 'display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap;';
+                const texte = document.createElement('span');
+                texte.style.cssText = 'font-size:0.85rem; flex:1 1 100%;';
+                texte.textContent = 'Des km faits la veille et arrivés en retard chez Bosch ? Mets-les sur ' + veille.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric' }) + ' :';
+                const champ = document.createElement('input');
+                champ.type = 'number';
+                champ.step = '0.1';
+                champ.min = '0.1';
+                champ.max = String(choisi.km);
+                champ.inputMode = 'decimal';
+                champ.placeholder = 'km';
+                champ.style.cssText = 'flex:1; min-width:0;';
+                const bouton = document.createElement('button');
+                bouton.type = 'button';
+                bouton.className = 'btn-action';
+                bouton.textContent = 'Mettre sur la veille';
+                const message = document.createElement('span');
+                message.className = 'form-help';
+                message.style.flex = '1 1 100%';
+                bouton.addEventListener('click', async () => {
+                    const km = Number(String(champ.value).replace(',', '.'));
+                    if (!(km > 0) || km > choisi.km + 0.05) { message.textContent = 'Entre 0,1 et ' + bilanTexteKm(choisi.km) + '.'; champ.focus(); return; }
+                    const nouveau = Math.round(compteurFinJour(veilleIso) + km * 1000);
+                    bouton.disabled = true;
+                    try {
+                        const r = await fetch('/api/bosch/odometre-jour?velo_id=' + veloActifId, {
+                            method: 'POST', headers: getHeaders(), body: JSON.stringify({ jour: veilleIso, odometre_m: nouveau })
+                        });
+                        const rep = await r.json();
+                        if (!r.ok) { bouton.disabled = false; message.textContent = (rep && typeof rep.detail === 'string') ? rep.detail : 'Correction impossible.'; return; }
+                        bilanBosch.releves = (bilanBosch.releves || []).filter(x => x.jour !== veilleIso).concat([{ jour: veilleIso, m: nouveau }]);
+                        activiteChoix = '';
+                        dessinerActivite(zone);
+                    } catch (e) {
+                        bouton.disabled = false;
+                        message.textContent = 'Pas de réseau : réessaie.';
+                    }
+                });
+                ligne.append(texte, champ, bouton, message);
+                zone.appendChild(ligne);
             }
 
             // ---- Organiser l'accueil : chacun place les parties dans l'ordre qu'il veut (gardé sur le téléphone) ----
@@ -24145,6 +24205,160 @@ def bosch_capacite(velo_id: int = 1, x_code_acces: Optional[str] = Header(defaul
     return {"lie": True, "batteries": resultat}
 
 
+def bosch_mettre_a_jour_velos(cursor, liees, velos_bosch):
+    """Reprend chez Bosch, pour chaque vélo relié (id, bosch_bike_id, odomètre déjà repris) : heures, batterie,
+    composants, relevé du compteur du jour et kilométrage. Renvoie les vélos dont le km a changé."""
+    par_id = {v.get("id"): v for v in velos_bosch if isinstance(v, dict)}
+    modifies = []
+    for ligne in liees:
+        velo = par_id.get(ligne[1])
+        # Temps total du vélo (heures allumé) : pris à chaque synchro, indépendamment du kilométrage.
+        heures = (((velo or {}).get("driveUnit") or {}).get("powerOnTime") or {}).get("total")
+        if isinstance(heures, (int, float)) and not isinstance(heures, bool) and heures > 0:
+            cursor.execute("UPDATE velos SET bosch_heures = ? WHERE id = ?", (float(heures), ligne[0]))
+            # Les pièces comptées en heures qui n'ont pas encore de point de départ démarrent à cet instant.
+            cursor.execute(
+                "UPDATE composants SET heures_depart = ? WHERE velo_id = ? AND heures_depart IS NULL AND seuil_heures > 0",
+                (float(heures), ligne[0])
+            )
+        # Batterie : cycles de charge et énergie délivrée depuis le début, gardés pour l'onglet Entretien.
+        batterie = resume_batterie_bosch((velo or {}).get("batteries"))
+        modes_bosch = resume_modes_bosch((velo or {}).get("driveUnit"))
+        if modes_bosch:
+            batterie = dict(batterie or {})
+            batterie["modes"] = modes_bosch
+        cursor.execute(
+            "UPDATE velos SET bosch_batterie = ? WHERE id = ?",
+            (json.dumps(batterie) if batterie else None, ligne[0])
+        )
+        # Compteurs batterie gardés à chaque changement : niveau de charge estimé et consommation réelle.
+        noter_releve_batterie(cursor, ligne[0], ((velo or {}).get("driveUnit") or {}).get("odometer"), batterie)
+        # Références des composants (numéros de série) : gardées pour la fiche technique du vélo.
+        composants_bosch = resume_composants_bosch(velo)
+        cursor.execute(
+            "UPDATE velos SET bosch_composants = ? WHERE id = ?",
+            (json.dumps(composants_bosch) if composants_bosch else None, ligne[0])
+        )
+        odo = ((velo or {}).get("driveUnit") or {}).get("odometer")
+        if not isinstance(odo, (int, float)) or isinstance(odo, bool) or odo <= 0:
+            continue
+        odo = int(odo)
+        # Relevé du compteur : une valeur par jour (la dernière), gardée pour le bilan.
+        try:
+            from zoneinfo import ZoneInfo
+            aujourdhui = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+        except Exception:
+            aujourdhui = datetime.now(timezone.utc).date().isoformat()
+        cursor.execute("DELETE FROM bosch_odometre_jours WHERE velo_id = ? AND jour = ?", (ligne[0], aujourdhui))
+        cursor.execute(
+            "INSERT INTO bosch_odometre_jours (velo_id, jour, odometre_m) VALUES (?, ?, ?)",
+            (ligne[0], aujourdhui, odo)
+        )
+        deja = ligne[2]
+        if deja is not None and odo <= int(deja):
+            continue
+        km = int(round(odo / 1000.0))
+        cursor.execute(
+            "UPDATE velos SET km_total = ?, km_frac = 0, km_maj_le = ?, bosch_odometre_m = ? WHERE id = ?",
+            (km, maintenant_utc(), odo, ligne[0])
+        )
+        modifies.append({"velo_id": ligne[0], "km_total": km})
+    return modifies
+
+
+RELEVE_NUIT_DERNIER = {"t": 0.0}
+
+
+@app.post("/api/bosch/releve-nuit")
+def bosch_releve_nuit():
+    """Relevé automatique du soir (lancé par une tâche planifiée GitHub vers 23h40) : relit chez Bosch le compteur
+    de tous les vélos reliés, pour avoir un vrai compteur de fin de journée même sans ouvrir l'appli.
+
+    Sans code d'accès : ne fait que relire Bosch, ne renvoie aucune donnée personnelle, et au plus une fois par 20 minutes."""
+    if time.time() - RELEVE_NUIT_DERNIER["t"] < 20 * 60:
+        return {"statut": "deja_fait"}
+    RELEVE_NUIT_DERNIER["t"] = time.time()
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT DISTINCT personne_id FROM velos WHERE bosch_bike_id IS NOT NULL AND actif = 1 AND personne_id IS NOT NULL"
+        )
+        personnes = [r[0] for r in cursor.fetchall()]
+    finally:
+        conn.close()
+    lus = 0
+    for personne_id in personnes:
+        try:
+            acces = bosch_jeton_valide(personne_id)
+            if not acces:
+                continue
+            _, velos_bosch = bosch_lire_velos(acces)
+            conn = db.connect()
+            cursor = conn.cursor()
+            try:
+                cursor.execute(
+                    "SELECT id, bosch_bike_id, bosch_odometre_m FROM velos WHERE personne_id = ? AND bosch_bike_id IS NOT NULL AND actif = 1",
+                    (personne_id,)
+                )
+                bosch_mettre_a_jour_velos(cursor, cursor.fetchall(), velos_bosch)
+                conn.commit()
+                lus += 1
+            except Exception:
+                conn.rollback()
+            finally:
+                conn.close()
+        except Exception:
+            continue
+    return {"statut": "ok", "personnes": lus}
+
+
+class CorrectionOdometreJour(BaseModel):
+    jour: str = Field(min_length=10, max_length=10)
+    odometre_m: int = Field(gt=0)
+
+
+@app.post("/api/bosch/odometre-jour")
+def bosch_corriger_odometre_jour(data: CorrectionOdometreJour, velo_id: int = 1, x_code_acces: Optional[str] = Header(default=None)):
+    """Correction à la main du compteur de fin d'un jour passé (km faits ce jour-là mais transmis à Bosch plus tard)."""
+    personne_id = controle_acces(x_code_acces, velo_id)
+    try:
+        jour = date.fromisoformat(data.jour)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Jour illisible.")
+    try:
+        from zoneinfo import ZoneInfo
+        aujourdhui = datetime.now(ZoneInfo("Europe/Paris")).date()
+    except Exception:
+        aujourdhui = datetime.now(timezone.utc).date()
+    if jour >= aujourdhui:
+        raise HTTPException(status_code=400, detail="Seul un jour passé peut être corrigé.")
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT bosch_odometre_m FROM velos WHERE id = ? AND personne_id = ? AND bosch_bike_id IS NOT NULL",
+            (velo_id, personne_id)
+        )
+        v = cursor.fetchone()
+        if v is None or not v[0]:
+            raise HTTPException(status_code=409, detail="Ce vélo n'est pas relié à Bosch.")
+        if data.odometre_m > int(v[0]):
+            raise HTTPException(status_code=400, detail="Plus que le compteur actuel du vélo.")
+        cursor.execute("DELETE FROM bosch_odometre_jours WHERE velo_id = ? AND jour = ?", (velo_id, jour.isoformat()))
+        cursor.execute(
+            "INSERT INTO bosch_odometre_jours (velo_id, jour, odometre_m) VALUES (?, ?, ?)",
+            (velo_id, jour.isoformat(), int(data.odometre_m))
+        )
+        conn.commit()
+        return {"statut": "ok", "jour": jour.isoformat(), "odometre_m": int(data.odometre_m)}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 @app.post("/api/bosch/synchro")
 def bosch_synchroniser(x_code_acces: Optional[str] = Header(default=None)):
     """Reprend l'odomètre Bosch dans le kilométrage des vélos reliés.
@@ -24201,64 +24415,11 @@ def bosch_synchroniser(x_code_acces: Optional[str] = Header(default=None)):
                 conn.close()
         if not liees:
             return {"liees": 0, "modifies": []}
-    par_id = {v.get("id"): v for v in velos_bosch if isinstance(v, dict)}
     modifies = []
     conn = db.connect()
     cursor = conn.cursor()
     try:
-        for ligne in liees:
-            velo = par_id.get(ligne[1])
-            # Temps total du vélo (heures allumé) : pris à chaque synchro, indépendamment du kilométrage.
-            heures = (((velo or {}).get("driveUnit") or {}).get("powerOnTime") or {}).get("total")
-            if isinstance(heures, (int, float)) and not isinstance(heures, bool) and heures > 0:
-                cursor.execute("UPDATE velos SET bosch_heures = ? WHERE id = ?", (float(heures), ligne[0]))
-                # Les pièces comptées en heures qui n'ont pas encore de point de départ démarrent à cet instant.
-                cursor.execute(
-                    "UPDATE composants SET heures_depart = ? WHERE velo_id = ? AND heures_depart IS NULL AND seuil_heures > 0",
-                    (float(heures), ligne[0])
-                )
-            # Batterie : cycles de charge et énergie délivrée depuis le début, gardés pour l'onglet Entretien.
-            batterie = resume_batterie_bosch((velo or {}).get("batteries"))
-            modes_bosch = resume_modes_bosch((velo or {}).get("driveUnit"))
-            if modes_bosch:
-                batterie = dict(batterie or {})
-                batterie["modes"] = modes_bosch
-            cursor.execute(
-                "UPDATE velos SET bosch_batterie = ? WHERE id = ?",
-                (json.dumps(batterie) if batterie else None, ligne[0])
-            )
-            # Compteurs batterie gardés à chaque changement : niveau de charge estimé et consommation réelle.
-            noter_releve_batterie(cursor, ligne[0], ((velo or {}).get("driveUnit") or {}).get("odometer"), batterie)
-            # Références des composants (numéros de série) : gardées pour la fiche technique du vélo.
-            composants_bosch = resume_composants_bosch(velo)
-            cursor.execute(
-                "UPDATE velos SET bosch_composants = ? WHERE id = ?",
-                (json.dumps(composants_bosch) if composants_bosch else None, ligne[0])
-            )
-            odo = ((velo or {}).get("driveUnit") or {}).get("odometer")
-            if not isinstance(odo, (int, float)) or isinstance(odo, bool) or odo <= 0:
-                continue
-            odo = int(odo)
-            # Relevé du compteur : une valeur par jour (la dernière), gardée pour le bilan.
-            try:
-                from zoneinfo import ZoneInfo
-                aujourdhui = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
-            except Exception:
-                aujourdhui = datetime.now(timezone.utc).date().isoformat()
-            cursor.execute("DELETE FROM bosch_odometre_jours WHERE velo_id = ? AND jour = ?", (ligne[0], aujourdhui))
-            cursor.execute(
-                "INSERT INTO bosch_odometre_jours (velo_id, jour, odometre_m) VALUES (?, ?, ?)",
-                (ligne[0], aujourdhui, odo)
-            )
-            deja = ligne[2]
-            if deja is not None and odo <= int(deja):
-                continue
-            km = int(round(odo / 1000.0))
-            cursor.execute(
-                "UPDATE velos SET km_total = ?, km_frac = 0, km_maj_le = ?, bosch_odometre_m = ? WHERE id = ?",
-                (km, maintenant_utc(), odo, ligne[0])
-            )
-            modifies.append({"velo_id": ligne[0], "km_total": km})
+        modifies = bosch_mettre_a_jour_velos(cursor, liees, velos_bosch)
         conn.commit()
     except Exception:
         conn.rollback()
