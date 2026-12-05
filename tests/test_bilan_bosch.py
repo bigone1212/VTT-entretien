@@ -26,6 +26,7 @@ def preparer():
     conn = main.db.connect()
     cur = conn.cursor()
     cur.execute("DELETE FROM bosch_jetons")
+    cur.execute("DELETE FROM bosch_bilan_cache")
     cur.execute("INSERT INTO bosch_jetons (personne_id, access_token, refresh_token, expire_le, mis_a_jour_le) VALUES (1, 'A', 'R', 9999999999, 'x')")
     cur.execute("UPDATE velos SET bosch_bike_id = NULL WHERE id = 1")
     conn.commit()
@@ -152,3 +153,42 @@ def test_records_de_chaque_sortie():
     assert r["rec"] == {"vmax": 54.3, "pmax": 640, "saut_nb": 4, "saut_long_m": 5.2, "saut_haut_m": 1.25,
                         "wheelie_nb": 2, "wheelie_long_m": 12.5, "wheelie_angle": 30.0}
     assert main.resume_activite_bosch({"startTime": "2026-06-01T10:00:00Z", "distance": 1000})["rec"] == {}
+
+
+def test_bilan_garde_dans_la_base_puis_premiere_page_seulement():
+    """Après un réveil du serveur (mémoire vide), seule la première page est relue chez Bosch."""
+    appels = {"tout": 0, "page": 0}
+
+    def tout(acces):
+        appels["tout"] += 1
+        return 200, ACTIVITES
+
+    nouvelle = {"id": "e", "bikeId": BIKE, "startTime": "2026-12-04T09:00:00Z", "timeZone": "Europe/Paris", "distance": 18000}
+
+    def page(acces):
+        appels["page"] += 1
+        # Bosch annonce 5 sorties (dont une illisible) : les 4 déjà connues + la nouvelle.
+        return 200, [nouvelle, ACTIVITES[0]], 5
+
+    with TestClient(main.app, base_url="https://x.onrender.com", follow_redirects=False) as c:
+        preparer()
+        relier()
+        main.bosch_lire_toutes_activites = tout
+        main.bosch_lire_premiere_page = page
+        assert len(c.get("/api/bosch/bilan?velo_id=1", headers=ENTETE).json()["activites"]) == 2
+        main.BILAN_BOSCH_CACHE.clear()  # réveil du serveur
+        r = c.get("/api/bosch/bilan?velo_id=1", headers=ENTETE).json()
+        assert appels == {"tout": 1, "page": 1}
+        assert sorted(a["jour"] for a in r["activites"]) == ["2026-03-02", "2026-11-21", "2026-12-04"]
+        # Bosch en panne : la copie gardée sert quand même.
+        main.BILAN_BOSCH_CACHE.clear()
+        main.bosch_lire_premiere_page = lambda acces: (0, [], None)
+        main.bosch_lire_toutes_activites = lambda acces: (0, [])
+        r = c.get("/api/bosch/bilan?velo_id=1", headers=ENTETE).json()
+        assert len(r["activites"]) == 3 and "erreur" not in r
+        # Le nombre ne correspond pas (sorties manquées) : relecture complète.
+        main.BILAN_BOSCH_CACHE.clear()
+        main.bosch_lire_premiere_page = lambda acces: (200, [nouvelle], 50)
+        main.bosch_lire_toutes_activites = tout
+        c.get("/api/bosch/bilan?velo_id=1", headers=ENTETE)
+        assert appels["tout"] == 2
