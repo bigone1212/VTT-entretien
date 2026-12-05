@@ -23709,6 +23709,107 @@ def bosch_garder_resumes(personne_id, complet_le, ids, resumees):
         conn.close()
 
 
+def chiffres_bosch_activite(a):
+    """Chiffres Bosch d'une sortie (puissance, cadence, calories, figures), comme ceux envoyés par l'appli à l'import."""
+    chiffres = {}
+    puissance = a.get("riderPower") if isinstance(a.get("riderPower"), dict) else {}
+    cadence = a.get("cadence") if isinstance(a.get("cadence"), dict) else {}
+    if isinstance(puissance.get("average"), (int, float)):
+        chiffres["puissance_moy"] = puissance["average"]
+    if isinstance(puissance.get("maximum"), (int, float)):
+        chiffres["puissance_max"] = puissance["maximum"]
+    if isinstance(cadence.get("average"), (int, float)):
+        chiffres["cadence_moy"] = cadence["average"]
+    if isinstance(a.get("caloriesBurned"), (int, float)):
+        chiffres["calories"] = a["caloriesBurned"]
+    tours = a.get("tricks") if isinstance(a.get("tricks"), dict) else {}
+    sauts = {}
+    for nom in BOSCH_FIGURES_NOMS:
+        x = tours.get(nom)
+        if not isinstance(x, dict) or not isinstance(x.get("amount"), (int, float)) or x["amount"] <= 0:
+            continue
+        f = {"nombre": x["amount"]}
+        if isinstance(x.get("maxHeight"), (int, float)):
+            f["hauteur_m"] = x["maxHeight"] / 1000.0
+        if isinstance(x.get("maxDistance"), (int, float)):
+            f["longueur_m"] = x["maxDistance"]
+        if isinstance(x.get("maxDuration"), (int, float)):
+            f["duree_s"] = x["maxDuration"] / 1000.0
+        sauts[nom] = f
+    if sauts:
+        chiffres["sauts"] = sauts
+    return chiffres
+
+
+def bosch_completer_sorties_sans_chiffres(personne_id, activites):
+    """Une sortie importée d'abord depuis Strava ou un fichier GPX n'a pas les chiffres Bosch (watts, cadence...) :
+    l'import Bosch la voit ensuite comme déjà présente et la saute. On lui ajoute ici les chiffres de la sortie
+    Bosch correspondante (départ à 10 min près, distance proche). Renvoie le nombre de sorties complétées."""
+    candidates = []
+    for a in activites or []:
+        if not isinstance(a, dict) or not isinstance(a.get("startTime"), str):
+            continue
+        distance = a.get("distance")
+        if not isinstance(distance, (int, float)) or distance <= 0:
+            continue
+        try:
+            moment = datetime.fromisoformat(a["startTime"].replace("Z", "+00:00"))
+            if moment.tzinfo is None:
+                moment = moment.replace(tzinfo=timezone.utc)
+            moment = moment.astimezone(timezone.utc)
+        except ValueError:
+            continue
+        chiffres = nettoyer_donnees_bosch(chiffres_bosch_activite(a))
+        if chiffres:
+            candidates.append((moment, distance / 1000.0, a.get("bikeId"), chiffres))
+    if not candidates:
+        return 0
+    debut_min = (min(c[0] for c in candidates) - timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    conn = db.connect()
+    cursor = conn.cursor()
+    completees = 0
+    try:
+        cursor.execute(
+            "SELECT id, bosch_bike_id FROM velos WHERE personne_id = ? AND actif = 1",
+            (personne_id,)
+        )
+        velos = cursor.fetchall()
+        lien = {r[1]: r[0] for r in velos if r[1]}
+        cursor.execute("""
+            SELECT s.id, s.debut, s.distance_km, s.velo_id FROM sorties s
+            JOIN velos v ON v.id = s.velo_id
+            WHERE v.personne_id = ? AND s.donnees_bosch IS NULL AND s.debut >= ?
+        """, (personne_id, debut_min))
+        sans = cursor.fetchall()
+        for ligne in sans:
+            try:
+                depart = datetime.strptime(ligne[1], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            except (TypeError, ValueError):
+                continue
+            km = float(ligne[2] or 0)
+            for moment, km_bosch, bike, chiffres in candidates:
+                if abs((moment - depart).total_seconds()) > 600:
+                    continue
+                if abs(km - km_bosch) > max(0.3, 0.1 * km_bosch):
+                    continue
+                if bike in lien and lien[bike] != ligne[3]:
+                    continue
+                cursor.execute(
+                    "UPDATE sorties SET donnees_bosch = ? WHERE id = ? AND donnees_bosch IS NULL",
+                    (chiffres, ligne[0])
+                )
+                completees += 1
+                break
+        if completees:
+            conn.commit()
+    except Exception:
+        conn.rollback()
+        completees = 0
+    finally:
+        conn.close()
+    return completees
+
+
 def bosch_resumes_activites(personne_id, acces):
     """Résumés de toutes les sorties Bosch. Renvoie (code, liste).
     1) mémoire du serveur (10 min) ; 2) copie gardée dans la base + première page seulement chez Bosch
@@ -23721,6 +23822,7 @@ def bosch_resumes_activites(personne_id, acces):
     if gardees is not None and maintenant - complet_le < BILAN_BOSCH_RELECTURE_COMPLETE_S:
         code, page, total = bosch_lire_premiere_page(acces)
         if code == 200:
+            bosch_completer_sorties_sans_chiffres(personne_id, page)
             ids = list(ids_gardes)
             connus = set(str(i) for i in ids)
             nouvelles = []
@@ -23746,6 +23848,7 @@ def bosch_resumes_activites(personne_id, acces):
         if gardees is not None:
             return 200, gardees
         return code, []
+    bosch_completer_sorties_sans_chiffres(personne_id, toutes)
     resumees = [r for r in (resume_activite_bosch(x) for x in toutes) if r]
     ids = [str(a.get("id")) for a in toutes if a.get("id")]
     BILAN_BOSCH_CACHE[personne_id] = (maintenant, resumees)

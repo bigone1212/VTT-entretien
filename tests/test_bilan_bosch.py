@@ -192,3 +192,24 @@ def test_bilan_garde_dans_la_base_puis_premiere_page_seulement():
         main.bosch_lire_toutes_activites = tout
         c.get("/api/bosch/bilan?velo_id=1", headers=ENTETE)
         assert appels["tout"] == 2
+
+
+def test_sortie_strava_completee_avec_les_chiffres_bosch():
+    """Sortie importée d'abord depuis Strava (sans watts) : le bilan Bosch lui ajoute les chiffres Bosch."""
+    with TestClient(main.app, base_url="https://x.onrender.com", follow_redirects=False) as c:
+        preparer()
+        relier()
+        conn = main.db.connect()
+        cur = conn.cursor()
+        cur.execute("DELETE FROM sorties")
+        cur.execute("INSERT INTO sorties (velo_id, nom, debut, distance_km, trace, km_compte) VALUES (1, 'Strava', '2026-12-04T11:36:29Z', 5.88, '[]', 0)")
+        cur.execute("INSERT INTO sorties (velo_id, nom, debut, distance_km, trace, km_compte) VALUES (1, 'Autre', '2026-12-04T15:00:00Z', 5.88, '[]', 0)")
+        conn.commit()
+        conn.close()
+        activite = {"id": "z", "bikeId": BIKE, "startTime": "2026-12-04T12:36:28+01:00", "distance": 5840,
+                    "riderPower": {"average": 178, "maximum": 445}, "cadence": {"average": 85}, "caloriesBurned": 148}
+        main.bosch_lire_toutes_activites = lambda acces: (200, [activite])
+        c.get("/api/bosch/bilan?velo_id=1", headers=ENTETE)
+        sorties = {s["nom"]: s for s in c.get("/api/sorties?velo_id=1", headers=ENTETE).json()}
+        assert sorties["Strava"]["donnees_bosch"] == {"puissance_moy": 178.0, "puissance_max": 445.0, "cadence_moy": 85.0, "calories": 148.0}
+        assert sorties["Autre"]["donnees_bosch"] is None

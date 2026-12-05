@@ -1733,3 +1733,7 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Au démarrage de l'appli, le bilan Bosch (km par jour) et /api/moi (photo du compte) partent tout de suite au lieu d'attendre l'affichage des sorties (prechargerBilanBosch).
 - Relevé du soir : fait entre minuit et 6h (heure de Paris), il compte pour la veille (jour_du_releve_du_soir). Tâche GitHub lancée à 20h13, 21h13 et 22h13 UTC ; ne prendra effet qu'une fois dans main.
 - Attention PostgreSQL : « analyse » est un mot réservé (1er déploiement refusé). Colonne renommée est_analyse. Avant d'envoyer une nouvelle table, vérifier les requêtes avec pglast (analyseur PostgreSQL).
+
+## 05/12/2026 (soir) — Watts Bosch ajoutés aux sorties importées d'abord depuis Strava (branche test)
+- Cas réel : sortie du 04/12 après-midi importée d'abord par Strava (donnees_bosch vide) ; l'import Bosch l'a jugée « déjà importée » (409) et l'a sautée, donc pas de watts sur la vraie version.
+- bosch_completer_sorties_sans_chiffres : à chaque lecture du bilan Bosch (première page ou relecture complète), une sortie sans donnees_bosch dont le départ est à 10 min près et la distance proche d'une sortie Bosch reçoit les chiffres Bosch (chiffres_bosch_activite = même calcul que boschChiffresSortie côté appli).
