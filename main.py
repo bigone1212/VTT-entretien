@@ -1342,7 +1342,7 @@ def init_db():
             sortie_id INTEGER PRIMARY KEY,
             cle TEXT NOT NULL,
             coef DOUBLE PRECISION NOT NULL,
-            analyse INTEGER NOT NULL DEFAULT 0
+            est_analyse INTEGER NOT NULL DEFAULT 0
         )
     """)
     # Compteurs de la batterie Bosch (énergie délivrée, cycles) relevés à chaque synchro où ils changent :
@@ -29708,7 +29708,7 @@ def lister_sorties(
         lignes_sorties = cursor.fetchall()
         reglages_usure = lire_reglages(cursor, personne_id)
         cursor.execute(
-            "SELECT c.sortie_id, c.cle, c.coef, c.analyse FROM sorties_coef c JOIN sorties s ON s.id = c.sortie_id WHERE s.velo_id = ?",
+            "SELECT c.sortie_id, c.cle, c.coef, c.est_analyse FROM sorties_coef c JOIN sorties s ON s.id = c.sortie_id WHERE s.velo_id = ?",
             (velo_id,)
         )
         connus = {r[0]: (r[1], r[2], bool(r[3])) for r in cursor.fetchall()}
@@ -29759,7 +29759,7 @@ def lister_sorties(
                 for sortie_id, cle, coef, analyse in nouveaux:
                     cursor.execute("DELETE FROM sorties_coef WHERE sortie_id = ?", (sortie_id,))
                     cursor.execute(
-                        "INSERT INTO sorties_coef (sortie_id, cle, coef, analyse) VALUES (?, ?, ?, ?)",
+                        "INSERT INTO sorties_coef (sortie_id, cle, coef, est_analyse) VALUES (?, ?, ?, ?)",
                         (sortie_id, cle, coef, analyse)
                     )
                 conn.commit()
