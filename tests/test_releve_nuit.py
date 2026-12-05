@@ -68,3 +68,11 @@ def test_correction_d_un_jour_passe():
         assert c.post("/api/bosch/odometre-jour?velo_id=1", headers=ENTETE, json={"jour": "2026-12-02", "odometre_m": 9999999}).status_code == 400
         assert c.post("/api/bosch/odometre-jour?velo_id=1", headers=ENTETE, json={"jour": "2099-01-01", "odometre_m": 3000000}).status_code == 400
         assert c.post("/api/bosch/odometre-jour?velo_id=1", json={"jour": "2026-12-02", "odometre_m": 3000000}).status_code in (401, 403)
+
+
+def test_releve_en_retard_apres_minuit_compte_pour_la_veille():
+    from datetime import datetime
+    assert main.jour_du_releve_du_soir(datetime(2026, 12, 5, 4, 3)) == "2026-12-04"
+    assert main.jour_du_releve_du_soir(datetime(2026, 12, 1, 0, 10)) == "2026-11-30"
+    assert main.jour_du_releve_du_soir(datetime(2026, 12, 4, 23, 40)) == "2026-12-04"
+    assert main.jour_du_releve_du_soir(datetime(2026, 12, 5, 7, 0)) == "2026-12-05"

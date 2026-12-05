@@ -1725,3 +1725,10 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Limite : si eBike Flow n'a rien transmis à Bosch le jour même, seul le bouton permet de corriger.
 - Pas déployé, pas sur main.
 
+
+## 05/12/2026 — Démarrage plus rapide + relevé du soir corrigé (branche test, pas encore dans main)
+- /api/sorties : le tracé est renvoyé tel qu'il est enregistré (plus relu ni réécrit) et le coefficient de terrain est gardé dans la nouvelle table sorties_coef (recalculé seulement si terrain, surfaces ou réglages changent). Essai local : 2 s → 0,03 s, contenu identique.
+- Compression GZip de toutes les réponses (GZipMiddleware, à partir de 1 Ko).
+- Bilan Bosch : copie gardée dans la nouvelle table bosch_bilan_cache (identifiants Bosch + résumés). Après un réveil du serveur, seule la première page est relue chez Bosch ; relecture complète une fois par jour ou si le total annoncé ne correspond pas. Bosch en panne : la copie sert quand même.
+- Au démarrage de l'appli, le bilan Bosch (km par jour) et /api/moi (photo du compte) partent tout de suite au lieu d'attendre l'affichage des sorties (prechargerBilanBosch).
+- Relevé du soir : fait entre minuit et 6h (heure de Paris), il compte pour la veille (jour_du_releve_du_soir). Tâche GitHub lancée à 20h13, 21h13 et 22h13 UTC ; ne prendra effet qu'une fois dans main.

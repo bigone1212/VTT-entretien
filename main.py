@@ -26,6 +26,9 @@ from typing import Any, Optional, List, Dict
 from datetime import date, datetime, timedelta, timezone
 
 app = FastAPI(title="VTTAE Entretien")
+# Compression des réponses (la liste des sorties passe de plusieurs Mo à quelques centaines de Ko).
+from fastapi.middleware.gzip import GZipMiddleware
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
 
 # Code d'accès de l'application.
 # Il n'est PAS écrit ici : ce fichier est public sur GitHub.
@@ -1323,6 +1326,23 @@ def init_db():
             jour TEXT NOT NULL,
             odometre_m BIGINT NOT NULL,
             PRIMARY KEY (velo_id, jour)
+        )
+    """)
+    # Résumés des sorties Bosch (bilan de l'accueil), gardés pour ne pas tout relire chez Bosch après chaque réveil du serveur.
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS bosch_bilan_cache (
+            personne_id INTEGER PRIMARY KEY,
+            complet_le DOUBLE PRECISION NOT NULL,
+            donnees TEXT NOT NULL
+        )
+    """)
+    # Coefficient de terrain de chaque sortie, gardé pour ne pas le recalculer à chaque ouverture de l'appli.
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS sorties_coef (
+            sortie_id INTEGER PRIMARY KEY,
+            cle TEXT NOT NULL,
+            coef DOUBLE PRECISION NOT NULL,
+            analyse INTEGER NOT NULL DEFAULT 0
         )
     """)
     # Compteurs de la batterie Bosch (énergie délivrée, cycles) relevés à chaque synchro où ils changent :
@@ -9192,6 +9212,7 @@ def accueil():
                         memoriserSession(code);
                         document.getElementById('authScreen').style.display = 'none';
                         await chargerVelos();
+                        prechargerBilanBosch();
                         chargerEtat();
                         chargerMoi();
                         traiterPartageRecu();
@@ -9222,8 +9243,12 @@ def accueil():
                     if (res.ok) {
                         document.getElementById('authScreen').style.display = 'none';
                         await chargerVelos();
-                        await chargerEtat();
+                        // Démarrage plus rapide : le bilan Bosch (km par jour) et le compte (photo) partent tout de suite,
+                        // sans attendre que la liste des sorties soit affichée.
+                        prechargerBilanBosch();
+                        const etatCharge = chargerEtat();
                         chargerMoi();
+                        await etatCharge;
                         traiterPartageRecu();
                     } else if (res.status === 401) {
                         oublierSession();
@@ -16886,6 +16911,18 @@ def accueil():
                 return { km: km, dplus: dplus, duree: duree, vitesse: vitesse };
             }
 
+            // Lecture du bilan Bosch lancée dès l'ouverture de l'appli, reprise ensuite par chargerBilanBosch.
+            let bilanBoschAvance = null;
+            function prechargerBilanBosch() {
+                const velo = veloActifId;
+                bilanBoschAvance = {
+                    velo: velo,
+                    promesse: fetch('/api/bosch/bilan', { headers: getHeaders() })
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                };
+            }
+
             async function chargerBilanBosch() {
                 if (bilanBoschEnCours) return;
                 const velo = veloActifId;
@@ -16893,9 +16930,17 @@ def accueil():
                 if (bilanBosch && bilanBosch.velo === velo && Date.now() - bilanBosch.t < 10 * 60 * 1000) { afficherRecordsSorties(); return; }
                 bilanBoschEnCours = true;
                 try {
-                    const r = await fetch('/api/bosch/bilan', { headers: getHeaders() });
-                    if (!r.ok) return;
-                    const d = await r.json();
+                    let d = null;
+                    const avance = bilanBoschAvance;
+                    bilanBoschAvance = null;
+                    if (avance && avance.velo === velo) {
+                        d = await avance.promesse;
+                    } else {
+                        const r = await fetch('/api/bosch/bilan', { headers: getHeaders() });
+                        if (!r.ok) return;
+                        d = await r.json();
+                    }
+                    if (!d) return;
                     const items = d && d.lie && Array.isArray(d.activites) ? d.activites : [];
                     const premiereLecture = !bilanBosch || bilanBosch.velo !== velo;
                     bilanBosch = { velo: velo, t: Date.now(), items: items, compteurM: d && d.compteur_m ? Number(d.compteur_m) : 0, releves: d && Array.isArray(d.releves) ? d.releves : [] };
@@ -23600,6 +23645,114 @@ def bosch_lire_toutes_activites(acces):
     return 200, toutes
 
 
+BILAN_BOSCH_RELECTURE_COMPLETE_S = 86400
+
+
+def bosch_lire_premiere_page(acces):
+    """Lit seulement la première page des sorties eBike Flow. Renvoie (code HTTP, liste, total annoncé)."""
+    adresse = BOSCH_API_ACTIVITES + "?" + urllib.parse.urlencode({"limit": 100, "offset": 0})
+    demande = urllib.request.Request(adresse, headers={
+        "Authorization": "Bearer " + acces,
+        "Accept": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(demande, timeout=20) as reponse:
+            donnees = json.loads(reponse.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return e.code, [], None
+    except Exception:
+        return 0, [], None
+    if not isinstance(donnees, dict):
+        return 200, [], None
+    page = donnees.get("activitySummaries")
+    page = [a for a in page if isinstance(a, dict)] if isinstance(page, list) else []
+    pagination = donnees.get("pagination")
+    total = pagination.get("total") if isinstance(pagination, dict) and isinstance(pagination.get("total"), int) else None
+    return 200, page, total
+
+
+def bosch_resumes_gardes(personne_id):
+    """Copie gardée dans la base : (moment de la dernière relecture complète, identifiants Bosch, résumés) ou (None, None, None)."""
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT complet_le, donnees FROM bosch_bilan_cache WHERE personne_id = ?", (personne_id,))
+        ligne = cursor.fetchone()
+    except Exception:
+        ligne = None
+    finally:
+        conn.close()
+    if not ligne:
+        return None, None, None
+    try:
+        donnees = json.loads(ligne[1])
+    except ValueError:
+        return None, None, None
+    if not isinstance(donnees, dict) or not isinstance(donnees.get("ids"), list) or not isinstance(donnees.get("liste"), list):
+        return None, None, None
+    return float(ligne[0]), donnees["ids"], donnees["liste"]
+
+
+def bosch_garder_resumes(personne_id, complet_le, ids, resumees):
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("DELETE FROM bosch_bilan_cache WHERE personne_id = ?", (personne_id,))
+        cursor.execute(
+            "INSERT INTO bosch_bilan_cache (personne_id, complet_le, donnees) VALUES (?, ?, ?)",
+            (personne_id, float(complet_le), json.dumps({"ids": ids, "liste": resumees}, ensure_ascii=False))
+        )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+    finally:
+        conn.close()
+
+
+def bosch_resumes_activites(personne_id, acces):
+    """Résumés de toutes les sorties Bosch. Renvoie (code, liste).
+    1) mémoire du serveur (10 min) ; 2) copie gardée dans la base + première page seulement chez Bosch
+    (les nouvelles sorties) ; 3) relecture complète une fois par jour, ou si le nombre ne correspond pas."""
+    maintenant = time.time()
+    memo = BILAN_BOSCH_CACHE.get(personne_id)
+    if memo and maintenant - memo[0] < BILAN_BOSCH_DUREE_S:
+        return 200, memo[1]
+    complet_le, ids_gardes, gardees = bosch_resumes_gardes(personne_id)
+    if gardees is not None and maintenant - complet_le < BILAN_BOSCH_RELECTURE_COMPLETE_S:
+        code, page, total = bosch_lire_premiere_page(acces)
+        if code == 200:
+            ids = list(ids_gardes)
+            connus = set(str(i) for i in ids)
+            nouvelles = []
+            for a in page:
+                ident = str(a.get("id") or "")
+                if ident and ident not in connus:
+                    connus.add(ident)
+                    ids.append(ident)
+                    r = resume_activite_bosch(a)
+                    if r:
+                        nouvelles.append(r)
+            # Toutes les sorties annoncées par Bosch sont connues : pas besoin de tout relire.
+            if total is None or len(ids) >= total:
+                resumees = nouvelles + list(gardees)
+                BILAN_BOSCH_CACHE[personne_id] = (maintenant, resumees)
+                if nouvelles or len(ids) != len(ids_gardes):
+                    bosch_garder_resumes(personne_id, complet_le, ids, resumees)
+                return 200, resumees
+        elif code in (401, 403):
+            return code, []
+    code, toutes = bosch_lire_toutes_activites(acces)
+    if code != 200:
+        if gardees is not None:
+            return 200, gardees
+        return code, []
+    resumees = [r for r in (resume_activite_bosch(x) for x in toutes) if r]
+    ids = [str(a.get("id")) for a in toutes if a.get("id")]
+    BILAN_BOSCH_CACHE[personne_id] = (maintenant, resumees)
+    bosch_garder_resumes(personne_id, maintenant, ids, resumees)
+    return 200, resumees
+
+
 def resume_activite_bosch(a):
     """Réduit une sortie Bosch aux chiffres du bilan : jour local, km, dénivelé, durée, puissance moyenne, calories."""
     if not isinstance(a, dict):
@@ -23696,15 +23849,9 @@ def bosch_bilan(velo_id: int = 1, x_code_acces: Optional[str] = Header(default=N
     acces = bosch_jeton_valide(personne_id)
     if not acces:
         return {"lie": False, "activites": []}
-    memo = BILAN_BOSCH_CACHE.get(personne_id)
-    if memo and time.time() - memo[0] < BILAN_BOSCH_DUREE_S:
-        resumees = memo[1]
-    else:
-        code, toutes = bosch_lire_toutes_activites(acces)
-        if code != 200:
-            return {"lie": True, "erreur": code, "activites": [], "compteur_m": compteur_m, "releves": releves}
-        resumees = [r for r in (resume_activite_bosch(x) for x in toutes) if r]
-        BILAN_BOSCH_CACHE[personne_id] = (time.time(), resumees)
+    code, resumees = bosch_resumes_activites(personne_id, acces)
+    if code != 200:
+        return {"lie": True, "erreur": code, "activites": [], "compteur_m": compteur_m, "releves": releves}
     activites = [
         {k: v for k, v in r.items() if k != "velo"}
         for r in resumees if r.get("velo") == bike_id
@@ -24205,9 +24352,17 @@ def bosch_capacite(velo_id: int = 1, x_code_acces: Optional[str] = Header(defaul
     return {"lie": True, "batteries": resultat}
 
 
-def bosch_mettre_a_jour_velos(cursor, liees, velos_bosch):
+def jour_du_releve_du_soir(maintenant_paris):
+    """Jour auquel rattacher le relevé du soir : la tâche GitHub part parfois avec des heures de retard ;
+    un relevé fait entre minuit et 6h compte pour la veille (c'est le compteur de fin de cette journée-là)."""
+    if maintenant_paris.hour < 6:
+        return (maintenant_paris.date() - timedelta(days=1)).isoformat()
+    return maintenant_paris.date().isoformat()
+
+
+def bosch_mettre_a_jour_velos(cursor, liees, velos_bosch, jour=None):
     """Reprend chez Bosch, pour chaque vélo relié (id, bosch_bike_id, odomètre déjà repris) : heures, batterie,
-    composants, relevé du compteur du jour et kilométrage. Renvoie les vélos dont le km a changé."""
+    composants, relevé du compteur du jour (ou du jour donné) et kilométrage. Renvoie les vélos dont le km a changé."""
     par_id = {v.get("id"): v for v in velos_bosch if isinstance(v, dict)}
     modifies = []
     for ligne in liees:
@@ -24244,11 +24399,14 @@ def bosch_mettre_a_jour_velos(cursor, liees, velos_bosch):
             continue
         odo = int(odo)
         # Relevé du compteur : une valeur par jour (la dernière), gardée pour le bilan.
-        try:
-            from zoneinfo import ZoneInfo
-            aujourdhui = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
-        except Exception:
-            aujourdhui = datetime.now(timezone.utc).date().isoformat()
+        if jour:
+            aujourdhui = jour
+        else:
+            try:
+                from zoneinfo import ZoneInfo
+                aujourdhui = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+            except Exception:
+                aujourdhui = datetime.now(timezone.utc).date().isoformat()
         cursor.execute("DELETE FROM bosch_odometre_jours WHERE velo_id = ? AND jour = ?", (ligne[0], aujourdhui))
         cursor.execute(
             "INSERT INTO bosch_odometre_jours (velo_id, jour, odometre_m) VALUES (?, ?, ?)",
@@ -24271,7 +24429,7 @@ RELEVE_NUIT_DERNIER = {"t": 0.0}
 
 @app.post("/api/bosch/releve-nuit")
 def bosch_releve_nuit():
-    """Relevé automatique du soir (lancé par une tâche planifiée GitHub vers 23h40) : relit chez Bosch le compteur
+    """Relevé automatique du soir (lancé par une tâche planifiée GitHub en soirée ; si elle part après minuit, le relevé compte pour la veille) : relit chez Bosch le compteur
     de tous les vélos reliés, pour avoir un vrai compteur de fin de journée même sans ouvrir l'appli.
 
     Sans code d'accès : ne fait que relire Bosch, ne renvoie aucune donnée personnelle, et au plus une fois par 20 minutes."""
@@ -24287,6 +24445,11 @@ def bosch_releve_nuit():
         personnes = [r[0] for r in cursor.fetchall()]
     finally:
         conn.close()
+    try:
+        from zoneinfo import ZoneInfo
+        jour = jour_du_releve_du_soir(datetime.now(ZoneInfo("Europe/Paris")))
+    except Exception:
+        jour = None
     lus = 0
     for personne_id in personnes:
         try:
@@ -24301,7 +24464,7 @@ def bosch_releve_nuit():
                     "SELECT id, bosch_bike_id, bosch_odometre_m FROM velos WHERE personne_id = ? AND bosch_bike_id IS NOT NULL AND actif = 1",
                     (personne_id,)
                 )
-                bosch_mettre_a_jour_velos(cursor, cursor.fetchall(), velos_bosch)
+                bosch_mettre_a_jour_velos(cursor, cursor.fetchall(), velos_bosch, jour)
                 conn.commit()
                 lus += 1
             except Exception:
@@ -29505,11 +29668,34 @@ def affecter_sortie_a_un_autre_velo(
         conn.close()
 
 
+def cle_coef_sortie(terrain, surfaces, reglages):
+    """Empreinte de ce dont dépend le coefficient de terrain d'une sortie (pour ne pas le recalculer à chaque ouverture)."""
+    morceaux = [
+        str(terrain or "mixte"),
+        str(surfaces or ""),
+        repr(reglages.get("terrain_" + str(terrain or "mixte"), 1.0)),
+        repr(reglages.get("terrain_route", 1.0)),
+        repr(reglages.get("terrain_chemin", 1.0)),
+        repr(reglages.get("terrain_sentier", 1.0)),
+    ]
+    return hashlib.sha1("|".join(morceaux).encode("utf-8")).hexdigest()
+
+
+def trace_json_brute(texte):
+    """Le tracé tel qu'il est enregistré (déjà du JSON) : renvoyé sans le relire, sauf s'il semble abîmé."""
+    t = (texte or "").strip()
+    if len(t) >= 2 and t[0] == "[" and t[-1] == "]":
+        return t
+    return "[]"
+
+
 @app.get("/api/sorties")
 def lister_sorties(
     velo_id: int = 1,
     x_code_acces: Optional[str] = Header(default=None)
 ):
+    """Liste des sorties du vélo. Pour aller vite : le tracé est renvoyé tel qu'il est enregistré (sans être relu),
+    et le coefficient de terrain est gardé en mémoire dans sorties_coef (recalculé seulement s'il a changé)."""
     personne_id = controle_acces(x_code_acces, velo_id)
     conn = db.connect()
     cursor = conn.cursor()
@@ -29521,16 +29707,18 @@ def lister_sorties(
         )
         lignes_sorties = cursor.fetchall()
         reglages_usure = lire_reglages(cursor, personne_id)
+        cursor.execute(
+            "SELECT c.sortie_id, c.cle, c.coef, c.analyse FROM sorties_coef c JOIN sorties s ON s.id = c.sortie_id WHERE s.velo_id = ?",
+            (velo_id,)
+        )
+        connus = {r[0]: (r[1], r[2], bool(r[3])) for r in cursor.fetchall()}
+        nouveaux = []
 
-        resultat = []
+        morceaux = []
 
         for row in lignes_sorties:
             sortie = dict(row)
-
-            try:
-                sortie["trace"] = json.loads(sortie["trace"] or "[]")
-            except ValueError:
-                sortie["trace"] = []
+            trace_texte = trace_json_brute(sortie.pop("trace", None))
 
             try:
                 sortie["donnees_bosch"] = json.loads(sortie.get("donnees_bosch") or "null")
@@ -29549,18 +29737,36 @@ def lister_sorties(
             # la photo complète se charge au clic.
             sortie["photos"] = [miniature_de(p) for p in brutes]
             sortie["photos_pos"] = [position_de(p) for p in brutes]
-            coef, analyse = coef_terrain_sortie(
-                json.dumps(sortie["trace"]), sortie.get("surfaces"),
-                sortie.get("terrain") or "mixte", reglages_usure
-            )
+            terrain = sortie.get("terrain") or "mixte"
+            cle = cle_coef_sortie(terrain, sortie.get("surfaces"), reglages_usure)
+            memo = connus.get(sortie["id"])
+            if memo and memo[0] == cle:
+                coef, analyse = memo[1], memo[2]
+            else:
+                coef, analyse = coef_terrain_sortie(trace_texte, sortie.get("surfaces"), terrain, reglages_usure)
+                nouveaux.append((sortie["id"], cle, float(coef), 1 if analyse else 0))
             sortie["coef_usure"] = round(coef, 2)
             sortie["coef_analyse"] = analyse
 
             sortie["videos"] = lire_videos(sortie.get("videos"))
 
-            resultat.append(sortie)
+            # JSON écrit à la main : le tracé (déjà en JSON) est collé tel quel à la fin.
+            texte = json.dumps(sortie, ensure_ascii=False, default=str)
+            morceaux.append(texte[:-1] + (", " if len(texte) > 2 else "") + '"trace": ' + trace_texte + "}")
 
-        return resultat
+        if nouveaux:
+            try:
+                for sortie_id, cle, coef, analyse in nouveaux:
+                    cursor.execute("DELETE FROM sorties_coef WHERE sortie_id = ?", (sortie_id,))
+                    cursor.execute(
+                        "INSERT INTO sorties_coef (sortie_id, cle, coef, analyse) VALUES (?, ?, ?, ?)",
+                        (sortie_id, cle, coef, analyse)
+                    )
+                conn.commit()
+            except Exception:
+                conn.rollback()
+
+        return Response(content="[" + ",".join(morceaux) + "]", media_type="application/json")
 
     finally:
         conn.close()
