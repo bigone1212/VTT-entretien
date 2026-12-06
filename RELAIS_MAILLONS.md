@@ -1,3 +1,12 @@
+# Mise à jour — 06/12/2026 — Historique trié par date
+
+- Math a demandé que l'historique soit toujours trié de la date la plus récente à la plus ancienne, même si une intervention est ajoutée après coup avec une ancienne date.
+- Cause : l'onglet Historique suivait l'ordre de saisie renvoyé par le serveur (`ORDER BY h.id DESC`). Correction côté affichage seulement (`interventionsVisibles` dans `main.py`) : tri par date, puis par ordre de saisie pour le même jour. Les tris « plus ancien » et par coût sont inchangés. Aucun changement de base de données ni du serveur.
+- Essai fait : tri vérifié sur un jeu de données (intervention de mars saisie en dernier, bien rangée après octobre et novembre ; sans date en dernier). Pas d'essai sur un vrai téléphone.
+- Pas encore déployé : en attente du « Deploie » de Math. Pas sur `main`.
+- UptimeRobot (compte de Math) visite la vraie version toutes les 5 minutes pour que Render ne s'endorme plus. Rien dans le dépôt ; ne pas le mettre sur la version test.
+
+
 # Mise à jour — 03/12/2026 — Annonce des thèmes dans « Quoi de neuf »
 
 - Math a demandé une notification pour prévenir des thèmes. La fenêtre « Quoi de neuf » (une fois par téléphone) annonce maintenant les thèmes, où les choisir, et le menu ⋮ de l'accueil.
