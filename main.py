@@ -14078,6 +14078,10 @@ def accueil():
                     return true;
                 });
 
+                // Ordre de base : la date de l'intervention, la plus récente en haut,
+                // même si elle a été saisie après coup avec une ancienne date.
+                liste = liste.slice().sort((a, b) => String(b.date_remplacement || '').slice(0, 10).localeCompare(String(a.date_remplacement || '').slice(0, 10)) || b.id - a.id);
+
                 if (histTri === 'ancien') {
                     liste = liste.slice().reverse();
                 } else if (histTri === 'cout-desc') {
