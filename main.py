@@ -1250,6 +1250,151 @@ def mettre_a_niveau_velos(cursor):
         poser_marqueur_entretiens(cursor, velo_id)
 
 
+# ---------------------------------------------------------------------------
+# Pièces et références par modèle de vélo (partagées entre tous les utilisateurs
+# qui ont le même modèle). Les remplacements de pièces restent personnels.
+# ---------------------------------------------------------------------------
+
+CLE_MODELE_CUBE_EXC = "cube|stereo hybrid one44 exc 800|2025"
+
+LIEN_FOX_36 = "https://tech.ridefox.com/bike/parts-drawings/3046/36sl-part-information"
+LIEN_FOX_RHYTHM = "https://tech.ridefox.com/bike/parts-drawings/3057/float-rhythm-part-information"
+LIEN_SHIMANO_M8120 = "https://si.shimano.com/en/pdfs/ev/BR-M8120-4506/EV-BR-M8120-4506C.pdf"
+LIEN_VITAL_EXC = "https://www.vitalmtb.com/product/guide/e-bikes/cube/stereo-hybrid-one44-60731"
+
+# (catégorie, ordre, nom, type, marque, référence, notes, lien, statut)
+# type : piece, joint ou outil. statut : ok (référence trouvée) ou a_verifier.
+PIECES_DEPART_CUBE_EXC = [
+    ("moteur", 1, "Moteur Performance Line CX", "piece", "Bosch", "BDU38",
+     "85 Nm, jusqu'à 100 Nm avec la mise à jour de juillet 2025 (selon Cube).", "", "ok"),
+    ("moteur", 2, "Joints et pièces de service du moteur", "joint", "Bosch", "",
+     "À demander à un revendeur Bosch.", "", "a_verifier"),
+    ("batterie", 1, "Batterie PowerTube 800 Wh", "piece", "Bosch", "PowerTube 800",
+     "Batterie intégrée au tube diagonal, amovible, avec serrure.", LIEN_VITAL_EXC, "ok"),
+    ("chargeur", 1, "Chargeur", "piece", "Bosch", "2 A",
+     "Chargeur 2 A fourni avec le vélo.", LIEN_VITAL_EXC, "ok"),
+    ("ecran", 1, "Commande avec écran intégré", "piece", "Bosch", "Purion 200",
+     "", LIEN_VITAL_EXC, "ok"),
+    ("cadre", 1, "Cadre aluminium 6061 Superlite", "piece", "Cube", "",
+     "Suspension 4 bras ETC, 140 mm à l'arrière.", LIEN_VITAL_EXC, "ok"),
+    ("cadre", 2, "Patte de dérailleur UDH", "piece", "SRAM", "UDH", "", LIEN_VITAL_EXC, "ok"),
+    ("cadre", 3, "Roulements et axes de la bascule arrière", "joint", "Cube", "",
+     "", "", "a_verifier"),
+
+    ("fourche", 1, "Fourche Fox 36 Float AWL 140 mm", "piece", "Fox", "",
+     "Version pour vélo électrique, amortisseur RAIL.", LIEN_VITAL_EXC, "ok"),
+    ("fourche", 2, "Kit joints racleurs et mousses 36 mm", "joint", "Fox", "803-00-933",
+     "2 joints racleurs, 2 mousses, rondelles d'écrasement. Pour les fourches Fox à tubes de 36 mm.",
+     LIEN_FOX_36, "ok"),
+    ("fourche", 3, "Outil pour poser les joints (chasse-joint guidé 36 mm)", "outil", "Fox", "398-00-772",
+     "", LIEN_FOX_36, "ok"),
+    ("fourche", 4, "Joints du ressort à air", "joint", "Fox", "",
+     "Fox propose un kit de joints d'air pour les 36 FLOAT. Référence à confirmer pour cette fourche.",
+     "", "a_verifier"),
+    ("fourche", 5, "Cartouche RAIL et ses joints", "joint", "Fox", "", "", "", "a_verifier"),
+
+    ("amortisseur", 1, "Amortisseur Fox Float Rhythm RC", "piece", "Fox", "",
+     "205 x 60 mm (roues 29 pouces) ou 185 x 55 mm (roues 27,5 pouces), fixation trunnion. Entretien complet Fox : 125 h.",
+     LIEN_FOX_RHYTHM, "ok"),
+    ("amortisseur", 2, "Kit joints du corps (rebuild)", "joint", "Fox", "803-00-816",
+     "", LIEN_FOX_RHYTHM, "ok"),
+    ("amortisseur", 3, "Kit joints du manchon d'air", "joint", "Fox", "803-00-142",
+     "Contient joint racleur, joint d'étanchéité, Q-ring, joints toriques et circlips. Compatible avec les Fox Float (sauf Float X) : à confirmer pour ce modèle.",
+     "", "a_verifier"),
+
+    ("direction", 1, "Jeu de direction complet", "piece", "Acros", "AZF-1034",
+     "ZS56 en haut et en bas, passage de câbles ICR, interface X-Connect pour l'éclairage ACID.", LIEN_VITAL_EXC, "ok"),
+    ("direction", 2, "Partie haute du jeu de direction", "piece", "Acros", "",
+     "Roulement, bouchon, capuchon, écrou étoile, bague de compression. Environ 40 € selon un propriétaire d'un AZF-1035.",
+     "", "a_verifier"),
+    ("direction", 3, "Partie basse du jeu de direction", "piece", "Acros", "",
+     "Environ 70 € selon le même propriétaire. Les roulements ne se remplacent pas seuls.", "", "a_verifier"),
+    ("direction", 4, "Cache de câbles ICR ZS56", "piece", "Acros", "",
+     "Existe en trois versions (sh01, sh02, sh04) : choisir celle qui correspond au cadre.", "", "a_verifier"),
+    ("direction", 5, "Bouchon du dessus de la potence", "piece", "Acros", "",
+     "Fait partie de la partie haute du jeu de direction.", "", "a_verifier"),
+    ("direction", 6, "Écrou étoile 1-1/8 pouce", "piece", "", "", "", "", "a_verifier"),
+    ("direction", 7, "Potence Performance E-MTB 35", "piece", "Cube", "",
+     "50 mm, rehaussée de 12°, collier de cintre 35 mm, fixation FPI-Link.", LIEN_VITAL_EXC, "ok"),
+    ("direction", 8, "Vis de la potence", "piece", "Cube", "", "", "", "a_verifier"),
+    ("direction", 9, "Cintre Rise Trail 35", "piece", "Cube", "", "760 mm de large, diamètre 35 mm.", LIEN_VITAL_EXC, "ok"),
+    ("direction", 10, "Poignées ACID Hybrid Perform", "piece", "ACID", "", "", LIEN_VITAL_EXC, "ok"),
+
+    ("freins", 1, "Étrier XT 4 pistons", "piece", "Shimano", "BR-M8120",
+     "Fixation post mount, pistons en céramique, huile minérale Shimano.", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 2, "Levier XT", "piece", "Shimano", "BL-M8100", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 3, "Durite", "piece", "Shimano", "SM-BH90-SBM", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 4, "Écrou évasé", "joint", "Shimano", "Y8JA98010", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 5, "Olive et insert", "joint", "Shimano", "Y8JA98020", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 6, "Vis banjo et joint torique", "joint", "Shimano", "Y2RV98010", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 7, "Joint torique", "joint", "Shimano", "Y8SY28000", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 8, "Purgeur et joint", "joint", "Shimano", "Y8CL98050", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 9, "Capuchon de purgeur", "joint", "Shimano", "Y8B214000", "", LIEN_SHIMANO_M8120, "ok"),
+    ("freins", 10, "Kit joints des pistons de l'étrier", "joint", "Shimano", "", "", "", "a_verifier"),
+    ("freins", 11, "Disque 203 mm Center Lock", "piece", "Shimano", "",
+     "Shimano conseille le RT-MT800 pour cet étrier ; le modèle monté n'est pas précisé par Cube.", "", "a_verifier"),
+    ("plaquettes_avant", 1, "Plaquettes avant", "piece", "Shimano", "", "Modèle exact non confirmé.", "", "a_verifier"),
+    ("plaquettes_arriere", 1, "Plaquettes arrière", "piece", "Shimano", "", "Modèle exact non confirmé.", "", "a_verifier"),
+
+    ("derailleur", 1, "Dérailleur XT 12 vitesses SGS", "piece", "Shimano", "M8100",
+     "Shadow RD+, chape longue.", LIEN_VITAL_EXC, "ok"),
+    ("manettes", 1, "Manette XT 12 vitesses", "piece", "Shimano", "M8100", "", LIEN_VITAL_EXC, "ok"),
+    ("pedalier", 1, "Manivelles ACID MTB Hybrid Pro alu 165 mm", "piece", "ACID", "",
+     "Plateau de 34 dents (roues 29 pouces) ou 36 dents (27,5 pouces).", LIEN_VITAL_EXC, "ok"),
+    ("cassette", 1, "Cassette Deore 12 vitesses 10-51", "piece", "Shimano", "CS-M6100", "", LIEN_VITAL_EXC, "ok"),
+    ("chaine", 1, "Chaîne 12 vitesses", "piece", "KMC", "e12", "", LIEN_VITAL_EXC, "ok"),
+    ("guide_chaine", 1, "Guide-chaîne Flip-Guide E-Chain", "piece", "Reverse", "",
+     "Fixation directe, plaque I-Plate.", LIEN_VITAL_EXC, "ok"),
+
+    ("jantes_avant", 1, "Jante Cube EX30 alu 32 trous", "piece", "Cube", "EX30", "Tubeless ready.", LIEN_VITAL_EXC, "ok"),
+    ("jantes_arriere", 1, "Jante Cube EX30 alu 32 trous", "piece", "Cube", "EX30", "Tubeless ready.", LIEN_VITAL_EXC, "ok"),
+    ("moyeux_avant", 1, "Moyeu avant Cube (Newmen)", "piece", "Cube", "", "15 x 110 mm Boost.", LIEN_VITAL_EXC, "ok"),
+    ("moyeux_arriere", 1, "Moyeu arrière Cube (Newmen)", "piece", "Cube", "",
+     "12 x 148 mm Boost, corps Micro Spline.", LIEN_VITAL_EXC, "ok"),
+    ("pneus_avant", 1, "Pneu Nobby Nic 2,6 Super Trail", "piece", "Schwalbe", "",
+     "Gomme Addix SpeedGrip, tubeless ready.", LIEN_VITAL_EXC, "ok"),
+    ("pneus_arriere", 1, "Pneu Nobby Nic 2,6 Super Trail", "piece", "Schwalbe", "",
+     "Gomme Addix SpeedGrip, tubeless ready.", LIEN_VITAL_EXC, "ok"),
+
+    ("tige_de_selle", 1, "Tige télescopique Cube", "piece", "Cube", "",
+     "Diamètre 31,6 mm. Course : 120 mm (S), 150 mm (M), 170 mm (L et XL).", LIEN_VITAL_EXC, "ok"),
+    ("tige_de_selle", 2, "Kit joints de la tige télescopique", "joint", "", "", "", "", "a_verifier"),
+    ("selle", 1, "Selle ACID Venec EMTB Plus 145", "piece", "ACID", "", "", LIEN_VITAL_EXC, "ok"),
+    ("pedales", 1, "Pédales ACID MTB plates", "piece", "ACID", "", "", LIEN_VITAL_EXC, "ok"),
+]
+
+
+def nettoyer_cle_morceau(texte):
+    """Texte du vélo en minuscules, sans accents, sans parenthèses ni signes."""
+    texte = unicodedata.normalize("NFKD", str(texte or ""))
+    texte = "".join(c for c in texte if not unicodedata.combining(c)).lower()
+    texte = re.sub(r"[(][^)]*[)]", " ", texte)
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", texte).split())
+
+
+def cle_modele_velo(marque, modele, annee):
+    """Clé commune à tous les vélos du même modèle (marque, modèle, année)."""
+    marque = nettoyer_cle_morceau(marque)
+    modele = nettoyer_cle_morceau(modele)
+    if not marque or not modele:
+        return ""
+    return marque + "|" + modele + "|" + str(annee or "")
+
+
+def semer_pieces_depart(cursor):
+    """Pièces trouvées pour le Cube Stereo Hybrid ONE44 EXC 800 : ajoutées une seule fois."""
+    cursor.execute("SELECT COUNT(*) FROM pieces_modele WHERE cle_modele = ?", (CLE_MODELE_CUBE_EXC,))
+    if cursor.fetchone()[0]:
+        return
+    maintenant = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for (categorie, ordre, nom, genre, marque, reference, notes, lien, statut) in PIECES_DEPART_CUBE_EXC:
+        cursor.execute(
+            "INSERT INTO pieces_modele (cle_modele, categorie, ordre, nom, type, marque, reference, notes, lien, statut, maj_le) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (CLE_MODELE_CUBE_EXC, categorie, ordre, nom, genre, marque, reference, notes, lien, statut, maintenant)
+        )
+
+
 def init_db():
     conn = db.connect()
     cursor = conn.cursor()
@@ -1810,6 +1955,26 @@ def init_db():
     # Versionne le classement afin de reclasser une seule fois tous les parcours
     # historiques après la correction, sans effacer les noms de la bibliothèque.
     ajouter_colonne(cursor, "recherche_lieux_gpx", "classification_version", "INTEGER DEFAULT 0")
+    # Pièces et références par modèle de vélo : partagées entre les personnes qui ont le même modèle.
+    cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS pieces_modele (
+            id {db.AUTO_ID},
+            cle_modele TEXT NOT NULL,
+            categorie TEXT NOT NULL,
+            ordre INTEGER DEFAULT 0,
+            nom TEXT NOT NULL,
+            type TEXT DEFAULT 'piece',
+            marque TEXT,
+            reference TEXT,
+            notes TEXT,
+            lien TEXT,
+            statut TEXT NOT NULL DEFAULT 'a_verifier',
+            propose_par INTEGER,
+            maj_le TEXT
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pieces_modele_cle ON pieces_modele (cle_modele)")
+    semer_pieces_depart(cursor)
     conn.commit()
     conn.close()
 
@@ -5774,6 +5939,30 @@ def accueil():
             }
 
             .ftv-item { position: relative; }
+            /* ---- Pièces, joints et références du modèle ---- */
+            .ftv-item[data-cat] { cursor: pointer; }
+            .ftv-item[data-cat]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+            .ftv-bouton-pieces { width: 100%; margin: 4px 0 8px; }
+            .pieces-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+            .pieces-actions button, .piece-actions button {
+                flex: 1 1 auto; min-height: 40px; padding: 8px 12px; border-radius: 12px; cursor: pointer;
+                border: 1px solid var(--field-line); background: var(--field); color: var(--strong); font-weight: 600;
+            }
+            .pieces-groupe-titre { margin: 14px 0 6px; font-weight: 800; color: var(--strong); }
+            .piece-ligne { background: var(--fill); border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+            .piece-nom { font-weight: 700; color: var(--strong); overflow-wrap: anywhere; }
+            .piece-ref { margin-top: 3px; color: var(--text-muted); overflow-wrap: anywhere; }
+            .piece-ref strong { color: var(--strong); user-select: all; }
+            .piece-note a { color: var(--accent); }
+            .piece-note { margin-top: 3px; font-size: 0.9rem; color: var(--text-muted); overflow-wrap: anywhere; }
+            .piece-badge { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; border: 1px solid currentColor; }
+            .piece-badge.ok { color: var(--success); }
+            .piece-badge.a_verifier { color: var(--warning); }
+            .piece-badge.propose { color: var(--warning); }
+            .piece-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+            .piece-actions button { min-height: 36px; font-size: 0.88rem; }
+            .piece-actions .danger { color: var(--danger); }
+            #fenetrePieces input, #fenetrePieces textarea, #fenetrePieces select { width: 100%; }
             .ftv-item > span:nth-child(2) { min-width: 0; }
             .ftv-item > span:nth-child(2) > .ftv-libelle:first-child { display: block; padding-right: 24px; }
             .ftv-item .menu-sortie-btn { top: 2px; right: 2px; width: 30px; height: 30px; }
@@ -6220,6 +6409,49 @@ def accueil():
                 <p class="form-help" id="nouveauVeloMessage"></p>
             </form>
         </dialog>
+        <dialog id="fenetrePieces" class="fenetre-velo" aria-labelledby="titreFenetrePieces">
+            <div class="fenetre-velo-entete">
+                <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span id="titreFenetrePieces">Pièces et références</span></strong>
+                <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetrePieces" aria-label="Fermer">✕</button>
+            </div>
+            <p class="form-help" id="aidePieces"></p>
+            <div id="vuePiecesListe">
+                <div id="listePieces"></div>
+                <div class="pieces-actions">
+                    <button type="button" id="piecesAjouter">Ajouter une pièce</button>
+                    <button type="button" id="piecesCopierListe">Copier la liste à vérifier</button>
+                </div>
+            </div>
+            <form id="vuePiecesFormulaire" style="display:none;">
+                <label for="piecesChampNom">Nom de la pièce</label>
+                <input id="piecesChampNom" type="text" maxlength="120" autocomplete="off" required>
+                <label for="piecesChampType">Type</label>
+                <select id="piecesChampType">
+                    <option value="piece">Pièce</option>
+                    <option value="joint">Joint ou kit de joints</option>
+                    <option value="outil">Outil</option>
+                </select>
+                <label for="piecesChampMarque">Marque</label>
+                <input id="piecesChampMarque" type="text" maxlength="60" autocomplete="off">
+                <label for="piecesChampReference">Référence</label>
+                <input id="piecesChampReference" type="text" maxlength="80" autocomplete="off" placeholder="Ex. : 803-00-933">
+                <label for="piecesChampNotes">Remarque</label>
+                <textarea id="piecesChampNotes" rows="3" maxlength="400"></textarea>
+                <label for="piecesChampLien">Lien (facultatif, commence par https://)</label>
+                <input id="piecesChampLien" type="url" maxlength="300" autocomplete="off">
+                <div id="piecesZoneStatut" style="display:none;">
+                    <label for="piecesChampStatut">État</label>
+                    <select id="piecesChampStatut">
+                        <option value="ok">Référence confirmée</option>
+                        <option value="propose">Proposée, à confirmer</option>
+                        <option value="a_verifier">À vérifier</option>
+                    </select>
+                </div>
+                <button class="btn-primary" type="submit" style="width:100%; margin-top:8px;">Enregistrer pour tous</button>
+                <button type="button" id="piecesAnnuler" style="width:100%; margin-top:8px;">Annuler</button>
+            </form>
+            <p class="form-help" id="messagePieces" aria-live="polite"></p>
+        </dialog>
         <dialog id="fenetreComposant" class="fenetre-velo" aria-labelledby="titreFenetreComposant">
             <div class="fenetre-velo-entete">
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span id="titreFenetreComposant">Modifier le composant</span></strong>
@@ -6362,8 +6594,14 @@ def accueil():
                     <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="11" height="28" rx="3"/><rect x="30" y="10" width="11" height="28" rx="3"/><path d="M24 8v32"/></svg></span>
                     <span><span class="ftv-libelle">Plaquettes arrière</span><span class="ftv-valeur">Shimano compatibles BR-M8120</span><span class="ftv-libelle">Référence exacte à confirmer avant achat</span></span>
                 </div>
+                <div class="ftv-item" data-cat="direction">
+                    <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 14h36M24 14v22M17 36h14"/><circle cx="9" cy="14" r="3"/><circle cx="39" cy="14" r="3"/></svg></span>
+                    <span><span class="ftv-libelle">Direction et cockpit</span><span class="ftv-valeur">Acros AZF-1034 · potence Cube</span><span class="ftv-libelle">Jeu de direction, potence, cintre, poignées</span></span>
+                </div>
             </div>
             <p class="ftv-note">Caractéristiques du modèle 2025. Les équipements peuvent varier selon la version et la taille du vélo.</p>
+            <p class="ftv-note">Touche une carte pour voir ses pièces, ses joints et leurs références.</p>
+            <button type="button" class="btn-primary ftv-bouton-pieces" id="boutonPiecesCube">Toutes les pièces et références</button>
             <div class="ftv-bosch" style="display:none;"></div>
         </details>
         <details class="fiche-technique-velo" id="ficheTechniqueAutre" style="display:none;">
@@ -6400,6 +6638,7 @@ def accueil():
                 </div>
             </div>
             <div class="ftv-grille" id="ficheAutreEquipement"></div>
+            <button type="button" class="btn-primary ftv-bouton-pieces" id="boutonPiecesAutre">Pièces et références de ce modèle</button>
             <div class="ftv-bosch" style="display:none;"></div>
         </details>
 
@@ -8344,6 +8583,310 @@ def accueil():
                 }
             });
             document.getElementById('boutonFermerFenetreComposant').addEventListener('click', () => document.getElementById('fenetreComposant').close());
+
+            // ---- Pièces, joints et références du modèle : partagés entre les personnes qui ont le même modèle ----
+            const LIBELLES_PIECES = {
+                moteur: 'Moteur', batterie: 'Batterie', chargeur: 'Chargeur', ecran: 'Commande et écran', cadre: 'Cadre',
+                fourche: 'Fourche', amortisseur: 'Amortisseur arrière', direction: 'Direction et cockpit',
+                freins: 'Freins', plaquettes_avant: 'Plaquettes avant', plaquettes_arriere: 'Plaquettes arrière',
+                transmission: 'Transmission', derailleur: 'Dérailleur', manettes: 'Manettes', pedalier: 'Pédalier',
+                cassette: 'Cassette', chaine: 'Chaîne', guide_chaine: 'Guide-chaîne',
+                jantes_avant: 'Jante avant', jantes_arriere: 'Jante arrière', moyeux_avant: 'Moyeu avant', moyeux_arriere: 'Moyeu arrière',
+                pneus_avant: 'Pneu avant', pneus_arriere: 'Pneu arrière', tige_de_selle: 'Tige de selle', selle: 'Selle', pedales: 'Pédales'
+            };
+            const GROUPES_PIECES = {
+                freins: ['freins', 'plaquettes_avant', 'plaquettes_arriere'],
+                transmission: ['transmission', 'derailleur', 'manettes', 'pedalier', 'cassette', 'chaine', 'guide_chaine']
+            };
+            const BADGES_PIECES = { ok: 'Référence trouvée', a_verifier: 'À vérifier', propose: 'Proposée, à confirmer' };
+            let piecesEtat = { modele: '', estAdmin: false, pieces: [], categories: null, edition: null };
+
+            function piecesSautDeLigne() { return String.fromCharCode(10); }
+
+            function piecesMessage(texte) {
+                document.getElementById('messagePieces').textContent = texte || '';
+            }
+
+            async function piecesAppel(adresse, methode, corps) {
+                const options = { method: methode || 'GET', headers: getHeaders() };
+                if (corps) options.body = JSON.stringify(corps);
+                const res = await fetch(adresse, options);
+                let donnees = null;
+                try { donnees = await res.json(); } catch (e) { donnees = null; }
+                if (!res.ok) throw new Error(donnees && donnees.detail ? String(donnees.detail) : 'Action impossible pour le moment.');
+                return donnees;
+            }
+
+            async function piecesCharger() {
+                const d = await piecesAppel('/api/pieces-modele?velo_id=' + encodeURIComponent(veloActifId));
+                piecesEtat.modele = d.modele || '';
+                piecesEtat.estAdmin = !!d.est_admin;
+                piecesEtat.pieces = Array.isArray(d.pieces) ? d.pieces : [];
+            }
+
+            function piecesCopier(texte, bouton) {
+                const fini = () => {
+                    if (!bouton) return;
+                    const avant = bouton.dataset.texte || bouton.textContent;
+                    bouton.dataset.texte = avant;
+                    bouton.textContent = 'Copié ✓';
+                    setTimeout(() => { bouton.textContent = avant; }, 1500);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(texte).then(fini, () => piecesCopierSecours(texte, fini));
+                } else {
+                    piecesCopierSecours(texte, fini);
+                }
+            }
+
+            function piecesCopierSecours(texte, fini) {
+                const zone = document.createElement('textarea');
+                zone.value = texte;
+                zone.style.position = 'fixed';
+                zone.style.opacity = '0';
+                document.body.appendChild(zone);
+                zone.select();
+                try { document.execCommand('copy'); fini(); } catch (e) { /* copie impossible */ }
+                zone.remove();
+            }
+
+            function piecesVisibles() {
+                const cats = piecesEtat.categories;
+                const liste = cats ? piecesEtat.pieces.filter(p => cats.includes(p.categorie)) : piecesEtat.pieces.slice();
+                const ordre = Object.keys(LIBELLES_PIECES);
+                const rang = c => (ordre.includes(c) ? ordre.indexOf(c) : 999);
+                liste.sort((a, b) => (rang(a.categorie) - rang(b.categorie)) || (a.ordre - b.ordre) || (a.id - b.id));
+                return liste;
+            }
+
+            function piecesBouton(texte, classe, action) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                if (classe) b.className = classe;
+                b.textContent = texte;
+                b.addEventListener('click', action);
+                return b;
+            }
+
+            function piecesLigne(p) {
+                const ligne = document.createElement('div');
+                ligne.className = 'piece-ligne';
+                const nom = document.createElement('div');
+                nom.className = 'piece-nom';
+                nom.textContent = p.nom;
+                ligne.appendChild(nom);
+                const marqueEtRef = document.createElement('div');
+                marqueEtRef.className = 'piece-ref';
+                if (p.marque) marqueEtRef.appendChild(document.createTextNode(p.marque + (p.reference ? ' · ' : '')));
+                if (p.reference) {
+                    const ref = document.createElement('strong');
+                    ref.textContent = p.reference;
+                    marqueEtRef.appendChild(ref);
+                } else if (p.statut !== 'ok') {
+                    marqueEtRef.appendChild(document.createTextNode(p.marque ? ' · référence inconnue' : 'Référence inconnue'));
+                }
+                ligne.appendChild(marqueEtRef);
+                if (p.notes) {
+                    const note = document.createElement('div');
+                    note.className = 'piece-note';
+                    note.textContent = p.notes;
+                    ligne.appendChild(note);
+                }
+                if (p.lien && p.lien.indexOf('https://') === 0) {
+                    const note = document.createElement('div');
+                    note.className = 'piece-note';
+                    const a = document.createElement('a');
+                    a.href = p.lien;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    try { a.textContent = 'Source : ' + (new URL(p.lien)).hostname; } catch (e) { a.textContent = 'Source'; }
+                    note.appendChild(a);
+                    ligne.appendChild(note);
+                }
+                const badge = document.createElement('span');
+                badge.className = 'piece-badge ' + p.statut;
+                badge.textContent = (p.statut === 'ok' && !p.reference) ? 'Pièce confirmée' : (BADGES_PIECES[p.statut] || p.statut);
+                ligne.appendChild(badge);
+                const actions = document.createElement('div');
+                actions.className = 'piece-actions';
+                if (p.reference) actions.appendChild(piecesBouton('Copier la référence', '', function () { piecesCopier(p.reference, this); }));
+                if (piecesEtat.estAdmin) {
+                    actions.appendChild(piecesBouton('Modifier', '', () => piecesOuvrirFormulaire(p)));
+                    if (p.statut === 'propose') actions.appendChild(piecesBouton('Confirmer', '', () => piecesConfirmer(p)));
+                    actions.appendChild(piecesBouton('Supprimer', 'danger', () => piecesSupprimer(p)));
+                } else if (p.statut !== 'ok') {
+                    actions.appendChild(piecesBouton(p.statut === 'propose' ? 'Corriger la référence' : 'Je connais la référence', '', () => piecesOuvrirFormulaire(p)));
+                }
+                ligne.appendChild(actions);
+                return ligne;
+            }
+
+            function piecesAfficherListe() {
+                document.getElementById('vuePiecesListe').style.display = '';
+                document.getElementById('vuePiecesFormulaire').style.display = 'none';
+                const zone = document.getElementById('listePieces');
+                zone.textContent = '';
+                const liste = piecesVisibles();
+                if (!liste.length) {
+                    const vide = document.createElement('p');
+                    vide.className = 'form-help';
+                    vide.textContent = 'Aucune pièce enregistrée ici pour le moment. Tu peux en ajouter une : elle sera visible par tous ceux qui ont le même modèle.';
+                    zone.appendChild(vide);
+                }
+                let courante = null;
+                liste.forEach(p => {
+                    if (p.categorie !== courante) {
+                        courante = p.categorie;
+                        const titre = document.createElement('div');
+                        titre.className = 'pieces-groupe-titre';
+                        titre.textContent = LIBELLES_PIECES[courante] || courante;
+                        zone.appendChild(titre);
+                    }
+                    zone.appendChild(piecesLigne(p));
+                });
+                const aVerifier = liste.filter(p => p.statut !== 'ok').length;
+                document.getElementById('piecesCopierListe').style.display = aVerifier ? '' : 'none';
+            }
+
+            async function piecesOuvrir(categorie) {
+                const fenetre = document.getElementById('fenetrePieces');
+                piecesEtat.categories = categorie ? (GROUPES_PIECES[categorie] || [categorie]) : null;
+                piecesEtat.edition = null;
+                document.getElementById('titreFenetrePieces').textContent = categorie ? (LIBELLES_PIECES[categorie] || 'Pièces') + ' : pièces et joints' : 'Toutes les pièces et références';
+                document.getElementById('aidePieces').textContent = 'Chargement…';
+                piecesMessage('');
+                document.getElementById('listePieces').textContent = '';
+                if (typeof fenetre.showModal === 'function') { if (!fenetre.open) fenetre.showModal(); }
+                else fenetre.setAttribute('open', '');
+                try {
+                    await piecesCharger();
+                    document.getElementById('aidePieces').textContent = 'Modèle : ' + piecesEtat.modele + '. Ces références sont partagées avec toutes les personnes qui ont le même modèle. Si tu en connais une qui manque, ajoute-la.';
+                    piecesAfficherListe();
+                } catch (e) {
+                    document.getElementById('aidePieces').textContent = '';
+                    document.getElementById('listePieces').textContent = '';
+                    piecesMessage(e.message || 'Impossible de charger les pièces.');
+                }
+            }
+
+            function piecesOuvrirFormulaire(piece) {
+                const nouveau = !piece;
+                const cats = piecesEtat.categories;
+                piecesEtat.edition = nouveau
+                    ? { id: 0, categorie: (cats && cats.length ? cats[0] : 'cadre') }
+                    : { id: piece.id, categorie: piece.categorie, statutInitial: piece.statut };
+                const peutNommer = nouveau || piecesEtat.estAdmin;
+                document.getElementById('piecesChampNom').value = piece ? piece.nom : '';
+                document.getElementById('piecesChampNom').disabled = !peutNommer;
+                document.getElementById('piecesChampType').value = piece ? (piece.type || 'piece') : 'piece';
+                document.getElementById('piecesChampType').disabled = !peutNommer;
+                document.getElementById('piecesChampMarque').value = piece ? piece.marque : '';
+                document.getElementById('piecesChampReference').value = piece ? piece.reference : '';
+                document.getElementById('piecesChampNotes').value = piece ? piece.notes : '';
+                document.getElementById('piecesChampLien').value = piece ? piece.lien : '';
+                document.getElementById('piecesZoneStatut').style.display = (piecesEtat.estAdmin && !nouveau) ? '' : 'none';
+                document.getElementById('piecesChampStatut').value = piece ? piece.statut : 'propose';
+                document.getElementById('vuePiecesListe').style.display = 'none';
+                document.getElementById('vuePiecesFormulaire').style.display = '';
+                piecesMessage('');
+                document.getElementById(piece && !piecesEtat.estAdmin ? 'piecesChampReference' : 'piecesChampNom').focus();
+            }
+
+            async function piecesEnregistrer(evenement) {
+                evenement.preventDefault();
+                const e = piecesEtat.edition;
+                if (!e) return;
+                const corps = {
+                    velo_id: veloActifId,
+                    categorie: e.categorie,
+                    nom: document.getElementById('piecesChampNom').value,
+                    type: document.getElementById('piecesChampType').value,
+                    marque: document.getElementById('piecesChampMarque').value,
+                    reference: document.getElementById('piecesChampReference').value,
+                    notes: document.getElementById('piecesChampNotes').value,
+                    lien: document.getElementById('piecesChampLien').value
+                };
+                if (piecesEtat.estAdmin && e.id) {
+                    corps.statut = document.getElementById('piecesChampStatut').value;
+                    // Une référence remplie par l'administrateur sur une pièce à vérifier devient confirmée.
+                    if (corps.reference.trim() && corps.statut === e.statutInitial && e.statutInitial !== 'ok') corps.statut = 'ok';
+                }
+                try {
+                    if (e.id) await piecesAppel('/api/pieces-modele/' + e.id, 'PUT', corps);
+                    else await piecesAppel('/api/pieces-modele', 'POST', corps);
+                    await piecesCharger();
+                    piecesEtat.edition = null;
+                    piecesAfficherListe();
+                    piecesMessage('Enregistré pour tous les vélos du même modèle.');
+                } catch (err) {
+                    piecesMessage(err.message || 'Enregistrement impossible.');
+                }
+            }
+
+            async function piecesConfirmer(p) {
+                try {
+                    await piecesAppel('/api/pieces-modele/' + p.id + '/confirmer?velo_id=' + encodeURIComponent(veloActifId), 'POST');
+                    await piecesCharger();
+                    piecesAfficherListe();
+                    piecesMessage('Référence confirmée.');
+                } catch (err) {
+                    piecesMessage(err.message || 'Action impossible.');
+                }
+            }
+
+            async function piecesSupprimer(p) {
+                if (!confirm('Supprimer « ' + p.nom + ' » pour tous les vélos de ce modèle ?')) return;
+                try {
+                    await piecesAppel('/api/pieces-modele/' + p.id + '?velo_id=' + encodeURIComponent(veloActifId), 'DELETE');
+                    await piecesCharger();
+                    piecesAfficherListe();
+                    piecesMessage('Pièce supprimée.');
+                } catch (err) {
+                    piecesMessage(err.message || 'Suppression impossible.');
+                }
+            }
+
+            function piecesTexteAVerifier() {
+                const nl = piecesSautDeLigne();
+                const lignes = ['Pièces à vérifier (' + piecesEtat.modele + ') :'];
+                piecesVisibles().filter(p => p.statut !== 'ok').forEach(p => {
+                    const famille = LIBELLES_PIECES[p.categorie] || p.categorie;
+                    let texte = '- ' + famille + ' : ' + p.nom;
+                    if (p.marque) texte += ' (' + p.marque + ')';
+                    texte += p.reference ? ' : référence proposée ' + p.reference : ' : référence manquante';
+                    if (p.notes) texte += ' — ' + p.notes;
+                    lignes.push(texte);
+                });
+                return lignes.join(nl);
+            }
+
+            (function brancherPieces() {
+                const fenetre = document.getElementById('fenetrePieces');
+                document.getElementById('boutonFermerFenetrePieces').addEventListener('click', () => fenetre.close());
+                document.getElementById('piecesAjouter').addEventListener('click', () => piecesOuvrirFormulaire(null));
+                document.getElementById('piecesAnnuler').addEventListener('click', () => { piecesEtat.edition = null; piecesMessage(''); piecesAfficherListe(); });
+                document.getElementById('vuePiecesFormulaire').addEventListener('submit', piecesEnregistrer);
+                document.getElementById('piecesCopierListe').addEventListener('click', function () { piecesCopier(piecesTexteAVerifier(), this); });
+                const boutonCube = document.getElementById('boutonPiecesCube');
+                if (boutonCube) boutonCube.addEventListener('click', () => piecesOuvrir(null));
+                const boutonAutre = document.getElementById('boutonPiecesAutre');
+                if (boutonAutre) boutonAutre.addEventListener('click', () => piecesOuvrir(null));
+                const fiche = document.getElementById('ficheTechniqueCube');
+                if (fiche) {
+                    fiche.addEventListener('click', (ev) => {
+                        if (ev.target.closest('.menu-sortie-btn, .menu-sortie, a, button, select')) return;
+                        const carte = ev.target.closest('.ftv-item[data-cat]');
+                        if (carte) piecesOuvrir(carte.dataset.cat);
+                    });
+                    fiche.addEventListener('keydown', (ev) => {
+                        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+                        if (ev.target.closest('.menu-sortie-btn, .menu-sortie, a, button, select')) return;
+                        const carte = ev.target.closest('.ftv-item[data-cat]');
+                        if (carte) { ev.preventDefault(); piecesOuvrir(carte.dataset.cat); }
+                    });
+                    fiche.querySelectorAll('.ftv-item[data-cat]').forEach(c => { c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); });
+                }
+            })();
 
             // Fiche du CUBE : textes d'origine, remplacés par ce que Math a modifié.
             function monterFicheCube(velo) {
@@ -25167,6 +25710,207 @@ def creer_velo(
     except Exception:
         conn.rollback()
         raise
+    finally:
+        conn.close()
+
+
+# ---------------------------------------------------------------------------
+# Pièces et références du modèle de vélo (partagées entre les personnes qui ont
+# le même modèle). Tout le monde peut compléter une pièce « à vérifier » ;
+# seul l'administrateur confirme, corrige une pièce confirmée ou supprime.
+# ---------------------------------------------------------------------------
+
+STATUTS_PIECE = ("ok", "a_verifier", "propose")
+TYPES_PIECE = ("piece", "joint", "outil")
+
+
+class PieceModeleRequest(BaseModel):
+    velo_id: int
+    categorie: str = ""
+    nom: str = ""
+    type: str = "piece"
+    marque: str = ""
+    reference: str = ""
+    notes: str = ""
+    lien: str = ""
+    statut: Optional[str] = None
+
+
+def texte_court(valeur, maximum):
+    return " ".join(str(valeur or "").split())[:maximum]
+
+
+def lien_piece_valide(lien):
+    lien = (lien or "").strip()
+    if not lien:
+        return ""
+    if not lien.startswith("https://") or len(lien) > 300 or " " in lien:
+        raise HTTPException(status_code=400, detail="Le lien doit commencer par https://")
+    return lien
+
+
+def pieces_cle_du_velo(cursor, velo_id):
+    cursor.execute("SELECT marque, modele, annee FROM velos WHERE id = ?", (velo_id,))
+    ligne = cursor.fetchone()
+    if ligne is None:
+        raise HTTPException(status_code=404, detail="Vélo introuvable.")
+    cle = cle_modele_velo(ligne[0], ligne[1], ligne[2])
+    if not cle:
+        raise HTTPException(
+            status_code=400,
+            detail="Renseigne la marque et le modèle du vélo pour voir ses pièces."
+        )
+    titre = " ".join(x for x in [ligne[0], ligne[1], str(ligne[2] or "")] if x)
+    return cle, titre
+
+
+def pieces_est_admin(cursor, personne_id):
+    cursor.execute("SELECT est_admin FROM personnes WHERE id = ?", (personne_id,))
+    ligne = cursor.fetchone()
+    return bool(ligne and ligne[0])
+
+
+def piece_vers_dict(ligne):
+    return {
+        "id": ligne[0], "categorie": ligne[1], "ordre": ligne[2], "nom": ligne[3],
+        "type": ligne[4] or "piece", "marque": ligne[5] or "", "reference": ligne[6] or "",
+        "notes": ligne[7] or "", "lien": ligne[8] or "", "statut": ligne[9], "maj_le": ligne[10] or "",
+    }
+
+
+COLONNES_PIECE = "id, categorie, ordre, nom, type, marque, reference, notes, lien, statut, maj_le"
+
+
+@app.get("/api/pieces-modele")
+def lire_pieces_modele(velo_id: int, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, velo_id)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cle, titre = pieces_cle_du_velo(cursor, velo_id)
+        cursor.execute(
+            f"SELECT {COLONNES_PIECE} FROM pieces_modele WHERE cle_modele = ? ORDER BY categorie, ordre, id",
+            (cle,)
+        )
+        pieces = [piece_vers_dict(l) for l in cursor.fetchall()]
+        return {"modele": titre, "est_admin": pieces_est_admin(cursor, personne_id), "pieces": pieces}
+    finally:
+        conn.close()
+
+
+@app.post("/api/pieces-modele")
+def ajouter_piece_modele(data: PieceModeleRequest, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, data.velo_id)
+    nom = texte_court(data.nom, 120)
+    categorie = texte_court(data.categorie, 40)
+    if not nom or not categorie:
+        raise HTTPException(status_code=400, detail="Donne au moins le nom de la pièce.")
+    genre = data.type if data.type in TYPES_PIECE else "piece"
+    lien = lien_piece_valide(data.lien)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cle, _ = pieces_cle_du_velo(cursor, data.velo_id)
+        admin = pieces_est_admin(cursor, personne_id)
+        statut = "a_verifier"
+        if texte_court(data.reference, 80):
+            statut = "ok" if admin else "propose"
+        cursor.execute(
+            "SELECT COALESCE(MAX(ordre), 0) FROM pieces_modele WHERE cle_modele = ? AND categorie = ?",
+            (cle, categorie)
+        )
+        ordre = (cursor.fetchone()[0] or 0) + 1
+        maintenant = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        cursor.execute(
+            "INSERT INTO pieces_modele (cle_modele, categorie, ordre, nom, type, marque, reference, notes, lien, statut, propose_par, maj_le) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (cle, categorie, ordre, nom, genre, texte_court(data.marque, 60), texte_court(data.reference, 80),
+             texte_court(data.notes, 400), lien, statut, personne_id, maintenant)
+        )
+        conn.commit()
+        return {"ok": True}
+    finally:
+        conn.close()
+
+
+def piece_du_modele(cursor, piece_id, cle):
+    cursor.execute(f"SELECT {COLONNES_PIECE}, propose_par FROM pieces_modele WHERE id = ? AND cle_modele = ?", (piece_id, cle))
+    ligne = cursor.fetchone()
+    if ligne is None:
+        raise HTTPException(status_code=404, detail="Pièce introuvable.")
+    return ligne
+
+
+@app.put("/api/pieces-modele/{piece_id}")
+def modifier_piece_modele(piece_id: int, data: PieceModeleRequest, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, data.velo_id)
+    lien = lien_piece_valide(data.lien)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cle, _ = pieces_cle_du_velo(cursor, data.velo_id)
+        ligne = piece_du_modele(cursor, piece_id, cle)
+        admin = pieces_est_admin(cursor, personne_id)
+        maintenant = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        reference = texte_court(data.reference, 80)
+        if admin:
+            nom = texte_court(data.nom, 120) or ligne[3]
+            genre = data.type if data.type in TYPES_PIECE else (ligne[4] or "piece")
+            statut = data.statut if data.statut in STATUTS_PIECE else ligne[9]
+            cursor.execute(
+                "UPDATE pieces_modele SET nom = ?, type = ?, marque = ?, reference = ?, notes = ?, lien = ?, statut = ?, maj_le = ? WHERE id = ?",
+                (nom, genre, texte_court(data.marque, 60), reference, texte_court(data.notes, 400), lien, statut, maintenant, piece_id)
+            )
+        else:
+            if ligne[9] == "ok":
+                raise HTTPException(status_code=403, detail="Cette pièce est déjà confirmée par l'administrateur.")
+            if not reference:
+                raise HTTPException(status_code=400, detail="Écris la référence que tu connais.")
+            statut = "propose"
+            cursor.execute(
+                "UPDATE pieces_modele SET marque = ?, reference = ?, notes = ?, lien = ?, statut = ?, propose_par = ?, maj_le = ? WHERE id = ?",
+                (texte_court(data.marque, 60) or (ligne[5] or ""), reference, texte_court(data.notes, 400), lien, statut,
+                 personne_id, maintenant, piece_id)
+            )
+        conn.commit()
+        return {"ok": True}
+    finally:
+        conn.close()
+
+
+@app.post("/api/pieces-modele/{piece_id}/confirmer")
+def confirmer_piece_modele(piece_id: int, velo_id: int, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, velo_id)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        if not pieces_est_admin(cursor, personne_id):
+            raise HTTPException(status_code=403, detail="Réservé à l'administrateur.")
+        cle, _ = pieces_cle_du_velo(cursor, velo_id)
+        piece_du_modele(cursor, piece_id, cle)
+        cursor.execute(
+            "UPDATE pieces_modele SET statut = 'ok', maj_le = ? WHERE id = ?",
+            (datetime.now(timezone.utc).isoformat(timespec="seconds"), piece_id)
+        )
+        conn.commit()
+        return {"ok": True}
+    finally:
+        conn.close()
+
+
+@app.delete("/api/pieces-modele/{piece_id}")
+def supprimer_piece_modele(piece_id: int, velo_id: int, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, velo_id)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        if not pieces_est_admin(cursor, personne_id):
+            raise HTTPException(status_code=403, detail="Réservé à l'administrateur.")
+        cle, _ = pieces_cle_du_velo(cursor, velo_id)
+        piece_du_modele(cursor, piece_id, cle)
+        cursor.execute("DELETE FROM pieces_modele WHERE id = ?", (piece_id,))
+        conn.commit()
+        return {"ok": True}
     finally:
         conn.close()
 

@@ -1,3 +1,14 @@
+# Mise à jour — 06/12/2026 — Pièces, joints et références par modèle de vélo (version test)
+
+- Demande de Math : lister toutes les pièces de son VTTAE (joints, kits de joints, dessus de potence, références) et les intégrer à Maillons avec des sous-fenêtres. Choix de Math : pièces modifiables depuis l'appli, partagées entre toutes les personnes qui ont le même modèle (hors remplacements de pièces, qui restent personnels), avec la possibilité de lui donner une référence quand c'est « à vérifier ».
+- `main.py` seulement (la table est créée dans `main.py`, `db.py` n'est pas touché). Nouvelle table `pieces_modele` (clé = marque + modèle + année, sans accents ni parenthèses). 55 pièces de départ pour le Cube Stereo Hybrid ONE44 EXC 800 (2025), ajoutées une seule fois : Fox 36 (803-00-933, outil 398-00-772), Fox Float Rhythm (803-00-816 ; 803-00-142 à vérifier), freins Shimano XT M8120 (écrou, olive, banjo, joints, purgeur), jeu de direction Acros AZF-1034 (bouchon, partie haute et basse à vérifier), transmission, roues, selle, etc. Les références non trouvées sont marquées « À vérifier ».
+- Écran : toutes les cartes de la fiche technique du CUBE sont touchables et ouvrent une fenêtre (Freins et Transmission regroupent leurs sous-pièces) ; nouvelle carte « Direction et cockpit » ; bouton « Toutes les pièces et références » ; bouton équivalent dans la fiche des autres vélos (même modèle = mêmes pièces).
+- Droits : tout utilisateur connecté peut ajouter une pièce ou donner la référence d'une pièce « à vérifier » (elle apparaît pour tous, « Proposée, à confirmer »). Seul l'administrateur modifie une pièce confirmée, confirme, supprime. Bouton « Copier la liste à vérifier » pour envoyer la liste à Claude.
+- Routes : `GET/POST /api/pieces-modele`, `PUT/DELETE /api/pieces-modele/{id}`, `POST /api/pieces-modele/{id}/confirmer` (toutes passent par `controle_acces`). Textes affichés par `textContent` (données partagées entre utilisateurs), liens `https://` seulement.
+- Essais faits : `tests/test_pieces_modele.py` (6 réussis) ; tests existants fichier par fichier (réussis ; lancés tous ensemble, 5 échouent déjà sans mes changements) ; navigateur 390 px avec base locale inventée, côté administrateur et côté autre utilisateur, aucune erreur JavaScript. Pas essayé sur un vrai téléphone.
+- Pas encore déployé, pas envoyé sur `main`. À faire ensuite : Math envoie les références « à vérifier » (bouton « Copier la liste à vérifier »), puis éventuellement sous-pièces des autres cartes (moteur Bosch, tige télescopique).
+
+
 # Mise à jour — 06/12/2026 — Historique trié par date
 
 - Math a demandé que l'historique soit toujours trié de la date la plus récente à la plus ancienne, même si une intervention est ajoutée après coup avec une ancienne date.
