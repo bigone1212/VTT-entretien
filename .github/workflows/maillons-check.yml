@@ -530,7 +530,7 @@ jobs:
               seuil_alerte INTEGER DEFAULT 0, seuil_jours INTEGER DEFAULT 0,
               categorie TEXT DEFAULT 'piece', pos_x INTEGER DEFAULT 50,
               pos_y INTEGER DEFAULT 50, verification INTEGER DEFAULT 0,
-              coef_usure REAL DEFAULT 1
+              coef_usure REAL DEFAULT 1, seuil_heures INTEGER
           )""")
           cur.executemany(
               "INSERT INTO composants (id, velo_id, nom, seuil_alerte) VALUES (?, 2, ?, 1000)",
@@ -909,6 +909,7 @@ jobs:
           CODE_ACCES: test
         run: |
           python - <<'PY'
+          import json
           import main
           import db
 
@@ -1009,8 +1010,8 @@ jobs:
           assert import_result["statut"] == "success", import_result
           assert import_result["ajoute_au_total"] is True, import_result
 
-          sorties_route = main.lister_sorties(velo_id=route_id, x_code_acces="test")
-          sorties_electrique = main.lister_sorties(velo_id=electrique_id, x_code_acces="test")
+          sorties_route = json.loads(main.lister_sorties(velo_id=route_id, x_code_acces="test").body)
+          sorties_electrique = json.loads(main.lister_sorties(velo_id=electrique_id, x_code_acces="test").body)
           assert any(s["nom"] == "Sortie test vélo A" for s in sorties_route)
           assert all(s["nom"] != "Sortie test vélo A" for s in sorties_electrique)
 
@@ -1438,6 +1439,7 @@ jobs:
           cat > "$RUNNER_TEMP/test_cloisonnement.py" <<'PY'
           import ast
           import inspect
+          import json
           import os
           from datetime import datetime, timedelta
 
@@ -1528,7 +1530,29 @@ jobs:
               "lister_invitations": "administration : réservée à l'administrateur (exiger_admin)",
               "annuler_invitation": "administration : réservée à l'administrateur (exiger_admin)",
               "reinitialiser_mot_de_passe": "administration : réservée à l'administrateur (exiger_admin)",
+              "manifeste_appli": "publique : description de l'appli installable, aucune donnée",
+              "icone_appli": "publique : icônes de l'appli, aucune donnée",
+              "service_worker": "publique : script de l'appli installable, aucune donnée",
+              "partage_sans_service_worker": "publique : renvoie seulement vers l'appli, aucune donnée",
+              "bosch_retour": "publique : retour de connexion Bosch, protégé par l'état à usage unique (15 min)",
+              "bosch_releve_nuit": "publique : relève le compteur Bosch, ne renvoie aucune donnée, une fois par 20 min",
+              "bosch_connecter": "compte Bosch de la personne connectée (verifier_auth)",
+              "bosch_etat": "compte Bosch de la personne connectée (verifier_auth)",
+              "bosch_deconnecter": "compte Bosch de la personne connectée (verifier_auth)",
+              "bosch_velos": "compte Bosch de la personne connectée (verifier_auth)",
+              "bosch_sorties": "compte Bosch de la personne connectée (verifier_auth)",
+              "bosch_sortie_details": "compte Bosch de la personne connectée (verifier_auth)",
+              "bosch_synchroniser": "vélos Bosch reliés de la personne connectée (verifier_auth)",
+              "choisir_partage_stats": "choix de la personne connectée (verifier_auth)",
+              "notifications_cle_publique": "clé publique des notifications (verifier_auth)",
+              "notifications_abonner": "abonnement du téléphone de la personne connectée (verifier_auth)",
+              "notifications_retirer": "abonnement du téléphone de la personne connectée (verifier_auth)",
+              "notifications_envoyer": "administration : réservée à l'administrateur (exiger_admin)",
+              "obtenir_statistiques_usure": "administration : réservée à l'administrateur (exiger_admin)",
+              "appliquer_statistique_usure": "administration : réservée à l'administrateur (exiger_admin)",
           }
+          PUBLIQUES = ("accueil", "inscription", "connexion", "manifeste_appli", "icone_appli", "service_worker",
+                       "partage_sans_service_worker", "bosch_retour", "bosch_releve_nuit")
 
           arbre = ast.parse(open("main.py", encoding="utf-8").read())
           routes = []
@@ -1558,7 +1582,7 @@ jobs:
                   "La route %s ne contrôle pas le vélo demandé (controle_acces). "
                   "Ajoute le contrôle, ou justifie-la dans SANS_CONTROLE_DE_VELO." % nom
               )
-              if nom not in ("accueil", "inscription", "connexion"):
+              if nom not in PUBLIQUES:
                   assert "verifier_auth" in appels or "exiger_admin" in appels, "La route %s n'a aucun contrôle d'accès" % nom
           for nom in SANS_CONTROLE_DE_VELO:
               assert nom in [r[0] for r in routes], "Liste d'exceptions périmée : %s n'est plus une route" % nom
@@ -1607,7 +1631,9 @@ jobs:
                       args[nom] = main.BackgroundTasks()
                   elif isinstance(ann, type) and issubclass(ann, main.BaseModel):
                       fabrique = getattr(ann, "model_construct", None) or ann.construct
-                      args[nom] = fabrique()
+                      champs = getattr(ann, "model_fields", None) or getattr(ann, "__fields__", {})
+                      # Le vélo visé peut aussi être dans le corps de la demande (ex. relier un vélo Bosch).
+                      args[nom] = fabrique(velo_id=velo_id) if "velo_id" in champs else fabrique()
                   elif ann is int:
                       args[nom] = ID_BIDON
                   else:
@@ -1639,8 +1665,8 @@ jobs:
           assert lire("SELECT velo_id FROM sorties WHERE nom = 'Sortie Ami auto'") == [(v_ami,)]
           assert lire("SELECT velo_id FROM sorties WHERE nom = 'Sortie Math auto'")[0][0] in (1, v_math)
 
-          noms_math = sorted(s["nom"] for v in (1, v_math) for s in main.lister_sorties(velo_id=v, x_code_acces=CODE_MATH))
-          noms_ami = sorted(s["nom"] for s in main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2))
+          noms_math = sorted(s["nom"] for v in (1, v_math) for s in json.loads(main.lister_sorties(velo_id=v, x_code_acces=CODE_MATH).body))
+          noms_ami = sorted(s["nom"] for s in json.loads(main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2).body))
           assert noms_math == ["Sortie Math 1", "Sortie Math auto"], noms_math
           assert noms_ami == ["Sortie Ami auto"], noms_ami
 
@@ -1648,7 +1674,7 @@ jobs:
           refuse(404, "Vélo introuvable.", importer, CODE_3, "2030-01-05T08:00:00Z")
 
           # Déplacer une sortie vers le vélo de quelqu'un d'autre : refusé.
-          sortie_ami = main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2)[0]["id"]
+          sortie_ami = json.loads(main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2).body)[0]["id"]
           refuse(
               404, "Le vélo de destination est introuvable.",
               main.affecter_sortie_a_un_autre_velo, sortie_ami,
@@ -1679,7 +1705,7 @@ jobs:
           # Math supprime son 2e vélo : celui de l'ami reste intact.
           main.supprimer_velo(v_math, CODE_MATH)
           assert [v["id"] for v in main.obtenir_velos(CODE_2)] == [v_ami]
-          assert len(main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2)) == 1
+          assert len(json.loads(main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2).body)) == 1
 
           # Une personne garde toujours au moins un vélo : son dernier ne se supprime pas.
           refuse(400, "C'est ton dernier vélo : il ne peut pas être supprimé. Ajoute-en un autre d'abord.", main.supprimer_velo, v_ami, CODE_2)
@@ -1715,8 +1741,8 @@ jobs:
           assert main.obtenir_reglages(CODE_3) == PAR_DEFAUT
           assert sorted(main.obtenir_reglages(CODE_2)) == sorted(PAR_DEFAUT), "aucun marqueur technique exposé"
 
-          coef_math_avant = main.lister_sorties(velo_id=1, x_code_acces=CODE_MATH)[0]["coef_usure"]
-          coef_ami_avant = main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2)[0]["coef_usure"]
+          coef_math_avant = json.loads(main.lister_sorties(velo_id=1, x_code_acces=CODE_MATH).body)[0]["coef_usure"]
+          coef_ami_avant = json.loads(main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2).body)[0]["coef_usure"]
 
           # L'ami 2 règle SES coefficients : Math et l'ami 3 ne bougent pas.
           main.enregistrer_reglages(main.ReglagesRequest(**reglages(3.0, 3.0, 3.0, 3.0, 2.0)), CODE_2)
@@ -1726,12 +1752,12 @@ jobs:
           # La table d'origine de Math n'a pas été touchée par l'écriture de l'ami.
           assert lire("SELECT cle, valeur FROM reglages WHERE cle IN ('terrain_sentier', 'poids_denivele') ORDER BY cle") == [
               ("poids_denivele", 1.0), ("terrain_sentier", 1.6)]
-          assert lire("SELECT COUNT(*) FROM reglages_personne WHERE personne_id = 2")[0][0] == 5
+          assert lire("SELECT COUNT(*) FROM reglages_personne WHERE personne_id = 2")[0][0] == len(main.REGLAGES_PAR_DEFAUT)
           assert lire("SELECT COUNT(*) FROM reglages_personne WHERE personne_id <> 2")[0][0] == 0
 
           # Effet réel : le coefficient d'usure des sorties de l'ami change, celui de Math non.
-          coef_ami_apres = main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2)[0]["coef_usure"]
-          coef_math_apres = main.lister_sorties(velo_id=1, x_code_acces=CODE_MATH)[0]["coef_usure"]
+          coef_ami_apres = json.loads(main.lister_sorties(velo_id=v_ami, x_code_acces=CODE_2).body)[0]["coef_usure"]
+          coef_math_apres = json.loads(main.lister_sorties(velo_id=1, x_code_acces=CODE_MATH).body)[0]["coef_usure"]
           assert coef_ami_apres != coef_ami_avant, (coef_ami_avant, coef_ami_apres)
           assert coef_math_apres == coef_math_avant, (coef_math_avant, coef_math_apres)
 
@@ -1740,7 +1766,7 @@ jobs:
           assert main.obtenir_reglages(CODE_MATH) == reglages(1.1, 1.2, 1.3, 1.4, 0.5)
           assert main.obtenir_reglages(CODE_2) == reglages(3.0, 3.0, 3.0, 3.0, 2.0)
           main.enregistrer_reglages(main.ReglagesRequest(**reglages(3.0, 3.0, 3.0, 3.0, 2.5)), CODE_2)
-          assert lire("SELECT COUNT(*) FROM reglages_personne WHERE personne_id = 2")[0][0] == 5
+          assert lire("SELECT COUNT(*) FROM reglages_personne WHERE personne_id = 2")[0][0] == len(main.REGLAGES_PAR_DEFAUT)
           assert main.obtenir_reglages(CODE_2)["poids_denivele"] == 2.5
 
           # Sauvegarde : chacun exporte ses réglages.
@@ -2899,12 +2925,48 @@ jobs:
         run: |
           pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Fermer d'office la fenêtre « Quoi de neuf » dans les essais navigateur
+        # Elle s'ouvre une fois par téléphone et cacherait les boutons testés :
+        # chaque page Playwright la considère comme déjà vue.
+        run: |
+          python - <<'PY'
+          import site
+          from pathlib import Path
+
+          code = """
+          try:
+              import re as _re
+              from pathlib import Path as _P
+              _src = _P("main.py").read_text(encoding="utf-8") if _P("main.py").exists() else ""
+              _m = _re.search(r"const NOUVEAUTES = [{][^']*'([^']+)'", _src)
+              _vue = _m.group(1) if _m else ""
+              _js = "try { localStorage.setItem('maillons_nouveautes_vues', '" + _vue + "'); } catch (e) {}"
+              from playwright.sync_api._generated import Browser as _B, BrowserContext as _C
+              _ctx = _B.new_context
+              def _new_context(self, *a, **k):
+                  c = _ctx(self, *a, **k)
+                  c.add_init_script(_js)
+                  return c
+              _B.new_context = _new_context
+              def _new_page(self, *a, **k):
+                  return self.new_context(*a, **k).new_page()
+              _B.new_page = _new_page
+          except Exception:
+              pass
+          """
+          dossier = Path(site.getsitepackages()[0])
+          cible = dossier / "maillons_fenetre_vue.py"
+          cible.write_text(code, encoding="utf-8")
+          (dossier / "maillons_fenetre_vue.pth").write_text("import maillons_fenetre_vue\n", encoding="utf-8")
+          print("OK:", cible)
+          PY
       - name: Vérifier le dernier vélo utilisé et la pastille à vérifier (SQLite puis PostgreSQL)
         env:
           SQLITE_PATH: ${{ runner.temp }}/maillons-dernier-velo-test.db
           CODE_ACCES: test
         run: |
           cat > "$RUNNER_TEMP/test_dernier_velo.py" <<'PY'
+          import json
           import sys
           from datetime import datetime, timedelta
 
@@ -2975,32 +3037,32 @@ jobs:
           # L. Premier import automatique alors qu'aucune sortie n'existe : vélo 1, à vérifier
           r1 = importer("2030-05-01T08:00:00Z", 10.0, velo_id=None, nom="Auto 1")
           assert r1["velo_id"] == 1 and r1["a_verifier"] is True, r1
-          id1 = main.lister_sorties(velo_id=1, x_code_acces=CODE)[0]["id"]
+          id1 = json.loads(main.lister_sorties(velo_id=1, x_code_acces=CODE).body)[0]["id"]
           assert ligne(id1)[:2] == (1, 1), ligne(id1)
 
           # C. Import fait DANS l'appli (vélo 2 choisi) : rien à vérifier
           r2 = importer("2030-05-02T08:00:00Z", 12.0, velo_id=2, nom="Appli gravel")
           assert r2["velo_id"] == 2 and r2["a_verifier"] is False, r2
-          id2 = main.lister_sorties(velo_id=2, x_code_acces=CODE)[0]["id"]
+          id2 = json.loads(main.lister_sorties(velo_id=2, x_code_acces=CODE).body)[0]["id"]
           assert ligne(id2)[:2] == (2, 0), ligne(id2)
 
           # D. Import automatique ensuite : dernier vélo utilisé = vélo 2 (sortie la plus récente)
           r3 = importer("2030-05-03T08:00:00Z", 8.0, velo_id=None, nom="Auto 3")
           assert r3["velo_id"] == 2 and r3["a_verifier"] is True, r3
-          id3 = [s["id"] for s in main.lister_sorties(velo_id=2, x_code_acces=CODE) if s["nom"] == "Auto 3"][0]
+          id3 = [s["id"] for s in json.loads(main.lister_sorties(velo_id=2, x_code_acces=CODE).body) if s["nom"] == "Auto 3"][0]
 
           # E. Import dans l'appli sur le CUBE, puis automatique : suit le CUBE
           r4 = importer("2030-05-04T08:00:00Z", 15.0, velo_id=1, nom="Appli cube")
           assert r4["velo_id"] == 1 and r4["a_verifier"] is False
           r5 = importer("2030-05-05T08:00:00Z", 9.0, velo_id=None, nom="Auto 5")
           assert r5["velo_id"] == 1 and r5["a_verifier"] is True, r5
-          id5 = [s["id"] for s in main.lister_sorties(velo_id=1, x_code_acces=CODE) if s["nom"] == "Auto 5"][0]
+          id5 = [s["id"] for s in json.loads(main.lister_sorties(velo_id=1, x_code_acces=CODE).body) if s["nom"] == "Auto 5"][0]
 
           # F. Compteur par vélo dans la liste des vélos
           assert sorties_a_verifier() == {1: 2, 2: 1}, sorties_a_verifier()
 
           # G. La liste des sorties expose le drapeau
-          l2 = {s["nom"]: s["a_verifier"] for s in main.lister_sorties(velo_id=2, x_code_acces=CODE)}
+          l2 = {s["nom"]: s["a_verifier"] for s in json.loads(main.lister_sorties(velo_id=2, x_code_acces=CODE).body)}
           assert l2 == {"Appli gravel": 0, "Auto 3": 1}, l2
 
           # K. Kilomètres : chaque vélo ne compte que ses sorties
@@ -4182,7 +4244,7 @@ jobs:
               assert pg.locator("#listePersonnes button").count() == 1 and pg.locator("#listePersonnes button").first.inner_text() == "Renommer", "Math : seulement Renommer"
 
               # 2) Ajouter Julie : code affiché une fois, liste mise à jour.
-              pg.fill("#personneNom", "Julie"); pg.select_option("#personneTypeVelo", "gravel"); pg.click("#formAjouterPersonne button[type=submit]"); pg.wait_for_timeout(600)
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#personneNom", "Julie"); pg.select_option("#personneTypeVelo", "gravel"); pg.click("#formAjouterPersonne button[type=submit]"); pg.wait_for_timeout(600)
               envoi = [a for a in appels if a[0] == "POST" and a[1] == "/api/personnes"][-1]
               assert json.loads(envoi[2]) == {"nom": "Julie", "type_velo": "gravel"}, envoi
               assert visible(pg, "#codeAffiche") and texte(pg, "#codeAfficheValeur") == "abcd-efgh-jkmn" and "Julie" in texte(pg, "#codeAfficheTitre")
@@ -4239,7 +4301,7 @@ jobs:
               assert "Julie" not in texte(pg, "#listePersonnes") and pg.locator("#listePersonnes .personne-ligne").count() == 1
               assert texte(pg, "#messagePersonnes") == "Julie a été supprimée."
               # Si on refuse la confirmation, rien n'est envoyé.
-              pg.fill("#personneNom", "Paul"); pg.click("#formAjouterPersonne button[type=submit]"); pg.wait_for_timeout(500)
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#personneNom", "Paul"); pg.click("#formAjouterPersonne button[type=submit]"); pg.wait_for_timeout(500)
               pg.click("#boutonCodeNote")
               refuser["oui"] = True
               pg.locator("#listePersonnes .personne-ligne").nth(1).get_by_text("Supprimer").click(); pg.wait_for_timeout(400)
@@ -4247,7 +4309,7 @@ jobs:
               assert "Paul" in texte(pg, "#listePersonnes")
               refuser["oui"] = False
               # 6) Nom déjà pris : message d'erreur, pas de code affiché.
-              pg.fill("#personneNom", "Math"); pg.click("#formAjouterPersonne button[type=submit]"); pg.wait_for_timeout(500)
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#personneNom", "Math"); pg.click("#formAjouterPersonne button[type=submit]"); pg.wait_for_timeout(500)
               assert texte(pg, "#messagePersonnes") == "Une personne porte déjà ce nom." and not visible(pg, "#codeAffiche")
               pg.close()
 
@@ -4394,10 +4456,10 @@ jobs:
               assert texte(pg, "#compteIdentite") == "Connecté : Julie" and visible(pg, "#formMotDePasse") and not visible(pg, "#compteProvisoire")
 
               # 2) Mot de passe changé depuis Réglages.
-              pg.fill("#mdpAncien", "faux-mot-de-passe"); pg.fill("#mdpNouveau", "nouveau-solide-123"); pg.fill("#mdpNouveau2", "nouveau-solide-123")
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#mdpAncien", "faux-mot-de-passe"); pg.fill("#mdpNouveau", "nouveau-solide-123"); pg.fill("#mdpNouveau2", "nouveau-solide-123")
               pg.click("#formMotDePasse button"); pg.wait_for_timeout(500)
               assert texte(pg, "#messageCompte") == "L'ancien mot de passe est incorrect."
-              pg.fill("#mdpAncien", "bon-mot-de-passe")
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#mdpAncien", "bon-mot-de-passe")
               pg.click("#formMotDePasse button"); pg.wait_for_timeout(500)
               assert etat["mdp_change"] == {"ancien": "bon-mot-de-passe", "nouveau": "nouveau-solide-123", "confirmation": "nouveau-solide-123"}
               assert texte(pg, "#messageCompte").startswith("Mot de passe changé.") and pg.input_value("#mdpAncien") == ""
@@ -4440,7 +4502,7 @@ jobs:
               pg.fill("#authEmail", "julie@exemple.fr"); pg.fill("#authMdp", "bon-mot-de-passe")
               pg.click("#authPanneauConnexion button"); pg.wait_for_timeout(1800)
               assert pg.evaluate("location.hash") == "#compte" and visible(pg, "#compteProvisoire") and visible(pg, "#page-compte")
-              pg.fill("#mdpAncien", "bon-mot-de-passe"); pg.fill("#mdpNouveau", "nouveau-solide-123"); pg.fill("#mdpNouveau2", "nouveau-solide-123")
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#mdpAncien", "bon-mot-de-passe"); pg.fill("#mdpNouveau", "nouveau-solide-123"); pg.fill("#mdpNouveau2", "nouveau-solide-123")
               pg.click("#formMotDePasse button"); pg.wait_for_timeout(500)
               assert not visible(pg, "#compteProvisoire") and pg.evaluate("sessionStorage.getItem('maillons_mdp_provisoire')") is None
               etat["provisoire"] = False
@@ -4461,7 +4523,8 @@ jobs:
               pg = ouvrir()
               pg.click("#authLienCode"); pg.fill("#authInput", "code-de-math"); pg.click("#authValiderCode"); pg.wait_for_timeout(1200)
               assert pg.eval_on_selector("#authScreen", "e => getComputedStyle(e).display") == "none"
-              assert pg.evaluate("localStorage.getItem('maillons_deja_inscrit')") == "1" and pg.evaluate("localStorage.getItem('maillons_session')") is None
+              # Le code d'accès est maintenant gardé sur le téléphone (comme une session) : l'appli ne le redemande plus.
+              assert pg.evaluate("localStorage.getItem('maillons_deja_inscrit')") == "1" and pg.evaluate("localStorage.getItem('maillons_session')") == "code-de-math"
               pg.evaluate("location.hash = '#compte'"); pg.wait_for_timeout(300)
               assert texte(pg, "#compteIdentite") == "Connecté : Math" and not visible(pg, "#formMotDePasse") and visible(pg, "#boutonDeconnexion")
               pg.close()
@@ -4590,7 +4653,7 @@ jobs:
 
               # 3) Créer une invitation : le code s'affiche une fois, avec un message prêt à envoyer.
               requetes.clear()
-              pg.fill("#invitationPour", "Léa")
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#invitationPour", "Léa")
               pg.click("#formInviter button"); pg.wait_for_timeout(700)
               assert [x for x in requetes if x[0] == "/api/invitations" and x[1] == "POST"][0][2] == {"pour": "Léa"}
               assert visible(pg, "#codeAffiche") and texte(pg, "#codeAfficheValeur") == "abcd-efgh-jkmn-pqrs"
@@ -4844,7 +4907,7 @@ jobs:
               pg = ctx.new_page(); pg.on("pageerror", lambda e: err.append(str(e)))
               pg.route("http://localhost/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
               pg.goto("http://localhost/"); pg.wait_for_timeout(1200)
-              assert pg.eval_on_selector_all("#onglets .onglet", "e => e.map(x => x.textContent.trim())") == ["Entretien", "Historique", "Mon vélo", "Sorties"]
+              assert pg.eval_on_selector_all("#onglets .onglet", "e => e.map(x => x.textContent.trim())") == ["Accueil", "Entretien", "Historique", "Mon vélo", "Sorties"]
               pg.evaluate("location.hash = 'reglages'"); pg.wait_for_timeout(400)
               for i in ("blocApparence", "blocUnites", "reglagesUsure"):
                   assert not pg.evaluate("!!document.querySelector('#page-reglages #%s')" % i), i
@@ -5930,7 +5993,7 @@ jobs:
               assert pg.eval_on_selector("#profilPrenom", "e => e.value") == "" and pg.eval_on_selector("#profilNomFamille", "e => e.value") == ""
 
               # Prénom et nom : envoyés tels quels, le nom complet remplace le nom d'utilisateur dans le titre.
-              pg.fill("#profilPrenom", "Julie"); pg.fill("#profilNomFamille", "Martin")
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#profilPrenom", "Julie"); pg.fill("#profilNomFamille", "Martin")
               pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(500)
               assert appels[-1] == ("profil", {"prenom": "Julie", "nom_famille": "Martin", "poids_kg": None, "poids_sac_kg": None}), appels[-1]
               assert texte(pg, "#messageProfil") == "Profil enregistré." and texte(pg, "#compteNomComplet") == "Julie Martin"
@@ -5940,7 +6003,7 @@ jobs:
               pg.set_input_files("#fichierPhotoCompte", files=[{"name": "moi.jpg", "mimeType": "image/jpeg", "buffer": FICHIER}])
               pg.wait_for_timeout(1200)
               assert appels[-1][0] == "photo" and appels[-1][2] == "data:image/jpeg;base64," and appels[-1][1] < 300000, appels[-1]
-              assert texte(pg, "#messageProfil") == "Photo enregistrée."
+              assert texte(pg, "#messagePhoto") == "Photo enregistrée."
               assert visible(pg, "#compteAvatarImg") and not visible(pg, "#compteAvatarIco") and visible(pg, "#boutonPhotoCompteRetirer")
               assert entete_a_photo(pg) and not visible(pg, "#boutonCompte svg")
               assert pg.evaluate("[document.getElementById('compteAvatarImg').naturalWidth, document.getElementById('compteAvatarImg').naturalHeight]") == [256, 256]
@@ -5953,10 +6016,11 @@ jobs:
               assert pg.eval_on_selector("#profilPrenom", "e => e.value") == "Julie" and pg.eval_on_selector("#profilNomFamille", "e => e.value") == "Martin"
 
               # Retirer la photo : le bonhomme revient ; champs vidés : retour au nom d'utilisateur.
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))")
               pg.click("#boutonPhotoCompteRetirer"); pg.wait_for_timeout(500)
-              assert appels[-1] == ("photo-supprimee",) and texte(pg, "#messageProfil") == "Photo retirée."
+              assert appels[-1] == ("photo-supprimee",) and texte(pg, "#messagePhoto") == "Photo retirée."
               assert not visible(pg, "#compteAvatarImg") and visible(pg, "#compteAvatarIco") and not entete_a_photo(pg) and visible(pg, "#boutonCompte svg")
-              pg.fill("#profilPrenom", ""); pg.fill("#profilNomFamille", "")
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#profilPrenom", ""); pg.fill("#profilNomFamille", "")
               pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(500)
               assert texte(pg, "#compteNomComplet") == "Julie"
 
@@ -6013,9 +6077,9 @@ jobs:
               pg.evaluate("location.hash='#compte'"); pg.wait_for_timeout(400)
               assert pg.input_value("#profilPoids")=="" and pg.input_value("#profilPoidsSac")=="2,5"
               for bad,msg in (("abc","entre 30 et 250"),("20","entre 30 et 250")):
-                  pg.fill("#profilPoids",bad); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(200)
+                  pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#profilPoids",bad); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(200)
                   assert msg in pg.inner_text("#messageProfil"), pg.inner_text("#messageProfil")
-              pg.fill("#profilPoids","80"); pg.fill("#profilPoidsSac","31"); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(200)
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#profilPoids","80"); pg.fill("#profilPoidsSac","31"); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(200)
               assert "entre 0 et 30" in pg.inner_text("#messageProfil"); assert not appels
               pg.fill("#profilPoidsSac","2,5"); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(500)
               assert appels[-1]["poids_kg"]==80.0 and appels[-1]["poids_sac_kg"]==2.5, appels[-1]
@@ -6026,17 +6090,17 @@ jobs:
               assert "182 psi (12,5 bar)" in c[1] and "SAG visé 25 à 30 %" in c[1]
               # poids à la virgule, autre tranche : 95 + 2,5 = 97,5 kg = 214,9 lb -> tranche 210 -> E-Bike+ 113
               pg.evaluate("location.hash='#compte'"); pg.wait_for_timeout(300)
-              pg.fill("#profilPoids","95,0"); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(400)
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#profilPoids","95,0"); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(400)
               pg.evaluate("location.hash='#reglages'"); pg.wait_for_timeout(400)
               c=conseils(); print("95 kg:", c); assert "113 psi (7,8 bar)" in c[0] and "215 psi (14,8 bar)" in c[1], c
               # hors tableau (en bas) : 40 + 2,5
               pg.evaluate("location.hash='#compte'"); pg.wait_for_timeout(300)
-              pg.fill("#profilPoids","40"); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(400)
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#profilPoids","40"); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(400)
               pg.evaluate("location.hash='#reglages'"); pg.wait_for_timeout(400)
               c=conseils(); print("40 kg:", c); assert "hors du tableau Fox" in c[0] and "94 psi" in c[1]
               # effacer le poids : retour au poids par défaut
               pg.evaluate("location.hash='#compte'"); pg.wait_for_timeout(300)
-              pg.fill("#profilPoids",""); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(400)
+              pg.evaluate("document.querySelectorAll('.mr-repliable').forEach(e => e.classList.add('ouverte'))"); pg.fill("#profilPoids",""); pg.click("#formProfil button[type=submit]"); pg.wait_for_timeout(400)
               assert appels[-1]["poids_kg"] is None
               pg.evaluate("location.hash='#reglages'"); pg.wait_for_timeout(400)
               assert "104 psi" in conseils()[0] and "193 psi" in conseils()[1], conseils()
