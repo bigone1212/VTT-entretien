@@ -1737,3 +1737,9 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 ## 05/12/2026 (soir) — Watts Bosch ajoutés aux sorties importées d'abord depuis Strava (branche test)
 - Cas réel : sortie du 04/12 après-midi importée d'abord par Strava (donnees_bosch vide) ; l'import Bosch l'a jugée « déjà importée » (409) et l'a sautée, donc pas de watts sur la vraie version.
 - bosch_completer_sorties_sans_chiffres : à chaque lecture du bilan Bosch (première page ou relecture complète), une sortie sans donnees_bosch dont le départ est à 10 min près et la distance proche d'une sortie Bosch reçoit les chiffres Bosch (chiffres_bosch_activite = même calcul que boschChiffresSortie côté appli).
+
+## 06/12/2026 — Vérifications GitHub réparées (branche test)
+- « Vérifications Maillons » échouait depuis le 20/11 : l'appli était bonne, ce sont les tests du contrôle qui n'avaient pas suivi (aucun changement dans main.py).
+- Mises à jour du contrôle (.github/workflows/maillons-check.yml) : colonne seuil_heures dans la fausse table composants ; /api/sorties renvoie maintenant une Response (json.loads(...body)) ; liste des routes sans contrôle de vélo complétée (Bosch, notifications, statistiques, manifeste, etc.) et construction des demandes avec velo_id ; réglages d'usure comptés avec len(REGLAGES_PAR_DEFAUT) ; onglets Accueil/Entretien/Historique/Mon vélo/Sorties ; blocs repliables ouverts avant de remplir les champs ; code d'accès gardé sur le téléphone ; message de photo = #messagePhoto ; nouvelle étape qui marque la fenêtre « Quoi de neuf » comme déjà vue (fichier .pth Playwright) pour qu'elle ne bloque pas les clics.
+- Rejoué en local avec une vraie base PostgreSQL 16 : toutes les étapes passent. À confirmer sur GitHub après l'enregistrement.
+- Pas encore envoyé dans main (le contrôle ne tourne que sur les branches reprise/ et les demandes vers main).
