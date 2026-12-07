@@ -1,3 +1,11 @@
+# Mise à jour — 07/12/2026 — Design par thème, étape 1 : Accueil, bloc « Bilan des interventions » (version test)
+
+- Demande de Math : améliorer le design onglet par onglet en fonction du thème. On avance un onglet à la fois ; étape 1 = Accueil (bilan). Prochains : Entretien, Historique, Sorties, Mon vélo (Réglages).
+- `main.py` seulement, CSS seul (aucun fonctionnement changé). Le thème choisi dans Réglages pose `data-amb` sur la racine ; chaque habillage s'y accroche : Sportif (italique, bandes orange rayées, bord épais), Numérique (écran noir, chiffres cyan lumineux, barres en segments), Épuré (filets fins, chiffres légers, barres minces), Montagne (barres en sommets, mois en cours coiffé de neige), Anneaux (tuiles et barres en anneaux), Noël (rouge et vert). Maillons garde l'habillage de base. Jour et nuit vérifiés pour les 7 thèmes.
+- Piège : dans une règle CSS à plusieurs sélecteurs, chaque sélecteur doit porter le préfixe `:root[data-amb="..."]`, sinon le style fuit sur les autres thèmes.
+- Essais faits : captures 390 px des 7 thèmes en jour et en nuit, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 07/12/2026 — Habillage graphique du bilan des interventions (version test)
 
 - Demande de Math : un vrai design qui donne envie de regarder. Graphisme uniquement : aucun fonctionnement changé (toucher le bloc ouvre toujours l'Historique, mêmes chiffres).

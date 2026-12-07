@@ -4077,6 +4077,44 @@ def accueil():
             .accueil-bilan .bilan-frise small { margin-top: 3px; font-size: 0.56rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
             .accueil-bilan .bilan-frise i.mois-en-cours small { color: var(--accent); }
             .accueil-bilan .bilan-legende { margin: 6px 0 0; font-size: 0.68rem; color: var(--text-muted); text-align: center; }
+            /* Bilan des interventions : un habillage par thème (apparence seulement) */
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t { border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.14); border-left: 4px solid var(--ac1); }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t.fort { background: linear-gradient(135deg, var(--ac2), var(--ac1)); border-left-color: #fff; color: #fff; box-shadow: 0 6px 16px rgba(255,106,61,0.35); }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t small, :root[data-amb="sportif"] .accueil-bilan .bilan-t b { font-style: italic; }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t b { font-weight: 900; }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t.fort b, :root[data-amb="sportif"] .accueil-bilan .bilan-t.fort span { color: #fff; }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-frise u { border-radius: 2px; background: repeating-linear-gradient(135deg, rgba(255,106,61,0.55) 0 4px, rgba(255,106,61,0.25) 4px 8px); }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: repeating-linear-gradient(135deg, #ff6a3d 0 4px, #d62f12 4px 8px); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t { border-radius: 3px; background: #020405; border: 1px solid rgba(78,230,255,0.45); box-shadow: inset 0 0 12px rgba(78,230,255,0.08); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t.fort { background: #03161b; border-color: var(--ac1); box-shadow: 0 0 14px rgba(78,230,255,0.35), inset 0 0 14px rgba(78,230,255,0.12); color: var(--ac1); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t b, :root[data-amb="numerique"] .accueil-bilan .bilan-t.fort b { color: var(--ac1); text-shadow: 0 0 10px rgba(78,230,255,0.8); font-weight: 600; }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t span, :root[data-amb="numerique"] .accueil-bilan .bilan-t.fort span { color: #bfeaf2; }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t small, :root[data-amb="numerique"] .accueil-bilan .bilan-t em { color: #7fb8c2; }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-frise u { border-radius: 0; background: repeating-linear-gradient(180deg, rgba(78,230,255,0.55) 0 4px, transparent 4px 6px); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: repeating-linear-gradient(180deg, #4ee6ff 0 4px, transparent 4px 6px); filter: drop-shadow(0 0 4px rgba(78,230,255,0.9)); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t, :root[data-amb="epure"] .accueil-bilan .bilan-t.fort { background: none; border: none; border-top: 1px solid var(--text-muted); border-radius: 0; box-shadow: none; padding: 8px 2px 4px; color: var(--text-color); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t.fort { border-top: 2px solid var(--text-color); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t b, :root[data-amb="epure"] .accueil-bilan .bilan-t.fort b { font-weight: 300; font-size: 2.3rem; color: var(--text-color); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t span, :root[data-amb="epure"] .accueil-bilan .bilan-t.fort span { font-weight: 500; color: var(--text-muted); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-frise u { border-radius: 0; width: 28%; background: var(--text-muted); opacity: 0.5; }
+            :root[data-amb="epure"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: var(--text-color); opacity: 1; }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-t { border-radius: 20px; }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-t.fort { background: linear-gradient(160deg, var(--ac1), var(--ac2)); color: var(--on-grad); }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-frise u { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: rgba(var(--ac-rgb), 0.35); }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, #ffffff 0 18%, var(--ac1) 18% 100%); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t { border-radius: 26px; background: transparent; border: 3px solid rgba(var(--ac-rgb), 0.45); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t.fort { background: transparent; color: var(--text-color); border-color: var(--ac1); box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), 0.35), 0 8px 18px rgba(var(--ac-rgb), 0.25); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t.fort b { color: var(--ac1); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t.fort span { color: var(--text-color); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-frise u { border-radius: 999px; background: transparent; border: 2px solid rgba(var(--ac-rgb), 0.55); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, var(--ac1), var(--ac2)); border-color: transparent; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t { border-radius: 18px; background: rgba(46,160,90,0.14); border: 1px solid rgba(46,160,90,0.5); }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t b { color: #4cc27a; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t.fort { background: linear-gradient(160deg, #ff5a4d, #b71c1c); border: 2px solid #fff; color: #fff; box-shadow: 0 6px 16px rgba(229,72,60,0.4); }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t.fort b, :root[data-amb="noel"] .accueil-bilan .bilan-t.fort span { color: #fff; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-frise u { background: rgba(46,160,90,0.55); position: relative; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-frise i:nth-child(even) u { background: rgba(229,72,60,0.55); }
+            :root[data-amb="noel"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, #ffffff 0 14%, #e5483c 14% 100%); }
             @keyframes bilanMonte { from { transform: scaleY(0); } to { transform: scaleY(1); } }
             @media (prefers-reduced-motion: reduce) { .accueil-bilan .bilan-frise u { animation: none; } }
             .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px clamp(6px, 3.5vw, 18px); margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
