@@ -5604,6 +5604,23 @@ def accueil():
                 border-radius: 999px;
             }
 
+            .ftv-compteur {
+                position: absolute;
+                top: 6px;
+                right: 6px;
+                min-width: 20px;
+                padding: 1px 6px;
+                font-size: 0.7rem;
+                font-weight: 800;
+                line-height: 1.4;
+                text-align: center;
+                color: #ffffff;
+                background: var(--danger);
+                border-radius: 999px;
+                pointer-events: none;
+            }
+            .ftv-bouton-pieces .pastille-verifier { margin: 0 0 0 8px; }
+
             /* ---- Fiche d'une sortie ---- */
             .sortie-cliquable { cursor: pointer; }
             .fiche-boite { width: min(100%, 560px); }
@@ -7421,6 +7438,7 @@ def accueil():
                     if (!bouton) return;
                     let actif = Boolean(v && v.badges && v.badges[p]);
                     if (p === 'reglages') { const m = lireVelosVus(); if (m && m.badge) actif = true; }
+                    if (p === 'reglages' && piecesAConfirmer && piecesAConfirmer.total > 0) actif = true;
                     bouton.classList.toggle('avec-pastille', actif);
                     if (!bouton.dataset.libelle) bouton.dataset.libelle = bouton.textContent.trim();
                     bouton.setAttribute('aria-label', actif ? bouton.dataset.libelle + ' (nouveauté)' : bouton.dataset.libelle);
@@ -8622,6 +8640,7 @@ def accueil():
                 piecesEtat.modele = d.modele || '';
                 piecesEtat.estAdmin = !!d.est_admin;
                 piecesEtat.pieces = Array.isArray(d.pieces) ? d.pieces : [];
+                piecesRafraichirPastilles();
             }
 
             function piecesCopier(texte, bouton) {
@@ -8860,6 +8879,49 @@ def accueil():
                 return lignes.join(nl);
             }
 
+            var piecesAConfirmer = { total: 0, parCategorie: {} };
+
+            function piecesDessinerPastilles() {
+                const total = piecesAConfirmer.total;
+                const texte = total + ' à confirmer';
+                ['boutonPiecesCube', 'boutonPiecesAutre'].forEach(id => {
+                    const bouton = document.getElementById(id);
+                    if (!bouton) return;
+                    let pastille = bouton.querySelector('.pastille-verifier');
+                    if (!total) { if (pastille) pastille.remove(); return; }
+                    if (!pastille) {
+                        pastille = document.createElement('span');
+                        pastille.className = 'pastille-verifier';
+                        bouton.appendChild(pastille);
+                    }
+                    pastille.textContent = texte;
+                });
+                document.querySelectorAll('#ficheTechniqueCube .ftv-item[data-cat]').forEach(carte => {
+                    const cats = GROUPES_PIECES[carte.dataset.cat] || [carte.dataset.cat];
+                    const n = cats.reduce((somme, c) => somme + (piecesAConfirmer.parCategorie[c] || 0), 0);
+                    let compteur = carte.querySelector('.ftv-compteur');
+                    if (!n) { if (compteur) compteur.remove(); return; }
+                    if (!compteur) {
+                        compteur = document.createElement('span');
+                        compteur.className = 'ftv-compteur';
+                        compteur.setAttribute('aria-label', 'Références à confirmer');
+                        carte.appendChild(compteur);
+                    }
+                    compteur.textContent = String(n);
+                });
+                dessinerPastilles();
+            }
+
+            async function piecesRafraichirPastilles() {
+                try {
+                    const d = await piecesAppel('/api/pieces-modele/a-confirmer?velo_id=' + encodeURIComponent(veloActifId));
+                    piecesAConfirmer = { total: Number(d.total) || 0, parCategorie: d.par_categorie || {} };
+                } catch (e) {
+                    piecesAConfirmer = { total: 0, parCategorie: {} };
+                }
+                piecesDessinerPastilles();
+            }
+
             (function brancherPieces() {
                 const fenetre = document.getElementById('fenetrePieces');
                 document.getElementById('boutonFermerFenetrePieces').addEventListener('click', () => fenetre.close());
@@ -8926,6 +8988,7 @@ def accueil():
                 const ficheGenerique = document.getElementById('ficheTechniqueAutre');
                 if (ficheCube) ficheCube.style.display = estCube ? '' : 'none';
                 if (estCube) monterFicheCube(velo || null);
+                piecesRafraichirPastilles();
                 const sousTitreCube = document.getElementById('ficheCubeSousTitre');
                 if (sousTitreCube && velo && Number(velo.id) === 1) {
                     const modifieParToi = (velo.marque || '') !== 'Cube' || (velo.modele || '') !== 'Stereo Hybrid ONE44 EXC 800 (Bosch)' || Number(velo.annee) !== 2025;
@@ -25794,6 +25857,29 @@ def lire_pieces_modele(velo_id: int, x_code_acces: Optional[str] = Header(defaul
         )
         pieces = [piece_vers_dict(l) for l in cursor.fetchall()]
         return {"modele": titre, "est_admin": pieces_est_admin(cursor, personne_id), "pieces": pieces}
+    finally:
+        conn.close()
+
+
+@app.get("/api/pieces-modele/a-confirmer")
+def pieces_a_confirmer(velo_id: int, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, velo_id)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        if not pieces_est_admin(cursor, personne_id):
+            return {"est_admin": False, "total": 0, "par_categorie": {}}
+        cursor.execute("SELECT marque, modele, annee FROM velos WHERE id = ?", (velo_id,))
+        ligne = cursor.fetchone()
+        cle = cle_modele_velo(ligne[0], ligne[1], ligne[2]) if ligne else ""
+        if not cle:
+            return {"est_admin": True, "total": 0, "par_categorie": {}}
+        cursor.execute(
+            "SELECT categorie, COUNT(*) FROM pieces_modele WHERE cle_modele = ? AND statut = 'propose' GROUP BY categorie",
+            (cle,)
+        )
+        par_categorie = {l[0]: int(l[1]) for l in cursor.fetchall()}
+        return {"est_admin": True, "total": sum(par_categorie.values()), "par_categorie": par_categorie}
     finally:
         conn.close()
 
