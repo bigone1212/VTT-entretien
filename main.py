@@ -7089,6 +7089,13 @@ def accueil():
                 <div id="histMenuZone"></div>
             </div>
 
+            <details class="sync-card bilan-sorties" id="bilanHistorique" style="display:none;">
+                <summary>
+                    <span>Bilan de mes interventions</span>
+                    <span class="bilan-resume" id="bilanHistResume"></span>
+                </summary>
+                <div class="bilan-corps" id="bilanHistCorps"></div>
+            </details>
             <div class="hist-total" id="histTotal"></div>
             <div class="hist-selection" id="histSelection" style="display:none;"></div>
 
@@ -15193,6 +15200,8 @@ def accueil():
                             ? ' · ' + somme.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' € dépensés'
                             : '');
 
+                afficherBilanHistorique();
+
                 // Barre d'actions de la sélection.
                 barre.innerHTML = '';
                 barre.style.display = histSelectionActive ? 'flex' : 'none';
@@ -17710,6 +17719,131 @@ def accueil():
                     ? 'Chiffres Bosch (eBike Flow) : toutes les sorties enregistrées par ton vélo, même celles qui ne sont pas importées dans Maillons. '
                     : 'Calculé avec les sorties importées dans Maillons pour ce vélo. ')
                     + 'Les pourcentages comparent à la période juste avant. Touche une colonne pour voir une autre période.';
+                corps.appendChild(info);
+            }
+
+            // ----- Bilan de l'historique : nombre d'interventions et coût par mois ou par année -----
+            let bilanHistPeriode = 'mois';
+            let bilanHistChoix = '';
+
+            function bilanHistEuros(montant) {
+                return Number(montant || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+            }
+
+            function afficherBilanHistorique() {
+                const boite = document.getElementById('bilanHistorique');
+                const corps = document.getElementById('bilanHistCorps');
+                if (!boite || !corps) return;
+                const liste = Array.isArray(historiqueDonnees) ? historiqueDonnees : [];
+                if (!liste.length) { boite.style.display = 'none'; return; }
+                boite.style.display = '';
+                const type = bilanHistPeriode;
+                const par = {};
+                const annees = [];
+                liste.forEach(h => {
+                    const jour = String(h.date_remplacement || '').slice(0, 10);
+                    const m = jour.split('-');
+                    if (m.length !== 3) return;
+                    const d = new Date(Number(m[0]), Number(m[1]) - 1, Number(m[2]), 12);
+                    if (isNaN(d.getTime())) return;
+                    annees.push(d.getFullYear());
+                    const cle = bilanCle(d, type);
+                    const a = par[cle] || (par[cle] = { n: 0, cout: 0 });
+                    a.n += 1;
+                    a.cout += Number(h.cout) || 0;
+                });
+                const premiere = annees.length ? Math.min(...annees) : new Date().getFullYear();
+                const vide = { n: 0, cout: 0 };
+                const donnees = bilanListePeriodes(type, premiere).map(p => Object.assign({}, p, par[p.cle] || vide));
+                const affichees = donnees.slice(1);
+                let index = affichees.length - 1;
+                if (bilanHistChoix) {
+                    const i = affichees.findIndex(p => p.cle === bilanHistChoix);
+                    if (i >= 0) index = i;
+                }
+                const choisie = affichees[index];
+                const precedente = donnees[index];
+                const enCours = index === affichees.length - 1;
+
+                const courante = affichees[affichees.length - 1];
+                const nomCourant = type === 'mois' ? 'Ce mois-ci' : 'Cette année';
+                document.getElementById('bilanHistResume').textContent = courante.n > 0
+                    ? nomCourant + ' : ' + nombre(courante.n, 'intervention', 'interventions') + (courante.cout > 0 ? ' · ' + bilanHistEuros(courante.cout) : '')
+                    : nomCourant + ' : aucune intervention';
+
+                corps.replaceChildren();
+                const seg = document.createElement('div');
+                seg.className = 'bilan-seg';
+                [['mois', 'Mois'], ['annee', 'Année']].forEach(choix => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = choix[1];
+                    b.setAttribute('aria-pressed', choix[0] === type ? 'true' : 'false');
+                    b.addEventListener('click', () => {
+                        bilanHistPeriode = choix[0];
+                        bilanHistChoix = '';
+                        afficherBilanHistorique();
+                    });
+                    seg.appendChild(b);
+                });
+                corps.appendChild(seg);
+
+                const titre = document.createElement('p');
+                titre.className = 'bilan-titre';
+                titre.textContent = bilanEtiquetteLongue(choisie, type, enCours);
+                corps.appendChild(titre);
+
+                const grille = document.createElement('div');
+                grille.className = 'bilan-grille';
+                const tuile = (libelle, valeur, actuel, avant) => {
+                    const t = document.createElement('div');
+                    t.className = 'bilan-tuile';
+                    const l = document.createElement('span');
+                    l.className = 'bilan-lib';
+                    l.textContent = libelle;
+                    const v = document.createElement('strong');
+                    v.textContent = valeur;
+                    t.appendChild(l);
+                    t.appendChild(v);
+                    const evo = bilanEvolution(actuel, avant);
+                    if (evo) {
+                        const e = document.createElement('span');
+                        e.className = 'bilan-evo';
+                        e.textContent = evo.texte;
+                        t.appendChild(e);
+                    }
+                    grille.appendChild(t);
+                };
+                tuile('Interventions', String(choisie.n), choisie.n, precedente.n);
+                tuile('Coût', bilanHistEuros(choisie.cout), choisie.cout, precedente.cout);
+                corps.appendChild(grille);
+
+                const maximum = Math.max(...affichees.map(p => p.cout), 1);
+                const barres = document.createElement('div');
+                barres.className = 'bilan-barres';
+                affichees.forEach((p, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'bilan-barre';
+                    b.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+                    b.setAttribute('aria-label', bilanEtiquetteLongue(p, type, false) + ' : ' + (p.n ? nombre(p.n, 'intervention', 'interventions') + ', ' + bilanHistEuros(p.cout) : 'aucune intervention'));
+                    const colonne = document.createElement('i');
+                    colonne.style.height = Math.max(0, Math.round(100 * p.cout / maximum) * 0.78) + '%';
+                    const l = document.createElement('small');
+                    l.textContent = bilanEtiquetteCourte(p, type);
+                    b.appendChild(colonne);
+                    b.appendChild(l);
+                    b.addEventListener('click', () => {
+                        bilanHistChoix = p.cle;
+                        afficherBilanHistorique();
+                    });
+                    barres.appendChild(b);
+                });
+                corps.appendChild(barres);
+
+                const info = document.createElement('p');
+                info.className = 'bilan-note';
+                info.textContent = 'Toutes les interventions de ce vélo, quel que soit le filtre. Les colonnes montrent le coût. Les pourcentages comparent à la période juste avant. Touche une colonne pour voir une autre période.';
                 corps.appendChild(info);
             }
 
