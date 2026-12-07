@@ -17730,6 +17730,64 @@ def accueil():
                 return Number(montant || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
             }
 
+            function bilanHistSegments(seg, type) {
+                [['mois', 'Mois'], ['annee', 'Année'], ['tout', 'Depuis le début']].forEach(choix => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = choix[1];
+                    b.setAttribute('aria-pressed', choix[0] === type ? 'true' : 'false');
+                    b.addEventListener('click', () => {
+                        bilanHistPeriode = choix[0];
+                        bilanHistChoix = '';
+                        afficherBilanHistorique();
+                    });
+                    seg.appendChild(b);
+                });
+            }
+
+            // Total depuis la toute première intervention du vélo.
+            function afficherBilanHistoriqueTotal(liste, corps) {
+                let n = 0, cout = 0, premier = '';
+                liste.forEach(h => {
+                    const jour = String(h.date_remplacement || '').slice(0, 10);
+                    n += 1;
+                    cout += Number(h.cout) || 0;
+                    if (jour && (!premier || jour < premier)) premier = jour;
+                });
+                document.getElementById('bilanHistResume').textContent = 'Depuis le début : ' + nombre(n, 'intervention', 'interventions') + (cout > 0 ? ' · ' + bilanHistEuros(cout) : '');
+                corps.replaceChildren();
+                const seg = document.createElement('div');
+                seg.className = 'bilan-seg';
+                bilanHistSegments(seg, 'tout');
+                corps.appendChild(seg);
+                const titre = document.createElement('p');
+                titre.className = 'bilan-titre';
+                const m = premier.split('-');
+                titre.textContent = m.length === 3
+                    ? 'Depuis le début du vélo · première intervention le ' + new Date(Number(m[0]), Number(m[1]) - 1, Number(m[2]), 12).toLocaleDateString('fr-FR')
+                    : 'Depuis le début du vélo';
+                corps.appendChild(titre);
+                const grille = document.createElement('div');
+                grille.className = 'bilan-grille';
+                [['Interventions', String(n)], ['Coût', bilanHistEuros(cout)]].forEach(c => {
+                    const t = document.createElement('div');
+                    t.className = 'bilan-tuile';
+                    const l = document.createElement('span');
+                    l.className = 'bilan-lib';
+                    l.textContent = c[0];
+                    const v = document.createElement('strong');
+                    v.textContent = c[1];
+                    t.appendChild(l);
+                    t.appendChild(v);
+                    grille.appendChild(t);
+                });
+                corps.appendChild(grille);
+                const info = document.createElement('p');
+                info.className = 'bilan-note';
+                info.textContent = 'Toutes les interventions de ce vélo, quel que soit le filtre de la liste.';
+                corps.appendChild(info);
+            }
+
             function afficherBilanHistorique() {
                 const boite = document.getElementById('bilanHistorique');
                 const corps = document.getElementById('bilanHistCorps');
@@ -17738,6 +17796,7 @@ def accueil():
                 if (!liste.length) { boite.style.display = 'none'; return; }
                 boite.style.display = '';
                 const type = bilanHistPeriode;
+                if (type === 'tout') { afficherBilanHistoriqueTotal(liste, corps); return; }
                 const par = {};
                 const annees = [];
                 liste.forEach(h => {
@@ -17774,18 +17833,7 @@ def accueil():
                 corps.replaceChildren();
                 const seg = document.createElement('div');
                 seg.className = 'bilan-seg';
-                [['mois', 'Mois'], ['annee', 'Année']].forEach(choix => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.textContent = choix[1];
-                    b.setAttribute('aria-pressed', choix[0] === type ? 'true' : 'false');
-                    b.addEventListener('click', () => {
-                        bilanHistPeriode = choix[0];
-                        bilanHistChoix = '';
-                        afficherBilanHistorique();
-                    });
-                    seg.appendChild(b);
-                });
+                bilanHistSegments(seg, type);
                 corps.appendChild(seg);
 
                 const titre = document.createElement('p');

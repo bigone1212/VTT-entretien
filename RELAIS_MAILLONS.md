@@ -2,6 +2,7 @@
 
 - Demande de Math : en haut de l'onglet Historique, une synthèse comme celle des Sorties, avec le nombre d'interventions et le prix, par mois et par année.
 - `main.py` seulement, uniquement de l'affichage (aucune route ni base touchée). Nouveau bloc repliable « Bilan de mes interventions » au-dessus du total : boutons Mois / Année, deux tuiles (nombre d'interventions, coût) avec le pourcentage d'évolution par rapport à la période d'avant, colonnes de coût touchables pour changer de période. Résumé visible même replié : « Ce mois-ci : N interventions · X € ». Réutilise les fonctions du bilan des Sorties. Compte toutes les interventions du vélo (ignore le filtre de la liste). Caché s'il n'y a aucune intervention.
+- Ajout demandé ensuite : troisième bouton « Depuis le début » (total des interventions et du coût depuis la première intervention du vélo, avec sa date).
 - Essais faits : navigateur 390 px avec base locale inventée (chiffres du mois et de l'année vérifiés à la main, aucune erreur JavaScript) ; aucun backslash ajouté.
 - Pas encore déployé, pas envoyé sur `main`.
 
