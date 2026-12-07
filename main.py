@@ -14079,7 +14079,7 @@ def accueil():
 
             // ---- Organiser l'accueil : chacun place les parties dans l'ordre qu'il veut (gardé sur le téléphone) ----
             const ACCUEIL_PARTIES = ['compteur', 'cadrans', 'activite', 'carnet', 'nouveautes'];
-            const ACCUEIL_NOMS = { compteur: 'Compteurs', cadrans: 'Cadrans', activite: 'Mon activité', carnet: 'Dernier entretien', nouveautes: 'Nouveautés' };
+            const ACCUEIL_NOMS = { compteur: 'Compteurs', cadrans: 'Cadrans', activite: 'Mon activité', carnet: 'Bilan des interventions', nouveautes: 'Nouveautés' };
             let accueilOrganise = false;
 
             function ordreAccueil() {
@@ -14264,13 +14264,27 @@ def accueil():
                 tableau.appendChild(sorties);
                 dessinerActivite(activite);
 
-                // 4. Dernier entretien noté dans le carnet (par date, puis par ordre de saisie).
-                const carnet = blocAccueil('Dernier entretien', 'historique');
-                const faits = historiqueDonnees.slice().sort((a, b) => String(b.date_remplacement || '').localeCompare(String(a.date_remplacement || '')) || b.id - a.id);
-                if (!faits.length) {
-                    texteAccueil(carnet, 'Aucun entretien noté pour ce vélo.');
+                // 4. Bilan des interventions du carnet : ce mois-ci, cette année et depuis le début (nombre et coût).
+                const carnet = blocAccueil('Bilan des interventions', 'historique');
+                if (!historiqueDonnees.length) {
+                    texteAccueil(carnet, 'Aucune intervention notée pour ce vélo.');
                 } else {
-                    ligneAccueil(carnet, faits[0].composant_nom, faits[0].date_remplacement ? dateFrancaise(String(faits[0].date_remplacement).slice(0, 10)) : '—');
+                    const aujourdhui = bilanJour(new Date());
+                    const totaux = { mois: { n: 0, cout: 0 }, annee: { n: 0, cout: 0 }, tout: { n: 0, cout: 0 } };
+                    historiqueDonnees.forEach(h => {
+                        const jour = String(h.date_remplacement || '').slice(0, 10);
+                        const cout = Number(h.cout) || 0;
+                        const ajouter = (t) => { t.n += 1; t.cout += cout; };
+                        ajouter(totaux.tout);
+                        if (jour.slice(0, 4) === aujourdhui.slice(0, 4)) ajouter(totaux.annee);
+                        if (jour.slice(0, 7) === aujourdhui.slice(0, 7)) ajouter(totaux.mois);
+                    });
+                    const texteTotal = (t) => t.n === 0
+                        ? 'aucune'
+                        : t.n + (t.n > 1 ? ' interventions' : ' intervention') + (t.cout > 0 ? ' · ' + bilanHistEuros(t.cout) : '');
+                    ligneAccueil(carnet, 'Ce mois-ci', texteTotal(totaux.mois), () => { location.hash = 'historique'; });
+                    ligneAccueil(carnet, 'Cette année', texteTotal(totaux.annee), () => { location.hash = 'historique'; });
+                    ligneAccueil(carnet, 'Depuis le début', texteTotal(totaux.tout), () => { location.hash = 'historique'; });
                 }
                 carnet.dataset.partie = 'carnet';
                 tableau.appendChild(carnet);
