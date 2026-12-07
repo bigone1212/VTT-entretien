@@ -3216,7 +3216,7 @@ def accueil():
             .bilan-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
             .bilan-tuile { padding: 10px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; }
             .bilan-tuile .bilan-lib { display: block; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; }
-            .bilan-tuile strong { display: block; margin-top: 2px; font-size: 1.05rem; }
+            .bilan-tuile strong { display: block; margin-top: 2px; font-size: 1.45rem; font-weight: 800; color: var(--accent); }
             .bilan-evo { display: block; margin-top: 2px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
             .bilan-evo.haut { color: var(--success); }
             .bilan-barres { display: flex; align-items: flex-end; gap: 5px; height: 120px; margin-top: 4px; }
@@ -3236,7 +3236,7 @@ def accueil():
                 cursor: pointer;
             }
             .bilan-barre i { display: block; width: 100%; min-height: 3px; background: var(--fill); border-radius: 6px 6px 3px 3px; }
-            .bilan-barre[aria-pressed="true"] i { background: var(--accent); }
+            .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, var(--ac1), var(--ac3)); }
             .bilan-barre small { margin-top: 4px; font-size: 0.62rem; white-space: nowrap; }
             .bilan-barre[aria-pressed="true"] small { color: var(--text-color); font-weight: 700; }
             .bilan-note { margin: 8px 0 0; color: var(--text-muted); font-size: 0.74rem; }
@@ -4059,6 +4059,26 @@ def accueil():
             .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
             .accueil-sans-titre .accueil-titre { display: none !important; }
+            /* Bilan des interventions : trois tuiles et une frise des 12 derniers mois */
+            .accueil-bloc button.accueil-bilan { display: block; width: 100%; padding: 6px 0 8px; text-align: left; color: inherit; }
+            .accueil-bilan .bilan-tuiles { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; }
+            .accueil-bilan .bilan-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 10px 9px 9px; border-radius: 16px; background: rgba(var(--ac-rgb), 0.10); border: 1px solid rgba(var(--ac-rgb), 0.22); }
+            .accueil-bilan .bilan-t.fort { background: linear-gradient(135deg, var(--ac1), var(--ac3)); border-color: transparent; color: var(--on-grad); box-shadow: 0 6px 16px rgba(var(--ac-rgb), 0.28); }
+            .accueil-bilan .bilan-t small { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; }
+            .accueil-bilan .bilan-t b { font-size: 1.9rem; font-weight: 800; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+            .accueil-bilan .bilan-t.fort b { color: var(--on-grad); font-size: 2.2rem; }
+            .accueil-bilan .bilan-t em { font-style: normal; font-size: 0.68rem; opacity: 0.75; }
+            .accueil-bilan .bilan-t span { margin-top: 4px; font-size: 0.82rem; font-weight: 800; white-space: nowrap; color: var(--text-color); }
+            .accueil-bilan .bilan-t.fort span { color: var(--on-grad); }
+            .accueil-bilan .bilan-frise { display: flex; align-items: flex-end; gap: 4px; height: 58px; margin-top: 12px; padding: 0 2px; }
+            .accueil-bilan .bilan-frise i { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-style: normal; }
+            .accueil-bilan .bilan-frise u { display: block; width: 100%; min-height: 3px; border-radius: 5px 5px 2px 2px; background: rgba(var(--ac-rgb), 0.30); text-decoration: none; transform-origin: bottom; animation: bilanMonte 0.7s ease-out both; }
+            .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, var(--ac1), var(--ac3)); }
+            .accueil-bilan .bilan-frise small { margin-top: 3px; font-size: 0.56rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+            .accueil-bilan .bilan-frise i.mois-en-cours small { color: var(--accent); }
+            .accueil-bilan .bilan-legende { margin: 6px 0 0; font-size: 0.68rem; color: var(--text-muted); text-align: center; }
+            @keyframes bilanMonte { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+            @media (prefers-reduced-motion: reduce) { .accueil-bilan .bilan-frise u { animation: none; } }
             .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px clamp(6px, 3.5vw, 18px); margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
             .accueil-temps { flex: none; width: min(106px, 28vw); }
@@ -14279,12 +14299,61 @@ def accueil():
                         if (jour.slice(0, 4) === aujourdhui.slice(0, 4)) ajouter(totaux.annee);
                         if (jour.slice(0, 7) === aujourdhui.slice(0, 7)) ajouter(totaux.mois);
                     });
-                    const texteTotal = (t) => t.n === 0
-                        ? 'aucune'
-                        : t.n + (t.n > 1 ? ' interventions' : ' intervention') + (t.cout > 0 ? ' · ' + bilanHistEuros(t.cout) : '');
-                    ligneAccueil(carnet, 'Ce mois-ci', texteTotal(totaux.mois), () => { location.hash = 'historique'; });
-                    ligneAccueil(carnet, 'Cette année', texteTotal(totaux.annee), () => { location.hash = 'historique'; });
-                    ligneAccueil(carnet, 'Depuis le début', texteTotal(totaux.tout), () => { location.hash = 'historique'; });
+                    const euros = (m) => Number(m).toLocaleString('fr-FR', { minimumFractionDigits: m >= 1000 ? 0 : 2, maximumFractionDigits: m >= 1000 ? 0 : 2 }) + ' €';
+                    const bouton = document.createElement('button');
+                    bouton.type = 'button';
+                    bouton.className = 'accueil-bilan';
+                    bouton.addEventListener('click', () => { location.hash = 'historique'; });
+                    const tuiles = document.createElement('div');
+                    tuiles.className = 'bilan-tuiles';
+                    [['Ce mois-ci', totaux.mois, true], ['Cette année', totaux.annee, false], ['Depuis le début', totaux.tout, false]].forEach(c => {
+                        const t = document.createElement('div');
+                        t.className = 'bilan-t' + (c[2] ? ' fort' : '');
+                        const l = document.createElement('small');
+                        l.textContent = c[0];
+                        const n = document.createElement('b');
+                        n.textContent = String(c[1].n);
+                        const u = document.createElement('em');
+                        u.textContent = c[1].n > 1 ? 'interventions' : 'intervention';
+                        const e = document.createElement('span');
+                        e.textContent = c[1].cout > 0 ? euros(c[1].cout) : '—';
+                        t.append(l, n, u, e);
+                        tuiles.appendChild(t);
+                    });
+                    bouton.appendChild(tuiles);
+                    // Frise : coût de chacun des 12 derniers mois (le mois en cours est en couleur vive).
+                    const parMois = {};
+                    historiqueDonnees.forEach(h => {
+                        const cle = String(h.date_remplacement || '').slice(0, 7);
+                        parMois[cle] = (parMois[cle] || 0) + (Number(h.cout) || 0);
+                    });
+                    const mois = [];
+                    const an = Number(aujourdhui.slice(0, 4)), mm = Number(aujourdhui.slice(5, 7));
+                    for (let k = 11; k >= 0; k--) {
+                        const d = new Date(an, mm - 1 - k, 1, 12);
+                        mois.push({ cle: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), lettre: d.toLocaleDateString('fr-FR', { month: 'short' }).slice(0, 1) });
+                    }
+                    const maxi = Math.max(1, ...mois.map(m => parMois[m.cle] || 0));
+                    const frise = document.createElement('div');
+                    frise.className = 'bilan-frise';
+                    frise.setAttribute('aria-hidden', 'true');
+                    mois.forEach((m, i) => {
+                        const col = document.createElement('i');
+                        if (i === mois.length - 1) col.className = 'mois-en-cours';
+                        const barre = document.createElement('u');
+                        barre.style.height = Math.round(8 + 80 * (parMois[m.cle] || 0) / maxi) + '%';
+                        barre.style.animationDelay = (i * 40) + 'ms';
+                        const lettre = document.createElement('small');
+                        lettre.textContent = m.lettre;
+                        col.append(barre, lettre);
+                        frise.appendChild(col);
+                    });
+                    bouton.appendChild(frise);
+                    const legende = document.createElement('p');
+                    legende.className = 'bilan-legende';
+                    legende.textContent = 'Coût des 12 derniers mois';
+                    bouton.appendChild(legende);
+                    carnet.appendChild(bouton);
                 }
                 carnet.dataset.partie = 'carnet';
                 tableau.appendChild(carnet);

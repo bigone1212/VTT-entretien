@@ -1,3 +1,10 @@
+# Mise à jour — 07/12/2026 — Habillage graphique du bilan des interventions (version test)
+
+- Demande de Math : un vrai design qui donne envie de regarder. Graphisme uniquement : aucun fonctionnement changé (toucher le bloc ouvre toujours l'Historique, mêmes chiffres).
+- `main.py` seulement. Accueil : trois grosses tuiles (Ce mois-ci en dégradé de la couleur du thème, Cette année, Depuis le début) avec le nombre en grand et le coût, puis une frise animée du coût des 12 derniers mois (mois en cours en couleur vive). Historique : nombres plus grands dans la couleur du thème et colonne choisie en dégradé. Couleurs prises dans les variables du thème (jour et nuit, tous les thèmes) ; animation coupée si le téléphone demande moins d'animations.
+- Essais faits : navigateur 390 px, jour et nuit, capture vérifiée, toucher ouvre l'Historique, aucune erreur JavaScript ; aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 07/12/2026 — Accueil : « Bilan des interventions » à la place de « Dernier entretien » (version test)
 
 - Demande de Math : afficher le bilan de l'historique sur l'Accueil à la place du dernier entretien.
