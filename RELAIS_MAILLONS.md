@@ -1,3 +1,12 @@
+# Mise à jour — 07/12/2026 — Accueil : « Bilan des interventions » à la place de « Dernier entretien »
+
+- Demande de Math : afficher le bilan de l'historique sur l'Accueil à la place du dernier entretien.
+- `main.py` seulement, affichage uniquement. Le bloc de l'Accueil (même emplacement, même clé interne `carnet`, donc l'ordre choisi par Math est conservé) s'appelle maintenant « Bilan des interventions » et montre trois lignes : Ce mois-ci, Cette année, Depuis le début (nombre d'interventions et coût). Toucher le bloc ouvre l'Historique. Le nom a aussi changé dans le menu « Organiser ma page ».
+- Piège rencontré : dans `dessinerAccueil`, `nombre` est une petite fonction locale différente de la fonction globale `nombre` ; le texte « intervention(s) » est donc composé directement.
+- Essais faits : navigateur 390 px avec base locale inventée (chiffres vérifiés, toucher ouvre l'Historique, aucune erreur JavaScript) ; aucun backslash ajouté.
+- Déployé sur la version test et envoyé sur `main` le 07/12/2026.
+
+
 # Mise à jour — 07/12/2026 — Bilan de l'historique par mois et par année
 
 - Demande de Math : en haut de l'onglet Historique, une synthèse comme celle des Sorties, avec le nombre d'interventions et le prix, par mois et par année.
