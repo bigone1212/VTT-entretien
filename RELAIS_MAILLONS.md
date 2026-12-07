@@ -1,3 +1,12 @@
+# Mise à jour — 07/12/2026 — Pastille rouge « références à confirmer »
+
+- Demande de Math : être prévenu par une pastille rouge quand il y a des références proposées par d'autres à confirmer.
+- `main.py` seulement. Nouvelle route `GET /api/pieces-modele/a-confirmer?velo_id=` (passe par `controle_acces`) : renvoie le nombre de pièces « proposées » et leur répartition par famille ; renvoie 0 pour un utilisateur non administrateur.
+- Écran (administrateur seulement) : point rouge sur l'onglet « Mon vélo » (reste tant qu'il y a des propositions, même après visite de l'onglet), pastille « N à confirmer » sur le bouton « Toutes les pièces et références », petit chiffre rouge sur chaque carte concernée (Freins et Transmission regroupent leurs sous-pièces). Tout disparaît quand tout est confirmé ; mis à jour à l'ouverture, au changement de vélo et après chaque confirmation, modification ou suppression.
+- Essais faits : `tests/test_pieces_modele.py` (7 réussis, dont le nouveau compteur) ; navigateur 390 px : Math voit onglet, bouton et cartes, tout disparaît après confirmation, Julie (non admin) ne voit rien, aucune erreur JavaScript. Aucun backslash ajouté.
+- Déployé sur la version test et envoyé sur `main` le 07/12/2026.
+
+
 # Mise à jour — 07/12/2026 — Pièces, joints et références par modèle de vélo (envoyé sur main)
 
 - Demande de Math : lister toutes les pièces de son VTTAE (joints, kits de joints, dessus de potence, références) et les intégrer à Maillons avec des sous-fenêtres. Choix de Math : pièces modifiables depuis l'appli, partagées entre toutes les personnes qui ont le même modèle (hors remplacements de pièces, qui restent personnels), avec la possibilité de lui donner une référence quand c'est « à vérifier ».

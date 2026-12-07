@@ -111,3 +111,24 @@ def test_vélo_d_un_autre_introuvable_et_lien_refuse():
     r = client.post("/api/pieces-modele", headers=entete,
                     json={"velo_id": vid, "categorie": "selle", "nom": "X", "lien": "http://pas-securise"})
     assert r.status_code == 400
+
+
+def test_compteur_a_confirmer_pour_math_seulement():
+    entete, vid = creer_personne("Zoe")
+    d = client.get("/api/pieces-modele", params={"velo_id": vid}, headers=entete).json()
+    cible = next(p for p in d["pieces"] if p["statut"] == "a_verifier")
+    avant = client.get("/api/pieces-modele/a-confirmer", params={"velo_id": 1}, headers=MATH).json()
+    r = client.put("/api/pieces-modele/%d" % cible["id"], headers=entete,
+                   json={"velo_id": vid, "reference": "ZOE-REF"})
+    assert r.status_code == 200, r.text
+    apres = client.get("/api/pieces-modele/a-confirmer", params={"velo_id": 1}, headers=MATH).json()
+    assert apres["est_admin"] is True
+    assert apres["total"] == avant["total"] + 1
+    assert apres["par_categorie"][cible["categorie"]] == avant["par_categorie"].get(cible["categorie"], 0) + 1
+    # Zoe ne voit aucune pastille
+    zoe = client.get("/api/pieces-modele/a-confirmer", params={"velo_id": vid}, headers=entete).json()
+    assert zoe["total"] == 0 and zoe["est_admin"] is False
+    # Math confirme : le compteur redescend
+    assert client.post("/api/pieces-modele/%d/confirmer" % cible["id"], params={"velo_id": 1}, headers=MATH).status_code == 200
+    fin = client.get("/api/pieces-modele/a-confirmer", params={"velo_id": 1}, headers=MATH).json()
+    assert fin["total"] == avant["total"]
