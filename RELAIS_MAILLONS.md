@@ -1,3 +1,12 @@
+# Mise à jour — 08/12/2026 — Refonte de l'Accueil, thème Maillons : compteur et cadrans (version test)
+
+- Demande de Math : repenser tout l'onglet Accueil côté design, thème par thème ; on commence par Maillons, couleurs gardées ; refaire le compteur et les cercles Vérifications, Entretien et Santé batterie. Les autres thèmes viennent ensuite, un par un.
+- `main.py`, CSS seul, aucun fonctionnement changé. Toutes les règles sont préfixées `:root:not([data-amb])` (= thème Maillons seulement ; les autres thèmes ne bougent pas) et placées juste après `.accueil-jauge-nom`.
+- Compteur : panneau sombre vert-bleu avec halo, anneaux décoratifs, chiffres en tuiles façon horloge à palettes (trait central, reflet, lueur), unité en lettres espacées lumineuses, chiffres centrés.
+- Cadrans : anneau plus épais avec lueur dans la couleur de l'état (rouge, orange, vert), graduations fines, disque central en relief, nombre plus gros, étiquette « SUR N », nom dans une pastille teintée selon l'état. Le cadran Batterie reprend le même habillage (pastille neutre).
+- Essais faits : captures 390 px en jour et en nuit, avec et sans cadran batterie (ajouté à la main pour l'essai), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 07/12/2026 — Design par thème, étape 1 : Accueil, bloc « Bilan des interventions » (version test)
 
 - Demande de Math : améliorer le design onglet par onglet en fonction du thème. On avance un onglet à la fois ; étape 1 = Accueil (bilan). Prochains : Entretien, Historique, Sorties, Mon vélo (Réglages).

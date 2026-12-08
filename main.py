@@ -4148,6 +4148,32 @@ def accueil():
             .accueil-jauge-ronde.bientot strong { color: #e07b00; }
             .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
             .accueil-jauge-nom { font-size: 0.8rem; font-weight: 700; color: var(--text-color); }
+            /* ===== Thème Maillons : compteur et cadrans refaits (apparence seulement ; les couleurs du thème sont gardées) ===== */
+            :root:not([data-amb]) .accueil-compteur { justify-content: space-evenly; padding: 14px clamp(8px, 3.5vw, 18px) 12px; border-radius: 20px; position: relative; overflow: hidden; background: radial-gradient(120% 140% at 15% 0%, #14414a 0%, #0a232a 55%, #071a20 100%); border: 1px solid rgba(var(--ac-rgb), 0.55); box-shadow: 0 10px 24px rgba(var(--ac-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -18px 30px rgba(0,0,0,0.25); }
+            :root:not([data-amb]) .accueil-compteur::before { content: ''; position: absolute; right: -34px; top: -34px; width: 130px; height: 130px; border-radius: 50%; border: 18px solid rgba(var(--ac-rgb), 0.10); pointer-events: none; }
+            :root:not([data-amb]) .accueil-compteur::after { content: ''; position: absolute; right: 18px; top: 18px; width: 56px; height: 56px; border-radius: 50%; border: 9px solid rgba(var(--ac2-rgb), 0.14); pointer-events: none; }
+            :root:not([data-amb]) .accueil-compteur > * { position: relative; z-index: 1; }
+            :root:not([data-amb]) .accueil-chiffre { position: relative; border-radius: 10px; background: linear-gradient(180deg, #0b1d22 0%, #15404a 49.5%, #040e12 50%, #0d2a32 100%); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.50), inset 0 2px 5px rgba(255,255,255,0.10), 0 5px 12px rgba(0,0,0,0.40); text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) .accueil-chiffre::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(0,0,0,0.45); box-shadow: 0 1px 0 rgba(255,255,255,0.08); pointer-events: none; }
+            :root:not([data-amb]) .accueil-unite { color: rgb(var(--ac-rgb)); letter-spacing: 0.22em; text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.45); }
+            :root:not([data-amb]) .accueil-jauges { gap: 6px; padding-top: 4px; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { gap: 8px; transition: transform 0.15s ease; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:active { transform: scale(0.96); }
+            :root:not([data-amb]) .accueil-cadran { width: min(106px, 27vw); filter: drop-shadow(0 6px 10px rgba(0,0,0,0.16)); }
+            :root:not([data-amb]) .accueil-cadran::before { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle at 35% 25%, rgba(var(--ac-rgb), 0.16), rgba(var(--ac-rgb), 0.03) 70%), var(--card-bg); box-shadow: inset 0 2px 6px rgba(0,0,0,0.14), 0 0 0 1px rgba(var(--ac-rgb), 0.20); }
+            :root:not([data-amb]) .accueil-cadran::after { content: ''; position: absolute; inset: 7%; border-radius: 50%; background: repeating-conic-gradient(from 225deg, rgba(var(--ac-rgb), 0.50) 0 1.2deg, transparent 1.2deg 13.5deg); -webkit-mask: radial-gradient(circle closest-side, transparent 90%, #000 91%), conic-gradient(from 225deg, #000 0 270deg, transparent 270deg); -webkit-mask-composite: source-in; mask: radial-gradient(circle closest-side, transparent 90%, #000 91%), conic-gradient(from 225deg, #000 0 270deg, transparent 270deg); mask-composite: intersect; pointer-events: none; }
+            :root:not([data-amb]) .accueil-arc { -webkit-mask: radial-gradient(circle closest-side, transparent 80%, #000 81%); mask: radial-gradient(circle closest-side, transparent 80%, #000 81%); }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 5px rgba(229,83,75,0.65)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 5px rgba(224,123,0,0.65)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 5px rgba(46,157,91,0.55)); }
+            :root:not([data-amb]) .accueil-cadran strong, .accueil-cadran small { position: relative; z-index: 1; }
+            :root:not([data-amb]) .accueil-cadran strong { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.02em; }
+            :root:not([data-amb]) .accueil-cadran strong.accueil-sante { font-size: 1.3rem; }
+            :root:not([data-amb]) .accueil-cadran small { margin-top: 2px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+            :root:not([data-amb]) .accueil-jauge-nom { padding: 4px 10px; border-radius: 999px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: rgba(var(--ac-rgb), 0.12); border: 1px solid rgba(var(--ac-rgb), 0.28); color: var(--text-color); }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-jauge-nom { background: rgba(229,83,75,0.12); border-color: rgba(229,83,75,0.45); }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-jauge-nom { background: rgba(224,123,0,0.12); border-color: rgba(224,123,0,0.45); }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-jauge-nom { background: rgba(46,157,91,0.12); border-color: rgba(46,157,91,0.45); }
             @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-bloc .activite-seg { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--field-line); }
             .accueil-bloc .activite-seg button { flex: 1; padding: 5px 0; border-radius: 999px; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
