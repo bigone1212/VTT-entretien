@@ -423,6 +423,9 @@ Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqu
 
 Travail validé par Math sur le service de test puis sur la vraie version (« ça marche très bien »).
 
+## Accueil Maillons : cadrans à gauche, compteurs à droite (version test)
+- Dans la face de montre : Entretien en haut, Batterie en demi-cadran au milieu, Vérifications en bas (colonne de gauche) ; compteur km (un peu plus petit) et heures à droite. Le demi-cadran Batterie est propre au thème Maillons ; les autres thèmes gardent leur disposition. Apparence seulement.
+
 ## Accueil : le cadran Batterie montre le niveau restant (version test)
 - Si le niveau restant estimé est connu (repère donné dans les Réglages), le cadran Batterie de l'Accueil affiche ce % avec « RESTANTE » (rouge sous 20 %, orange sous 40 %, vert au-dessus). Sinon il garde la santé de la batterie. Aucune donnée modifiée.
 
