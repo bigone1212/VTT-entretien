@@ -4171,6 +4171,22 @@ def accueil():
             :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-jauge-nom::before { background: #e5534b; box-shadow: 0 0 6px rgba(229,83,75,0.9); }
             :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-jauge-nom::before { background: #e07b00; box-shadow: 0 0 6px rgba(224,123,0,0.9); }
             :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-jauge-nom::before { background: #2e9d5b; box-shadow: 0 0 6px rgba(46,157,91,0.9); }
+            /* Maillons : cadrans posés dans une face de montre ronde (lunette striée, graduations, trois sous-cadrans) */
+            @supports (width: 1cqw) {
+            :root:not([data-amb]) .accueil-jauges { position: relative; isolation: isolate; container-type: inline-size; display: block; width: min(100%, 340px); aspect-ratio: 1; margin: 10px auto 14px; padding: 0; gap: 0; border: 0; border-radius: 50%; background: repeating-conic-gradient(#28323a 0 1.4deg, #4a5961 1.4deg 2.8deg); box-shadow: 0 16px 30px rgba(0,0,0,0.38), 0 0 0 3px rgba(var(--ac-rgb), 0.45), inset 0 0 0 2px rgba(255,255,255,0.28), inset 0 4px 8px rgba(255,255,255,0.14); }
+            :root:not([data-amb]) .accueil-jauges::before { content: ''; position: absolute; z-index: 0; inset: 6%; border-radius: 50%; background: repeating-linear-gradient(180deg, rgba(255,255,255,0.04) 0 3px, transparent 3px 7px), radial-gradient(circle at 50% 28%, #16464f 0%, #0b2830 52%, #051217 100%); box-shadow: 0 0 0 2px rgba(0,0,0,0.65), 0 0 0 3px rgba(255,255,255,0.14), inset 0 10px 22px rgba(0,0,0,0.70), inset 0 -4px 10px rgba(var(--ac-rgb), 0.12); }
+            :root:not([data-amb]) .accueil-jauges::after { content: ''; position: absolute; z-index: 0; inset: 8.2%; border-radius: 50%; background: repeating-conic-gradient(from -2deg, rgb(var(--ac-rgb)) 0 4deg, transparent 4deg 90deg), repeating-conic-gradient(from -0.4deg, rgba(255,255,255,0.55) 0 0.8deg, transparent 0.8deg 6deg); -webkit-mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); pointer-events: none; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { position: absolute; z-index: 1; width: var(--d); flex: none; gap: 4px; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 38.2cqw; left: 6.2cqw; top: 18.5cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 35.3cqw; left: 54.7cqw; top: 17.1cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 30cqw; left: 35cqw; top: 53cqw; }
+            :root:not([data-amb]) .accueil-cadran { width: 100%; margin: 0; }
+            :root:not([data-amb]) .accueil-cadran strong { font-size: calc(var(--d) * 0.19); }
+            :root:not([data-amb]) .accueil-cadran strong.accueil-sante { font-size: calc(var(--d) * 0.14); }
+            :root:not([data-amb]) .accueil-cadran small { font-size: max(7px, calc(var(--d) * 0.062)); }
+            :root:not([data-amb]) .accueil-jauge-nom { font-size: max(8px, calc(var(--d) * 0.068)); letter-spacing: 0.1em; gap: 4px; white-space: nowrap; }
+            :root:not([data-amb]) .accueil-jauge-nom::before { width: 5px; height: 5px; }
+            }
             :root:not([data-amb]) .accueil-compteur { justify-content: space-evenly; padding: 14px clamp(8px, 3.5vw, 18px) 12px; border-radius: 20px; position: relative; overflow: hidden; background: radial-gradient(120% 140% at 15% 0%, #14414a 0%, #0a232a 55%, #071a20 100%); border: 1px solid rgba(var(--ac-rgb), 0.55); box-shadow: 0 10px 24px rgba(var(--ac-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -18px 30px rgba(0,0,0,0.25); }
             :root:not([data-amb]) .accueil-compteur::before { content: ''; position: absolute; right: -34px; top: -34px; width: 130px; height: 130px; border-radius: 50%; border: 18px solid rgba(var(--ac-rgb), 0.10); pointer-events: none; }
             :root:not([data-amb]) .accueil-compteur::after { content: ''; position: absolute; right: 18px; top: 18px; width: 56px; height: 56px; border-radius: 50%; border: 9px solid rgba(var(--ac2-rgb), 0.14); pointer-events: none; }
