@@ -423,6 +423,9 @@ Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqu
 
 Travail validé par Math sur le service de test puis sur la vraie version (« ça marche très bien »).
 
+## Accueil Maillons : cadrans serrés, batterie en arc large qui épouse les deux autres (version test)
+- Entretien et Vérifications resserrés ; la Batterie est un grand cadran (arc de 220 degrés) glissé derrière eux, visible à gauche. Le nom Entretien passe au-dessus de son cadran. Apparence seulement, thème Maillons.
+
 ## Accueil Maillons : demi-cadran Batterie façon photo (version test)
 - Entretien et Vérifications en deux cadrans ronds l'un sous l'autre ; la Batterie en demi-cadran vertical (arc à gauche, plein en haut) glissé derrière eux, à leur gauche ; compteur km (plus petit) et heures à droite. Propre au thème Maillons, apparence seulement.
 
