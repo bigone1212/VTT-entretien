@@ -4194,17 +4194,15 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 12.2cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite { margin-top: 1.6cqw; font-size: max(7px, 2.5cqw); letter-spacing: 0.2em; white-space: nowrap; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite { margin-top: 3cqw; }
-            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { position: relative; padding: 1.2cqw 1.4cqw; border-radius: 2.2cqw; background: linear-gradient(180deg, #02090c 0%, #0b2830 50%, #02090c 100%); box-shadow: 0 0 0 0.5cqw rgba(255,255,255,0.40), 0 0 0 1.1cqw #20292d, 0 0 0 1.7cqw rgba(var(--ac-rgb), 0.65), 0 0 0 2.2cqw rgba(0,0,0,0.60), 0 2cqw 3.4cqw rgba(0,0,0,0.55), 0 0 5cqw rgba(var(--ac-rgb), 0.25), inset 0 1.2cqw 2.2cqw rgba(0,0,0,0.85); }
-            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(172deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.06) 38%, transparent 52%); pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux, :root:not([data-amb]) .accueil-jauges .heures-fenetre { position: relative; padding: 1.2cqw 1.4cqw; border-radius: 2.2cqw; background: linear-gradient(180deg, #02090c 0%, #0b2830 50%, #02090c 100%); box-shadow: 0 0 0 0.5cqw rgba(255,255,255,0.40), 0 0 0 1.1cqw #20292d, 0 0 0 1.7cqw rgba(var(--ac-rgb), 0.65), 0 0 0 2.2cqw rgba(0,0,0,0.60), 0 2cqw 3.4cqw rgba(0,0,0,0.55), 0 0 5cqw rgba(var(--ac-rgb), 0.25), inset 0 1.2cqw 2.2cqw rgba(0,0,0,0.85); }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux::after, :root:not([data-amb]) .accueil-jauges .heures-fenetre::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(172deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.06) 38%, transparent 52%); pointer-events: none; }
             :root:not([data-amb]) .accueil-jauges .accueil-chiffre { background: none; box-shadow: none; border-radius: 0; border-left: 1px solid rgba(var(--ac-rgb), 0.30); color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
             :root:not([data-amb]) .accueil-jauges .accueil-chiffre:first-child { border-left: 0; }
             :root:not([data-amb]) .accueil-jauges .accueil-chiffre::after { display: none; }
-            :root:not([data-amb]) .accueil-jauges .accueil-temps svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1.3cqw 1.2cqw rgba(0,0,0,0.60)) drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.40)); }
-            :root:not([data-amb]) .accueil-jauges .accueil-temps::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.10) 28%, transparent 46%); pointer-events: none; }
-            :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono path.allume { stroke: rgb(var(--ac-rgb)); filter: drop-shadow(0 0 2px rgba(var(--ac-rgb), 0.95)); }
-            :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono path.eteint { stroke: rgb(var(--ac-rgb)); }
-            :root:not([data-amb]) .accueil-jauges .accueil-temps text { fill: rgb(var(--ac-rgb)); }
-            :root:not([data-amb]) .accueil-jauges .accueil-temps { position: absolute; z-index: 2; left: 50%; top: 35cqw; width: 15.5cqw; aspect-ratio: 1; margin-left: -7.75cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre { padding: 1.2cqw 2.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { display: block; font-size: 5.8cqw; line-height: 1.15; font-weight: 800; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { display: block; margin-top: 3cqw; font-size: max(7px, 2.5cqw); letter-spacing: 0.2em; white-space: nowrap; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { position: absolute; z-index: 2; left: 50%; top: 36.5cqw; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; align-items: center; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { content: ''; position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 28%, transparent 46%), radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,0.24), transparent 70%); }
             }
             @keyframes aiguilleBalaye { from { transform: rotate(-135deg); } }
@@ -13696,20 +13694,9 @@ def accueil():
                 return '<svg class="accueil-seg" viewBox="-1 -1 ' + (26 * texte.length - 4) + ' 38" aria-hidden="true">' + chiffresSegments(texte) + '</svg>';
             }
             // Chronomètre à écran noir et chiffres lumineux (7 segments) pour le temps roulé.
+            // Heures roulées : une fenêtre d'affichage, de même style que celle du compteur kilométrique.
             function chronoAccueil(temps) {
-                const largeur = 26 * temps.length - 6;
-                const echelle = Math.min(0.8, 52 / largeur);
-                // Un « 1 » en tête n'allume que sa droite : on centre sur ce qui est réellement allumé.
-                const debut = temps.charAt(0) === '1' ? 18 : 2;
-                const chiffres = chiffresSegments(temps);
-                return '<svg viewBox="2 16 96 96" aria-hidden="true">'
-                    + '<defs><linearGradient id="chromeAccueil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
-                    + '<stop offset="0.45" stop-color="#9aa6ad"/><stop offset="0.7" stop-color="#eef2f4"/><stop offset="1" stop-color="#6f7a81"/></linearGradient></defs>'
-                    + '<circle cx="50" cy="64" r="46" fill="url(#chromeAccueil)"/>'
-                    + '<circle cx="50" cy="64" r="39" fill="#05090c" stroke="#59646b" stroke-width="1.5"/>'
-                    + '<circle class="tirets" cx="50" cy="64" r="34.5"/>'
-                    + '<g class="valeur" transform="translate(' + (50 - (debut + largeur - 2) * echelle / 2) + ' ' + (64 - 18 * echelle) + ') scale(' + echelle + ')">' + chiffres + '</g>'
-                    + '<text x="50" y="90">HEURES</text></svg>';
+                return '<div class="heures-fenetre"><strong>' + temps + '</strong></div><div class="accueil-unite">heures</div>';
             }
             // Style Montagne : coucher de soleil, reliefs et vététiste.
             function sceneMontagne() {

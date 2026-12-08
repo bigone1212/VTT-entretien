@@ -423,6 +423,9 @@ Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqu
 
 Travail validé par Math sur le service de test puis sur la vraie version (« ça marche très bien »).
 
+## Accueil Maillons : heures dans une fenêtre assortie au compteur km (version test)
+- Les heures roulées ne sont plus un chrono rond : même fenêtre acier à chiffres lumineux que le compteur km, avec l'étiquette HEURES dessous. Seul le thème Maillons est touché ; aucune donnée ni fonction modifiée.
+
 ## Diagnostic de départ (journaux Render du service de test)
 - OpenStreetMap (Overpass) ne répondait jamais depuis Render : `overpass-api.de` injoignable (réseau), `kumi.systems` et `private.coffee` en dépassement du délai de 4 s. Chaque sortie perdait environ 43 s pour rien.
 - IGN trouvait des dizaines de noms par sortie, mais presque tous étaient des « lieux-dits habités » classés `lieu_dit`, genre jamais affiché : la plupart des sorties avaient 0 nom affichable.
