@@ -4149,6 +4149,25 @@ def accueil():
             .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
             .accueil-jauge-nom { font-size: 0.8rem; font-weight: 700; color: var(--text-color); }
             /* ===== Thème Maillons : compteur et cadrans refaits (apparence seulement ; les couleurs du thème sont gardées) ===== */
+            :root:not([data-amb]) .accueil-jauges { gap: 4px; padding-top: 6px; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { gap: 10px; transition: transform 0.15s ease; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:active { transform: scale(0.96); }
+            :root:not([data-amb]) .accueil-cadran { --cadran-piste: rgba(255,255,255,0.10); width: min(104px, 26.5vw); margin: 4px; filter: drop-shadow(0 10px 8px rgba(0,0,0,0.28)); }
+            :root:not([data-amb]) .accueil-cadran::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #123b44 0%, #0a252c 48%, #051217 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.20), 0 0 0 4px rgba(var(--ac-rgb), 0.30), 0 0 0 5px rgba(0,0,0,0.45), inset 0 10px 16px rgba(0,0,0,0.70), inset 0 -3px 6px rgba(255,255,255,0.10), inset 0 0 0 1px rgba(255,255,255,0.05); }
+            :root:not([data-amb]) .accueil-cadran::after { content: ''; position: absolute; inset: 4%; border-radius: 50%; background: conic-gradient(from 225deg, rgba(255,255,255,0.28) 0 270deg, transparent 270deg); -webkit-mask: radial-gradient(circle closest-side, transparent 96%, #000 97%); mask: radial-gradient(circle closest-side, transparent 96%, #000 97%); pointer-events: none; }
+            :root:not([data-amb]) .accueil-arc { inset: 11%; -webkit-mask: radial-gradient(circle closest-side, transparent 78%, #000 79.5%); mask: radial-gradient(circle closest-side, transparent 78%, #000 79.5%); }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 4px rgba(229,83,75,0.75)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 4px rgba(224,123,0,0.75)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 4px rgba(46,157,91,0.70)); }
+            :root:not([data-amb]) .accueil-cadran strong, .accueil-cadran small { position: relative; z-index: 1; }
+            :root:not([data-amb]) .accueil-cadran strong { margin-top: -4px; font-size: 2.15rem; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 0 12px currentColor, 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-cadran strong.accueil-sante { color: #e9fbff; font-size: 1.3rem; text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.8), 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-cadran small { margin-top: 3px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(233,251,255,0.62); }
+            :root:not([data-amb]) .accueil-jauge-nom { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+            :root:not([data-amb]) .accueil-jauge-nom::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--ac-rgb)); box-shadow: 0 0 6px rgba(var(--ac-rgb), 0.8); }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-jauge-nom::before { background: #e5534b; box-shadow: 0 0 6px rgba(229,83,75,0.9); }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-jauge-nom::before { background: #e07b00; box-shadow: 0 0 6px rgba(224,123,0,0.9); }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-jauge-nom::before { background: #2e9d5b; box-shadow: 0 0 6px rgba(46,157,91,0.9); }
             :root:not([data-amb]) .accueil-compteur { justify-content: space-evenly; padding: 14px clamp(8px, 3.5vw, 18px) 12px; border-radius: 20px; position: relative; overflow: hidden; background: radial-gradient(120% 140% at 15% 0%, #14414a 0%, #0a232a 55%, #071a20 100%); border: 1px solid rgba(var(--ac-rgb), 0.55); box-shadow: 0 10px 24px rgba(var(--ac-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -18px 30px rgba(0,0,0,0.25); }
             :root:not([data-amb]) .accueil-compteur::before { content: ''; position: absolute; right: -34px; top: -34px; width: 130px; height: 130px; border-radius: 50%; border: 18px solid rgba(var(--ac-rgb), 0.10); pointer-events: none; }
             :root:not([data-amb]) .accueil-compteur::after { content: ''; position: absolute; right: 18px; top: 18px; width: 56px; height: 56px; border-radius: 50%; border: 9px solid rgba(var(--ac2-rgb), 0.14); pointer-events: none; }
@@ -4156,24 +4175,6 @@ def accueil():
             :root:not([data-amb]) .accueil-chiffre { position: relative; border-radius: 10px; background: linear-gradient(180deg, #0b1d22 0%, #15404a 49.5%, #040e12 50%, #0d2a32 100%); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.50), inset 0 2px 5px rgba(255,255,255,0.10), 0 5px 12px rgba(0,0,0,0.40); text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.55); }
             :root:not([data-amb]) .accueil-chiffre::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(0,0,0,0.45); box-shadow: 0 1px 0 rgba(255,255,255,0.08); pointer-events: none; }
             :root:not([data-amb]) .accueil-unite { color: rgb(var(--ac-rgb)); letter-spacing: 0.22em; text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.45); }
-            :root:not([data-amb]) .accueil-jauges { gap: 6px; padding-top: 4px; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { gap: 8px; transition: transform 0.15s ease; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:active { transform: scale(0.96); }
-            :root:not([data-amb]) .accueil-cadran { width: min(106px, 27vw); filter: drop-shadow(0 6px 10px rgba(0,0,0,0.16)); }
-            :root:not([data-amb]) .accueil-cadran::before { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle at 35% 25%, rgba(var(--ac-rgb), 0.16), rgba(var(--ac-rgb), 0.03) 70%), var(--card-bg); box-shadow: inset 0 2px 6px rgba(0,0,0,0.14), 0 0 0 1px rgba(var(--ac-rgb), 0.20); }
-            :root:not([data-amb]) .accueil-cadran::after { content: ''; position: absolute; inset: 7%; border-radius: 50%; background: repeating-conic-gradient(from 225deg, rgba(var(--ac-rgb), 0.50) 0 1.2deg, transparent 1.2deg 13.5deg); -webkit-mask: radial-gradient(circle closest-side, transparent 90%, #000 91%), conic-gradient(from 225deg, #000 0 270deg, transparent 270deg); -webkit-mask-composite: source-in; mask: radial-gradient(circle closest-side, transparent 90%, #000 91%), conic-gradient(from 225deg, #000 0 270deg, transparent 270deg); mask-composite: intersect; pointer-events: none; }
-            :root:not([data-amb]) .accueil-arc { -webkit-mask: radial-gradient(circle closest-side, transparent 80%, #000 81%); mask: radial-gradient(circle closest-side, transparent 80%, #000 81%); }
-            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 5px rgba(229,83,75,0.65)); }
-            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 5px rgba(224,123,0,0.65)); }
-            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 5px rgba(46,157,91,0.55)); }
-            :root:not([data-amb]) .accueil-cadran strong, .accueil-cadran small { position: relative; z-index: 1; }
-            :root:not([data-amb]) .accueil-cadran strong { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.02em; }
-            :root:not([data-amb]) .accueil-cadran strong.accueil-sante { font-size: 1.3rem; }
-            :root:not([data-amb]) .accueil-cadran small { margin-top: 2px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-            :root:not([data-amb]) .accueil-jauge-nom { padding: 4px 10px; border-radius: 999px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: rgba(var(--ac-rgb), 0.12); border: 1px solid rgba(var(--ac-rgb), 0.28); color: var(--text-color); }
-            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-jauge-nom { background: rgba(229,83,75,0.12); border-color: rgba(229,83,75,0.45); }
-            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-jauge-nom { background: rgba(224,123,0,0.12); border-color: rgba(224,123,0,0.45); }
-            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-jauge-nom { background: rgba(46,157,91,0.12); border-color: rgba(46,157,91,0.45); }
             @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-bloc .activite-seg { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--field-line); }
             .accueil-bloc .activite-seg button { flex: 1; padding: 5px 0; border-radius: 999px; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
@@ -13885,7 +13886,7 @@ def accueil():
                 const arc = document.createElement('span');
                 arc.className = 'accueil-arc';
                 arc.style.background = 'conic-gradient(from 225deg, ' + barre.style.background + ' 0 ' + (0.75 * pct)
-                    + '%, var(--field-line) ' + (0.75 * pct) + '% 75%, transparent 75%)';
+                    + '%, var(--cadran-piste, var(--field-line)) ' + (0.75 * pct) + '% 75%, transparent 75%)';
                 const chiffre = document.createElement('strong');
                 chiffre.className = 'accueil-sante';
                 chiffre.textContent = morceaux[0].split(' ').join('').replace('≈', '');
@@ -13921,7 +13922,7 @@ def accueil():
                 arc.className = 'accueil-arc';
                 // Arc de 270 degrés (75 % du tour) ; le reste du fond montre ce qui est en bon état.
                 arc.style.background = 'conic-gradient(from 225deg, #e5534b 0 ' + finRouge + '%, #e07b00 '
-                    + finRouge + '% ' + finOrange + '%, ' + (etat === 'ok' ? '#2e9d5b' : 'var(--field-line)') + ' '
+                    + finRouge + '% ' + finOrange + '%, ' + (etat === 'ok' ? '#2e9d5b' : 'var(--cadran-piste, var(--field-line))') + ' '
                     + finOrange + '% 75%, transparent 75%)';
                 const chiffre = document.createElement('strong');
                 chiffre.textContent = retard || bientot || '✓';

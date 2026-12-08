@@ -3,7 +3,8 @@
 - Demande de Math : repenser tout l'onglet Accueil côté design, thème par thème ; on commence par Maillons, couleurs gardées ; refaire le compteur et les cercles Vérifications, Entretien et Santé batterie. Les autres thèmes viennent ensuite, un par un.
 - `main.py`, CSS seul, aucun fonctionnement changé. Toutes les règles sont préfixées `:root:not([data-amb])` (= thème Maillons seulement ; les autres thèmes ne bougent pas) et placées juste après `.accueil-jauge-nom`.
 - Compteur : panneau sombre vert-bleu avec halo, anneaux décoratifs, chiffres en tuiles façon horloge à palettes (trait central, reflet, lueur), unité en lettres espacées lumineuses, chiffres centrés.
-- Cadrans : anneau plus épais avec lueur dans la couleur de l'état (rouge, orange, vert), graduations fines, disque central en relief, nombre plus gros, étiquette « SUR N », nom dans une pastille teintée selon l'état. Le cadran Batterie reprend le même habillage (pastille neutre).
+- Cadrans (2e version, après retour de Math « trop enfantin ou scolaire ») : vrais cadrans de 3/4 avec effet de profondeur : lunette métal, fond sombre en creux, arc d'état épais avec lueur (rouge, orange, vert), fin anneau extérieur en 3/4, nombre lumineux ; le nom passe sous le cadran en petites lettres espacées avec un point d'état (plus de pastilles colorées). Le cadran Batterie a le même habillage. La couleur de la piste non remplie passe par une variable CSS `--cadran-piste` (valeur de repli = l'ancienne couleur, donc les autres thèmes ne changent pas).
+- Idée de Math pour plus tard : la photo d'une montre de sport (arcs 3/4 emboîtés, chiffres en gras) pourrait inspirer un thème à part, pas le thème Maillons.
 - Essais faits : captures 390 px en jour et en nuit, avec et sans cadran batterie (ajouté à la main pour l'essai), aucune erreur JavaScript, aucun backslash ajouté.
 - Pas encore déployé, pas envoyé sur `main`.
 
