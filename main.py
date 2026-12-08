@@ -4177,15 +4177,23 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges::before { content: ''; position: absolute; z-index: 0; inset: 6%; border-radius: 50%; background: radial-gradient(130% 62% at 32% 0%, rgba(255,255,255,0.20), transparent 58%), repeating-conic-gradient(rgba(255,255,255,0.045) 0 11deg, transparent 11deg 22deg), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0 1px, transparent 1px 6px), radial-gradient(circle at 50% 30%, #1a5560 0%, #0b2a32 52%, #04131a 100%); box-shadow: 0 0 0 2px rgba(0,0,0,0.75), 0 0 0 3px rgba(255,255,255,0.20), inset 0 12px 26px rgba(0,0,0,0.75), inset 0 -5px 12px rgba(var(--ac-rgb), 0.18); }
             :root:not([data-amb]) .accueil-jauges::after { content: ''; position: absolute; z-index: 0; inset: 8.2%; border-radius: 50%; background: repeating-conic-gradient(from -2deg, rgb(var(--ac-rgb)) 0 4deg, transparent 4deg 90deg), repeating-conic-gradient(from -0.4deg, rgba(255,255,255,0.65) 0 0.8deg, transparent 0.8deg 6deg); -webkit-mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); filter: drop-shadow(0 0 3px rgba(var(--ac-rgb), 0.9)); pointer-events: none; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { position: absolute; z-index: 1; width: var(--d); flex: none; gap: 4px; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 38.2cqw; left: 6.2cqw; top: 18.5cqw; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 35.3cqw; left: 54.7cqw; top: 17.1cqw; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 30cqw; left: 35cqw; top: 53cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 30.6cqw; left: 9.4cqw; top: 30.6cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 30.6cqw; left: 60cqw; top: 30.6cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 27cqw; left: 36.5cqw; top: 55cqw; }
             :root:not([data-amb]) .accueil-cadran { width: 100%; margin: 0; }
             :root:not([data-amb]) .accueil-cadran strong { font-size: calc(var(--d) * 0.19); }
             :root:not([data-amb]) .accueil-cadran strong.accueil-sante { font-size: calc(var(--d) * 0.14); }
             :root:not([data-amb]) .accueil-cadran small { font-size: max(7px, calc(var(--d) * 0.062)); }
             :root:not([data-amb]) .accueil-jauge-nom { font-size: max(8px, calc(var(--d) * 0.068)); letter-spacing: 0.1em; gap: 4px; white-space: nowrap; }
             :root:not([data-amb]) .accueil-jauge-nom::before { width: 5px; height: 5px; }
+            :root:not([data-amb]) .accueil-jauges > .accueil-compteur { display: contents; }
+            :root:not([data-amb]) .accueil-jauges > .accueil-compteur::before, :root:not([data-amb]) .accueil-jauges > .accueil-compteur::after { display: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { position: absolute; z-index: 2; left: 50%; top: 14cqw; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: max-content; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.9cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 8.2cqw; height: 12.2cqw; font-size: 8.2cqw; line-height: 12.2cqw; border-radius: 1.8cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 12.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite { margin-top: 1.6cqw; font-size: max(7px, 2.5cqw); letter-spacing: 0.2em; white-space: nowrap; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { position: absolute; z-index: 2; left: 50%; top: 32.6cqw; width: 15cqw; margin-left: -7.5cqw; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { content: ''; position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 28%, transparent 46%), radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,0.24), transparent 70%); }
             }
             @keyframes aiguilleBalaye { from { transform: rotate(-135deg); } }
@@ -14358,11 +14366,19 @@ def accueil():
                     dessinerAnneaux(velo.querySelector('.accueil-compteur'), jauges);
                     velo.appendChild(jauges);
                 }
+                // Thème Maillons : le compteur et le chronomètre se rangent dans la face de montre, avec les cadrans.
+                const faceMontre = !unSeulBloc && styleAccueil() === 'maillons' && !document.documentElement.hasAttribute('data-amb')
+                    && window.CSS && CSS.supports && CSS.supports('width', '1cqw');
+                if (faceMontre) {
+                    const compteur = velo.querySelector('.accueil-compteur');
+                    if (compteur) jauges.appendChild(compteur);
+                    velo.appendChild(jauges);
+                }
                 // Ordre d'origine : le compteur en haut, puis les cadrans (modifiable avec « Organiser »).
                 velo.dataset.partie = 'compteur';
                 urgent.dataset.partie = 'cadrans';
                 tableau.append(velo);
-                if (!unSeulBloc) tableau.append(urgent);
+                if (!unSeulBloc && !faceMontre) tableau.append(urgent);
 
                 // 3. Sorties : synthèse par semaine, mois ou année, avec graphique ou calendrier.
                 const sorties = blocAccueil('Mon activité', 'sorties');
