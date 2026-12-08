@@ -423,6 +423,9 @@ Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqu
 
 Travail validé par Math sur le service de test puis sur la vraie version (« ça marche très bien »).
 
+## Accueil : le cadran Batterie montre le niveau restant (version test)
+- Si le niveau restant estimé est connu (repère donné dans les Réglages), le cadran Batterie de l'Accueil affiche ce % avec « RESTANTE » (rouge sous 20 %, orange sous 40 %, vert au-dessus). Sinon il garde la santé de la batterie. Aucune donnée modifiée.
+
 ## Accueil Maillons : heures dans une fenêtre assortie au compteur km (version test)
 - Les heures roulées ne sont plus un chrono rond : même fenêtre acier à chiffres lumineux que le compteur km, avec l'étiquette HEURES dessous. Seul le thème Maillons est touché ; aucune donnée ni fonction modifiée.
 

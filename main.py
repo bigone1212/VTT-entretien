@@ -13896,9 +13896,12 @@ def accueil():
                 jauge.appendChild(barre);
             }
 
-            // Cadran de santé de la batterie : repris de l'encadré batterie (même valeur, même couleur).
-            function anneauAccueil(rangee, barre, valeur, nom) {
-                const pct = Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
+            // Cadran de la batterie : niveau restant estimé si on le connaît, sinon santé repris de l'encadré batterie.
+            function anneauAccueil(rangee, barre, valeur, nom, niveau) {
+                const restant = (niveau !== undefined && niveau !== null);
+                const pct = restant ? Math.max(0, Math.min(100, niveau)) : Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
+                const fond = restant ? (pct < 20 ? '#d64545' : (pct < 40 ? '#e07b00' : '#2e9d5b')) : barre.style.background;
+                if (restant) { valeur = pct + ' %'; nom = 'niveau restant'; }
                 const morceaux = valeur.split(' : ');
                 const jauge = document.createElement('button');
                 jauge.type = 'button';
@@ -13910,19 +13913,19 @@ def accueil():
                 cadran.className = 'accueil-cadran';
                 const arc = document.createElement('span');
                 arc.className = 'accueil-arc';
-                arc.style.background = 'conic-gradient(from 225deg, ' + barre.style.background + ' 0 ' + (0.75 * pct)
+                arc.style.background = 'conic-gradient(from 225deg, ' + fond + ' 0 ' + (0.75 * pct)
                     + '%, var(--cadran-piste, var(--field-line)) ' + (0.75 * pct) + '% 75%, transparent 75%)';
                 const chiffre = document.createElement('strong');
                 chiffre.className = 'accueil-sante';
                 chiffre.textContent = morceaux[0].split(' ').join('').replace('≈', '');
                 const sur = document.createElement('small');
-                sur.textContent = nom.indexOf('estim') >= 0 ? 'estimée' : 'mesurée';
+                sur.textContent = restant ? 'restante' : (nom.indexOf('estim') >= 0 ? 'estimée' : 'mesurée');
                 cadran.append(arc, chiffre, sur);
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = 'Batterie';
                 jauge.append(cadran, titre);
-                habillerJauge(jauge, pct / 100, barre.style.background, String(Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct)));
+                habillerJauge(jauge, pct / 100, fond, String(Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct)));
                 jauge.addEventListener('click', () => { location.hash = 'entretien'; });
                 rangee.appendChild(jauge);
             }
@@ -14352,7 +14355,20 @@ def accueil():
                     const valeur = document.querySelector('#batterieBosch .sante-valeur');
                     const barre = document.querySelector('#batterieBosch .sante-barre');
                     // Troisième cadran, à côté de l'entretien et des vérifications.
-                    if (nom && valeur && barre) anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
+                    if (nom && valeur && barre) {
+                        anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
+                        // Si le niveau restant est connu (repère donné dans les Réglages), il remplace la santé.
+                        const cadranSante = jauges.querySelector('.accueil-jauge-ronde.batterie');
+                        fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() })
+                            .then(r => r.ok ? r.json() : null)
+                            .then(d => {
+                                if (!d || !d.estimation || !cadranSante || !cadranSante.isConnected) return;
+                                const tmp = document.createElement('div');
+                                anneauAccueil(tmp, barre, valeur.textContent, nom.textContent.toLowerCase(), d.estimation.niveau);
+                                if (tmp.firstChild) cadranSante.replaceWith(tmp.firstChild);
+                            })
+                            .catch(() => {});
+                    }
                 }
                 // Anneaux : compteurs et cadrans forment un seul bloc.
                 const unSeulBloc = styleAccueil() === 'anneaux';
