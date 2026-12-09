@@ -1,3 +1,11 @@
+# Mise à jour — 09/12/2026 — Refonte de l'Accueil, thème Maillons : bloc « Mon activité » (version test)
+
+- Demande de Math : continuer la refonte graphique de l'Accueil (haut de gamme, façon montre à chronographe) avec le bloc « Mon activité ».
+- `main.py`, CSS seul, aucun fonctionnement changé (mêmes boutons Semaine / Mois / Année, mêmes flèches, mêmes chiffres, même toucher sur un jour). Règles préfixées `:root:not([data-amb])` et `.accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="activite"]` : thème Maillons seulement, et pas pendant « Organiser ma page ».
+- Habillage : panneau sombre vert-bleu aux fines rayures avec cadre acier et halo ; choix Semaine/Mois/Année en poussoirs d'acier (le choisi est en métal brillant) ; total de km dans une fenêtre encastrée aux chiffres lumineux ; trois tuiles (sorties, dénivelé, en selle) en verre sombre ; graphique en barres à SEGMENTS LED lumineux ; calendrier du mois en pastilles rondes lumineuses (jour du jour cerclé, jour touché entouré de blanc).
+- Essais faits : navigateur 390 px avec base locale inventée, vues Semaine, Mois et Année vérifiées sur capture, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 08/12/2026 — Refonte de l'Accueil, thème Maillons : compteur et cadrans (version test)
 
 - Demande de Math : repenser tout l'onglet Accueil côté design, thème par thème ; on commence par Maillons, couleurs gardées ; refaire le compteur et les cercles Vérifications, Entretien et Santé batterie. Les autres thèmes viennent ensuite, un par un.
