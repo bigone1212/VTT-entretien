@@ -4311,12 +4311,12 @@ def accueil():
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 39cqw; left: 3cqw; top: 12cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 67cqw; top: 5cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 90cqw; top: 5cqw; }
-            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 4.2cqw; height: 6.6cqw; font-size: 4.2cqw; line-height: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 4.4cqw; height: 6.6cqw; font-size: 4.4cqw; line-height: 6.6cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 6.6cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.6cqw; }
-            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 4.4cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 4.4cqw; line-height: 6.6cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 2.6cqw; font-size: max(6px, 1.9cqw); letter-spacing: 0.12em; }
-            :root:not([data-amb]) .accueil-jauges .accueil-semaine { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 34cqw; bottom: 1cqw; display: flex; flex-direction: column; align-items: center; padding: 1.6cqw 2cqw 1.4cqw; border-radius: 3cqw; background: linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0.16)); box-shadow: inset 0 0.6cqw 1.6cqw rgba(0,0,0,0.75), 0 0 0 0.35cqw rgba(170,184,190,0.40), 0 0 0 0.8cqw rgba(0,0,0,0.45); pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 34cqw; bottom: 1cqw; display: flex; flex-direction: column; align-items: center; padding: 1.6cqw 2cqw 1.4cqw; background: none; box-shadow: none; pointer-events: none; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(6px, 1.9cqw); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(233,251,255,0.66); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 6.2cqw; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
             :root:not([data-amb]) .accueil-jauges .semaine-barres { flex: 1; width: 100%; min-height: 0; display: flex; gap: 1cqw; margin-top: 1cqw; }
