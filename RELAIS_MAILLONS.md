@@ -423,6 +423,9 @@ Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqu
 
 Travail validé par Math sur le service de test puis sur la vraie version (« ça marche très bien »).
 
+## Accueil Maillons : plus de relief entre les cadrans (version test)
+- Entretien et Vérifications projettent une ombre portée sur le cadran Batterie, qui est assombri pour paraître en retrait. Apparence seulement.
+
 ## Accueil : cadran Batterie = niveau restant seulement, échelle réduite (version test)
 - Le cadran Batterie n'affiche plus la santé : il n'apparaît que si le niveau restant est connu. Son arc passe de 220 à 150 degrés pour que le 0 % et le 100 % restent visibles à côté des deux autres cadrans. Valable pour tous les thèmes pour la donnée ; l'échelle réduite ne concerne que le thème Maillons.
 

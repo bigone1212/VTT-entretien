@@ -4216,6 +4216,8 @@ def accueil():
             :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #ffcf8a; }
             :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #9ff0c0; }
             :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong, :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { top: 41%; left: 40%; right: auto; width: 0; font-size: calc(var(--d) * 0.11); transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; text-align: center; overflow: visible; display: flex; justify-content: center; }
+                        :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-cadran, :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) .accueil-cadran { filter: drop-shadow(-2cqw 1.2cqw 2cqw rgba(0,0,0,0.9)) drop-shadow(0 0.7cqw 0.6cqw rgba(0,0,0,0.6)); }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde.demi .accueil-cadran { filter: brightness(0.75) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { content: ''; position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 28%, transparent 46%), radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,0.24), transparent 70%); }
             }
             @keyframes aiguilleBalaye { from { transform: rotate(-135deg); } }
