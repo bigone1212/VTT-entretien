@@ -423,6 +423,9 @@ Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqu
 
 Travail validé par Math sur le service de test puis sur la vraie version (« ça marche très bien »).
 
+## Accueil Maillons : noms écrits en arc dans les cadrans (version test)
+- Entretien, Vérifications et Batterie portent leur nom en arc de cercle à l'intérieur du cadran, le long des graduations (texte SVG courbe, taille adaptée à la longueur). Les étiquettes sous les cadrans disparaissent dans ce thème. Cadrans un peu plus grands (28). Apparence seulement.
+
 ## Accueil Maillons : cadrans serrés, batterie en arc large qui épouse les deux autres (version test)
 - Entretien et Vérifications resserrés ; la Batterie est un grand cadran (arc de 220 degrés) glissé derrière eux, visible à gauche. Le nom Entretien passe au-dessus de son cadran. Apparence seulement, thème Maillons.
 

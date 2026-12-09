@@ -4177,8 +4177,8 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges::before { content: ''; position: absolute; z-index: 0; inset: 6%; border-radius: 50%; background: radial-gradient(130% 62% at 32% 0%, rgba(255,255,255,0.20), transparent 58%), repeating-conic-gradient(rgba(255,255,255,0.045) 0 11deg, transparent 11deg 22deg), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0 1px, transparent 1px 6px), radial-gradient(circle at 50% 30%, #1a5560 0%, #0b2a32 52%, #04131a 100%); box-shadow: 0 0 0 2px rgba(0,0,0,0.75), 0 0 0 3px rgba(255,255,255,0.20), inset 0 12px 26px rgba(0,0,0,0.75), inset 0 -5px 12px rgba(var(--ac-rgb), 0.18); }
             :root:not([data-amb]) .accueil-jauges::after { content: ''; position: absolute; z-index: 0; inset: 8.2%; border-radius: 50%; background: repeating-conic-gradient(from -2deg, rgb(var(--ac-rgb)) 0 4deg, transparent 4deg 90deg), repeating-conic-gradient(from -0.4deg, rgba(255,255,255,0.65) 0 0.8deg, transparent 0.8deg 6deg); -webkit-mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); filter: drop-shadow(0 0 3px rgba(var(--ac-rgb), 0.9)); pointer-events: none; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { position: absolute; z-index: 1; width: var(--d); flex: none; gap: 4px; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 26cqw; left: 35cqw; top: 23.5cqw; z-index: 2; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 26cqw; left: 35cqw; top: 50.5cqw; z-index: 2; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 28cqw; left: 34cqw; top: 22cqw; z-index: 2; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 28cqw; left: 34cqw; top: 50cqw; z-index: 2; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 36cqw; left: 17cqw; top: 32cqw; z-index: 1; }
             :root:not([data-amb]) .accueil-cadran { width: 100%; margin: 0; }
             :root:not([data-amb]) .accueil-cadran strong { font-size: calc(var(--d) * 0.19); }
@@ -4209,8 +4209,13 @@ def accueil():
             :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran::after { background: repeating-conic-gradient(from 249deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 55deg), repeating-conic-gradient(from 250.4deg, rgba(255,255,255,0.55) 0 1.2deg, transparent 1.2deg 11deg); }
             :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-aiguille { transform: rotate(calc(-110deg + 220deg * var(--part, 0))); animation-name: aiguilleBalayeDemi; }
             :root:not([data-amb]) .accueil-jauge-ronde.demi::after { clip-path: inset(0 35% 0 0); }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-jauge-nom { transform: translateX(-9cqw); }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-jauge-nom { position: absolute; left: 0; right: 0; top: -5.5cqw; justify-content: center; }
+                        :root:not([data-amb]) .accueil-jauge-ronde.avec-arc .accueil-jauge-nom { display: none; }
+            :root:not([data-amb]) .accueil-nom-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+            :root:not([data-amb]) .accueil-nom-arc text { fill: rgba(233,251,255,0.88); font-size: 5.4px; font-weight: 800; letter-spacing: 0.3px; filter: drop-shadow(0 0 1.5px rgba(0,0,0,0.9)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-nom-arc text { fill: #ffb3ad; }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #ffcf8a; }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #9ff0c0; }
+            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong, :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { top: 41%; left: 40%; right: auto; width: 0; font-size: calc(var(--d) * 0.11); transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; text-align: center; overflow: visible; display: flex; justify-content: center; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { content: ''; position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 28%, transparent 46%), radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,0.24), transparent 70%); }
             }
             @keyframes aiguilleBalaye { from { transform: rotate(-135deg); } }
@@ -13908,6 +13913,33 @@ def accueil():
                 jauge.appendChild(barre);
             }
 
+            // Nom écrit en arc de cercle, à l'intérieur du cadran, le long des graduations (face de montre).
+            let compteNomArc = 0;
+            function nomEnArc(cadran, jauge, texte, grand) {
+                const ns = 'http://www.w3.org/2000/svg';
+                compteNomArc += 1;
+                const id = 'arcNom' + compteNomArc;
+                const svg = document.createElementNS(ns, 'svg');
+                svg.setAttribute('viewBox', '0 0 100 100');
+                svg.setAttribute('class', 'accueil-nom-arc');
+                svg.setAttribute('aria-hidden', 'true');
+                const chemin = document.createElementNS(ns, 'path');
+                chemin.setAttribute('id', id);
+                chemin.setAttribute('d', grand ? 'M 24.9 43.27 A 26 26 0 0 1 75.1 43.27' : 'M 28.75 44.31 A 22 22 0 0 1 71.25 44.31');
+                chemin.setAttribute('fill', 'none');
+                const t = document.createElementNS(ns, 'text');
+                t.setAttribute('style', 'font-size:' + Math.min(grand ? 6 : 7, 54 / (texte.length * 0.74)).toFixed(2) + 'px');
+                const tp = document.createElementNS(ns, 'textPath');
+                tp.setAttribute('href', '#' + id);
+                tp.setAttribute('startOffset', '50%');
+                tp.setAttribute('text-anchor', 'middle');
+                tp.textContent = texte.toUpperCase();
+                t.appendChild(tp);
+                svg.append(chemin, t);
+                cadran.appendChild(svg);
+                jauge.classList.add('avec-arc');
+            }
+
             // Vrai si la face de montre du thème Maillons est utilisée (batterie en demi-cadran).
             function faceMontreActive() {
                 return styleAccueil() === 'maillons' && !document.documentElement.hasAttribute('data-amb')
@@ -13945,6 +13977,7 @@ def accueil():
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = demi ? (restant ? 'Batterie' : 'Santé') : 'Batterie';
+                if (demi) nomEnArc(cadran, jauge, restant ? 'Batterie' : 'Santé', true);
                 jauge.append(cadran, titre);
                 habillerJauge(jauge, pct / 100, fond, String(Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct)));
                 jauge.addEventListener('click', () => { location.hash = 'entretien'; });
@@ -13981,6 +14014,7 @@ def accueil():
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = nom;
+                if (faceMontreActive()) nomEnArc(cadran, jauge, nom);
                 jauge.append(cadran, titre);
                 habillerJauge(jauge, (retard || bientot) / total, etat === 'retard' ? '#e5534b' : (etat === 'bientot' ? '#e07b00' : '#2e9d5b'), String(retard || bientot));
                 jauge.addEventListener('click', () => {
