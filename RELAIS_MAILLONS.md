@@ -1,3 +1,14 @@
+# Mise à jour — 09/12/2026 (soir) — Accueil Maillons : plus de boîtier rond, cadrans dans le même panneau que Mon activité (version test)
+
+- Demande de Math : la forme de montre ronde au-dessus de « Mon activité » n'a pas lieu d'être (garder tout l'intérieur), décaler le trio de cadrans un peu à gauche, rapprocher Mon activité du reste de façon logique, plus de vigueur dans les couleurs du niveau de batterie.
+- `main.py`, CSS seul, aucun fonctionnement changé. Tout est dans un bloc `@supports (width: 1cqw)` placé après les règles de Mon activité, thème Maillons seulement (`:root:not([data-amb])`), pas pendant « Organiser ma page ».
+- Boîtier : lunette en acier, fond guilloché et graduations de `.accueil-jauges` supprimés (fond et ombre retirés, `::before` et `::after` cachés). Les cadrans, compteur km et chrono sont gardés tels quels.
+- Mise en page : la zone des cadrans passe de carrée à 100 / 61 (moins de vide) ; toutes les positions remontent de 18 cqw ; trio décalé de 6 cqw vers la gauche (Entretien et Vérifications `left: 28cqw`, Batterie `left: 11cqw`). Compteur km à `top: 7cqw`, chrono à `top: 38cqw`.
+- Intégration : le bloc « compteur » qui contient les cadrans reçoit le même panneau sombre à cadre acier que « Mon activité » (sélecteur `:is([data-partie="activite"], [data-partie="compteur"]:has(> .accueil-jauges))`), avec 8 px d'écart entre les deux.
+- Batterie plus vive : l'assombrissement (`brightness(0.75)`) est retiré, l'arc est saturé et éclairci avec une double lueur dans sa couleur (`--couleur` posée par `habillerJauge`), le pourcentage est en blanc lumineux.
+- Essais faits : navigateur 390 px, sans batterie, à 72 % et à 15 % (cadran ajouté à la main pour l'essai), aucune erreur JavaScript, aucun backslash ajouté. Le chrono des heures ne s'affiche pas dans la base d'essai (pas de données d'heures).
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 09/12/2026 — Refonte de l'Accueil, thème Maillons : bloc « Mon activité » (version test)
 
 - Demande de Math : continuer la refonte graphique de l'Accueil (haut de gamme, façon montre à chronographe) avec le bloc « Mon activité ».

@@ -4259,9 +4259,9 @@ def accueil():
             .accueil-bloc button.activite-jour.choisi { outline: 2px solid var(--text-color); }
             .activite-detail { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
             /* Maillons : Mon activité en tableau de bord de chronographe (panneau sombre, cadre acier, chiffres lumineux, barres en segments LED) */
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="activite"] { position: relative; overflow: hidden; margin-top: 12px; padding: 12px clamp(10px, 3.5vw, 18px) 12px; border-radius: 22px; border-top: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); color: rgba(233,251,255,0.85); }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="activite"]::before { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 16px solid rgba(var(--ac-rgb), 0.09); pointer-events: none; }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="activite"] > * { position: relative; z-index: 1; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="compteur"]:has(> .accueil-jauges)) { position: relative; overflow: hidden; margin-top: 12px; padding: 12px clamp(10px, 3.5vw, 18px) 12px; border-radius: 22px; border-top: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); color: rgba(233,251,255,0.85); }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="compteur"]:has(> .accueil-jauges))::before { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 16px solid rgba(var(--ac-rgb), 0.09); pointer-events: none; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="compteur"]:has(> .accueil-jauges)) > * { position: relative; z-index: 1; }
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.accueil-titre { color: rgb(var(--ac-rgb)); letter-spacing: 0.24em; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-seg { gap: 3px; padding: 3px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #03090c, #0b1d22); box-shadow: inset 0 2px 5px rgba(0,0,0,0.85), 0 0 0 1px rgba(170,184,190,0.40), 0 1px 0 rgba(255,255,255,0.12); }
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-seg button { color: rgba(233,251,255,0.60); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -4291,6 +4291,21 @@ def accueil():
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.aujourdhui.roule { color: #04161b; }
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.choisi { outline: 2px solid #e9fbff; outline-offset: 1px; }
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-detail { color: rgba(233,251,255,0.62); letter-spacing: 0.04em; }
+            /* Maillons : plus de boitier rond. Cadrans et compteurs gardes, poses dans le meme panneau que Mon activite, trio decale a gauche, batterie plus vive */
+            @supports (width: 1cqw) {
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding-top: 8px; padding-bottom: 6px; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="activite"] { margin-top: 8px; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { aspect-ratio: 100 / 61; margin: 0 auto; border-radius: 0; background: none; box-shadow: none; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges::before, :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges::after { display: none; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { left: 28cqw; top: 4cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { left: 28cqw; top: 32cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { left: 11cqw; top: 14cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { top: 7cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { top: 38cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde.demi .accueil-cadran { filter: saturate(1.35) brightness(1.05) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-arc { filter: saturate(1.7) brightness(1.3) drop-shadow(0 0 0.8cqw var(--couleur)) drop-shadow(0 0 2.6cqw var(--couleur)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { color: #ffffff; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); font-weight: 800; }
+            }
             .accueil-organiser { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding-right: 42px; margin-bottom: 4px; }
             .accueil-organiser .menu-sortie-btn { top: 0; }
             .accueil-organiser > button:not(.menu-sortie-btn) { font: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--ac-rgb),0.35); background: var(--card-bg); color: var(--accent); cursor: pointer; }
