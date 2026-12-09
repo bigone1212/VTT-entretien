@@ -1,3 +1,10 @@
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : semaine au milieu, année en bas dans la face de montre (version test)
+
+- Demande de Math : inverser la place de « Cette année » (interventions et coût) et de « Cette semaine » (km et barres).
+- `main.py`, CSS seul : `.accueil-semaine` à `top: 21cqw` (`bottom: 13cqw`), `.accueil-annee` à `top: 53cqw`. Rien d'autre changé.
+- Essais faits : navigateur 390 px, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : interventions et coût de l'année dans la face de montre (version test)
 
 - Demande de Math : les interventions et le coût de cette année, dans la face, entre la ligne « km total / heures » et les km de la semaine.
