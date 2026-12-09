@@ -1,3 +1,11 @@
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : interventions et coût de l'année dans la face de montre (version test)
+
+- Demande de Math : les interventions et le coût de cette année, dans la face, entre la ligne « km total / heures » et les km de la semaine.
+- `main.py`. Nouvelle fonction `anneeFace()` (avant `semaineFace`) : compte les interventions de l'année en cours dans `historiqueDonnees` et additionne leur coût (même règle que le bloc « Bilan des interventions »). Bouton `.accueil-annee` ajouté dans la face avant le résumé de la semaine, seulement s'il y a des interventions ; toucher = ouvrir l'Historique. Le bloc « Bilan des interventions » en dessous reste inchangé.
+- CSS (bloc `@supports (width: 1cqw)`, thème Maillons seulement) : `.accueil-annee` à `top: 23cqw`, `left: 54cqw` ; le résumé de la semaine descend à `top: 36cqw`.
+- Essais faits : navigateur 390 px (12 interventions inventées, cadran batterie et chrono ajoutés à la main), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : « Bilan des interventions » dans le même panneau (version test)
 
 - Demande de Math : après validation de la face de montre et de Mon activité, passer au bilan des interventions.

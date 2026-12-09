@@ -4316,13 +4316,17 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.6cqw; }
             :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 4.4cqw; line-height: 6.6cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 2.6cqw; font-size: max(6px, 1.9cqw); letter-spacing: 0.12em; }
-            :root:not([data-amb]) .accueil-jauges .accueil-semaine { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 34cqw; bottom: 1cqw; display: flex; flex-direction: column; align-items: center; padding: 1.6cqw 2cqw 1.4cqw; background: none; box-shadow: none; pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 36cqw; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: 1.6cqw 2cqw 1.4cqw; background: none; box-shadow: none; pointer-events: none; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(6px, 1.9cqw); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(233,251,255,0.66); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 6.2cqw; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
             :root:not([data-amb]) .accueil-jauges .semaine-barres { flex: 1; width: 100%; min-height: 0; display: flex; gap: 1cqw; margin-top: 1cqw; }
             :root:not([data-amb]) .accueil-jauges .semaine-barres i { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.5cqw; font-style: normal; }
             :root:not([data-amb]) .accueil-jauges .semaine-barres u { display: block; width: 100%; min-height: 0; border-radius: 0.8cqw 0.8cqw 0 0; text-decoration: none; background: linear-gradient(180deg, #e9fbff 0%, rgb(var(--ac-rgb)) 40%, rgb(var(--ac2-rgb)) 100%); -webkit-mask: repeating-linear-gradient(0deg, #000 0 0.9cqw, transparent 0.9cqw 1.5cqw); mask: repeating-linear-gradient(0deg, #000 0 0.9cqw, transparent 0.9cqw 1.5cqw); filter: drop-shadow(0 0 1cqw rgba(var(--ac-rgb), 0.85)); }
             :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(6px, 1.9cqw); font-weight: 700; color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) .accueil-bloc .accueil-jauges button.accueil-annee { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 23cqw; width: auto; display: flex; flex-direction: column; align-items: center; gap: 0.2cqw; padding: 0; background: none; border: 0; box-shadow: none; text-align: center; color: inherit; cursor: pointer; }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee small { font-size: max(6px, 1.9cqw); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(233,251,255,0.66); }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee strong { font-size: 3.6cqw; line-height: 1.1; font-weight: 800; color: #eafffb; text-shadow: 0 0 1.2cqw rgb(var(--ac-rgb)), 0 0 3.4cqw rgba(var(--ac-rgb), 0.7); }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 3.6cqw; line-height: 1.1; font-weight: 800; color: rgb(var(--ac-rgb)); text-shadow: 0 0 1.2cqw rgba(var(--ac-rgb), 0.8); }
             :root:not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: rgb(var(--ac-rgb)); text-shadow: 0 0 1.2cqw rgba(var(--ac-rgb), 0.9); }
             /* Maillons : Bilan des interventions dans le meme panneau (tuiles de verre, chiffres lumineux, frise en segments) */
             :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] button.accueil-titre { color: rgb(var(--ac-rgb)); letter-spacing: 0.24em; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
@@ -14145,6 +14149,31 @@ def accueil():
                 return t;
             }
 
+            // Thème Maillons : interventions et coût de l'année en cours, dans la face (toucher = ouvrir l'Historique).
+            function anneeFace() {
+                const annee = bilanJour(new Date()).slice(0, 4);
+                let n = 0, cout = 0;
+                historiqueDonnees.forEach(h => {
+                    if (String(h.date_remplacement || '').slice(0, 4) !== annee) return;
+                    n += 1;
+                    cout += Number(h.cout) || 0;
+                });
+                const bouton = document.createElement('button');
+                bouton.type = 'button';
+                bouton.className = 'accueil-annee';
+                const euros = cout > 0 ? Number(cout).toLocaleString('fr-FR', { minimumFractionDigits: cout >= 1000 ? 0 : 2, maximumFractionDigits: cout >= 1000 ? 0 : 2 }) + ' €' : '—';
+                bouton.setAttribute('aria-label', 'Cette année : ' + n + (n > 1 ? ' interventions, ' : ' intervention, ') + euros);
+                bouton.addEventListener('click', () => { location.hash = 'historique'; });
+                const titre = document.createElement('small');
+                titre.textContent = 'Cette année';
+                const ligne = document.createElement('strong');
+                ligne.textContent = n + (n > 1 ? ' interventions' : ' intervention');
+                const prix = document.createElement('span');
+                prix.textContent = euros;
+                bouton.append(titre, ligne, prix);
+                return bouton;
+            }
+
             // Thème Maillons : résumé de la semaine en cours dans le coin de la face (km de la semaine et petites barres des jours).
             function semaineFace() {
                 const depuisBosch = !!(bilanBosch && bilanBosch.velo === veloActifId && bilanBosch.items.length);
@@ -14561,6 +14590,7 @@ def accueil():
                 if (faceMontre) {
                     const compteur = velo.querySelector('.accueil-compteur');
                     if (compteur) jauges.appendChild(compteur);
+                    if (historiqueDonnees.length) jauges.appendChild(anneeFace());
                     jauges.appendChild(semaineFace());
                     velo.appendChild(jauges);
                 }
