@@ -4206,8 +4206,8 @@ def accueil():
                         :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran { transform: rotate(-90deg); clip-path: inset(-20% -20% 35% -20%); padding-bottom: 0; justify-content: flex-start; }
             :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran small { display: none; }
             :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong, :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { position: absolute; left: 0; right: 0; top: 14%; text-align: center; font-size: calc(var(--d) * 0.13); transform: rotate(90deg); }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran::after { background: repeating-conic-gradient(from 249deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 55deg), repeating-conic-gradient(from 250.4deg, rgba(255,255,255,0.55) 0 1.2deg, transparent 1.2deg 11deg); }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-aiguille { transform: rotate(calc(-110deg + 220deg * var(--part, 0))); animation-name: aiguilleBalayeDemi; }
+            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran::after { background: repeating-conic-gradient(from 284deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 37.5deg), repeating-conic-gradient(from 285.4deg, rgba(255,255,255,0.55) 0 1.2deg, transparent 1.2deg 7.5deg); }
+            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-aiguille { transform: rotate(calc(-75deg + 150deg * var(--part, 0))); animation-name: aiguilleBalayeDemi; }
             :root:not([data-amb]) .accueil-jauge-ronde.demi::after { clip-path: inset(0 35% 0 0); }
                         :root:not([data-amb]) .accueil-jauge-ronde.avec-arc .accueil-jauge-nom { display: none; }
             :root:not([data-amb]) .accueil-nom-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
@@ -4219,7 +4219,7 @@ def accueil():
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { content: ''; position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 28%, transparent 46%), radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,0.24), transparent 70%); }
             }
             @keyframes aiguilleBalaye { from { transform: rotate(-135deg); } }
-            @keyframes aiguilleBalayeDemi { from { transform: rotate(-110deg); } }
+            @keyframes aiguilleBalayeDemi { from { transform: rotate(-75deg); } }
             @keyframes arcRevele { from { opacity: 0; transform: rotate(-30deg); } }
             @media (prefers-reduced-motion: reduce) { .accueil-aiguille, .accueil-arc { animation: none !important; } }
             :root:not([data-amb]) .accueil-compteur { justify-content: space-evenly; padding: 14px clamp(8px, 3.5vw, 18px) 12px; border-radius: 20px; position: relative; overflow: hidden; background: radial-gradient(120% 140% at 15% 0%, #14414a 0%, #0a232a 55%, #071a20 100%); border: 1px solid rgba(var(--ac-rgb), 0.55); box-shadow: 0 10px 24px rgba(var(--ac-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -18px 30px rgba(0,0,0,0.25); }
@@ -13965,8 +13965,8 @@ def accueil():
                 cadran.className = 'accueil-cadran';
                 const arc = document.createElement('span');
                 arc.className = 'accueil-arc';
-                const etendue = demi ? 61.11 : 75;
-                arc.style.background = 'conic-gradient(from ' + (demi ? 250 : 225) + 'deg, ' + fond + ' 0 ' + (etendue * pct / 100)
+                const etendue = demi ? 41.67 : 75;
+                arc.style.background = 'conic-gradient(from ' + (demi ? 285 : 225) + 'deg, ' + fond + ' 0 ' + (etendue * pct / 100)
                     + '%, var(--cadran-piste, var(--field-line)) ' + (etendue * pct / 100) + '% ' + etendue + '%, transparent ' + etendue + '%)';
                 const chiffre = document.createElement('strong');
                 chiffre.className = 'accueil-sante';
@@ -14373,6 +14373,7 @@ def accueil():
                 });
             }
 
+            let niveauAccueil = { velo: null, valeur: null };
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone || accueilGlisse) return;
@@ -14405,25 +14406,19 @@ def accueil():
                 velo.addEventListener('click', e => { if (e.target.closest('.accueil-compteur')) location.hash = 'reglages'; });
                 compteurAccueil(velo, etatResume.km_total, etatResume.heures_total);
                 if (etatResume.batterie) {
-                    // La santé affichée dans l'encadré batterie (estimée, ou mesurée si un vélociste l'a faite).
-                    const nom = document.querySelector('#batterieBosch .sante-nom');
-                    const valeur = document.querySelector('#batterieBosch .sante-valeur');
-                    const barre = document.querySelector('#batterieBosch .sante-barre');
-                    // Troisième cadran, à côté de l'entretien et des vérifications.
-                    if (nom && valeur && barre) {
-                        anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
-                        // Si le niveau restant est connu (repère donné dans les Réglages), il remplace la santé.
-                        const cadranSante = jauges.querySelector('.accueil-jauge-ronde.batterie');
-                        fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() })
-                            .then(r => r.ok ? r.json() : null)
-                            .then(d => {
-                                if (!d || !d.estimation || !cadranSante || !cadranSante.isConnected) return;
-                                const tmp = document.createElement('div');
-                                anneauAccueil(tmp, barre, valeur.textContent, nom.textContent.toLowerCase(), d.estimation.niveau);
-                                if (tmp.firstChild) cadranSante.replaceWith(tmp.firstChild);
-                            })
-                            .catch(() => {});
+                    // Troisième cadran : niveau de charge restant estimé (pas de cadran tant qu'il n'est pas connu).
+                    if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur !== null) {
+                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur);
                     }
+                    fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() })
+                        .then(r => r.ok ? r.json() : null)
+                        .then(d => {
+                            const n = (d && d.estimation) ? d.estimation.niveau : null;
+                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n) return;
+                            niveauAccueil = { velo: veloActifId, valeur: n };
+                            dessinerAccueil();
+                        })
+                        .catch(() => {});
                 }
                 // Anneaux : compteurs et cadrans forment un seul bloc.
                 const unSeulBloc = styleAccueil() === 'anneaux';
