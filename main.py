@@ -4305,6 +4305,25 @@ def accueil():
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde.demi .accueil-cadran { filter: saturate(1.35) brightness(1.05) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
             :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-arc { filter: saturate(1.7) brightness(1.3) drop-shadow(0 0 0.8cqw var(--couleur)) drop-shadow(0 0 2.6cqw var(--couleur)); }
             :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { color: #ffffff; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); font-weight: 800; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { aspect-ratio: 100 / 65; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 30cqw; left: 21cqw; top: 2cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 30cqw; left: 21cqw; top: 33cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 39cqw; left: 3cqw; top: 12cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 67cqw; top: 5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 90cqw; top: 5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 4.2cqw; height: 6.6cqw; font-size: 4.2cqw; line-height: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 4.4cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 2.6cqw; font-size: max(6px, 1.9cqw); letter-spacing: 0.12em; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 34cqw; bottom: 1cqw; display: flex; flex-direction: column; align-items: center; padding: 1.6cqw 2cqw 1.4cqw; border-radius: 3cqw; background: linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0.16)); box-shadow: inset 0 0.6cqw 1.6cqw rgba(0,0,0,0.75), 0 0 0 0.35cqw rgba(170,184,190,0.40), 0 0 0 0.8cqw rgba(0,0,0,0.45); pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(6px, 1.9cqw); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(233,251,255,0.66); }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 6.2cqw; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres { flex: 1; width: 100%; min-height: 0; display: flex; gap: 1cqw; margin-top: 1cqw; }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres i { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.5cqw; font-style: normal; }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres u { display: block; width: 100%; min-height: 0; border-radius: 0.8cqw 0.8cqw 0 0; text-decoration: none; background: linear-gradient(180deg, #e9fbff 0%, rgb(var(--ac-rgb)) 40%, rgb(var(--ac2-rgb)) 100%); -webkit-mask: repeating-linear-gradient(0deg, #000 0 0.9cqw, transparent 0.9cqw 1.5cqw); mask: repeating-linear-gradient(0deg, #000 0 0.9cqw, transparent 0.9cqw 1.5cqw); filter: drop-shadow(0 0 1cqw rgba(var(--ac-rgb), 0.85)); }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(6px, 1.9cqw); font-weight: 700; color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: rgb(var(--ac-rgb)); text-shadow: 0 0 1.2cqw rgba(var(--ac-rgb), 0.9); }
             }
             .accueil-organiser { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding-right: 42px; margin-bottom: 4px; }
             .accueil-organiser .menu-sortie-btn { top: 0; }
@@ -14111,6 +14130,52 @@ def accueil():
                 return t;
             }
 
+            // Thème Maillons : résumé de la semaine en cours dans le coin de la face (km de la semaine et petites barres des jours).
+            function semaineFace() {
+                const depuisBosch = !!(bilanBosch && bilanBosch.velo === veloActifId && bilanBosch.items.length);
+                const elements = depuisBosch ? bilanBosch.items : bilanElementsMaillons(sortiesConnues);
+                const periode = periodeActivite('semaine', 0);
+                const t = totauxActivite(elements, periode, depuisBosch);
+                const parJour = {};
+                elements.forEach(e => { if (e.jour) parJour[e.jour] = (parJour[e.jour] || 0) + Number(e.km || 0); });
+                const aujourdhui = bilanJourIso(new Date());
+                const jours = [];
+                const d = new Date(periode.debut);
+                while (d <= periode.fin) {
+                    const iso = bilanJourIso(d);
+                    const jour = { iso: iso, km: parJour[iso] || 0, date: new Date(d) };
+                    if (depuisBosch) {
+                        const km = bilanKmCompteur({ debut: new Date(d), fin: new Date(d) }, elements, bilanBosch.compteurM, bilanBosch.releves);
+                        if (km !== null && km >= 0) jour.km = Math.round(km * 10) / 10;
+                    }
+                    jours.push(jour);
+                    d.setDate(d.getDate() + 1);
+                }
+                const maxi = Math.max(1, ...jours.map(j => j.km));
+                const zone = document.createElement('div');
+                zone.className = 'accueil-semaine';
+                zone.setAttribute('role', 'img');
+                zone.setAttribute('aria-label', 'Cette semaine : ' + bilanTexteKm(t.km));
+                const titre = document.createElement('small');
+                titre.textContent = 'Cette semaine';
+                const total = document.createElement('strong');
+                total.textContent = bilanTexteKm(t.km);
+                const barres = document.createElement('div');
+                barres.className = 'semaine-barres';
+                jours.forEach((j, i) => {
+                    const col = document.createElement('i');
+                    if (j.iso === aujourdhui) col.className = 'aujourdhui';
+                    const barre = document.createElement('u');
+                    barre.style.height = (j.km > 0 ? Math.max(10, Math.round(100 * j.km / maxi)) : 0) + '%';
+                    const lettre = document.createElement('b');
+                    lettre.textContent = j.date.toLocaleDateString('fr-FR', { weekday: 'narrow' }).toUpperCase();
+                    col.append(barre, lettre);
+                    barres.appendChild(col);
+                });
+                zone.append(titre, total, barres);
+                return zone;
+            }
+
             function dessinerActivite(zone) {
                 const depuisBosch = !!(bilanBosch && bilanBosch.velo === veloActifId && bilanBosch.items.length);
                 const elements = depuisBosch ? bilanBosch.items : bilanElementsMaillons(sortiesConnues);
@@ -14481,6 +14546,7 @@ def accueil():
                 if (faceMontre) {
                     const compteur = velo.querySelector('.accueil-compteur');
                     if (compteur) jauges.appendChild(compteur);
+                    jauges.appendChild(semaineFace());
                     velo.appendChild(jauges);
                 }
                 // Ordre d'origine : le compteur en haut, puis les cadrans (modifiable avec « Organiser »).

@@ -1,3 +1,11 @@
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : trio plus à gauche et plus grand, km et heures côte à côte, résumé de la semaine dans le coin (version test)
+
+- Demande de Math : trio de cadrans plus à gauche et légèrement plus grand ; kilomètres totaux décalés à gauche avec les heures totales à côté ; en bas à droite, les km parcourus pendant la semaine et dessous les petites barres des jours de la semaine.
+- `main.py`. Nouvelle petite fonction `semaineFace()` (juste avant `dessinerActivite`) : elle lit les mêmes chiffres que « Mon activité » (`periodeActivite('semaine', 0)`, `totauxActivite`, km par jour, même calcul Bosch) et fabrique un petit bloc `.accueil-semaine` (texte « Cette semaine », km de la semaine, 7 barres L M M J V S D, jour du jour en couleur). Il est ajouté dans la face seulement quand `faceMontre` est vrai, après le compteur. Le bloc « Mon activité » reste inchangé en dessous (semaine, mois, année).
+- CSS (bloc `@supports (width: 1cqw)`, thème Maillons seulement) : zone des cadrans en 100 / 65 ; Entretien et Vérifications d = 30 cqw (`left: 21cqw`, `top: 2cqw` et `33cqw`), Batterie d = 39 cqw (`left: 3cqw`, `top: 12cqw`) ; compteur km (chiffres réduits à 4,2 cqw) à `left: 67cqw`, heures à `left: 90cqw`, même ligne (`top: 5cqw`) ; résumé de la semaine en bas à droite (`left: 54cqw`, `top: 34cqw`), barres en segments lumineux, non touchable.
+- Essais faits : navigateur 390 px, cadran batterie et chrono des heures ajoutés à la main pour l'essai (l'espace libre n'a pas été vérifié avec un compteur à 5 chiffres), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 09/12/2026 (soir) — Accueil Maillons : plus de boîtier rond, cadrans dans le même panneau que Mon activité (version test)
 
 - Demande de Math : la forme de montre ronde au-dessus de « Mon activité » n'a pas lieu d'être (garder tout l'intérieur), décaler le trio de cadrans un peu à gauche, rapprocher Mon activité du reste de façon logique, plus de vigueur dans les couleurs du niveau de batterie.
