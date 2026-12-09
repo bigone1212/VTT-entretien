@@ -13511,6 +13511,9 @@ def accueil():
                 } else {
                     aide("Pour démarrer le calcul, indique le % affiché par eBike Flow, juste après avoir ouvert eBike Flow près du vélo.");
                 }
+                if (d.niveau_portees) {
+                    aide("D'après les portées par mode : environ " + d.niveau_portees.niveau + ' % (portées à ' + d.niveau_portees.rapport + ' % de celles de la batterie pleine). Indicatif : Bosch calcule ces portées avec ta conduite récente.');
+                }
                 if (d.conso_wh_km && !est) {
                     aide('Ta consommation réelle : ' + fmt(d.conso_wh_km, 1) + ' Wh/km.');
                 }
@@ -25295,6 +25298,34 @@ def estimer_niveau_batterie(repere, dernier, capacite_wh, cycles_total):
     }
 
 
+# Portées par mode annoncées par Bosch à 100 % (relevé de Math, 09/12/2026), en km.
+PORTEES_BATTERIE_PLEINE = {"Eco": 54, "Tour+": 35, "eMTB": 25, "Turbo": 25}
+# Abaque relevé par Math : (portées en % de celles de la batterie pleine, % affiché par eBike Flow au même moment).
+ABAQUE_PORTEES_FLOW = [(0, 0), (25, 26), (40, 37), (48, 60), (68, 77), (100, 100)]
+
+
+def pourcentage_depuis_portees(modes):
+    """% de batterie retrouvé avec les portées par mode (comparées à celles de la batterie pleine) et l'abaque de Math.
+    Indicatif : Bosch calcule ces portées avec la consommation récente. Renvoie None si aucun mode connu."""
+    rapports = []
+    for m in (modes if isinstance(modes, list) else []):
+        if not isinstance(m, dict):
+            continue
+        pleine = PORTEES_BATTERIE_PLEINE.get(m.get("nom"))
+        km = m.get("km")
+        if pleine and isinstance(km, (int, float)) and not isinstance(km, bool) and km >= 0:
+            rapports.append(100.0 * km / pleine)
+    if not rapports:
+        return None
+    rapport = min(100.0, sum(rapports) / len(rapports))
+    niveau = 100.0
+    for (x0, y0), (x1, y1) in zip(ABAQUE_PORTEES_FLOW, ABAQUE_PORTEES_FLOW[1:]):
+        if rapport <= x1:
+            niveau = y0 + (y1 - y0) * (rapport - x0) / (x1 - x0)
+            break
+    return {"niveau": int(round(niveau)), "rapport": int(round(rapport)), "modes": len(rapports)}
+
+
 def lire_niveau_batterie(cursor, velo_id):
     """Rassemble repère, relevés, capacité et estimation pour un vélo."""
     cursor.execute("SELECT bosch_batterie, batterie FROM velos WHERE id = ?", (velo_id,))
@@ -25328,6 +25359,7 @@ def lire_niveau_batterie(cursor, velo_id):
         "conso_source": source,
         "conso_km": km_conso,
         "portee_km": portee,
+        "niveau_portees": pourcentage_depuis_portees((bat or {}).get("modes")),
         "releves": releves[-12:][::-1],
     }
 

@@ -1837,3 +1837,8 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - RENDEMENT_ENERGIE_DELIVREE = 0,85 dans estimer_niveau_batterie : capacité utile ≈ 676 Wh. Résultat sur les vrais relevés : 38 % (Flow 37) ; 26 % (Flow 26) ; la charge de la nuit (+0,7 cycle) donne ~96-100 %. La portée (km) utilise la même capacité utile et la consommation en Wh délivrés/km : cohérent.
 - Portées par mode = km possibles dans un mode (pas l'autonomie) : gardées comme vérification seulement.
 - Relevés d'autonomie de Math (pour mémoire) : 26 % → 6/6/9/14 km ; 100 % → 25/25/35/54 km (Turbo/eMTB+/Tour+/Eco+).
+
+## 09/12/2026 (suite) — Batterie : % d'après les portées par mode (branche test, pas déployé)
+- Idée de Math : quand les portées valent 25 / 25 / 35 / 54 km (Turbo / eMTB+ / Tour+ / Eco+), c'est 100 %. L'abaque n'est pas une droite.
+- pourcentage_depuis_portees : portée de chaque mode ÷ portée à 100 % (PORTEES_BATTERIE_PLEINE), moyenne, puis abaque ABAQUE_PORTEES_FLOW (ratio % → % Flow) : 25→26, 40→37, 48→60, 68→77, 100→100 (relevés de Math), interpolation entre les points.
+- Affiché sous le niveau estimé (« D'après les portées par mode : environ X % »), en indicatif. Le calcul principal reste l'énergie délivrée + cycles (capacité utile 85 %).

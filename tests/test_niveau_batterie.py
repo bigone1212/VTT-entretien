@@ -92,3 +92,15 @@ def test_niveau_borne_et_refus():
         preparer()
         assert c.post("/api/bosch/niveau?velo_id=1", headers=ENTETE, json={"niveau": 150}).status_code == 422
         assert c.get("/api/bosch/niveau?velo_id=1").status_code in (401, 403)
+
+
+def test_pourcentage_depuis_portees():
+    f = main.pourcentage_depuis_portees
+    plein = [{"nom": "Eco", "km": 54}, {"nom": "Tour+", "km": 35}, {"nom": "eMTB", "km": 25}, {"nom": "Turbo", "km": 25}]
+    assert f(plein)["niveau"] == 100
+    # Les relevés de Math : portées -> % Flow.
+    assert f([{"nom": "Eco", "km": 14}, {"nom": "Tour+", "km": 9}, {"nom": "eMTB", "km": 6}, {"nom": "Turbo", "km": 6}])["niveau"] in (25, 26, 27)
+    assert f([{"nom": "Eco", "km": 22}, {"nom": "Tour+", "km": 14}, {"nom": "eMTB", "km": 10}, {"nom": "Turbo", "km": 10}])["niveau"] in (36, 37, 38)
+    assert f([{"nom": "Eco", "km": 37}, {"nom": "Tour+", "km": 24}, {"nom": "eMTB", "km": 17}, {"nom": "Turbo", "km": 17}])["niveau"] in (76, 77, 78)
+    assert f([{"nom": "Eco", "km": 90}])["niveau"] == 100
+    assert f([{"nom": "Mode 1", "km": 20}]) is None and f(None) is None
