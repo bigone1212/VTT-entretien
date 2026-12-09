@@ -25268,6 +25268,9 @@ def consommation_wh_km(releves, wh_total=None, odometre_m=None):
     return None, None, 0
 
 
+RENDEMENT_ENERGIE_DELIVREE = 0.85
+
+
 def estimer_niveau_batterie(repere, dernier, capacite_wh, cycles_total):
     """Niveau de charge estimé (%) depuis le repère : + l'énergie rechargée (cycles) − l'énergie délivrée.
 
@@ -25276,7 +25279,9 @@ def estimer_niveau_batterie(repere, dernier, capacite_wh, cycles_total):
     if not repere or not dernier or not capacite_wh:
         return None
     sante = max(0.5, 1 - 0.0002 * float(cycles_total or 0))
-    utile = capacite_wh * sante
+    # Bosch compte l'énergie délivrée au moteur : la batterie en fournit un peu plus (pertes). Réglé sur deux relevés Flow
+    # (37 % le 04/12 et 26 % le 09/12) : environ 85 % de la capacité nominale, en énergie délivrée.
+    utile = capacite_wh * sante * RENDEMENT_ENERGIE_DELIVREE
     dwh = (dernier.get("wh") or 0) - (repere.get("wh") or 0)
     dcycles = (dernier.get("cycles") or 0) - (repere.get("cycles") or 0)
     niveau = float(repere["niveau"]) + 100.0 * dcycles - 100.0 * dwh / utile

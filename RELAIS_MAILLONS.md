@@ -1831,3 +1831,9 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Mises à jour du contrôle (.github/workflows/maillons-check.yml) : colonne seuil_heures dans la fausse table composants ; /api/sorties renvoie maintenant une Response (json.loads(...body)) ; liste des routes sans contrôle de vélo complétée (Bosch, notifications, statistiques, manifeste, etc.) et construction des demandes avec velo_id ; réglages d'usure comptés avec len(REGLAGES_PAR_DEFAUT) ; onglets Accueil/Entretien/Historique/Mon vélo/Sorties ; blocs repliables ouverts avant de remplir les champs ; code d'accès gardé sur le téléphone ; message de photo = #messagePhoto ; nouvelle étape qui marque la fenêtre « Quoi de neuf » comme déjà vue (fichier .pth Playwright) pour qu'elle ne bloque pas les clics.
 - Rejoué en local avec une vraie base PostgreSQL 16 : toutes les étapes passent. À confirmer sur GitHub après l'enregistrement.
 - Pas encore envoyé dans main (le contrôle ne tourne que sur les branches reprise/ et les demandes vers main).
+
+## 09/12/2026 — Batterie : capacité utile réglée à 85 % (branche test)
+- Relevés Flow : 37 % (04/12 soir) et 26 % (09/12 avant charge). Le calcul à 800 Wh donnait 40 % et ~30 % (trop haut de 3-4 points). Bosch compte l'énergie délivrée au moteur, la batterie en fournit un peu plus.
+- RENDEMENT_ENERGIE_DELIVREE = 0,85 dans estimer_niveau_batterie : capacité utile ≈ 676 Wh. Résultat sur les vrais relevés : 38 % (Flow 37) ; 26 % (Flow 26) ; la charge de la nuit (+0,7 cycle) donne ~96-100 %. La portée (km) utilise la même capacité utile et la consommation en Wh délivrés/km : cohérent.
+- Portées par mode = km possibles dans un mode (pas l'autonomie) : gardées comme vérification seulement.
+- Relevés d'autonomie de Math (pour mémoire) : 26 % → 6/6/9/14 km ; 100 % → 25/25/35/54 km (Turbo/eMTB+/Tour+/Eco+).
