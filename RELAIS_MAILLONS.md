@@ -1,3 +1,12 @@
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : « Bilan des interventions » dans le même panneau (version test)
+
+- Demande de Math : après validation de la face de montre et de Mon activité, passer au bilan des interventions.
+- `main.py`, CSS seul, aucun fonctionnement changé (toucher le bloc ouvre toujours l'Historique, mêmes chiffres). Thème Maillons seulement (`:root:not([data-amb])`), pas pendant « Organiser ma page ».
+- Le bloc `data-partie="carnet"` rejoint le sélecteur du panneau commun (`:is([data-partie="activite"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges))`) : fond sombre rayé, cadre acier, halo, 8 px d'écart avec le bloc du dessus.
+- Habillage : titre lumineux espacé ; trois tuiles en verre sombre à filet de la couleur du thème (« Ce mois-ci » en verre teinté lumineux), chiffres blancs avec lueur, étiquettes à 0,55 rem et interlettrage réduit pour que « Depuis le début » tienne ; frise des 12 mois dans un creux sombre, barres en segments (le mois en cours en lumineux), lettres des mois discrètes.
+- Essais faits : navigateur 390 px avec base locale inventée (13 interventions), aucune erreur JavaScript, aucun débordement des étiquettes mesuré, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : trio plus à gauche et plus grand, km et heures côte à côte, résumé de la semaine dans le coin (version test)
 
 - Demande de Math : trio de cadrans plus à gauche et légèrement plus grand ; kilomètres totaux décalés à gauche avec les heures totales à côté ; en bas à droite, les km parcourus pendant la semaine et dessous les petites barres des jours de la semaine.
