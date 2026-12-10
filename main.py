@@ -4362,10 +4362,10 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(1), :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(2) { left: 29cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 28cqw; top: 3.5cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 72cqw; top: 3.5cqw; }
-            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 5.4cqw; height: 8.2cqw; font-size: 5.4cqw; line-height: 8.2cqw; }
-            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 8.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 6.1cqw; height: 9.2cqw; font-size: 6.1cqw; line-height: 9.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 9.2cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.7cqw; }
-            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 5.4cqw; line-height: 8.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 6.1cqw; line-height: 9.2cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 3cqw; font-size: max(7px, 2.3cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { left: 3cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; padding: 1.6cqw 2cqw 0; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }

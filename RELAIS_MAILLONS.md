@@ -1,3 +1,8 @@
+# Mise à jour — 10/12/2026 — Maillons : compteurs km et heures un peu plus gros (version test)
+
+- `main.py`, CSS seulement : chiffres des compteurs km et heures de la face de l'Accueil agrandis d'environ 12 % (5.4 à 6.1 cqw de large, 8.2 à 9.2 de haut), même taille pour les deux. Essais : navigateur 390x844, jour et nuit, aucune erreur, aucun backslash ajouté ; compteur à 4 chiffres et heures « 127:45 » alignés, sans toucher les cadrans. Non vu : compteur à 6 chiffres.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons : trio centré, semaine cliquable, balayage entre onglets (version test)
 
 - `main.py`. Face de l'Accueil (thème Maillons) : le trio de cadrans est centré dans le panneau (marges gauche et droite égales, et centré en hauteur entre le compteur et le bas) ; batterie 58, Entretien et Vérifications 42 (en unités cqw). Sans batterie, les deux cadrans restent centrés.
