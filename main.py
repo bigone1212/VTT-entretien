@@ -4203,21 +4203,13 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { display: block; font-size: 5.8cqw; line-height: 1.15; font-weight: 800; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
             :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { display: block; margin-top: 3cqw; font-size: max(7px, 2.5cqw); letter-spacing: 0.2em; white-space: nowrap; }
             :root:not([data-amb]) .accueil-jauges .accueil-temps { position: absolute; z-index: 2; left: 76cqw; top: 56cqw; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; align-items: center; }
-                        :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran { transform: rotate(-90deg); clip-path: inset(-20% -20% 35% -20%); padding-bottom: 0; justify-content: flex-start; }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran small { display: none; }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong, :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { position: absolute; left: 0; right: 0; top: 14%; text-align: center; font-size: calc(var(--d) * 0.13); transform: rotate(90deg); }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran::after { background: repeating-conic-gradient(from 284deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 37.5deg), repeating-conic-gradient(from 285.4deg, rgba(255,255,255,0.55) 0 1.2deg, transparent 1.2deg 7.5deg); }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-aiguille { transform: rotate(calc(-75deg + 150deg * var(--part, 0))); animation-name: aiguilleBalayeDemi; }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi::after { clip-path: inset(0 35% 0 0); }
                         :root:not([data-amb]) .accueil-jauge-ronde.avec-arc .accueil-jauge-nom { display: none; }
             :root:not([data-amb]) .accueil-nom-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
             :root:not([data-amb]) .accueil-nom-arc text { fill: rgba(233,251,255,0.88); font-size: 5.4px; font-weight: 800; letter-spacing: 0.3px; filter: drop-shadow(0 0 1.5px rgba(0,0,0,0.9)); }
             :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-nom-arc text { fill: #ffb3ad; }
             :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #ffcf8a; }
             :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #9ff0c0; }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong, :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { top: 41%; left: 40%; right: auto; width: 0; font-size: calc(var(--d) * 0.11); transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; text-align: center; overflow: visible; display: flex; justify-content: center; }
                         :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-cadran, :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) .accueil-cadran { filter: drop-shadow(-2cqw 1.2cqw 2cqw rgba(0,0,0,0.9)) drop-shadow(0 0.7cqw 0.6cqw rgba(0,0,0,0.6)); }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde.demi .accueil-cadran { filter: brightness(0.75) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { content: ''; position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 28%, transparent 46%), radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,0.24), transparent 70%); }
             }
             @keyframes aiguilleBalaye { from { transform: rotate(-135deg); } }
@@ -4322,9 +4314,6 @@ def accueil():
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { left: 11cqw; top: 14cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { top: 7cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-temps { top: 38cqw; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde.demi .accueil-cadran { filter: saturate(1.35) brightness(1.05) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-arc { filter: saturate(1.7) brightness(1.3) drop-shadow(0 0 0.8cqw var(--couleur)) drop-shadow(0 0 2.6cqw var(--couleur)); }
-            :root:not([data-amb]) .accueil-jauge-ronde.demi .accueil-cadran strong.accueil-sante { color: #ffffff; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); font-weight: 800; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { aspect-ratio: 100 / 65; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 30cqw; left: 21cqw; top: 2cqw; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 30cqw; left: 21cqw; top: 33cqw; }
@@ -4367,10 +4356,10 @@ def accueil():
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement):has(> .accueil-bloc[data-partie="compteur"] > .accueil-jauges) { padding: 0; background: none; border: 0; box-shadow: none; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding: 8px 6px 8px; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { width: min(100%, calc((100vh - 310px) * 100 / 158)); width: min(100%, calc((100dvh - 310px) * 100 / 158)); aspect-ratio: 100 / 158; margin: 0 auto; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 46cqw; left: 45cqw; top: 22cqw; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 46cqw; left: 45cqw; top: 69cqw; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 60cqw; left: 6cqw; top: 37cqw; }
-            :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.demi)) button.accueil-jauge-ronde:nth-child(1), :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.demi)) button.accueil-jauge-ronde:nth-child(2) { left: 27cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 44cqw; left: 54cqw; top: 22cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 44cqw; left: 54cqw; top: 70cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 60cqw; left: 1cqw; top: 37cqw; }
+            :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(1), :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(2) { left: 27cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 28cqw; top: 3.5cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 72cqw; top: 3.5cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 5.4cqw; height: 8.2cqw; font-size: 5.4cqw; line-height: 8.2cqw; }
@@ -4382,10 +4371,158 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(7px, 2.2cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 7cqw; }
             :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(7px, 2.2cqw); }
-            :root:not([data-amb]) .accueil-bloc .accueil-jauges button.accueil-annee { left: 51cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; justify-content: flex-start; padding-top: 1.6cqw; gap: 0.8cqw; }
+            :root:not([data-amb]) .accueil-bloc .accueil-jauges button.accueil-annee { left: 51cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; justify-content: center; padding: 1.6cqw 0 0; gap: 0.8cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-annee small { font-size: max(7px, 2.2cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-annee strong { font-size: 4.4cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: brightness(0.92) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
+            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.5) brightness(1.2) drop-shadow(0 0 0.6cqw var(--couleur)); }
+            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: #ffffff; font-weight: 800; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.echelle .accueil-cadran::after { background: repeating-conic-gradient(from 246deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 45deg), repeating-conic-gradient(from 246.9deg, rgba(255,255,255,0.55) 0 1.2deg, transparent 1.2deg 11.25deg); }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-size: max(7px, calc(var(--d) * 0.062)); font-weight: 800; line-height: 1; color: rgba(233,251,255,0.72); pointer-events: none; }
+            }
+            /* ===== Maillons, version JOUR : montre claire (suit Réglages : Jour, ou Auto avec téléphone en mode clair) ===== */
+            @supports (width: 1cqw) {
+            :root[data-theme="light"]:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran { --cadran-piste: rgba(18,52,59,0.13); filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eef6f6 52%, #c7dcde 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.95), 0 0 0 4px #9fb0b5, 0 0 0 5.5px rgba(var(--ac-rgb), 0.55), 0 0 0 7px rgba(0,0,0,0.35), 0 0 10px 4px rgba(var(--ac-rgb), 0.14), inset 0 8px 14px rgba(0,0,0,0.16), inset 0 -3px 7px rgba(255,255,255,0.85), inset 0 0 0 1px rgba(0,0,0,0.08); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran::after { background: repeating-conic-gradient(from 224deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 67.5deg), repeating-conic-gradient(from 225.4deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 13.5deg); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.echelle .accueil-cadran::after { background: repeating-conic-gradient(from 246deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 45deg), repeating-conic-gradient(from 246.9deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 11.25deg); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 3px rgba(229,83,75,0.45)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 3px rgba(224,123,0,0.45)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 3px rgba(46,157,91,0.45)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-aiguille { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.35)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-aiguille::before { background: linear-gradient(180deg, #1d3f46 0%, var(--couleur, #0b6a74) 100%); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran strong { text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran strong.accueil-sante { color: #12343b; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran small { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-nom-arc text { fill: rgba(18,52,59,0.88); filter: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.retard .accueil-nom-arc text { fill: #b3261e; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #9a5200; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #1c7a45; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-cadran, :root[data-theme="light"]:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) .accueil-cadran { filter: drop-shadow(-1.5cqw 1cqw 1.6cqw rgba(0,0,0,0.30)) drop-shadow(0 0.6cqw 0.5cqw rgba(0,0,0,0.20)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.25)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.3) drop-shadow(0 0 0.5cqw var(--couleur)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: var(--couleur); text-shadow: 0 1px 0 rgba(255,255,255,0.9), 0 0 1.4cqw rgba(255,255,255,0.9); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { color: rgba(18,52,59,0.72); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-unite { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-semaine small, :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-annee small { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-semaine strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-annee strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-annee span { color: var(--accent); text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .semaine-barres u { background: linear-gradient(180deg, rgb(var(--ac-rgb)) 0%, rgb(var(--ac2-rgb)) 100%); filter: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .semaine-barres b { color: rgba(18,52,59,0.55); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: var(--accent); text-shadow: none; }
+            @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran { --cadran-piste: rgba(18,52,59,0.13); filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eef6f6 52%, #c7dcde 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.95), 0 0 0 4px #9fb0b5, 0 0 0 5.5px rgba(var(--ac-rgb), 0.55), 0 0 0 7px rgba(0,0,0,0.35), 0 0 10px 4px rgba(var(--ac-rgb), 0.14), inset 0 8px 14px rgba(0,0,0,0.16), inset 0 -3px 7px rgba(255,255,255,0.85), inset 0 0 0 1px rgba(0,0,0,0.08); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::after { background: repeating-conic-gradient(from 224deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 67.5deg), repeating-conic-gradient(from 225.4deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 13.5deg); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.echelle .accueil-cadran::after { background: repeating-conic-gradient(from 246deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 45deg), repeating-conic-gradient(from 246.9deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 11.25deg); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 3px rgba(229,83,75,0.45)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 3px rgba(224,123,0,0.45)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 3px rgba(46,157,91,0.45)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-aiguille { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.35)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-aiguille::before { background: linear-gradient(180deg, #1d3f46 0%, var(--couleur, #0b6a74) 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran strong { text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran strong.accueil-sante { color: #12343b; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran small { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-nom-arc text { fill: rgba(18,52,59,0.88); filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.retard .accueil-nom-arc text { fill: #b3261e; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #9a5200; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #1c7a45; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-cadran, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) .accueil-cadran { filter: drop-shadow(-1.5cqw 1cqw 1.6cqw rgba(0,0,0,0.30)) drop-shadow(0 0.6cqw 0.5cqw rgba(0,0,0,0.20)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.25)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.3) drop-shadow(0 0 0.5cqw var(--couleur)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: var(--couleur); text-shadow: 0 1px 0 rgba(255,255,255,0.9), 0 0 1.4cqw rgba(255,255,255,0.9); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { color: rgba(18,52,59,0.72); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-unite { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-semaine small, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-annee small { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-semaine strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-annee strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-annee span { color: var(--accent); text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .semaine-barres u { background: linear-gradient(180deg, rgb(var(--ac-rgb)) 0%, rgb(var(--ac2-rgb)) 100%); filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .semaine-barres b { color: rgba(18,52,59,0.55); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: var(--accent); text-shadow: none; }
+            }
+            }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties > summary { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties > summary::after { border-color: var(--accent); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-note { color: rgba(18,52,59,0.55); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique > summary { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique > summary::after { border-color: var(--accent); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-note { color: rgba(18,52,59,0.55); }
+            @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties > summary { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties > summary::after { border-color: var(--accent); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-note { color: rgba(18,52,59,0.55); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique > summary { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique > summary::after { border-color: var(--accent); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-note { color: rgba(18,52,59,0.55); }
             }
             .accueil-organiser { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding-right: 42px; margin-bottom: 4px; }
             .accueil-organiser .menu-sortie-btn { top: 0; }
@@ -14078,39 +14215,76 @@ def accueil():
             }
 
             // Cadran de la batterie : niveau restant estimé si on le connaît, sinon santé repris de l'encadré batterie.
-            function anneauAccueil(rangee, barre, valeur, nom, niveau) {
+            function anneauAccueil(rangee, barre, valeur, nom, niveau, brut) {
                 const restant = (niveau !== undefined && niveau !== null);
-                const demi = faceMontreActive();
-                const pct = restant ? Math.max(0, Math.min(100, niveau)) : Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
-                const fond = restant ? (pct < 20 ? '#d64545' : (pct < 40 ? '#e07b00' : '#2e9d5b')) : barre.style.background;
+                const face = faceMontreActive();
+                // Face de montre : cadran complet gradué de -10 % à 110 % (le niveau estimé peut sortir de 0 à 100).
+                const echelle = face && restant;
+                const reel = (echelle && typeof brut === 'number' && isFinite(brut)) ? Math.round(brut) : null;
+                const pct = restant ? (reel !== null ? reel : Math.max(0, Math.min(100, niveau))) : Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
+                const ZONES = [
+                    { hex: '#b3261e', rgb: '179,38,30' },
+                    { hex: '#d64545', rgb: '214,69,69' },
+                    { hex: '#e07b00', rgb: '224,123,0' },
+                    { hex: '#2e9d5b', rgb: '46,157,91' },
+                    { hex: '#3aa7ff', rgb: '58,167,255' }
+                ];
+                const zoneDe = (v) => (v < 0 ? 0 : (v < 20 ? 1 : (v < 40 ? 2 : (v <= 100 ? 3 : 4))));
+                const fond = restant ? ZONES[zoneDe(pct)].hex : barre.style.background;
                 if (restant) { valeur = pct + ' %'; nom = 'niveau restant'; }
                 const morceaux = valeur.split(' : ');
                 const jauge = document.createElement('button');
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde';
                 jauge.classList.add('batterie');
-                if (demi) jauge.classList.add('demi');
+                if (echelle) jauge.classList.add('echelle');
                 jauge.dataset.type = 'batterie';
                 jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur);
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
                 const arc = document.createElement('span');
                 arc.className = 'accueil-arc';
-                const etendue = demi ? 41.67 : 75;
-                arc.style.background = 'conic-gradient(from ' + (demi ? 285 : 225) + 'deg, ' + fond + ' 0 ' + (etendue * pct / 100)
-                    + '%, var(--cadran-piste, var(--field-line)) ' + (etendue * pct / 100) + '% ' + etendue + '%, transparent ' + etendue + '%)';
+                if (echelle) {
+                    // 270 degrés = de -10 % à 110 % : zones colorées (sous 0, rouge, orange, vert, au-dessus de 100), allumées jusqu'au niveau.
+                    const place = (v) => 75 * (Math.max(-10, Math.min(110, v)) + 10) / 120;
+                    const bornes = [-10, 0, 20, 40, 100, 110];
+                    const stops = [];
+                    for (let k = 0; k < 5; k++) {
+                        const a = place(bornes[k]), b = place(bornes[k + 1]);
+                        const allume = Math.max(a, Math.min(b, place(pct)));
+                        if (allume > a) stops.push(ZONES[k].hex + ' ' + a + '% ' + allume + '%');
+                        if (b > allume) stops.push('rgba(' + ZONES[k].rgb + ',0.22) ' + allume + '% ' + b + '%');
+                    }
+                    arc.style.background = 'conic-gradient(from 225deg, ' + stops.join(', ') + ', transparent 75%)';
+                } else {
+                    arc.style.background = 'conic-gradient(from 225deg, ' + fond + ' 0 ' + (75 * pct / 100)
+                        + '%, var(--cadran-piste, var(--field-line)) ' + (75 * pct / 100) + '% 75%, transparent 75%)';
+                }
                 const chiffre = document.createElement('strong');
                 chiffre.className = 'accueil-sante';
                 chiffre.textContent = morceaux[0].split(' ').join('').replace('≈', '');
                 const sur = document.createElement('small');
                 sur.textContent = restant ? 'restante' : (nom.indexOf('estim') >= 0 ? 'estimée' : 'mesurée');
                 cadran.append(arc, chiffre, sur);
+                if (echelle) {
+                    // Repères 0 et 100 de l'échelle, écrits dans le cadran.
+                    [[0, '0'], [100, '100']].forEach(r => {
+                        const ang = (-135 + 2.25 * (r[0] + 10)) * Math.PI / 180;
+                        const rep = document.createElement('span');
+                        rep.className = 'bat-rep';
+                        rep.textContent = r[1];
+                        rep.style.left = (50 + 26 * Math.sin(ang)).toFixed(1) + '%';
+                        rep.style.top = (50 - 26 * Math.cos(ang)).toFixed(1) + '%';
+                        cadran.appendChild(rep);
+                    });
+                }
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
-                titre.textContent = demi ? (restant ? 'Batterie' : 'Santé') : 'Batterie';
-                if (demi) nomEnArc(cadran, jauge, restant ? 'Batterie' : 'Santé', true);
+                titre.textContent = face ? (restant ? 'Batterie' : 'Santé') : 'Batterie';
+                if (face) nomEnArc(cadran, jauge, restant ? 'Batterie' : 'Santé', false);
                 jauge.append(cadran, titre);
-                habillerJauge(jauge, pct / 100, fond, String(Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct)));
+                const part = echelle ? (Math.max(-10, Math.min(110, pct)) + 10) / 120 : pct / 100;
+                habillerJauge(jauge, part, fond, String(Math.max(0, Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct))));
                 jauge.addEventListener('click', () => { location.hash = 'entretien'; });
                 rangee.appendChild(jauge);
             }
@@ -14575,7 +14749,7 @@ def accueil():
                 });
             }
 
-            let niveauAccueil = { velo: null, valeur: null };
+            let niveauAccueil = { velo: null, valeur: null, brut: null };
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone || accueilGlisse) return;
@@ -14610,14 +14784,15 @@ def accueil():
                 if (etatResume.batterie) {
                     // Troisième cadran : niveau de charge restant estimé (pas de cadran tant qu'il n'est pas connu).
                     if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur !== null) {
-                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur);
+                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur, niveauAccueil.brut);
                     }
                     fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() })
                         .then(r => r.ok ? r.json() : null)
                         .then(d => {
                             const n = (d && d.estimation) ? d.estimation.niveau : null;
-                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n) return;
-                            niveauAccueil = { velo: veloActifId, valeur: n };
+                            const brut = (d && d.estimation && typeof d.estimation.brut === 'number') ? d.estimation.brut : null;
+                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n && niveauAccueil.brut === brut) return;
+                            niveauAccueil = { velo: veloActifId, valeur: n, brut: brut };
                             dessinerAccueil();
                         })
                         .catch(() => {});
