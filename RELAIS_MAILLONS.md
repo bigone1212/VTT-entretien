@@ -1,3 +1,11 @@
+# Mise à jour — 10/12/2026 — Maillons : cadran batterie en échelle 0 à 100 % (correction, version test)
+
+- Demande de Math : une batterie ne peut pas être en dessous de 0 ni au-dessus de 100 %. Cela corrige l'entrée précédente (échelle de -10 % à 110 %), qui est ANNULÉE sur ce point.
+- `main.py`. Le cadran batterie de la face de montre reste COMPLET (il comble le vide entre les trois cadrans), mais l'échelle va de 0 à 100 % sur 270° : zones rouge (0-20), orange (20-40), vert (40-100), partie allumée jusqu'au niveau, le reste teinté en pâle ; repères « 0 » et « 100 » aux deux bouts ; graduations standard des autres cadrans (repères tous les 25 %). Plus de zone bleue ni rouge foncé, plus de valeur négative ou supérieure à 100 à l'écran : le chiffre est le `niveau` de `/api/bosch/niveau`, déjà limité à 0-100 côté serveur.
+- Nettoyage : `niveauAccueil` revient à `{ velo, valeur }` et `anneauAccueil` à 5 paramètres (`estimation.brut` n'est plus lu côté Accueil, il reste dans la réponse du serveur) ; les 3 règles CSS de graduations spéciales (`.echelle ::after`, nuit et jour) sont retirées. La correction du plantage sur chiffre négatif (valeur limitée à 0 minimum pour l'écran à segments) est gardée, par prudence.
+- Essais faits : navigateur 390x844 en nuit et en jour, batterie à 72, 100, 15 et 0 %, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons, version jour : effet vitre bien visible (version test)
 
 - Demande de Math : mettre un effet vitre sur le mode jour, car on ne le voyait pas (le reflet blanc de la nuit disparaissait sur les cadrans clairs).

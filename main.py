@@ -4378,7 +4378,6 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: brightness(0.92) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.5) brightness(1.2) drop-shadow(0 0 0.6cqw var(--couleur)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: #ffffff; font-weight: 800; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); }
-            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.echelle .accueil-cadran::after { background: repeating-conic-gradient(from 246deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 45deg), repeating-conic-gradient(from 246.9deg, rgba(255,255,255,0.55) 0 1.2deg, transparent 1.2deg 11.25deg); }
             :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-size: max(7px, calc(var(--d) * 0.062)); font-weight: 800; line-height: 1; color: rgba(233,251,255,0.72); pointer-events: none; }
             }
             /* ===== Maillons, version JOUR : montre claire (suit Réglages : Jour, ou Auto avec téléphone en mode clair) ===== */
@@ -4387,7 +4386,6 @@ def accueil():
             :root[data-theme="light"]:not([data-amb]) .accueil-cadran { --cadran-piste: rgba(18,52,59,0.13); filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22)); }
             :root[data-theme="light"]:not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eef6f6 52%, #c7dcde 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.95), 0 0 0 4px #9fb0b5, 0 0 0 5.5px rgba(var(--ac-rgb), 0.55), 0 0 0 7px rgba(0,0,0,0.35), 0 0 10px 4px rgba(var(--ac-rgb), 0.14), inset 0 8px 14px rgba(0,0,0,0.16), inset 0 -3px 7px rgba(255,255,255,0.85), inset 0 0 0 1px rgba(0,0,0,0.08); }
             :root[data-theme="light"]:not([data-amb]) .accueil-cadran::after { background: repeating-conic-gradient(from 224deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 67.5deg), repeating-conic-gradient(from 225.4deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 13.5deg); }
-            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.echelle .accueil-cadran::after { background: repeating-conic-gradient(from 246deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 45deg), repeating-conic-gradient(from 246.9deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 11.25deg); }
             :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 3px rgba(229,83,75,0.45)); }
             :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 3px rgba(224,123,0,0.45)); }
             :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 3px rgba(46,157,91,0.45)); }
@@ -4418,7 +4416,6 @@ def accueil():
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran { --cadran-piste: rgba(18,52,59,0.13); filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22)); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eef6f6 52%, #c7dcde 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.95), 0 0 0 4px #9fb0b5, 0 0 0 5.5px rgba(var(--ac-rgb), 0.55), 0 0 0 7px rgba(0,0,0,0.35), 0 0 10px 4px rgba(var(--ac-rgb), 0.14), inset 0 8px 14px rgba(0,0,0,0.16), inset 0 -3px 7px rgba(255,255,255,0.85), inset 0 0 0 1px rgba(0,0,0,0.08); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::after { background: repeating-conic-gradient(from 224deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 67.5deg), repeating-conic-gradient(from 225.4deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 13.5deg); }
-            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.echelle .accueil-cadran::after { background: repeating-conic-gradient(from 246deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 45deg), repeating-conic-gradient(from 246.9deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 11.25deg); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 3px rgba(229,83,75,0.45)); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 3px rgba(224,123,0,0.45)); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 3px rgba(46,157,91,0.45)); }
@@ -14232,21 +14229,18 @@ def accueil():
             }
 
             // Cadran de la batterie : niveau restant estimé si on le connaît, sinon santé repris de l'encadré batterie.
-            function anneauAccueil(rangee, barre, valeur, nom, niveau, brut) {
+            function anneauAccueil(rangee, barre, valeur, nom, niveau) {
                 const restant = (niveau !== undefined && niveau !== null);
                 const face = faceMontreActive();
-                // Face de montre : cadran complet gradué de -10 % à 110 % (le niveau estimé peut sortir de 0 à 100).
+                // Face de montre : cadran complet gradué de 0 à 100 % (une batterie ne sort jamais de cette plage).
                 const echelle = face && restant;
-                const reel = (echelle && typeof brut === 'number' && isFinite(brut)) ? Math.round(brut) : null;
-                const pct = restant ? (reel !== null ? reel : Math.max(0, Math.min(100, niveau))) : Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
+                const pct = restant ? Math.max(0, Math.min(100, niveau)) : Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
                 const ZONES = [
-                    { hex: '#b3261e', rgb: '179,38,30' },
                     { hex: '#d64545', rgb: '214,69,69' },
                     { hex: '#e07b00', rgb: '224,123,0' },
-                    { hex: '#2e9d5b', rgb: '46,157,91' },
-                    { hex: '#3aa7ff', rgb: '58,167,255' }
+                    { hex: '#2e9d5b', rgb: '46,157,91' }
                 ];
-                const zoneDe = (v) => (v < 0 ? 0 : (v < 20 ? 1 : (v < 40 ? 2 : (v <= 100 ? 3 : 4))));
+                const zoneDe = (v) => (v < 20 ? 0 : (v < 40 ? 1 : 2));
                 const fond = restant ? ZONES[zoneDe(pct)].hex : barre.style.background;
                 if (restant) { valeur = pct + ' %'; nom = 'niveau restant'; }
                 const morceaux = valeur.split(' : ');
@@ -14262,11 +14256,11 @@ def accueil():
                 const arc = document.createElement('span');
                 arc.className = 'accueil-arc';
                 if (echelle) {
-                    // 270 degrés = de -10 % à 110 % : zones colorées (sous 0, rouge, orange, vert, au-dessus de 100), allumées jusqu'au niveau.
-                    const place = (v) => 75 * (Math.max(-10, Math.min(110, v)) + 10) / 120;
-                    const bornes = [-10, 0, 20, 40, 100, 110];
+                    // 270 degrés = de 0 à 100 % : zones colorées (rouge, orange, vert), allumées jusqu'au niveau.
+                    const place = (v) => 75 * Math.max(0, Math.min(100, v)) / 100;
+                    const bornes = [0, 20, 40, 100];
                     const stops = [];
-                    for (let k = 0; k < 5; k++) {
+                    for (let k = 0; k < 3; k++) {
                         const a = place(bornes[k]), b = place(bornes[k + 1]);
                         const allume = Math.max(a, Math.min(b, place(pct)));
                         if (allume > a) stops.push(ZONES[k].hex + ' ' + a + '% ' + allume + '%');
@@ -14286,12 +14280,12 @@ def accueil():
                 if (echelle) {
                     // Repères 0 et 100 de l'échelle, écrits dans le cadran.
                     [[0, '0'], [100, '100']].forEach(r => {
-                        const ang = (-135 + 2.25 * (r[0] + 10)) * Math.PI / 180;
+                        const ang = (-135 + 2.7 * r[0]) * Math.PI / 180;
                         const rep = document.createElement('span');
                         rep.className = 'bat-rep';
                         rep.textContent = r[1];
-                        rep.style.left = (50 + 26 * Math.sin(ang)).toFixed(1) + '%';
-                        rep.style.top = (50 - 26 * Math.cos(ang)).toFixed(1) + '%';
+                        rep.style.left = (50 + 27 * Math.sin(ang)).toFixed(1) + '%';
+                        rep.style.top = (50 - 27 * Math.cos(ang)).toFixed(1) + '%';
                         cadran.appendChild(rep);
                     });
                 }
@@ -14300,7 +14294,7 @@ def accueil():
                 titre.textContent = face ? (restant ? 'Batterie' : 'Santé') : 'Batterie';
                 if (face) nomEnArc(cadran, jauge, restant ? 'Batterie' : 'Santé', false);
                 jauge.append(cadran, titre);
-                const part = echelle ? (Math.max(-10, Math.min(110, pct)) + 10) / 120 : pct / 100;
+                const part = pct / 100;
                 habillerJauge(jauge, part, fond, String(Math.max(0, Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct))));
                 jauge.addEventListener('click', () => { location.hash = 'entretien'; });
                 rangee.appendChild(jauge);
@@ -14766,7 +14760,7 @@ def accueil():
                 });
             }
 
-            let niveauAccueil = { velo: null, valeur: null, brut: null };
+            let niveauAccueil = { velo: null, valeur: null };
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone || accueilGlisse) return;
@@ -14801,15 +14795,14 @@ def accueil():
                 if (etatResume.batterie) {
                     // Troisième cadran : niveau de charge restant estimé (pas de cadran tant qu'il n'est pas connu).
                     if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur !== null) {
-                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur, niveauAccueil.brut);
+                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur);
                     }
                     fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() })
                         .then(r => r.ok ? r.json() : null)
                         .then(d => {
                             const n = (d && d.estimation) ? d.estimation.niveau : null;
-                            const brut = (d && d.estimation && typeof d.estimation.brut === 'number') ? d.estimation.brut : null;
-                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n && niveauAccueil.brut === brut) return;
-                            niveauAccueil = { velo: veloActifId, valeur: n, brut: brut };
+                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n) return;
+                            niveauAccueil = { velo: veloActifId, valeur: n };
                             dessinerAccueil();
                         })
                         .catch(() => {});
