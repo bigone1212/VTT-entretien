@@ -1,3 +1,11 @@
+# Mise à jour — 10/12/2026 — Maillons, version jour : effet vitre bien visible (version test)
+
+- Demande de Math : mettre un effet vitre sur le mode jour, car on ne le voyait pas (le reflet blanc de la nuit disparaissait sur les cadrans clairs).
+- `main.py`, CSS seul, mode jour seulement (`:root[data-theme="light"]` et `@media (prefers-color-scheme: light)` en Auto, même mécanique que le bloc « version JOUR »). Nouveau bloc « effet vitre » juste après le bloc jour. Le mode nuit n'est pas touché.
+- Cadrans : le verre est maintenant teinté (bords légèrement bleu-vert), avec un reflet net en haut à gauche (adouci après un premier essai qui blanchissait trop le haut des arcs), une diagonale claire, un filet blanc intérieur et une ombre en bas à droite ; le fond du cadran est un peu plus gris (`#f4fafa` vers `#b3ccd0`) pour que le reflet blanc ressorte. Panneau de la face et panneaux des bilans Sorties et Historique : même fond un peu plus gris avec un reflet diagonal en haut à gauche.
+- Essais faits : navigateur 390x844 en mode jour, face de montre (batterie à 72, 105, 15 et -4 %) et bilan des sorties, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons : version jour, cadran batterie complet gradué de -10 % à 110 %, interventions au milieu (version test)
 
 - Demande de Math : une version JOUR de la montre (tout noir seulement pour la nuit) ; les interventions alignées sur le milieu de la partie kilomètres ; compléter le cadran batterie (vide entre les 3 cadrans) avec une échelle qui accepte plus de 100 % et moins de 0 %. Pas d'envoi sur `main` pour l'instant.
