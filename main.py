@@ -4363,6 +4363,29 @@ def accueil():
             :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-frise small { color: rgba(233,251,255,0.55); }
             :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-frise i.mois-en-cours small { color: rgb(var(--ac-rgb)); text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.8); }
             :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-legende { color: rgba(233,251,255,0.55); letter-spacing: 0.04em; }
+            /* Maillons : la face prend tout l'ecran du telephone (mise en page en hauteur : compteurs, trio de cadrans, puis semaine et annee) */
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement):has(> .accueil-bloc[data-partie="compteur"] > .accueil-jauges) { padding: 0; background: none; border: 0; box-shadow: none; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding: 8px 6px 8px; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { width: min(100%, calc((100vh - 310px) * 100 / 158)); width: min(100%, calc((100dvh - 310px) * 100 / 158)); aspect-ratio: 100 / 158; margin: 0 auto; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 46cqw; left: 45cqw; top: 22cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 46cqw; left: 45cqw; top: 69cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 60cqw; left: 6cqw; top: 37cqw; }
+            :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.demi)) button.accueil-jauge-ronde:nth-child(1), :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.demi)) button.accueil-jauge-ronde:nth-child(2) { left: 27cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 28cqw; top: 3.5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 72cqw; top: 3.5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 5.4cqw; height: 8.2cqw; font-size: 5.4cqw; line-height: 8.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 8.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.7cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 5.4cqw; line-height: 8.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 3cqw; font-size: max(7px, 2.3cqw); }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { left: 3cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; padding: 1.6cqw 2cqw 0; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(7px, 2.2cqw); }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 7cqw; }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(7px, 2.2cqw); }
+            :root:not([data-amb]) .accueil-bloc .accueil-jauges button.accueil-annee { left: 51cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; justify-content: flex-start; padding-top: 1.6cqw; gap: 0.8cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee small { font-size: max(7px, 2.2cqw); }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee strong { font-size: 4.4cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 6.6cqw; }
             }
             .accueil-organiser { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding-right: 42px; margin-bottom: 4px; }
             .accueil-organiser .menu-sortie-btn { top: 0; }
@@ -14712,7 +14735,7 @@ def accueil():
                 if (aVerifier) ligneAccueil(neuf, 'Sorties à vérifier (bon vélo ?)', String(aVerifier), () => { location.hash = 'sorties'; }, 'bientot');
                 if (nouvelles) ligneAccueil(neuf, 'Nouvelles sorties', String(nouvelles), () => { location.hash = 'sorties'; });
                 neuf.dataset.partie = 'nouveautes';
-                if (aVerifier || nouvelles) tableau.appendChild(neuf);
+                if (!faceMontre && (aVerifier || nouvelles)) tableau.appendChild(neuf);
                 rangerAccueil(zone, tableau);
             }
 

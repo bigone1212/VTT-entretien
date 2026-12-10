@@ -1,3 +1,12 @@
+# Mise à jour — 10/12/2026 — Accueil Maillons : la face prend tout l'écran, plus de Nouveautés (version test)
+
+- Demande de Math : enlever les Nouveautés et agrandir le reste pour que l'Accueil remplisse l'écran du téléphone ; question : existe-t-il un mode jour ?
+- Nouveautés : dans `dessinerAccueil`, le bloc `nouveautes` n'est plus posé quand `faceMontre` est vrai (thème Maillons seulement ; les autres thèmes le gardent). Les pastilles rouges des onglets ne changent pas.
+- Mise en page (CSS seul, thème Maillons, bloc `@supports (width: 1cqw)`) : la face passe en HAUTEUR. Largeur = `min(100%, (100dvh - 310px) * 100 / 158)` avec `aspect-ratio: 100 / 158`, donc elle remplit l'espace entre la barre du haut et la barre d'onglets (vérifié à 390x844 et 360x740, aucun défilement ajouté). La carte claire autour du panneau est retirée (le panneau sombre est la carte) ; marges du panneau 6 px. De haut en bas : km au compteur et heures côte à côte (même taille, chiffres 5,4 cqw) ; trio de cadrans agrandi (Batterie d = 60 cqw à gauche, Entretien et Vérifications d = 46 cqw à droite) ; en bas « Cette semaine » (km et barres) à gauche et « Cette année » (interventions et coût) à droite, titres alignés. Sans cadran Batterie, Entretien et Vérifications se centrent (`:has(.demi)`).
+- Mode jour : il existe déjà. Réglages, boutons Auto / Jour / Nuit (`#segmentsTheme`, mémorisé dans `maillon_theme`) ; Auto suit le réglage du téléphone. En jour, fond de l'appli clair et face de montre restée sombre (carte claire retirée autour).
+- Essais faits : navigateur en jour et en nuit (390x844) et petit téléphone (360x740), cadran batterie et chrono des heures ajoutés à la main, aucune erreur JavaScript, aucun backslash ajouté. Non vérifié : un compteur à 6 chiffres.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons : Mon activité et Bilan des interventions retirés de l'Accueil, design repris dans Sorties et Historique (version test)
 
 - Demande de Math : plus besoin du bloc « Mon activité » sur l'Accueil ; mettre ce design dans « Bilan de mes sorties » (onglet Sorties) ; pareil pour « Bilan des interventions » (onglet Historique).
