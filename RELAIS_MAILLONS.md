@@ -1,3 +1,11 @@
+# Mise à jour — 10/12/2026 — Maillons : trio centré, semaine cliquable, balayage entre onglets (version test)
+
+- `main.py`. Face de l'Accueil (thème Maillons) : le trio de cadrans est centré dans le panneau (marges gauche et droite égales, et centré en hauteur entre le compteur et le bas) ; batterie 58, Entretien et Vérifications 42 (en unités cqw). Sans batterie, les deux cadrans restent centrés.
+- « Cette semaine » (km + barres) est un lien : un toucher ouvre l'onglet Sorties (`location.hash = 'sorties'`, aussi au clavier).
+- Balayage du doigt gauche/droite pour changer d'onglet, dans l'ordre de la barre : Accueil, Entretien, Historique, Réglages, Sorties. Ignoré si une fenêtre est ouverte, sur la carte/3D (canvas), les curseurs, les champs, les zones qui défilent en largeur, et pendant la réorganisation de l'Accueil. Geste d'au moins 80 px, surtout horizontal, en moins de 0,7 s.
+- Essais : navigateur 390x844, aucune erreur JavaScript, aucun backslash ajouté ; toucher sur la semaine puis balayages simulés (Accueil, Entretien, Réglages, Sorties) corrects. Non essayé sur un vrai téléphone.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons : fenêtres km et heures claires en mode jour (version test)
 
 - Demande de Math : le fond des compteurs kilomètres et heures était noir en mode jour. `main.py`, CSS seulement : en mode jour (Réglages Jour, ou Auto avec téléphone en clair), les fenêtres km et heures passent en gris-blanc vitré avec chiffres en encre foncée (2 copies : jour manuel et jour auto). Le mode nuit ne change pas.

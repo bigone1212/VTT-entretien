@@ -4356,10 +4356,10 @@ def accueil():
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement):has(> .accueil-bloc[data-partie="compteur"] > .accueil-jauges) { padding: 0; background: none; border: 0; box-shadow: none; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding: 8px 6px 8px; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { width: min(100%, calc((100vh - 310px) * 100 / 158)); width: min(100%, calc((100dvh - 310px) * 100 / 158)); aspect-ratio: 100 / 158; margin: 0 auto; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 44cqw; left: 54cqw; top: 22cqw; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 44cqw; left: 54cqw; top: 70cqw; }
-            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 60cqw; left: 1cqw; top: 37cqw; }
-            :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(1), :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(2) { left: 27cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 42cqw; left: 54cqw; top: 29cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 42cqw; left: 54cqw; top: 75cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 58cqw; left: 4cqw; top: 44cqw; }
+            :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(1), :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(2) { left: 29cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 28cqw; top: 3.5cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 72cqw; top: 3.5cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 5.4cqw; height: 8.2cqw; font-size: 5.4cqw; line-height: 8.2cqw; }
@@ -4368,6 +4368,7 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 5.4cqw; line-height: 8.2cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 3cqw; font-size: max(7px, 2.3cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { left: 3cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; padding: 1.6cqw 2cqw 0; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(7px, 2.2cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 7cqw; }
             :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(7px, 2.2cqw); }
@@ -8002,6 +8003,43 @@ def accueil():
             };
 
             window.addEventListener('hashchange', afficherPage);
+
+            // Balayage du doigt vers la gauche ou la droite : passe à l'onglet suivant ou précédent.
+            (function () {
+                const ORDRE = ['accueil', 'entretien', 'historique', 'reglages', 'sorties'];
+                let depart = null;
+                function zoneDeDefilement(el) {
+                    for (let n = el; n && n !== document.body; n = n.parentElement) {
+                        const st = getComputedStyle(n);
+                        if ((st.overflowX === 'auto' || st.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 4) return true;
+                    }
+                    return false;
+                }
+                document.addEventListener('touchstart', e => {
+                    depart = null;
+                    if (e.touches.length !== 1) return;
+                    const cible = e.target;
+                    if (!cible || !cible.closest) return;
+                    if (cible.closest('input, textarea, select, canvas, dialog, .maplibregl-map, [role="slider"], [draggable="true"], .accueil-organiser')) return;
+                    if (document.querySelector('dialog[open]')) return;
+                    if (typeof accueilOrganise !== 'undefined' && accueilOrganise) return;
+                    if (zoneDeDefilement(cible)) return;
+                    depart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+                }, { passive: true });
+                document.addEventListener('touchend', e => {
+                    if (!depart || !e.changedTouches.length) return;
+                    const dx = e.changedTouches[0].clientX - depart.x;
+                    const dy = e.changedTouches[0].clientY - depart.y;
+                    const duree = Date.now() - depart.t;
+                    depart = null;
+                    if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2 || duree > 700) return;
+                    const actuel = (location.hash || '').replace('#', '') || 'accueil';
+                    const i = ORDRE.indexOf(actuel);
+                    if (i < 0) return;
+                    const suivant = ORDRE[i + (dx < 0 ? 1 : -1)];
+                    if (suivant) location.hash = suivant;
+                }, { passive: true });
+            })();
             afficherPage();
 
             function getHeaders() {
@@ -14434,8 +14472,11 @@ def accueil():
                 const maxi = Math.max(1, ...jours.map(j => j.km));
                 const zone = document.createElement('div');
                 zone.className = 'accueil-semaine';
-                zone.setAttribute('role', 'img');
-                zone.setAttribute('aria-label', 'Cette semaine : ' + bilanTexteKm(t.km));
+                zone.setAttribute('role', 'link');
+                zone.tabIndex = 0;
+                zone.setAttribute('aria-label', 'Cette semaine : ' + bilanTexteKm(t.km) + ', ouvrir les sorties');
+                zone.addEventListener('click', () => { location.hash = 'sorties'; });
+                zone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'sorties'; } });
                 const titre = document.createElement('small');
                 titre.textContent = 'Cette semaine';
                 const total = document.createElement('strong');
