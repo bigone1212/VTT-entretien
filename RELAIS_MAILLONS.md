@@ -1,3 +1,9 @@
+# Mise à jour — 10/12/2026 — Maillons : fenêtres km et heures claires en mode jour (version test)
+
+- Demande de Math : le fond des compteurs kilomètres et heures était noir en mode jour. `main.py`, CSS seulement : en mode jour (Réglages Jour, ou Auto avec téléphone en clair), les fenêtres km et heures passent en gris-blanc vitré avec chiffres en encre foncée (2 copies : jour manuel et jour auto). Le mode nuit ne change pas.
+- Essais : navigateur 390x844 en jour et en nuit, aucune erreur JavaScript, aucun backslash ajouté. La fenêtre des heures n'a pas pu être vue (pas de données Bosch dans la base de test), mais elle reçoit les mêmes règles.
+- Déployé sur maillons-test-2026, pas envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons : cadran batterie en échelle 0 à 100 % (correction, version test)
 
 - Demande de Math : une batterie ne peut pas être en dessous de 0 ni au-dessus de 100 %. Cela corrige l'entrée précédente (échelle de -10 % à 110 %), qui est ANNULÉE sur ce point.
