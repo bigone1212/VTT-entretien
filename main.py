@@ -4291,6 +4291,26 @@ def accueil():
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.aujourdhui.roule { color: #04161b; }
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.choisi { outline: 2px solid #e9fbff; outline-offset: 1px; }
             :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-detail { color: rgba(233,251,255,0.62); letter-spacing: 0.04em; }
+            /* Maillons : bilans des onglets Sorties et Historique dans le meme panneau lumineux que l'Accueil */
+            :root:not([data-amb]) #bilanSorties, :root:not([data-amb]) #bilanHistorique { padding: 0; border: 0; border-radius: 22px; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); color: rgba(233,251,255,0.85); margin: 6px auto 16px auto; }
+            :root:not([data-amb]) #bilanSorties > summary, :root:not([data-amb]) #bilanHistorique > summary { color: rgb(var(--ac-rgb)); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) #bilanSorties > summary::after, :root:not([data-amb]) #bilanHistorique > summary::after { border-color: rgb(var(--ac-rgb)); }
+            :root:not([data-amb]) #bilanSorties .bilan-resume, :root:not([data-amb]) #bilanHistorique .bilan-resume { color: rgba(233,251,255,0.65); letter-spacing: 0.04em; text-transform: none; }
+            :root:not([data-amb]) #bilanSorties .bilan-seg, :root:not([data-amb]) #bilanHistorique .bilan-seg { gap: 3px; padding: 3px; border-radius: 999px; background: linear-gradient(180deg, #03090c, #0b1d22); box-shadow: inset 0 2px 5px rgba(0,0,0,0.85), 0 0 0 1px rgba(170,184,190,0.40), 0 1px 0 rgba(255,255,255,0.12); }
+            :root:not([data-amb]) #bilanSorties .bilan-seg button, :root:not([data-amb]) #bilanHistorique .bilan-seg button { border: 0; border-radius: 999px; background: none; color: rgba(233,251,255,0.60); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; padding-left: 2px; padding-right: 2px; }
+            :root:not([data-amb]) #bilanSorties .bilan-seg button[aria-pressed="true"], :root:not([data-amb]) #bilanHistorique .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #f4fbfd 0%, #aebfc5 48%, #6d8087 52%, #c7d6db 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 0 12px rgba(var(--ac-rgb), 0.55), inset 0 1px 0 rgba(255,255,255,0.9); }
+            :root:not([data-amb]) #bilanSorties .bilan-titre, :root:not([data-amb]) #bilanHistorique .bilan-titre { color: rgba(233,251,255,0.65); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+            :root:not([data-amb]) #bilanSorties .bilan-tuile, :root:not([data-amb]) #bilanHistorique .bilan-tuile { border: 0; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.35), inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 8px rgba(0,0,0,0.35); }
+            :root:not([data-amb]) #bilanSorties .bilan-tuile .bilan-lib, :root:not([data-amb]) #bilanHistorique .bilan-tuile .bilan-lib { color: rgba(233,251,255,0.62); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+            :root:not([data-amb]) #bilanSorties .bilan-tuile strong, :root:not([data-amb]) #bilanHistorique .bilan-tuile strong { color: #e9fbff; text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.85), 0 0 2px rgba(var(--ac-rgb), 0.9); }
+            :root:not([data-amb]) #bilanSorties .bilan-evo, :root:not([data-amb]) #bilanHistorique .bilan-evo { color: rgba(233,251,255,0.62); }
+            :root:not([data-amb]) #bilanSorties .bilan-evo.haut, :root:not([data-amb]) #bilanHistorique .bilan-evo.haut { color: #4fe39a; text-shadow: 0 0 8px rgba(46,157,91,0.8); }
+            :root:not([data-amb]) #bilanSorties .bilan-barres, :root:not([data-amb]) #bilanHistorique .bilan-barres { padding: 10px 8px 6px; border-radius: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.38), rgba(0,0,0,0.12)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08); box-sizing: content-box; }
+            :root:not([data-amb]) #bilanSorties .bilan-barre, :root:not([data-amb]) #bilanHistorique .bilan-barre { color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) #bilanSorties .bilan-barre i, :root:not([data-amb]) #bilanHistorique .bilan-barre i { border-radius: 2px 2px 0 0; background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.45)); -webkit-mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); opacity: 0.6; }
+            :root:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] i, :root:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, #e9fbff 0%, rgb(var(--ac-rgb)) 40%, rgb(var(--ac2-rgb)) 100%); opacity: 1; filter: drop-shadow(0 0 4px rgba(var(--ac-rgb), 0.85)); }
+            :root:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] small, :root:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] small { color: rgb(var(--ac-rgb)); text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.8); }
+            :root:not([data-amb]) #bilanSorties .bilan-note, :root:not([data-amb]) #bilanHistorique .bilan-note { color: rgba(233,251,255,0.50); }
             /* Maillons : plus de boitier rond. Cadrans et compteurs gardes, poses dans le meme panneau que Mon activite, trio decale a gauche, batterie plus vive */
             @supports (width: 1cqw) {
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding-top: 8px; padding-bottom: 6px; }
@@ -14605,8 +14625,11 @@ def accueil():
                 const activite = document.createElement('div');
                 sorties.appendChild(activite);
                 sorties.dataset.partie = 'activite';
-                tableau.appendChild(sorties);
-                dessinerActivite(activite);
+                // Avec la face de montre (thème Maillons), l'activité et les interventions sont dans la face : ces blocs ne sont plus posés.
+                if (!faceMontre) {
+                    tableau.appendChild(sorties);
+                    dessinerActivite(activite);
+                }
 
                 // 4. Bilan des interventions du carnet : ce mois-ci, cette année et depuis le début (nombre et coût).
                 const carnet = blocAccueil('Bilan des interventions', 'historique');
@@ -14680,7 +14703,7 @@ def accueil():
                     carnet.appendChild(bouton);
                 }
                 carnet.dataset.partie = 'carnet';
-                tableau.appendChild(carnet);
+                if (!faceMontre) tableau.appendChild(carnet);
 
                 // 5. Nouveautés : sorties à vérifier ou arrivées depuis la dernière visite.
                 const neuf = blocAccueil('Nouveautés', 'sorties');

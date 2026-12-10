@@ -1,3 +1,11 @@
+# Mise à jour — 10/12/2026 — Maillons : Mon activité et Bilan des interventions retirés de l'Accueil, design repris dans Sorties et Historique (version test)
+
+- Demande de Math : plus besoin du bloc « Mon activité » sur l'Accueil ; mettre ce design dans « Bilan de mes sorties » (onglet Sorties) ; pareil pour « Bilan des interventions » (onglet Historique).
+- `main.py`, affichage seulement. Accueil : dans `dessinerAccueil`, quand `faceMontre` est vrai (thème Maillons, style d'Accueil « maillons », `cqw` géré), les blocs « Mon activité » et « Bilan des interventions » ne sont plus posés (`if (!faceMontre)`). Le résumé de la semaine et celui de l'année sont déjà dans la face de montre. Les 6 autres thèmes gardent les deux blocs (vérifié) ; les clés `activite` et `carnet` restent dans `ACCUEIL_PARTIES`, donc l'ordre déjà choisi par Math n'est pas perdu.
+- Sorties et Historique : nouvelles règles CSS préfixées `:root:not([data-amb]) #bilanSorties` et `#bilanHistorique` (thème Maillons seulement, jour et nuit) : même panneau sombre rayé à cadre acier et halo ; titre lumineux espacé ; choix Semaine/Mois/Année (Mois/Année/Depuis le début) en poussoirs d'acier ; tuiles en verre sombre aux chiffres lumineux ; colonnes en segments lumineux dans un creux sombre, colonne choisie en lumineux. Aucun changement de fonctionnement (mêmes boutons, mêmes chiffres, même repli).
+- Essais faits : navigateur 390 px avec base locale inventée, Accueil, bilan des sorties et bilan de l'historique vérifiés sur capture, 7 thèmes comptés sur l'Accueil, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
 # Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : semaine au milieu, année en bas dans la face de montre (version test)
 
 - Demande de Math : inverser la place de « Cette année » (interventions et coût) et de « Cette semaine » (km et barres).
