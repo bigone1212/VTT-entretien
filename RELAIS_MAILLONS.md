@@ -1,3 +1,9 @@
+# Mise à jour — 10/12/2026 — Maillons : fond de l'Accueil repris sur les autres onglets (version test)
+
+- Demande de Math : que les fonds de tous les onglets soient comme celui de l'Accueil. `main.py`, CSS seulement, thème Maillons uniquement (les 6 autres thèmes ne changent pas) : le grand panneau de Historique, Sorties (`.history-section`) et Mon vélo (`#blocAjouterVelo`) prend le fond du panneau de l'Accueil (rayures + dégradé vert sombre, cadre acier, halo) ; les cartes de l'onglet Entretien (`#page-entretien .card`) prennent le même dégradé sans cadre. Version jour : le fond clair vitré de l'Accueil (3 copies : nuit, jour manuel, jour auto). Les rubriques imbriquées de Mon vélo gardent leur style.
+- Essais : navigateur 390x844, nuit et jour, 5 onglets, aucune erreur JavaScript, aucun backslash ajouté. Non vus : Mon compte et Paramètres (pas touchés), l'onglet Entretien en mode Vérifications.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons : compteurs km et heures un peu plus gros (version test)
 
 - `main.py`, CSS seulement : chiffres des compteurs km et heures de la face de l'Accueil agrandis d'environ 12 % (5.4 à 6.1 cqw de large, 8.2 à 9.2 de haut), même taille pour les deux. Essais : navigateur 390x844, jour et nuit, aucune erreur, aucun backslash ajouté ; compteur à 4 chiffres et heures « 127:45 » alignés, sans toucher les cadrans. Non vu : compteur à 6 chiffres.
