@@ -1,3 +1,9 @@
+# Mise à jour — 11/12/2026 — Maillons : portées présentées comme l'écran du Purion 200 (version test)
+
+- Demande de Math, avec photo de l'écran « Autonomie » du Purion 200. `main.py`, `ecranPurion()` : dans « Batterie Bosch », écran noir avec % estimé et nom du mode en haut, « AUTONOMIE », « km », une colonne par mode (Turbo rouge à gauche, eMTB violet, Tour+ bleu, Eco vert à droite). Toucher une colonne l'affiche en blanc avec son nom (Turbo par défaut : l'appli ne connaît pas le mode actif du vélo). Remplace la liste à noms colorés. Même rendu nuit, jour et tous thèmes.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices (nuit, jour, thème Sportif, toucher Eco), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas déployé, pas envoyé sur `main`.
+
 # Déploiement — 11/12/2026 — version test
 
 - À la demande de Math (« Deploie »), le commit fb3a0a3 (modes en couleur, km restants dans le cadran batterie, et changements précédents de la branche) est « live » sur maillons-test-2026 (dep-dcdu8pt6e07s73ad3r9g). Les mentions « Pas déployé » plus bas sont dépassées. Rien envoyé sur `main`.
