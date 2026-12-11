@@ -1,3 +1,7 @@
+# Déploiement — 11/12/2026 — version test
+
+- À la demande de Math (« Deploie »), le commit da2ed9b (écran Purion réduit aux km et barres de couleur) est « live » sur maillons-test-2026 (dep-dcduk1gu01pc73bp2fo0). Rien envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : écran Purion réduit au bas (version test)
 
 - Demande de Math : seulement ce qui est sous « AUTONOMIE », sans « km ». `ecranPurion()` : fond noir, une colonne par mode (km en blanc, barre de couleur), Turbo à gauche, Eco à droite. Plus de %, de nom de mode, de titre ni de toucher (remplace l'entrée précédente sur ces points).
