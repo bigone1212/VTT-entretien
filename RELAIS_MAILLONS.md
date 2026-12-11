@@ -1,3 +1,7 @@
+# Déploiement — 11/12/2026 — version test
+
+- À la demande de Math (« Deploie »), le commit 3985702 (encart Autonomie sur l'Accueil) est « live » sur maillons-test-2026 (dep-dce5g65g1s2s73aq7p6g). Rien envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : encart Autonomie déplacé sur l'Accueil (version test)
 
 - Demande de Math : mot « Autonomie » au-dessus des barres, et l'encart sur l'onglet Accueil avec le fond du thème.
