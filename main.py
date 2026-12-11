@@ -2608,6 +2608,11 @@ def accueil():
             .purion .purion-mode { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
             .purion .purion-km { font-size: 1.6rem; text-align: center; }
             .purion .purion-barre { height: 11px; background: #9aa0a6; }
+            .purion .purion-nom { font-size: 0.78rem; text-align: center; letter-spacing: 0.02em; white-space: nowrap; color: #9aa0a6; }
+            .purion .purion-turbo .purion-nom { color: #e30613; }
+            .purion .purion-emtb .purion-nom { color: #4b12ff; }
+            .purion .purion-tour .purion-nom { color: #1485ff; }
+            .purion .purion-eco .purion-nom { color: #4cc417; }
             .purion .purion-turbo .purion-barre { background: #e30613; }
             .purion .purion-emtb .purion-barre { background: #4b12ff; }
             .purion .purion-tour .purion-barre { background: #1485ff; }
@@ -13743,7 +13748,7 @@ def accueil():
                     const colonne = bloc('purion-mode purion-' + (classes[String(m.nom).toLowerCase()] || 'autre'));
                     colonne.setAttribute('role', 'img');
                     colonne.setAttribute('aria-label', m.nom + ' : environ ' + Math.round(m.km) + ' km');
-                    colonne.append(bloc('purion-km', String(Math.round(m.km))), bloc('purion-barre'));
+                    colonne.append(bloc('purion-km', String(Math.round(m.km))), bloc('purion-barre'), bloc('purion-nom', String(m.nom)));
                     ecran.appendChild(colonne);
                 });
                 return ecran;

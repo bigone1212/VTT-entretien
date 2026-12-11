@@ -1,3 +1,9 @@
+# Mise à jour — 11/12/2026 — Maillons : noms des modes sous les barres (version test)
+
+- Demande de Math : le nom du mode sous chaque barre, de la même couleur que le mode. `ecranPurion()` : ajout de `.purion-nom` (Turbo rouge, eMTB violet, Tour+ bleu, Eco vert), mêmes couleurs que les barres.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices, nuit, jour et 6 thèmes, aucune erreur JavaScript, aucun backslash ajouté. Rouge et violet un peu sombres sur les fonds foncés (Montagne, Anneaux, Noël).
+- Pas déployé, pas envoyé sur `main`.
+
 # Déploiement — 11/12/2026 — version test
 
 - À la demande de Math (« Deploie »), le commit 3985702 (encart Autonomie sur l'Accueil) est « live » sur maillons-test-2026 (dep-dce5g65g1s2s73aq7p6g). Rien envoyé sur `main`.
