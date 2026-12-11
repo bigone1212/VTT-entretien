@@ -1,3 +1,7 @@
+# Vérification — 11/12/2026 — vraie version
+
+- Commit e8b7101 sur `main`, mise en ligne « live » sur vtt-entretien.onrender.com (dep-dce5ku6q1p3s73a5cv60). La version test (e8df9b6, dep-dce5k1t6e07s73dhc5vg) est aussi « live ». Les deux ont le même code.
+
 # Envoi — 11/12/2026 — vers `main` (vraie version)
 
 - À la demande de Math (« Deploie et envoie »), le contenu de la branche de test (e8df9b6) est envoyé sur `main` en un seul commit posé sur main (les deux branches avaient des historiques séparés, mais des fichiers presque identiques : main + les évolutions de la branche de test). Les mentions « Pas déployé, pas envoyé sur main » plus bas sont dépassées pour tout ce qui précède.
