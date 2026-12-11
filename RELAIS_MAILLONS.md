@@ -1,3 +1,9 @@
+# Mise à jour — 11/12/2026 — Maillons : fond de l'Accueil sur TOUS les encarts des onglets (version test)
+
+- Suite de la demande de Math (« le fond des encarts de chaque onglet comme celui de l'encart de l'Accueil »). `main.py`, CSS seulement, thème Maillons : en plus des grands panneaux et des cartes d'Entretien (déjà faits), les encarts intérieurs et ceux de Paramètres et Mon compte prennent le même fond (rayures + dégradé vert sombre, ou fond clair vitré en mode jour) : `.sync-card` (sauf les bilans, déjà faits), `.velo-ligne`, `.fiche-technique-velo`, `.connexion-carte`, `.apparence`, `.mes-reglages` (hors panneau principal de Mon vélo). 3 copies : nuit, jour manuel, jour auto. Les 6 autres thèmes ne changent pas.
+- Essais : navigateur 390x844, nuit et jour, onglets Mon vélo, Sorties, Paramètres, Mon compte, Historique, Entretien, aucune erreur JavaScript, aucun backslash ajouté.
+- Le déploiement précédent (c8becac, fond des grands panneaux) est « live » sur maillons-test-2026. Celui-ci n'est pas déployé ni envoyé sur `main`.
+
 # Mise à jour — 10/12/2026 — Maillons : fond de l'Accueil repris sur les autres onglets (version test)
 
 - Demande de Math : que les fonds de tous les onglets soient comme celui de l'Accueil. `main.py`, CSS seulement, thème Maillons uniquement (les 6 autres thèmes ne changent pas) : le grand panneau de Historique, Sorties (`.history-section`) et Mon vélo (`#blocAjouterVelo`) prend le fond du panneau de l'Accueil (rayures + dégradé vert sombre, cadre acier, halo) ; les cartes de l'onglet Entretien (`#page-entretien .card`) prennent le même dégradé sans cadre. Version jour : le fond clair vitré de l'Accueil (3 copies : nuit, jour manuel, jour auto). Les rubriques imbriquées de Mon vélo gardent leur style.
