@@ -2600,6 +2600,23 @@ def accueil():
                 opacity: 0.85;
             }
 
+            .accueil-cadran small.bat-km.bat-km { text-transform: none; letter-spacing: 0.02em; font-weight: 800; }
+            :root:not([data-amb]) .accueil-cadran small.bat-km.bat-km { text-transform: none; letter-spacing: 0.02em; font-size: max(10px, calc(var(--d) * 0.085)); color: #e9fbff; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; } }
+            .purion { display: flex; gap: 5px; padding: 4px 2px 8px; font-weight: 800; line-height: 1.15; }
+            .purion .purion-mode { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+            .purion .purion-km { font-size: 1.6rem; text-align: center; }
+            .purion .purion-barre { height: 11px; background: #9aa0a6; }
+            .purion .purion-nom { font-size: 0.78rem; text-align: center; letter-spacing: 0.02em; white-space: nowrap; color: #9aa0a6; }
+            .purion .purion-turbo .purion-nom { color: #e30613; }
+            .purion .purion-emtb .purion-nom { color: #4b12ff; }
+            .purion .purion-tour .purion-nom { color: #1485ff; }
+            .purion .purion-eco .purion-nom { color: #4cc417; }
+            .purion .purion-turbo .purion-barre { background: #e30613; }
+            .purion .purion-emtb .purion-barre { background: #4b12ff; }
+            .purion .purion-tour .purion-barre { background: #1485ff; }
+            .purion .purion-eco .purion-barre { background: #4cc417; }
             .sync-card {
                 background: var(--card-bg);
                 padding: 14px;
@@ -3216,7 +3233,7 @@ def accueil():
             .bilan-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
             .bilan-tuile { padding: 10px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; }
             .bilan-tuile .bilan-lib { display: block; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; }
-            .bilan-tuile strong { display: block; margin-top: 2px; font-size: 1.05rem; }
+            .bilan-tuile strong { display: block; margin-top: 2px; font-size: 1.45rem; font-weight: 800; color: var(--accent); }
             .bilan-evo { display: block; margin-top: 2px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
             .bilan-evo.haut { color: var(--success); }
             .bilan-barres { display: flex; align-items: flex-end; gap: 5px; height: 120px; margin-top: 4px; }
@@ -3236,7 +3253,7 @@ def accueil():
                 cursor: pointer;
             }
             .bilan-barre i { display: block; width: 100%; min-height: 3px; background: var(--fill); border-radius: 6px 6px 3px 3px; }
-            .bilan-barre[aria-pressed="true"] i { background: var(--accent); }
+            .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, var(--ac1), var(--ac3)); }
             .bilan-barre small { margin-top: 4px; font-size: 0.62rem; white-space: nowrap; }
             .bilan-barre[aria-pressed="true"] small { color: var(--text-color); font-weight: 700; }
             .bilan-note { margin: 8px 0 0; color: var(--text-muted); font-size: 0.74rem; }
@@ -4059,6 +4076,64 @@ def accueil():
             .accueil-bloc .accueil-ligne.bientot strong { white-space: nowrap; }
             .accueil-bloc .accueil-ligne.bientot strong { color: #e07b00; }
             .accueil-sans-titre .accueil-titre { display: none !important; }
+            /* Bilan des interventions : trois tuiles et une frise des 12 derniers mois */
+            .accueil-bloc button.accueil-bilan { display: block; width: 100%; padding: 6px 0 8px; text-align: left; color: inherit; }
+            .accueil-bilan .bilan-tuiles { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; }
+            .accueil-bilan .bilan-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 10px 9px 9px; border-radius: 16px; background: rgba(var(--ac-rgb), 0.10); border: 1px solid rgba(var(--ac-rgb), 0.22); }
+            .accueil-bilan .bilan-t.fort { background: linear-gradient(135deg, var(--ac1), var(--ac3)); border-color: transparent; color: var(--on-grad); box-shadow: 0 6px 16px rgba(var(--ac-rgb), 0.28); }
+            .accueil-bilan .bilan-t small { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; }
+            .accueil-bilan .bilan-t b { font-size: 1.9rem; font-weight: 800; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+            .accueil-bilan .bilan-t.fort b { color: var(--on-grad); font-size: 2.2rem; }
+            .accueil-bilan .bilan-t em { font-style: normal; font-size: 0.68rem; opacity: 0.75; }
+            .accueil-bilan .bilan-t span { margin-top: 4px; font-size: 0.82rem; font-weight: 800; white-space: nowrap; color: var(--text-color); }
+            .accueil-bilan .bilan-t.fort span { color: var(--on-grad); }
+            .accueil-bilan .bilan-frise { display: flex; align-items: flex-end; gap: 4px; height: 58px; margin-top: 12px; padding: 0 2px; }
+            .accueil-bilan .bilan-frise i { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-style: normal; }
+            .accueil-bilan .bilan-frise u { display: block; width: 100%; min-height: 3px; border-radius: 5px 5px 2px 2px; background: rgba(var(--ac-rgb), 0.30); text-decoration: none; transform-origin: bottom; animation: bilanMonte 0.7s ease-out both; }
+            .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, var(--ac1), var(--ac3)); }
+            .accueil-bilan .bilan-frise small { margin-top: 3px; font-size: 0.56rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+            .accueil-bilan .bilan-frise i.mois-en-cours small { color: var(--accent); }
+            .accueil-bilan .bilan-legende { margin: 6px 0 0; font-size: 0.68rem; color: var(--text-muted); text-align: center; }
+            /* Bilan des interventions : un habillage par thème (apparence seulement) */
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t { border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.14); border-left: 4px solid var(--ac1); }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t.fort { background: linear-gradient(135deg, var(--ac2), var(--ac1)); border-left-color: #fff; color: #fff; box-shadow: 0 6px 16px rgba(255,106,61,0.35); }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t small, :root[data-amb="sportif"] .accueil-bilan .bilan-t b { font-style: italic; }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t b { font-weight: 900; }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-t.fort b, :root[data-amb="sportif"] .accueil-bilan .bilan-t.fort span { color: #fff; }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-frise u { border-radius: 2px; background: repeating-linear-gradient(135deg, rgba(255,106,61,0.55) 0 4px, rgba(255,106,61,0.25) 4px 8px); }
+            :root[data-amb="sportif"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: repeating-linear-gradient(135deg, #ff6a3d 0 4px, #d62f12 4px 8px); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t { border-radius: 3px; background: #020405; border: 1px solid rgba(78,230,255,0.45); box-shadow: inset 0 0 12px rgba(78,230,255,0.08); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t.fort { background: #03161b; border-color: var(--ac1); box-shadow: 0 0 14px rgba(78,230,255,0.35), inset 0 0 14px rgba(78,230,255,0.12); color: var(--ac1); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t b, :root[data-amb="numerique"] .accueil-bilan .bilan-t.fort b { color: var(--ac1); text-shadow: 0 0 10px rgba(78,230,255,0.8); font-weight: 600; }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t span, :root[data-amb="numerique"] .accueil-bilan .bilan-t.fort span { color: #bfeaf2; }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-t small, :root[data-amb="numerique"] .accueil-bilan .bilan-t em { color: #7fb8c2; }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-frise u { border-radius: 0; background: repeating-linear-gradient(180deg, rgba(78,230,255,0.55) 0 4px, transparent 4px 6px); }
+            :root[data-amb="numerique"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: repeating-linear-gradient(180deg, #4ee6ff 0 4px, transparent 4px 6px); filter: drop-shadow(0 0 4px rgba(78,230,255,0.9)); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t, :root[data-amb="epure"] .accueil-bilan .bilan-t.fort { background: none; border: none; border-top: 1px solid var(--text-muted); border-radius: 0; box-shadow: none; padding: 8px 2px 4px; color: var(--text-color); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t.fort { border-top: 2px solid var(--text-color); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t b, :root[data-amb="epure"] .accueil-bilan .bilan-t.fort b { font-weight: 300; font-size: 2.3rem; color: var(--text-color); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-t span, :root[data-amb="epure"] .accueil-bilan .bilan-t.fort span { font-weight: 500; color: var(--text-muted); }
+            :root[data-amb="epure"] .accueil-bilan .bilan-frise u { border-radius: 0; width: 28%; background: var(--text-muted); opacity: 0.5; }
+            :root[data-amb="epure"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: var(--text-color); opacity: 1; }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-t { border-radius: 20px; }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-t.fort { background: linear-gradient(160deg, var(--ac1), var(--ac2)); color: var(--on-grad); }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-frise u { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: rgba(var(--ac-rgb), 0.35); }
+            :root[data-amb="montagne"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, #ffffff 0 18%, var(--ac1) 18% 100%); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t { border-radius: 26px; background: transparent; border: 3px solid rgba(var(--ac-rgb), 0.45); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t.fort { background: transparent; color: var(--text-color); border-color: var(--ac1); box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), 0.35), 0 8px 18px rgba(var(--ac-rgb), 0.25); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t.fort b { color: var(--ac1); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-t.fort span { color: var(--text-color); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-frise u { border-radius: 999px; background: transparent; border: 2px solid rgba(var(--ac-rgb), 0.55); }
+            :root[data-amb="anneaux"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, var(--ac1), var(--ac2)); border-color: transparent; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t { border-radius: 18px; background: rgba(46,160,90,0.14); border: 1px solid rgba(46,160,90,0.5); }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t b { color: #4cc27a; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t.fort { background: linear-gradient(160deg, #ff5a4d, #b71c1c); border: 2px solid #fff; color: #fff; box-shadow: 0 6px 16px rgba(229,72,60,0.4); }
+            :root[data-amb="noel"] .accueil-bilan .bilan-t.fort b, :root[data-amb="noel"] .accueil-bilan .bilan-t.fort span { color: #fff; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-frise u { background: rgba(46,160,90,0.55); position: relative; }
+            :root[data-amb="noel"] .accueil-bilan .bilan-frise i:nth-child(even) u { background: rgba(229,72,60,0.55); }
+            :root[data-amb="noel"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, #ffffff 0 14%, #e5483c 14% 100%); }
+            @keyframes bilanMonte { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+            @media (prefers-reduced-motion: reduce) { .accueil-bilan .bilan-frise u { animation: none; } }
             .accueil-compteur { cursor: pointer; text-align: center; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px clamp(6px, 3.5vw, 18px); margin-bottom: 6px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.18), rgba(var(--ac2-rgb),0.08)); border: 1px solid rgba(var(--ac-rgb),0.35); }
             .accueil-rouleaux { display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
             .accueil-temps { flex: none; width: min(106px, 28vw); }
@@ -4090,6 +4165,81 @@ def accueil():
             .accueil-jauge-ronde.bientot strong { color: #e07b00; }
             .accueil-jauge-ronde.ok strong { color: #2e9d5b; }
             .accueil-jauge-nom { font-size: 0.8rem; font-weight: 700; color: var(--text-color); }
+            /* ===== Thème Maillons : compteur et cadrans refaits (apparence seulement ; les couleurs du thème sont gardées) ===== */
+            :root:not([data-amb]) .accueil-jauges { gap: 2px; padding: 16px 6px 12px; margin-bottom: 4px; border-radius: 20px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 140% at 50% 0%, #14414a 0%, #0a232a 55%, #071a20 100%); border: 1px solid rgba(var(--ac-rgb), 0.55); box-shadow: 0 10px 24px rgba(var(--ac-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -18px 30px rgba(0,0,0,0.25); }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { gap: 10px; transition: transform 0.15s ease; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:active { transform: scale(0.96); }
+            :root:not([data-amb]) .accueil-cadran { --cadran-piste: rgba(255,255,255,0.10); width: min(104px, 26.5vw); margin: 4px; justify-content: flex-end; padding-bottom: 3%; box-sizing: border-box; filter: drop-shadow(0 10px 8px rgba(0,0,0,0.45)); }
+            :root:not([data-amb]) .accueil-cadran::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 34%, #164850 0%, #0a2830 50%, #031016 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.40), 0 0 0 4px #20292d, 0 0 0 5.5px rgba(var(--ac-rgb), 0.55), 0 0 0 7px rgba(0,0,0,0.55), 0 0 14px 6px rgba(var(--ac-rgb), 0.22), inset 0 12px 18px rgba(0,0,0,0.78), inset 0 -3px 7px rgba(255,255,255,0.14), inset 0 0 0 1px rgba(255,255,255,0.07); }
+            :root:not([data-amb]) .accueil-cadran::after { content: ''; position: absolute; inset: 3%; border-radius: 50%; background: repeating-conic-gradient(from 224deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 67.5deg), repeating-conic-gradient(from 225.4deg, rgba(255,255,255,0.55) 0 1.2deg, transparent 1.2deg 13.5deg); -webkit-mask: radial-gradient(circle closest-side, transparent 84%, #000 85%, #000 95%, transparent 96%), conic-gradient(from 224deg, #000 0 272deg, transparent 272deg); -webkit-mask-composite: source-in; mask: radial-gradient(circle closest-side, transparent 84%, #000 85%, #000 95%, transparent 96%), conic-gradient(from 224deg, #000 0 272deg, transparent 272deg); mask-composite: intersect; pointer-events: none; }
+            :root:not([data-amb]) .accueil-arc { inset: 11%; -webkit-mask: radial-gradient(circle closest-side, transparent 78%, #000 79.5%), repeating-conic-gradient(from 225deg, #000 0 3.5deg, transparent 3.5deg 4.5deg); -webkit-mask-composite: source-in; mask: radial-gradient(circle closest-side, transparent 78%, #000 79.5%), repeating-conic-gradient(from 225deg, #000 0 3.5deg, transparent 3.5deg 4.5deg); mask-composite: intersect; animation: arcRevele 1.1s ease-out both; }
+            :root:not([data-amb]) .accueil-aiguille { display: block; position: absolute; z-index: 2; left: calc(50% - 1.6px); bottom: 50%; width: 3.2px; height: 40%; border-radius: 2px 2px 1px 1px; transform-origin: 50% 100%; transform: rotate(calc(-135deg + 270deg * var(--part, 0))); filter: drop-shadow(0 0 3px var(--couleur, #4fe3ff)) drop-shadow(0 2px 2px rgba(0,0,0,0.6)); animation: aiguilleBalaye 1.5s cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+            :root:not([data-amb]) .accueil-aiguille::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #ffffff 0%, var(--couleur, #4fe3ff) 100%); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+            :root:not([data-amb]) .accueil-aiguille::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #8fb4bb 45%, #1b3b42 100%); box-shadow: 0 0 0 2px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.6); clip-path: none; }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 5px rgba(229,83,75,0.95)) drop-shadow(0 0 11px rgba(229,83,75,0.55)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 5px rgba(224,123,0,0.95)) drop-shadow(0 0 11px rgba(224,123,0,0.55)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 5px rgba(46,157,91,0.95)) drop-shadow(0 0 11px rgba(46,157,91,0.55)); }
+            :root:not([data-amb]) .accueil-cadran strong, .accueil-cadran small { position: relative; z-index: 1; }
+            :root:not([data-amb]) .accueil-cadran strong { margin-top: 0; font-size: 1.5rem; line-height: 1; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 0 10px currentColor, 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-cadran strong.accueil-sante { color: #e9fbff; font-size: 1.05rem; text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.8), 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-cadran small { margin-top: 1px; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(233,251,255,0.62); }
+            :root:not([data-amb]) .accueil-jauge-nom { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(233,251,255,0.80); }
+            :root:not([data-amb]) .accueil-jauge-nom::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--ac-rgb)); box-shadow: 0 0 6px rgba(var(--ac-rgb), 0.8); }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-jauge-nom::before { background: #e5534b; box-shadow: 0 0 6px rgba(229,83,75,0.9); }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-jauge-nom::before { background: #e07b00; box-shadow: 0 0 6px rgba(224,123,0,0.9); }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-jauge-nom::before { background: #2e9d5b; box-shadow: 0 0 6px rgba(46,157,91,0.9); }
+            /* Maillons : cadrans posés dans une face de montre ronde (lunette striée, graduations, trois sous-cadrans) */
+            @supports (width: 1cqw) {
+            :root:not([data-amb]) .accueil-jauges { position: relative; isolation: isolate; container-type: inline-size; display: block; width: min(100%, 340px); aspect-ratio: 1; margin: 10px auto 14px; padding: 0; gap: 0; border: 0; border-radius: 50%; background: repeating-conic-gradient(rgba(0,0,0,0.38) 0 1.1deg, transparent 1.1deg 2.8deg), conic-gradient(from 20deg, #1a2125, #aab8be 7%, #1f292e 15%, #6c7b82 26%, #10161a 38%, #c3cfd4 50%, #1a2125 60%, #7a8a91 74%, #10161a 86%, #aab8be 95%, #1a2125); box-shadow: 0 22px 36px rgba(0,0,0,0.45), 0 0 0 3px rgba(var(--ac-rgb), 0.50), 0 0 26px 4px rgba(var(--ac-rgb), 0.28), inset 0 0 0 2px rgba(255,255,255,0.35), inset 0 5px 10px rgba(255,255,255,0.18), inset 0 -6px 12px rgba(0,0,0,0.5); }
+            :root:not([data-amb]) .accueil-jauges::before { content: ''; position: absolute; z-index: 0; inset: 6%; border-radius: 50%; background: radial-gradient(130% 62% at 32% 0%, rgba(255,255,255,0.20), transparent 58%), repeating-conic-gradient(rgba(255,255,255,0.045) 0 11deg, transparent 11deg 22deg), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0 1px, transparent 1px 6px), radial-gradient(circle at 50% 30%, #1a5560 0%, #0b2a32 52%, #04131a 100%); box-shadow: 0 0 0 2px rgba(0,0,0,0.75), 0 0 0 3px rgba(255,255,255,0.20), inset 0 12px 26px rgba(0,0,0,0.75), inset 0 -5px 12px rgba(var(--ac-rgb), 0.18); }
+            :root:not([data-amb]) .accueil-jauges::after { content: ''; position: absolute; z-index: 0; inset: 8.2%; border-radius: 50%; background: repeating-conic-gradient(from -2deg, rgb(var(--ac-rgb)) 0 4deg, transparent 4deg 90deg), repeating-conic-gradient(from -0.4deg, rgba(255,255,255,0.65) 0 0.8deg, transparent 0.8deg 6deg); -webkit-mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); filter: drop-shadow(0 0 3px rgba(var(--ac-rgb), 0.9)); pointer-events: none; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde { position: absolute; z-index: 1; width: var(--d); flex: none; gap: 4px; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 28cqw; left: 34cqw; top: 22cqw; z-index: 2; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 28cqw; left: 34cqw; top: 50cqw; z-index: 2; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 36cqw; left: 17cqw; top: 32cqw; z-index: 1; }
+            :root:not([data-amb]) .accueil-cadran { width: 100%; margin: 0; }
+            :root:not([data-amb]) .accueil-cadran strong { font-size: calc(var(--d) * 0.19); }
+            :root:not([data-amb]) .accueil-cadran strong.accueil-sante { font-size: calc(var(--d) * 0.14); }
+            :root:not([data-amb]) .accueil-cadran small { font-size: max(7px, calc(var(--d) * 0.062)); }
+            :root:not([data-amb]) .accueil-jauge-nom { font-size: max(8px, calc(var(--d) * 0.068)); letter-spacing: 0.1em; gap: 4px; white-space: nowrap; }
+            :root:not([data-amb]) .accueil-jauge-nom::before { width: 5px; height: 5px; }
+            :root:not([data-amb]) .accueil-jauges > .accueil-compteur { display: contents; }
+            :root:not([data-amb]) .accueil-jauges > .accueil-compteur::before, :root:not([data-amb]) .accueil-jauges > .accueil-compteur::after { display: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { position: absolute; z-index: 2; left: 76cqw; top: 25cqw; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: max-content; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.9cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 5.4cqw; height: 8.4cqw; font-size: 5.4cqw; line-height: 8.4cqw; border-radius: 1.8cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 8.4cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite { margin-top: 1.6cqw; font-size: max(7px, 2.5cqw); letter-spacing: 0.2em; white-space: nowrap; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite { margin-top: 3cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux, :root:not([data-amb]) .accueil-jauges .heures-fenetre { position: relative; padding: 1.2cqw 1.4cqw; border-radius: 2.2cqw; background: linear-gradient(180deg, #02090c 0%, #0b2830 50%, #02090c 100%); box-shadow: 0 0 0 0.5cqw rgba(255,255,255,0.40), 0 0 0 1.1cqw #20292d, 0 0 0 1.7cqw rgba(var(--ac-rgb), 0.65), 0 0 0 2.2cqw rgba(0,0,0,0.60), 0 2cqw 3.4cqw rgba(0,0,0,0.55), 0 0 5cqw rgba(var(--ac-rgb), 0.25), inset 0 1.2cqw 2.2cqw rgba(0,0,0,0.85); }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux::after, :root:not([data-amb]) .accueil-jauges .heures-fenetre::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(172deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.06) 38%, transparent 52%); pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { background: none; box-shadow: none; border-radius: 0; border-left: 1px solid rgba(var(--ac-rgb), 0.30); color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre:first-child { border-left: 0; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre::after { display: none; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre { padding: 1.2cqw 2.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { display: block; font-size: 5.8cqw; line-height: 1.15; font-weight: 800; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { display: block; margin-top: 3cqw; font-size: max(7px, 2.5cqw); letter-spacing: 0.2em; white-space: nowrap; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { position: absolute; z-index: 2; left: 76cqw; top: 56cqw; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; align-items: center; }
+                        :root:not([data-amb]) .accueil-jauge-ronde.avec-arc .accueil-jauge-nom { display: none; }
+            :root:not([data-amb]) .accueil-nom-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+            :root:not([data-amb]) .accueil-nom-arc text { fill: rgba(233,251,255,0.88); font-size: 5.4px; font-weight: 800; letter-spacing: 0.3px; filter: drop-shadow(0 0 1.5px rgba(0,0,0,0.9)); }
+            :root:not([data-amb]) .accueil-jauge-ronde.retard .accueil-nom-arc text { fill: #ffb3ad; }
+            :root:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #ffcf8a; }
+            :root:not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #9ff0c0; }
+                        :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-cadran, :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) .accueil-cadran { filter: drop-shadow(-2cqw 1.2cqw 2cqw rgba(0,0,0,0.9)) drop-shadow(0 0.7cqw 0.6cqw rgba(0,0,0,0.6)); }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { content: ''; position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: linear-gradient(148deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 28%, transparent 46%), radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,0.24), transparent 70%); }
+            }
+            @keyframes aiguilleBalaye { from { transform: rotate(-135deg); } }
+            @keyframes aiguilleBalayeDemi { from { transform: rotate(-75deg); } }
+            @keyframes arcRevele { from { opacity: 0; transform: rotate(-30deg); } }
+            @media (prefers-reduced-motion: reduce) { .accueil-aiguille, .accueil-arc { animation: none !important; } }
+            :root:not([data-amb]) .accueil-compteur { justify-content: space-evenly; padding: 14px clamp(8px, 3.5vw, 18px) 12px; border-radius: 20px; position: relative; overflow: hidden; background: radial-gradient(120% 140% at 15% 0%, #14414a 0%, #0a232a 55%, #071a20 100%); border: 1px solid rgba(var(--ac-rgb), 0.55); box-shadow: 0 10px 24px rgba(var(--ac-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -18px 30px rgba(0,0,0,0.25); }
+            :root:not([data-amb]) .accueil-compteur::before { content: ''; position: absolute; right: -34px; top: -34px; width: 130px; height: 130px; border-radius: 50%; border: 18px solid rgba(var(--ac-rgb), 0.10); pointer-events: none; }
+            :root:not([data-amb]) .accueil-compteur::after { content: ''; position: absolute; right: 18px; top: 18px; width: 56px; height: 56px; border-radius: 50%; border: 9px solid rgba(var(--ac2-rgb), 0.14); pointer-events: none; }
+            :root:not([data-amb]) .accueil-compteur > * { position: relative; z-index: 1; }
+            :root:not([data-amb]) .accueil-chiffre { position: relative; border-radius: 10px; background: linear-gradient(180deg, #0b1d22 0%, #15404a 49.5%, #040e12 50%, #0d2a32 100%); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.50), inset 0 2px 5px rgba(255,255,255,0.10), 0 5px 12px rgba(0,0,0,0.40); text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) .accueil-chiffre::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(0,0,0,0.45); box-shadow: 0 1px 0 rgba(255,255,255,0.08); pointer-events: none; }
+            :root:not([data-amb]) .accueil-unite { color: rgb(var(--ac-rgb)); letter-spacing: 0.22em; text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.45); }
             @media (prefers-reduced-motion: reduce) { .accueil-bande { transition: none; } }
             .accueil-bloc .activite-seg { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--field-line); }
             .accueil-bloc .activite-seg button { flex: 1; padding: 5px 0; border-radius: 999px; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
@@ -4117,6 +4267,321 @@ def accueil():
             .accueil-bloc button.activite-jour.aujourdhui { border: 2px solid var(--accent); }
             .accueil-bloc button.activite-jour.choisi { outline: 2px solid var(--text-color); }
             .activite-detail { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
+            /* Maillons : Mon activité en tableau de bord de chronographe (panneau sombre, cadre acier, chiffres lumineux, barres en segments LED) */
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges)) { position: relative; overflow: hidden; margin-top: 12px; padding: 12px clamp(10px, 3.5vw, 18px) 12px; border-radius: 22px; border-top: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); color: rgba(233,251,255,0.85); }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges))::before { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 16px solid rgba(var(--ac-rgb), 0.09); pointer-events: none; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges)) > * { position: relative; z-index: 1; }
+            :root:not([data-amb]) .history-section, :root:not([data-amb]) #blocAjouterVelo { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); border: 0; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); }
+            :root:not([data-amb]) #page-entretien .card { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); }
+            :root:not([data-amb]) .sync-card:not(.bilan-sorties), :root:not([data-amb]) .velo-ligne, :root:not([data-amb]) .fiche-technique-velo, :root:not([data-amb]) .connexion-carte, :root:not([data-amb]) .apparence, :root:not([data-amb]) .mes-reglages:not(#blocAjouterVelo) { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.accueil-titre { color: rgb(var(--ac-rgb)); letter-spacing: 0.24em; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-seg { gap: 3px; padding: 3px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #03090c, #0b1d22); box-shadow: inset 0 2px 5px rgba(0,0,0,0.85), 0 0 0 1px rgba(170,184,190,0.40), 0 1px 0 rgba(255,255,255,0.12); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-seg button { color: rgba(233,251,255,0.60); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #f4fbfd 0%, #aebfc5 48%, #6d8087 52%, #c7d6db 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 0 12px rgba(var(--ac-rgb), 0.55), inset 0 1px 0 rgba(255,255,255,0.9); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-fleche { color: rgb(var(--ac-rgb)); text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.7); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-periode { color: rgba(233,251,255,0.65); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-total { margin: 6px auto 8px; padding: 4px 18px 6px; width: fit-content; border-radius: 12px; background: linear-gradient(180deg, #03090c 0%, #0b1f25 100%); box-shadow: inset 0 3px 8px rgba(0,0,0,0.9), 0 0 0 1px rgba(170,184,190,0.45), 0 0 0 3px rgba(0,0,0,0.5), 0 1px 0 3px rgba(255,255,255,0.10); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-total strong { font-size: 2.2rem; letter-spacing: 0.03em; color: #e9fbff; text-shadow: 0 0 12px rgba(var(--ac-rgb), 0.85), 0 0 3px rgba(var(--ac-rgb), 0.9); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-evo { color: rgba(233,251,255,0.62); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-evo.haut { color: #4fe39a; text-shadow: 0 0 8px rgba(46,157,91,0.8); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .accueil-tuiles { gap: 6px; margin: 4px 0 8px; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .accueil-tuile { padding: 6px 4px; border: 0; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.35), inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 8px rgba(0,0,0,0.35); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .accueil-tuile + .accueil-tuile { border-left: 0; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .accueil-tuile strong { color: #e9fbff; font-size: 1.1rem; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.75); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .accueil-tuile span { color: rgba(233,251,255,0.58); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-graphe { padding: 8px 6px 6px; border-radius: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.38), rgba(0,0,0,0.12)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-colonne { color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-valeur { color: #e9fbff; text-shadow: 0 0 7px rgba(var(--ac-rgb), 0.7); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-piste { background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-piste span { background: linear-gradient(180deg, #e9fbff 0%, rgb(var(--ac-rgb)) 40%, rgb(var(--ac2-rgb)) 100%); -webkit-mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); filter: drop-shadow(0 0 4px rgba(var(--ac-rgb), 0.85)); border-radius: 3px 3px 0 0; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-colonne.aujourdhui { color: rgb(var(--ac-rgb)); text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.8); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-colonne.choisi .activite-piste { box-shadow: inset 0 0 0 2px rgb(var(--ac-rgb)), 0 0 10px rgba(var(--ac-rgb), 0.6); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-entete { color: rgba(233,251,255,0.50); letter-spacing: 0.1em; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour { height: auto; width: 100%; max-width: 34px; justify-self: center; aspect-ratio: 1; border-radius: 50%; border: 0; background: rgba(255,255,255,0.05); box-shadow: inset 0 1px 3px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08); color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.roule { color: #04161b; box-shadow: 0 0 10px rgba(var(--ac-rgb), 0.65), inset 0 1px 0 rgba(255,255,255,0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.aujourdhui { border: 0; box-shadow: 0 0 0 2px rgb(var(--ac-rgb)), 0 0 10px rgba(var(--ac-rgb), 0.7); color: #e9fbff; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.aujourdhui.roule { color: #04161b; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] button.activite-jour.choisi { outline: 2px solid #e9fbff; outline-offset: 1px; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="activite"] .activite-detail { color: rgba(233,251,255,0.62); letter-spacing: 0.04em; }
+            /* Maillons : bilans des onglets Sorties et Historique dans le meme panneau lumineux que l'Accueil */
+            :root:not([data-amb]) #bilanSorties, :root:not([data-amb]) #recordsSorties, :root:not([data-amb]) #bilanHistorique { padding: 0; border: 0; border-radius: 22px; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); color: rgba(233,251,255,0.85); margin: 6px auto 16px auto; }
+            :root:not([data-amb]) #bilanSorties > summary, :root:not([data-amb]) #recordsSorties > summary, :root:not([data-amb]) #bilanHistorique > summary { color: rgb(var(--ac-rgb)); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) #bilanSorties > summary::after, :root:not([data-amb]) #recordsSorties > summary::after, :root:not([data-amb]) #bilanHistorique > summary::after { border-color: rgb(var(--ac-rgb)); }
+            :root:not([data-amb]) #bilanSorties .bilan-resume, :root:not([data-amb]) #recordsSorties .bilan-resume, :root:not([data-amb]) #bilanHistorique .bilan-resume { color: rgba(233,251,255,0.65); letter-spacing: 0.04em; text-transform: none; }
+            :root:not([data-amb]) #bilanSorties .bilan-seg, :root:not([data-amb]) #recordsSorties .bilan-seg, :root:not([data-amb]) #bilanHistorique .bilan-seg { gap: 3px; padding: 3px; border-radius: 999px; background: linear-gradient(180deg, #03090c, #0b1d22); box-shadow: inset 0 2px 5px rgba(0,0,0,0.85), 0 0 0 1px rgba(170,184,190,0.40), 0 1px 0 rgba(255,255,255,0.12); }
+            :root:not([data-amb]) #bilanSorties .bilan-seg button, :root:not([data-amb]) #recordsSorties .bilan-seg button, :root:not([data-amb]) #bilanHistorique .bilan-seg button { border: 0; border-radius: 999px; background: none; color: rgba(233,251,255,0.60); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; padding-left: 2px; padding-right: 2px; }
+            :root:not([data-amb]) #bilanSorties .bilan-seg button[aria-pressed="true"], :root:not([data-amb]) #recordsSorties .bilan-seg button[aria-pressed="true"], :root:not([data-amb]) #bilanHistorique .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #f4fbfd 0%, #aebfc5 48%, #6d8087 52%, #c7d6db 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 0 12px rgba(var(--ac-rgb), 0.55), inset 0 1px 0 rgba(255,255,255,0.9); }
+            :root:not([data-amb]) #bilanSorties .bilan-titre, :root:not([data-amb]) #recordsSorties .bilan-titre, :root:not([data-amb]) #bilanHistorique .bilan-titre { color: rgba(233,251,255,0.65); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+            :root:not([data-amb]) #bilanSorties .bilan-tuile, :root:not([data-amb]) #recordsSorties .bilan-tuile, :root:not([data-amb]) #bilanHistorique .bilan-tuile { border: 0; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.35), inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 8px rgba(0,0,0,0.35); }
+            :root:not([data-amb]) #bilanSorties .bilan-tuile .bilan-lib, :root:not([data-amb]) #recordsSorties .bilan-tuile .bilan-lib, :root:not([data-amb]) #bilanHistorique .bilan-tuile .bilan-lib { color: rgba(233,251,255,0.62); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+            :root:not([data-amb]) #bilanSorties .bilan-tuile strong, :root:not([data-amb]) #recordsSorties .bilan-tuile strong, :root:not([data-amb]) #bilanHistorique .bilan-tuile strong { color: #e9fbff; text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.85), 0 0 2px rgba(var(--ac-rgb), 0.9); }
+            :root:not([data-amb]) #bilanSorties .bilan-evo, :root:not([data-amb]) #recordsSorties .bilan-evo, :root:not([data-amb]) #bilanHistorique .bilan-evo { color: rgba(233,251,255,0.62); }
+            :root:not([data-amb]) #bilanSorties .bilan-evo.haut, :root:not([data-amb]) #recordsSorties .bilan-evo.haut, :root:not([data-amb]) #bilanHistorique .bilan-evo.haut { color: #4fe39a; text-shadow: 0 0 8px rgba(46,157,91,0.8); }
+            :root:not([data-amb]) #bilanSorties .bilan-barres, :root:not([data-amb]) #recordsSorties .bilan-barres, :root:not([data-amb]) #bilanHistorique .bilan-barres { padding: 10px 8px 6px; border-radius: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.38), rgba(0,0,0,0.12)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08); box-sizing: content-box; }
+            :root:not([data-amb]) #bilanSorties .bilan-barre, :root:not([data-amb]) #recordsSorties .bilan-barre, :root:not([data-amb]) #bilanHistorique .bilan-barre { color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) #bilanSorties .bilan-barre i, :root:not([data-amb]) #recordsSorties .bilan-barre i, :root:not([data-amb]) #bilanHistorique .bilan-barre i { border-radius: 2px 2px 0 0; background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.45)); -webkit-mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); opacity: 0.6; }
+            :root:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] i, :root:not([data-amb]) #recordsSorties .bilan-barre[aria-pressed="true"] i, :root:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, #e9fbff 0%, rgb(var(--ac-rgb)) 40%, rgb(var(--ac2-rgb)) 100%); opacity: 1; filter: drop-shadow(0 0 4px rgba(var(--ac-rgb), 0.85)); }
+            :root:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] small, :root:not([data-amb]) #recordsSorties .bilan-barre[aria-pressed="true"] small, :root:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] small { color: rgb(var(--ac-rgb)); text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.8); }
+            :root:not([data-amb]) #bilanSorties .bilan-note, :root:not([data-amb]) #recordsSorties .bilan-note, :root:not([data-amb]) #bilanHistorique .bilan-note { color: rgba(233,251,255,0.50); }
+            /* Maillons : plus de boitier rond. Cadrans et compteurs gardes, poses dans le meme panneau que Mon activite, trio decale a gauche, batterie plus vive */
+            @supports (width: 1cqw) {
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding-top: 8px; padding-bottom: 6px; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"]) { margin-top: 8px; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { aspect-ratio: 100 / 61; margin: 0 auto; border-radius: 0; background: none; box-shadow: none; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges::before, :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges::after { display: none; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { left: 28cqw; top: 4cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { left: 28cqw; top: 32cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { left: 11cqw; top: 14cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { top: 7cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { top: 38cqw; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { aspect-ratio: 100 / 65; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 30cqw; left: 21cqw; top: 2cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 30cqw; left: 21cqw; top: 33cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 39cqw; left: 3cqw; top: 12cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 67cqw; top: 5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 90cqw; top: 5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 4.4cqw; height: 6.6cqw; font-size: 4.4cqw; line-height: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 4.4cqw; line-height: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 2.6cqw; font-size: max(6px, 1.9cqw); letter-spacing: 0.12em; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 21cqw; bottom: 13cqw; display: flex; flex-direction: column; align-items: center; padding: 1.6cqw 2cqw 1.4cqw; background: none; box-shadow: none; pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(6px, 1.9cqw); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(233,251,255,0.66); }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 6.2cqw; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; color: #eafffb; text-shadow: 0 0 1.4cqw rgb(var(--ac-rgb)), 0 0 4cqw rgba(var(--ac-rgb), 0.75); }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres { flex: 1; width: 100%; min-height: 0; display: flex; gap: 1cqw; margin-top: 1cqw; }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres i { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.5cqw; font-style: normal; }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres u { display: block; width: 100%; min-height: 0; border-radius: 0.8cqw 0.8cqw 0 0; text-decoration: none; background: linear-gradient(180deg, #e9fbff 0%, rgb(var(--ac-rgb)) 40%, rgb(var(--ac2-rgb)) 100%); -webkit-mask: repeating-linear-gradient(0deg, #000 0 0.9cqw, transparent 0.9cqw 1.5cqw); mask: repeating-linear-gradient(0deg, #000 0 0.9cqw, transparent 0.9cqw 1.5cqw); filter: drop-shadow(0 0 1cqw rgba(var(--ac-rgb), 0.85)); }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(6px, 1.9cqw); font-weight: 700; color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) .accueil-bloc .accueil-jauges button.accueil-annee { position: absolute; z-index: 2; left: 54cqw; right: 1.5cqw; top: 53cqw; width: auto; display: flex; flex-direction: column; align-items: center; gap: 0.2cqw; padding: 0; background: none; border: 0; box-shadow: none; text-align: center; color: inherit; cursor: pointer; }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee small { font-size: max(6px, 1.9cqw); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(233,251,255,0.66); }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee strong { font-size: 3.6cqw; line-height: 1.1; font-weight: 800; color: #eafffb; text-shadow: 0 0 1.2cqw rgb(var(--ac-rgb)), 0 0 3.4cqw rgba(var(--ac-rgb), 0.7); }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 3.6cqw; line-height: 1.1; font-weight: 800; color: rgb(var(--ac-rgb)); text-shadow: 0 0 1.2cqw rgba(var(--ac-rgb), 0.8); }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: rgb(var(--ac-rgb)); text-shadow: 0 0 1.2cqw rgba(var(--ac-rgb), 0.9); }
+            /* Maillons : Bilan des interventions dans le meme panneau (tuiles de verre, chiffres lumineux, frise en segments) */
+            :root:not([data-amb]) .accueil-bloc[data-partie="autonomie"] button.accueil-titre { color: rgb(var(--ac-rgb)); letter-spacing: 0.24em; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] button.accueil-titre { color: rgb(var(--ac-rgb)); letter-spacing: 0.24em; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-tuiles { gap: 6px; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t { border: 0; border-radius: 12px; color: rgba(233,251,255,0.80); background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.35), inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 8px rgba(0,0,0,0.35); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t.fort { background: linear-gradient(145deg, rgba(var(--ac-rgb), 0.55), rgba(var(--ac2-rgb), 0.28)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.85), inset 0 1px 0 rgba(255,255,255,0.30), 0 0 16px rgba(var(--ac-rgb), 0.45), 0 4px 8px rgba(0,0,0,0.35); color: #e9fbff; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t small { opacity: 1; letter-spacing: 0.02em; font-size: 0.55rem; color: rgba(233,251,255,0.62); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t b, :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t.fort b { color: #e9fbff; text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.85), 0 0 2px rgba(var(--ac-rgb), 0.9); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t em { opacity: 1; color: rgba(233,251,255,0.62); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t span, :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t.fort span { color: #e9fbff; text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-frise { padding: 8px 6px 4px; border-radius: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.38), rgba(0,0,0,0.12)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08); box-sizing: content-box; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-frise u { border-radius: 2px 2px 0 0; background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.45)); -webkit-mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); mask: repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px); opacity: 0.6; }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-frise i.mois-en-cours u { background: linear-gradient(180deg, #e9fbff 0%, rgb(var(--ac-rgb)) 40%, rgb(var(--ac2-rgb)) 100%); opacity: 1; filter: drop-shadow(0 0 4px rgba(var(--ac-rgb), 0.85)); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-frise small { color: rgba(233,251,255,0.55); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-frise i.mois-en-cours small { color: rgb(var(--ac-rgb)); text-shadow: 0 0 8px rgba(var(--ac-rgb), 0.8); }
+            :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-legende { color: rgba(233,251,255,0.55); letter-spacing: 0.04em; }
+            /* Maillons : la face prend tout l'ecran du telephone (mise en page en hauteur : compteurs, trio de cadrans, puis semaine et annee) */
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement):has(> .accueil-bloc[data-partie="compteur"] > .accueil-jauges) { padding: 0; background: none; border: 0; box-shadow: none; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding: 8px 6px 8px; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { width: min(100%, calc((100vh - 310px) * 100 / 158)); width: min(100%, calc((100dvh - 310px) * 100 / 158)); aspect-ratio: 100 / 158; margin: 0 auto; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { --d: 42cqw; left: 54cqw; top: 29cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) { --d: 42cqw; left: 54cqw; top: 75cqw; }
+            :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(3) { --d: 58cqw; left: 4cqw; top: 44cqw; }
+            :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(1), :root:not([data-amb]) .accueil-jauges:not(:has(.accueil-jauge-ronde.batterie)) button.accueil-jauge-ronde:nth-child(2) { left: 29cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km { left: 28cqw; top: 3.5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-temps { left: 72cqw; top: 3.5cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-chiffre { width: 6.1cqw; height: 9.2cqw; font-size: 6.1cqw; line-height: 9.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-bande span { height: 9.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-rouleaux { gap: 0.7cqw; }
+            :root:not([data-amb]) .accueil-jauges .heures-fenetre strong { font-size: 6.1cqw; line-height: 9.2cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 3cqw; font-size: max(7px, 2.3cqw); }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { left: 3cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; padding: 1.6cqw 2cqw 0; }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+            :root:not([data-amb]) .accueil-jauges.face-libre :is(button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+            :root:not([data-amb]) .accueil-jauges .face-appui { filter: brightness(1.18); transition: filter 2s ease-in; }
+            :root:not([data-amb]) .accueil-jauges .face-deplace { filter: drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); z-index: 40 !important; cursor: grabbing; transition: none; }
+            :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(0, 0, 0, 0.55)); }
+            :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde.face-appui { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(0, 0, 0, 0.55)) brightness(1.18); }
+            :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde.face-deplace { filter: drop-shadow(0 3cqw 3.2cqw rgba(0, 0, 0, 0.6)) drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(18, 52, 59, 0.38)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde.face-deplace { filter: drop-shadow(0 3cqw 3.2cqw rgba(18, 52, 59, 0.45)) drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)); }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(7px, 2.2cqw); }
+            :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 7cqw; }
+            :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(7px, 2.2cqw); }
+            :root:not([data-amb]) .accueil-bloc .accueil-jauges button.accueil-annee { left: 51cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; justify-content: center; padding: 1.6cqw 0 0; gap: 0.8cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee small { font-size: max(7px, 2.2cqw); }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee strong { font-size: 4.4cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 6.6cqw; }
+            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: brightness(0.92) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
+            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.5) brightness(1.2) drop-shadow(0 0 0.6cqw var(--couleur)); }
+            :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: #ffffff; font-weight: 800; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-size: max(7px, calc(var(--d) * 0.062)); font-weight: 800; line-height: 1; color: rgba(233,251,255,0.72); pointer-events: none; }
+            }
+            /* ===== Maillons, version JOUR : montre claire (suit Réglages : Jour, ou Auto avec téléphone en mode clair) ===== */
+            @supports (width: 1cqw) {
+            :root[data-theme="light"]:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
+            :root[data-theme="light"]:not([data-amb]) .history-section, :root[data-theme="light"]:not([data-amb]) #blocAjouterVelo { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); border: 0; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); }
+            :root[data-theme="light"]:not([data-amb]) #page-entretien .card { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root[data-theme="light"]:not([data-amb]) .sync-card:not(.bilan-sorties), :root[data-theme="light"]:not([data-amb]) .velo-ligne, :root[data-theme="light"]:not([data-amb]) .fiche-technique-velo, :root[data-theme="light"]:not([data-amb]) .connexion-carte, :root[data-theme="light"]:not([data-amb]) .apparence, :root[data-theme="light"]:not([data-amb]) .mes-reglages:not(#blocAjouterVelo) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran { --cadran-piste: rgba(18,52,59,0.13); filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eef6f6 52%, #c7dcde 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.95), 0 0 0 4px #9fb0b5, 0 0 0 5.5px rgba(var(--ac-rgb), 0.55), 0 0 0 7px rgba(0,0,0,0.35), 0 0 10px 4px rgba(var(--ac-rgb), 0.14), inset 0 8px 14px rgba(0,0,0,0.16), inset 0 -3px 7px rgba(255,255,255,0.85), inset 0 0 0 1px rgba(0,0,0,0.08); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran::after { background: repeating-conic-gradient(from 224deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 67.5deg), repeating-conic-gradient(from 225.4deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 13.5deg); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 3px rgba(229,83,75,0.45)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 3px rgba(224,123,0,0.45)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 3px rgba(46,157,91,0.45)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-aiguille { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.35)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-aiguille::before { background: linear-gradient(180deg, #1d3f46 0%, var(--couleur, #0b6a74) 100%); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran strong { text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran strong.accueil-sante { color: #12343b; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran small { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-nom-arc text { fill: rgba(18,52,59,0.88); filter: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.retard .accueil-nom-arc text { fill: #b3261e; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #9a5200; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #1c7a45; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-cadran, :root[data-theme="light"]:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) .accueil-cadran { filter: drop-shadow(-1.5cqw 1cqw 1.6cqw rgba(0,0,0,0.30)) drop-shadow(0 0.6cqw 0.5cqw rgba(0,0,0,0.20)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.25)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.3) drop-shadow(0 0 0.5cqw var(--couleur)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: var(--couleur); text-shadow: 0 1px 0 rgba(255,255,255,0.9), 0 0 1.4cqw rgba(255,255,255,0.9); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { color: rgba(18,52,59,0.72); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-unite { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-semaine small, :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-annee small { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-semaine strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-annee strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-annee span { color: var(--accent); text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .semaine-barres u { background: linear-gradient(180deg, rgb(var(--ac-rgb)) 0%, rgb(var(--ac2-rgb)) 100%); filter: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .semaine-barres b { color: rgba(18,52,59,0.55); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-rouleaux, :root[data-theme="light"]:not([data-amb]) .accueil-jauges .heures-fenetre { background: linear-gradient(180deg, #ffffff 0%, #e6f1f2 52%, #c9dde0 100%); box-shadow: 0 0 0 0.5cqw rgba(255,255,255,0.95), 0 0 0 1.1cqw #aebfc4, 0 0 0 1.7cqw rgba(var(--ac-rgb), 0.55), 0 0 0 2.2cqw rgba(255,255,255,0.55), 0 1.6cqw 2.6cqw rgba(18,52,59,0.28), inset 0 0.8cqw 1.6cqw rgba(18,52,59,0.18); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-rouleaux::after, :root[data-theme="light"]:not([data-amb]) .accueil-jauges .heures-fenetre::after { background: linear-gradient(172deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.30) 38%, transparent 55%); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-chiffre { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.9); border-left-color: rgba(18,52,59,0.22); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .heures-fenetre strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.9); }
+            @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .history-section, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #blocAjouterVelo { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); border: 0; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #page-entretien .card { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .sync-card:not(.bilan-sorties), :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .velo-ligne, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .fiche-technique-velo, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .connexion-carte, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .apparence, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .mes-reglages:not(#blocAjouterVelo) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran { --cadran-piste: rgba(18,52,59,0.13); filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eef6f6 52%, #c7dcde 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.95), 0 0 0 4px #9fb0b5, 0 0 0 5.5px rgba(var(--ac-rgb), 0.55), 0 0 0 7px rgba(0,0,0,0.35), 0 0 10px 4px rgba(var(--ac-rgb), 0.14), inset 0 8px 14px rgba(0,0,0,0.16), inset 0 -3px 7px rgba(255,255,255,0.85), inset 0 0 0 1px rgba(0,0,0,0.08); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::after { background: repeating-conic-gradient(from 224deg, rgba(var(--ac-rgb), 1) 0 3deg, transparent 3deg 67.5deg), repeating-conic-gradient(from 225.4deg, rgba(18,52,59,0.55) 0 1.2deg, transparent 1.2deg 13.5deg); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.retard .accueil-arc { filter: drop-shadow(0 0 3px rgba(229,83,75,0.45)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.bientot .accueil-arc { filter: drop-shadow(0 0 3px rgba(224,123,0,0.45)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.ok .accueil-arc { filter: drop-shadow(0 0 3px rgba(46,157,91,0.45)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-aiguille { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.35)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-aiguille::before { background: linear-gradient(180deg, #1d3f46 0%, var(--couleur, #0b6a74) 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran strong { text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran strong.accueil-sante { color: #12343b; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran small { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-nom-arc text { fill: rgba(18,52,59,0.88); filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.retard .accueil-nom-arc text { fill: #b3261e; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.bientot .accueil-nom-arc text { fill: #9a5200; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauge-ronde.ok .accueil-nom-arc text { fill: #1c7a45; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) .accueil-cadran, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(2) .accueil-cadran { filter: drop-shadow(-1.5cqw 1cqw 1.6cqw rgba(0,0,0,0.30)) drop-shadow(0 0.6cqw 0.5cqw rgba(0,0,0,0.20)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.25)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.3) drop-shadow(0 0 0.5cqw var(--couleur)); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: var(--couleur); text-shadow: 0 1px 0 rgba(255,255,255,0.9), 0 0 1.4cqw rgba(255,255,255,0.9); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { color: rgba(18,52,59,0.72); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-unite { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-semaine small, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-annee small { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-semaine strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-annee strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-annee span { color: var(--accent); text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .semaine-barres u { background: linear-gradient(180deg, rgb(var(--ac-rgb)) 0%, rgb(var(--ac2-rgb)) 100%); filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .semaine-barres b { color: rgba(18,52,59,0.55); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-rouleaux, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .heures-fenetre { background: linear-gradient(180deg, #ffffff 0%, #e6f1f2 52%, #c9dde0 100%); box-shadow: 0 0 0 0.5cqw rgba(255,255,255,0.95), 0 0 0 1.1cqw #aebfc4, 0 0 0 1.7cqw rgba(var(--ac-rgb), 0.55), 0 0 0 2.2cqw rgba(255,255,255,0.55), 0 1.6cqw 2.6cqw rgba(18,52,59,0.28), inset 0 0.8cqw 1.6cqw rgba(18,52,59,0.18); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-rouleaux::after, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .heures-fenetre::after { background: linear-gradient(172deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.30) 38%, transparent 55%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .accueil-chiffre { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.9); border-left-color: rgba(18,52,59,0.22); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-jauges .heures-fenetre strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.9); }
+            }
+            }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties, :root[data-theme="light"]:not([data-amb]) #recordsSorties { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties > summary, :root[data-theme="light"]:not([data-amb]) #recordsSorties > summary { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties > summary::after, :root[data-theme="light"]:not([data-amb]) #recordsSorties > summary::after { border-color: var(--accent); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-resume, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-seg, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-seg button, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-seg button[aria-pressed="true"], :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-titre, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-tuile, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-tuile .bilan-lib, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-tuile strong, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-evo, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-evo.haut, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barres, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre i, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] i, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] small, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties .bilan-note, :root[data-theme="light"]:not([data-amb]) #recordsSorties .bilan-note { color: rgba(18,52,59,0.55); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique > summary { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique > summary::after { border-color: var(--accent); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique .bilan-note { color: rgba(18,52,59,0.55); }
+            @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties > summary, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties > summary { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties > summary::after, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties > summary::after { border-color: var(--accent); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-resume, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-seg, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-seg button, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-titre, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-tuile, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-tuile .bilan-lib, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-tuile strong, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-evo, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-evo.haut, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barres, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre i, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] i, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-barre[aria-pressed="true"] small, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties .bilan-note, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties .bilan-note { color: rgba(18,52,59,0.55); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95); color: rgba(18,52,59,0.85); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique > summary { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique > summary::after { border-color: var(--accent); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-resume { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-seg { background: linear-gradient(180deg, #cddbdd, #e8f1f2); box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 0 0 1px rgba(150,168,174,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-seg button { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-seg button[aria-pressed="true"] { color: #04161b; background: linear-gradient(180deg, #ffffff 0%, #c4d3d8 48%, #8ea2a9 52%, #dbe6ea 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.95); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-titre { color: rgba(18,52,59,0.65); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-tuile { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(214,230,232,0.9)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.40), inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 6px rgba(0,0,0,0.12); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-tuile .bilan-lib { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-tuile strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-evo { color: rgba(18,52,59,0.62); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-evo.haut { color: #1c7a45; text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barres { background: linear-gradient(180deg, rgba(0,0,0,0.07), rgba(0,0,0,0.02)); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre { color: rgba(18,52,59,0.60); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre i { background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.85), rgba(var(--ac2-rgb), 0.50)); opacity: 0.65; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] i { background: linear-gradient(180deg, rgb(var(--ac-rgb)), rgb(var(--ac2-rgb))); opacity: 1; filter: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-barre[aria-pressed="true"] small { color: var(--accent); text-shadow: none; }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique .bilan-note { color: rgba(18,52,59,0.55); }
+            }
+            /* Maillons, version JOUR : effet vitre bien visible (reflet net, verre teinté, ombre en bas à droite) */
+            @supports (width: 1cqw) {
+            :root[data-theme="light"]:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #f4fafa 0%, #dbeaec 55%, #b3ccd0 100%); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { background: radial-gradient(64% 30% at 36% 11%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.38) 50%, transparent 76%), linear-gradient(150deg, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0) 32%), radial-gradient(circle at 50% 50%, rgba(80,140,155,0) 58%, rgba(60,120,135,0.30) 100%), linear-gradient(330deg, rgba(0,70,85,0.24) 0%, transparent 42%); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.95), inset 0 3px 6px rgba(255,255,255,0.85), inset -3px -5px 10px rgba(0,60,75,0.30); }
+            @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #f4fafa 0%, #dbeaec 55%, #b3ccd0 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { background: radial-gradient(64% 30% at 36% 11%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.38) 50%, transparent 76%), linear-gradient(150deg, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0) 32%), radial-gradient(circle at 50% 50%, rgba(80,140,155,0) 58%, rgba(60,120,135,0.30) 100%), linear-gradient(330deg, rgba(0,70,85,0.24) 0%, transparent 42%); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.95), inset 0 3px 6px rgba(255,255,255,0.85), inset -3px -5px 10px rgba(0,60,75,0.30); }
+            }
+            }
+            :root[data-theme="light"]:not([data-amb]) #bilanSorties, :root[data-theme="light"]:not([data-amb]) #recordsSorties { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root[data-theme="light"]:not([data-amb]) #bilanHistorique { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanSorties, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #recordsSorties { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #bilanHistorique { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            }
             .accueil-organiser { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding-right: 42px; margin-bottom: 4px; }
             .accueil-organiser .menu-sortie-btn { top: 0; }
             .accueil-organiser > button:not(.menu-sortie-btn) { font: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--ac-rgb),0.35); background: var(--card-bg); color: var(--accent); cursor: pointer; }
@@ -7573,6 +8038,45 @@ def accueil():
             };
 
             window.addEventListener('hashchange', afficherPage);
+
+            // Balayage du doigt vers la gauche ou la droite : passe à l'onglet suivant ou précédent.
+            (function () {
+                const ORDRE = ['accueil', 'entretien', 'historique', 'reglages', 'sorties'];
+                let depart = null;
+                function zoneDeDefilement(el) {
+                    for (let n = el; n && n !== document.body; n = n.parentElement) {
+                        const st = getComputedStyle(n);
+                        if ((st.overflowX === 'auto' || st.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 4) return true;
+                    }
+                    return false;
+                }
+                document.addEventListener('touchstart', e => {
+                    depart = null;
+                    if (e.touches.length !== 1) return;
+                    const cible = e.target;
+                    if (!cible || !cible.closest) return;
+                    if (cible.closest('input, textarea, select, canvas, dialog, .maplibregl-map, [role="slider"], [draggable="true"], .accueil-organiser')) return;
+                    if (document.querySelector('dialog[open]')) return;
+                    if (typeof accueilOrganise !== 'undefined' && accueilOrganise) return;
+                    if (window.faceDeplace) return;
+                    if (zoneDeDefilement(cible)) return;
+                    depart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+                }, { passive: true });
+                document.addEventListener('touchend', e => {
+                    if (!depart || !e.changedTouches.length) return;
+                    if (window.faceDeplace) { depart = null; return; }
+                    const dx = e.changedTouches[0].clientX - depart.x;
+                    const dy = e.changedTouches[0].clientY - depart.y;
+                    const duree = Date.now() - depart.t;
+                    depart = null;
+                    if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2 || duree > 700) return;
+                    const actuel = (location.hash || '').replace('#', '') || 'accueil';
+                    const i = ORDRE.indexOf(actuel);
+                    if (i < 0) return;
+                    const suivant = ORDRE[i + (dx < 0 ? 1 : -1)];
+                    if (suivant) location.hash = suivant;
+                }, { passive: true });
+            })();
             afficherPage();
 
             function getHeaders() {
@@ -13230,6 +13734,26 @@ def accueil():
             }
 
             // Encadré batterie (données lues chez Bosch, seulement si le vélo est relié à Bosch).
+            // Portées par mode comme le bas de l'écran « Autonomie » du Purion 200 : de Turbo (à gauche) à Eco (à droite).
+            function ecranPurion(modes) {
+                const classes = { 'eco': 'eco', 'eco+': 'eco', 'tour': 'tour', 'tour+': 'tour', 'sport': 'emtb', 'emtb': 'emtb', 'emtb+': 'emtb', 'auto': 'emtb', 'turbo': 'turbo' };
+                const bloc = (classe, texte) => {
+                    const e = document.createElement('div');
+                    e.className = classe;
+                    if (texte) e.textContent = texte;
+                    return e;
+                };
+                const ecran = bloc('purion');
+                modes.slice().reverse().forEach(m => {
+                    const colonne = bloc('purion-mode purion-' + (classes[String(m.nom).toLowerCase()] || 'autre'));
+                    colonne.setAttribute('role', 'img');
+                    colonne.setAttribute('aria-label', m.nom + ' : environ ' + Math.round(m.km) + ' km');
+                    colonne.append(bloc('purion-km', String(Math.round(m.km))), bloc('purion-barre'), bloc('purion-nom', String(m.nom)));
+                    ecran.appendChild(colonne);
+                });
+                return ecran;
+            }
+
             function afficherBatterieBosch(b, kmTotal) {
                 const boite = document.getElementById('batterieBosch');
                 if (!boite) return;
@@ -13291,19 +13815,6 @@ def accueil():
                     bloc.appendChild(piste);
                     bloc.appendChild(aide);
                     boite.appendChild(bloc);
-                }
-                if (Array.isArray(b.modes) && b.modes.length) {
-                    const sous = document.createElement('div');
-                    sous.className = 'portee-bosch';
-                    sous.style.cssText = 'margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:0.9rem; font-weight:700;';
-                    sous.textContent = 'Portée estimée par mode';
-                    boite.appendChild(sous);
-                    b.modes.forEach(m => ligne(m.nom, '≈ ' + fmt(m.km, 0) + ' km'));
-                    const aidePortee = document.createElement('div');
-                    aidePortee.className = 'form-help';
-                    aidePortee.style.cssText = 'margin-top:2px;';
-                    aidePortee.textContent = 'Portée annoncée par Bosch pour chaque mode : indicative, elle dépend du terrain, du poids et de la température.';
-                    boite.appendChild(aidePortee);
                 }
                 const note = document.createElement('div');
                 note.className = 'form-help';
@@ -13376,6 +13887,9 @@ def accueil():
                     aide("Capacité de la batterie inconnue : indique-la (par exemple 800 Wh) dans la fiche du vélo.");
                 } else {
                     aide("Pour démarrer le calcul, indique le % affiché par eBike Flow, juste après avoir ouvert eBike Flow près du vélo.");
+                }
+                if (d.niveau_portees) {
+                    aide("D'après les portées par mode : environ " + d.niveau_portees.niveau + ' % (portées à ' + d.niveau_portees.rapport + ' % de celles de la batterie pleine). Indicatif : Bosch calcule ces portées avec ta conduite récente.');
                 }
                 if (d.conso_wh_km && !est) {
                     aide('Ta consommation réelle : ' + fmt(d.conso_wh_km, 1) + ' Wh/km.');
@@ -13569,24 +14083,9 @@ def accueil():
                 return '<svg class="accueil-seg" viewBox="-1 -1 ' + (26 * texte.length - 4) + ' 38" aria-hidden="true">' + chiffresSegments(texte) + '</svg>';
             }
             // Chronomètre à écran noir et chiffres lumineux (7 segments) pour le temps roulé.
+            // Heures roulées : une fenêtre d'affichage, de même style que celle du compteur kilométrique.
             function chronoAccueil(temps) {
-                const largeur = 26 * temps.length - 6;
-                const echelle = Math.min(0.8, 52 / largeur);
-                // Un « 1 » en tête n'allume que sa droite : on centre sur ce qui est réellement allumé.
-                const debut = temps.charAt(0) === '1' ? 18 : 2;
-                const chiffres = chiffresSegments(temps);
-                return '<svg viewBox="0 0 100 112" aria-hidden="true">'
-                    + '<defs><linearGradient id="chromeAccueil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
-                    + '<stop offset="0.45" stop-color="#9aa6ad"/><stop offset="0.7" stop-color="#eef2f4"/><stop offset="1" stop-color="#6f7a81"/></linearGradient></defs>'
-                    + '<circle cx="50" cy="8" r="6.5" fill="none" stroke="url(#chromeAccueil)" stroke-width="3"/>'
-                    + '<rect x="44" y="13" width="12" height="9" rx="2" fill="url(#chromeAccueil)"/>'
-                    + '<rect x="14" y="21" width="9" height="10" rx="2" fill="url(#chromeAccueil)" transform="rotate(-45 18.5 26)"/>'
-                    + '<rect x="77" y="21" width="9" height="10" rx="2" fill="url(#chromeAccueil)" transform="rotate(45 81.5 26)"/>'
-                    + '<circle cx="50" cy="64" r="46" fill="url(#chromeAccueil)"/>'
-                    + '<circle cx="50" cy="64" r="39" fill="#05090c" stroke="#59646b" stroke-width="1.5"/>'
-                    + '<circle class="tirets" cx="50" cy="64" r="34.5"/>'
-                    + '<g class="valeur" transform="translate(' + (50 - (debut + largeur - 2) * echelle / 2) + ' ' + (64 - 18 * echelle) + ') scale(' + echelle + ')">' + chiffres + '</g>'
-                    + '<text x="50" y="90">HEURES</text></svg>';
+                return '<div class="heures-fenetre"><strong>' + temps + '</strong></div><div class="accueil-unite">heures</div>';
             }
             // Style Montagne : coucher de soleil, reliefs et vététiste.
             function sceneMontagne() {
@@ -13786,33 +14285,225 @@ def accueil():
                 jauge.appendChild(barre);
             }
 
-            // Cadran de santé de la batterie : repris de l'encadré batterie (même valeur, même couleur).
-            function anneauAccueil(rangee, barre, valeur, nom) {
-                const pct = Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
+            // Nom écrit en arc de cercle, à l'intérieur du cadran, le long des graduations (face de montre).
+            let compteNomArc = 0;
+            function nomEnArc(cadran, jauge, texte, grand) {
+                const ns = 'http://www.w3.org/2000/svg';
+                compteNomArc += 1;
+                const id = 'arcNom' + compteNomArc;
+                const svg = document.createElementNS(ns, 'svg');
+                svg.setAttribute('viewBox', '0 0 100 100');
+                svg.setAttribute('class', 'accueil-nom-arc');
+                svg.setAttribute('aria-hidden', 'true');
+                const chemin = document.createElementNS(ns, 'path');
+                chemin.setAttribute('id', id);
+                chemin.setAttribute('d', grand ? 'M 24.9 43.27 A 26 26 0 0 1 75.1 43.27' : 'M 28.75 44.31 A 22 22 0 0 1 71.25 44.31');
+                chemin.setAttribute('fill', 'none');
+                const t = document.createElementNS(ns, 'text');
+                t.setAttribute('style', 'font-size:' + Math.min(grand ? 6 : 7, 54 / (texte.length * 0.74)).toFixed(2) + 'px');
+                const tp = document.createElementNS(ns, 'textPath');
+                tp.setAttribute('href', '#' + id);
+                tp.setAttribute('startOffset', '50%');
+                tp.setAttribute('text-anchor', 'middle');
+                tp.textContent = texte.toUpperCase();
+                t.appendChild(tp);
+                svg.append(chemin, t);
+                cadran.appendChild(svg);
+                jauge.classList.add('avec-arc');
+            }
+
+            // Vrai si la face de montre du thème Maillons est utilisée (batterie en demi-cadran).
+            // Face de montre : un appui long (2 secondes) sur un élément permet de le déplacer librement dans le panneau.
+            const CLE_FACE_POSITIONS = 'maillon_face_pos';
+            const SELECTEUR_FACE = 'button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee';
+            function lirePositionsFace() {
+                try {
+                    const v = JSON.parse(localStorage.getItem(CLE_FACE_POSITIONS) || '{}');
+                    return v && typeof v === 'object' ? v : {};
+                } catch (e) { return {}; }
+            }
+            function ecrirePositionsFace(positions) {
+                try {
+                    if (positions && Object.keys(positions).length) localStorage.setItem(CLE_FACE_POSITIONS, JSON.stringify(positions));
+                    else localStorage.removeItem(CLE_FACE_POSITIONS);
+                } catch (e) { /* stockage indisponible : la disposition ne sera pas gardée */ }
+            }
+            function cleElementFace(el) {
+                if (el.matches('button.accueil-jauge-ronde')) return 'jauge-' + (el.dataset.type || 'x');
+                if (el.matches('.accueil-groupe.km')) return 'km';
+                if (el.matches('.accueil-temps')) return 'heures';
+                if (el.matches('.accueil-semaine')) return 'semaine';
+                if (el.matches('.accueil-annee')) return 'annee';
+                return null;
+            }
+            function poserElementFace(el, pos) {
+                el.style.left = pos.l.toFixed(2) + 'cqw';
+                el.style.top = pos.t.toFixed(2) + 'cqw';
+                if (typeof pos.h === 'number') {
+                    el.style.bottom = 'auto';
+                    el.style.height = pos.h.toFixed(2) + 'cqw';
+                }
+            }
+            function activerDeplacementFace(jauges) {
+                const positions = lirePositionsFace();
+                const ordre = Array.isArray(positions.z) ? positions.z : [];
+                jauges.querySelectorAll(SELECTEUR_FACE).forEach(el => {
+                    const cle = cleElementFace(el);
+                    const pos = cle ? positions[cle] : null;
+                    if (pos && typeof pos.l === 'number' && typeof pos.t === 'number') poserElementFace(el, pos);
+                    // Le dernier élément déplacé passe devant les autres.
+                    const rang = cle ? ordre.indexOf(cle) : -1;
+                    if (rang >= 0) el.style.zIndex = String(10 + rang);
+                });
+                jauges.classList.add('face-libre');
+                let attente = null, actif = null, supprimerClic = false;
+                const finirAttente = () => {
+                    if (attente) { clearTimeout(attente.minuteur); attente.el.classList.remove('face-appui'); attente = null; }
+                };
+                jauges.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest(SELECTEUR_FACE)) e.preventDefault(); });
+                jauges.addEventListener('click', e => {
+                    if (supprimerClic) { e.preventDefault(); e.stopPropagation(); supprimerClic = false; }
+                }, true);
+                jauges.addEventListener('pointerdown', e => {
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+                    const el = e.target.closest ? e.target.closest(SELECTEUR_FACE) : null;
+                    if (!el || !jauges.contains(el)) return;
+                    finirAttente();
+                    el.classList.add('face-appui');
+                    attente = {
+                        el: el, x: e.clientX, y: e.clientY, id: e.pointerId,
+                        minuteur: setTimeout(() => {
+                            const cadre = jauges.getBoundingClientRect();
+                            const r = el.getBoundingClientRect();
+                            const u = cadre.width / 100;
+                            actif = { el: el, id: attente.id, x: attente.x, y: attente.y, l0: (r.left - cadre.left) / u, t0: (r.top - cadre.top) / u, w: r.width / u, h: r.height / u, u: u, h0: r.height / u };
+                            el.classList.remove('face-appui');
+                            el.classList.add('face-deplace');
+                            // Les blocs étirés (semaine, année) gardent leur hauteur une fois détachés du bas.
+                            if (el.matches('.accueil-semaine, .accueil-annee')) { el.style.bottom = 'auto'; el.style.height = actif.h.toFixed(2) + 'cqw'; }
+                            try { el.setPointerCapture(actif.id); } catch (err) { /* sans capture, le doigt reste suivi par le panneau */ }
+                            window.faceDeplace = true;
+                            if (navigator.vibrate) navigator.vibrate(40);
+                            attente = null;
+                        }, 2000)
+                    };
+                });
+                jauges.addEventListener('pointermove', e => {
+                    if (attente && Math.hypot(e.clientX - attente.x, e.clientY - attente.y) > 12) finirAttente();
+                    if (!actif || e.pointerId !== actif.id) return;
+                    e.preventDefault();
+                    const hautMax = 158 - actif.h;
+                    const l = Math.max(0, Math.min(100 - actif.w, actif.l0 + (e.clientX - actif.x) / actif.u));
+                    const t = Math.max(0, Math.min(hautMax, actif.t0 + (e.clientY - actif.y) / actif.u));
+                    actif.l = l; actif.t = t;
+                    actif.el.style.left = l.toFixed(2) + 'cqw';
+                    actif.el.style.top = t.toFixed(2) + 'cqw';
+                });
+                const relacher = () => {
+                    finirAttente();
+                    if (!actif) return;
+                    const el = actif.el;
+                    el.classList.remove('face-deplace');
+                    const cle = cleElementFace(el);
+                    if (cle && typeof actif.l === 'number') {
+                        const toutes = lirePositionsFace();
+                        toutes[cle] = { l: actif.l, t: actif.t };
+                        if (el.matches('.accueil-semaine, .accueil-annee')) toutes[cle].h = actif.h0;
+                        const ordre = (Array.isArray(toutes.z) ? toutes.z : []).filter(c => c !== cle);
+                        ordre.push(cle);
+                        toutes.z = ordre;
+                        jauges.querySelectorAll(SELECTEUR_FACE).forEach(x => {
+                            const rang = ordre.indexOf(cleElementFace(x));
+                            if (rang >= 0) x.style.zIndex = String(10 + rang);
+                        });
+                        ecrirePositionsFace(toutes);
+                    }
+                    actif = null;
+                    supprimerClic = true;
+                    setTimeout(() => { supprimerClic = false; window.faceDeplace = false; }, 500);
+                };
+                jauges.addEventListener('pointerup', relacher);
+                jauges.addEventListener('pointercancel', relacher);
+            }
+
+            function faceMontreActive() {
+                return styleAccueil() === 'maillons' && !document.documentElement.hasAttribute('data-amb')
+                    && !!(window.CSS && CSS.supports && CSS.supports('width', '1cqw'));
+            }
+
+            // Cadran de la batterie : niveau restant estimé si on le connaît, sinon santé repris de l'encadré batterie.
+            function anneauAccueil(rangee, barre, valeur, nom, niveau, km) {
+                const restant = (niveau !== undefined && niveau !== null);
+                const face = faceMontreActive();
+                // Face de montre : cadran complet gradué de 0 à 100 % (une batterie ne sort jamais de cette plage).
+                const echelle = face && restant;
+                const pct = restant ? Math.max(0, Math.min(100, niveau)) : Math.max(0, Math.min(100, parseFloat(barre.style.width) || 0));
+                const ZONES = [
+                    { hex: '#d64545', rgb: '214,69,69' },
+                    { hex: '#e07b00', rgb: '224,123,0' },
+                    { hex: '#2e9d5b', rgb: '46,157,91' }
+                ];
+                const zoneDe = (v) => (v < 20 ? 0 : (v < 40 ? 1 : 2));
+                const fond = restant ? ZONES[zoneDe(pct)].hex : barre.style.background;
+                if (restant) { valeur = pct + ' %'; nom = 'niveau restant'; }
                 const morceaux = valeur.split(' : ');
                 const jauge = document.createElement('button');
                 jauge.type = 'button';
                 jauge.className = 'accueil-jauge-ronde';
                 jauge.classList.add('batterie');
+                if (echelle) jauge.classList.add('echelle');
                 jauge.dataset.type = 'batterie';
-                jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur);
+                const reste = (restant && km !== null && km !== undefined) ? Math.max(0, Math.round(km)) : null;
+                jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur + (reste === null ? '' : ', environ ' + reste + ' km restants'));
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
                 const arc = document.createElement('span');
                 arc.className = 'accueil-arc';
-                arc.style.background = 'conic-gradient(from 225deg, ' + barre.style.background + ' 0 ' + (0.75 * pct)
-                    + '%, var(--field-line) ' + (0.75 * pct) + '% 75%, transparent 75%)';
+                if (echelle) {
+                    // 270 degrés = de 0 à 100 % : zones colorées (rouge, orange, vert), allumées jusqu'au niveau.
+                    const place = (v) => 75 * Math.max(0, Math.min(100, v)) / 100;
+                    const bornes = [0, 20, 40, 100];
+                    const stops = [];
+                    for (let k = 0; k < 3; k++) {
+                        const a = place(bornes[k]), b = place(bornes[k + 1]);
+                        const allume = Math.max(a, Math.min(b, place(pct)));
+                        if (allume > a) stops.push(ZONES[k].hex + ' ' + a + '% ' + allume + '%');
+                        if (b > allume) stops.push('rgba(' + ZONES[k].rgb + ',0.22) ' + allume + '% ' + b + '%');
+                    }
+                    arc.style.background = 'conic-gradient(from 225deg, ' + stops.join(', ') + ', transparent 75%)';
+                } else {
+                    arc.style.background = 'conic-gradient(from 225deg, ' + fond + ' 0 ' + (75 * pct / 100)
+                        + '%, var(--cadran-piste, var(--field-line)) ' + (75 * pct / 100) + '% 75%, transparent 75%)';
+                }
                 const chiffre = document.createElement('strong');
                 chiffre.className = 'accueil-sante';
                 chiffre.textContent = morceaux[0].split(' ').join('').replace('≈', '');
                 const sur = document.createElement('small');
-                sur.textContent = nom.indexOf('estim') >= 0 ? 'estimée' : 'mesurée';
+                sur.textContent = restant ? 'restante' : (nom.indexOf('estim') >= 0 ? 'estimée' : 'mesurée');
+                if (reste !== null) {
+                    sur.textContent = '≈ ' + reste + ' km';
+                    sur.classList.add('bat-km');
+                }
                 cadran.append(arc, chiffre, sur);
+                if (echelle) {
+                    // Repères 0 et 100 de l'échelle, écrits dans le cadran.
+                    [[0, '0'], [100, '100']].forEach(r => {
+                        const ang = (-135 + 2.7 * r[0]) * Math.PI / 180;
+                        const rep = document.createElement('span');
+                        rep.className = 'bat-rep';
+                        rep.textContent = r[1];
+                        rep.style.left = (50 + 27 * Math.sin(ang)).toFixed(1) + '%';
+                        rep.style.top = (50 - 27 * Math.cos(ang)).toFixed(1) + '%';
+                        cadran.appendChild(rep);
+                    });
+                }
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
-                titre.textContent = 'Batterie';
+                titre.textContent = face ? (restant ? 'Batterie' : 'Santé') : 'Batterie';
+                if (face) nomEnArc(cadran, jauge, restant ? 'Batterie' : 'Santé', false);
                 jauge.append(cadran, titre);
-                habillerJauge(jauge, pct / 100, barre.style.background, String(Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct)));
+                const part = pct / 100;
+                habillerJauge(jauge, part, fond, String(Math.max(0, Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct))));
                 jauge.addEventListener('click', () => { location.hash = 'entretien'; });
                 rangee.appendChild(jauge);
             }
@@ -13837,7 +14528,7 @@ def accueil():
                 arc.className = 'accueil-arc';
                 // Arc de 270 degrés (75 % du tour) ; le reste du fond montre ce qui est en bon état.
                 arc.style.background = 'conic-gradient(from 225deg, #e5534b 0 ' + finRouge + '%, #e07b00 '
-                    + finRouge + '% ' + finOrange + '%, ' + (etat === 'ok' ? '#2e9d5b' : 'var(--field-line)') + ' '
+                    + finRouge + '% ' + finOrange + '%, ' + (etat === 'ok' ? '#2e9d5b' : 'var(--cadran-piste, var(--field-line))') + ' '
                     + finOrange + '% 75%, transparent 75%)';
                 const chiffre = document.createElement('strong');
                 chiffre.textContent = retard || bientot || '✓';
@@ -13847,6 +14538,7 @@ def accueil():
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
                 titre.textContent = nom;
+                if (faceMontreActive()) nomEnArc(cadran, jauge, nom);
                 jauge.append(cadran, titre);
                 habillerJauge(jauge, (retard || bientot) / total, etat === 'retard' ? '#e5534b' : (etat === 'bientot' ? '#e07b00' : '#2e9d5b'), String(retard || bientot));
                 jauge.addEventListener('click', () => {
@@ -13891,6 +14583,80 @@ def accueil():
                     if (compteur !== null && compteur > t.km) t.km = compteur;
                 }
                 return t;
+            }
+
+            // Thème Maillons : interventions et coût de l'année en cours, dans la face (toucher = ouvrir l'Historique).
+            function anneeFace() {
+                const annee = bilanJour(new Date()).slice(0, 4);
+                let n = 0, cout = 0;
+                historiqueDonnees.forEach(h => {
+                    if (String(h.date_remplacement || '').slice(0, 4) !== annee) return;
+                    n += 1;
+                    cout += Number(h.cout) || 0;
+                });
+                const bouton = document.createElement('button');
+                bouton.type = 'button';
+                bouton.className = 'accueil-annee';
+                const euros = cout > 0 ? Number(cout).toLocaleString('fr-FR', { minimumFractionDigits: cout >= 1000 ? 0 : 2, maximumFractionDigits: cout >= 1000 ? 0 : 2 }) + ' €' : '—';
+                bouton.setAttribute('aria-label', 'Cette année : ' + n + (n > 1 ? ' interventions, ' : ' intervention, ') + euros);
+                bouton.addEventListener('click', () => { location.hash = 'historique'; });
+                const titre = document.createElement('small');
+                titre.textContent = 'Cette année';
+                const ligne = document.createElement('strong');
+                ligne.textContent = n + (n > 1 ? ' interventions' : ' intervention');
+                const prix = document.createElement('span');
+                prix.textContent = euros;
+                bouton.append(titre, ligne, prix);
+                return bouton;
+            }
+
+            // Thème Maillons : résumé de la semaine en cours dans le coin de la face (km de la semaine et petites barres des jours).
+            function semaineFace() {
+                const depuisBosch = !!(bilanBosch && bilanBosch.velo === veloActifId && bilanBosch.items.length);
+                const elements = depuisBosch ? bilanBosch.items : bilanElementsMaillons(sortiesConnues);
+                const periode = periodeActivite('semaine', 0);
+                const t = totauxActivite(elements, periode, depuisBosch);
+                const parJour = {};
+                elements.forEach(e => { if (e.jour) parJour[e.jour] = (parJour[e.jour] || 0) + Number(e.km || 0); });
+                const aujourdhui = bilanJourIso(new Date());
+                const jours = [];
+                const d = new Date(periode.debut);
+                while (d <= periode.fin) {
+                    const iso = bilanJourIso(d);
+                    const jour = { iso: iso, km: parJour[iso] || 0, date: new Date(d) };
+                    if (depuisBosch) {
+                        const km = bilanKmCompteur({ debut: new Date(d), fin: new Date(d) }, elements, bilanBosch.compteurM, bilanBosch.releves);
+                        if (km !== null && km >= 0) jour.km = Math.round(km * 10) / 10;
+                    }
+                    jours.push(jour);
+                    d.setDate(d.getDate() + 1);
+                }
+                const maxi = Math.max(1, ...jours.map(j => j.km));
+                const zone = document.createElement('div');
+                zone.className = 'accueil-semaine';
+                zone.setAttribute('role', 'link');
+                zone.tabIndex = 0;
+                zone.setAttribute('aria-label', 'Cette semaine : ' + bilanTexteKm(t.km) + ', ouvrir les sorties');
+                zone.addEventListener('click', () => { location.hash = 'sorties'; });
+                zone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'sorties'; } });
+                const titre = document.createElement('small');
+                titre.textContent = 'Cette semaine';
+                const total = document.createElement('strong');
+                total.textContent = bilanTexteKm(t.km);
+                const barres = document.createElement('div');
+                barres.className = 'semaine-barres';
+                jours.forEach((j, i) => {
+                    const col = document.createElement('i');
+                    if (j.iso === aujourdhui) col.className = 'aujourdhui';
+                    const barre = document.createElement('u');
+                    barre.style.height = (j.km > 0 ? Math.max(10, Math.round(100 * j.km / maxi)) : 0) + '%';
+                    const lettre = document.createElement('b');
+                    lettre.textContent = j.date.toLocaleDateString('fr-FR', { weekday: 'narrow' }).toUpperCase();
+                    col.append(barre, lettre);
+                    barres.appendChild(col);
+                });
+                zone.append(titre, total, barres);
+                return zone;
             }
 
             function dessinerActivite(zone) {
@@ -14078,8 +14844,8 @@ def accueil():
             }
 
             // ---- Organiser l'accueil : chacun place les parties dans l'ordre qu'il veut (gardé sur le téléphone) ----
-            const ACCUEIL_PARTIES = ['compteur', 'cadrans', 'activite', 'carnet', 'nouveautes'];
-            const ACCUEIL_NOMS = { compteur: 'Compteurs', cadrans: 'Cadrans', activite: 'Mon activité', carnet: 'Bilan des interventions', nouveautes: 'Nouveautés' };
+            const ACCUEIL_PARTIES = ['compteur', 'cadrans', 'autonomie', 'activite', 'carnet', 'nouveautes'];
+            const ACCUEIL_NOMS = { compteur: 'Compteurs', cadrans: 'Cadrans', autonomie: 'Autonomie', activite: 'Mon activité', carnet: 'Bilan des interventions', nouveautes: 'Nouveautés' };
             let accueilOrganise = false;
 
             function ordreAccueil() {
@@ -14087,6 +14853,10 @@ def accueil():
                 try { ordre = JSON.parse(localStorage.getItem('maillons_accueil_ordre') || '[]'); } catch (e) { ordre = []; }
                 if (!Array.isArray(ordre)) ordre = [];
                 ordre = ordre.filter((c, i) => ACCUEIL_PARTIES.includes(c) && ordre.indexOf(c) === i);
+                // Un ordre enregistré avant l'arrivée de l'autonomie : elle se place sous les cadrans.
+                if (ordre.length && !ordre.includes('autonomie')) {
+                    ordre.splice(Math.max(ordre.indexOf('compteur'), ordre.indexOf('cadrans')) + 1, 0, 'autonomie');
+                }
                 return ordre.concat(ACCUEIL_PARTIES.filter(c => !ordre.includes(c)));
             }
 
@@ -14172,7 +14942,7 @@ def accueil():
                 // Menu « trois points », comme dans les autres onglets.
                 ajouterMenuPoints(barre, 'Actions de l’accueil', [
                     { icone: accueilOrganise ? 'valider' : 'echange', texte: accueilOrganise ? 'Terminer' : 'Organiser ma page', action: () => { basculer(); dessinerAccueil(); } },
-                    { icone: 'reinit', texte: 'Ordre d’origine', action: () => { ecrireOrdreAccueil(null); dessinerAccueil(); } }
+                    { icone: 'reinit', texte: 'Ordre et disposition d’origine', action: () => { ecrireOrdreAccueil(null); ecrirePositionsFace(null); dessinerAccueil(); } }
                 ]);
                 zone.insertBefore(barre, tableau);
 
@@ -14205,6 +14975,7 @@ def accueil():
                 });
             }
 
+            let niveauAccueil = { velo: null, valeur: null, km: null };
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone || accueilGlisse) return;
@@ -14237,12 +15008,20 @@ def accueil():
                 velo.addEventListener('click', e => { if (e.target.closest('.accueil-compteur')) location.hash = 'reglages'; });
                 compteurAccueil(velo, etatResume.km_total, etatResume.heures_total);
                 if (etatResume.batterie) {
-                    // La santé affichée dans l'encadré batterie (estimée, ou mesurée si un vélociste l'a faite).
-                    const nom = document.querySelector('#batterieBosch .sante-nom');
-                    const valeur = document.querySelector('#batterieBosch .sante-valeur');
-                    const barre = document.querySelector('#batterieBosch .sante-barre');
-                    // Troisième cadran, à côté de l'entretien et des vérifications.
-                    if (nom && valeur && barre) anneauAccueil(jauges, barre, valeur.textContent, nom.textContent.toLowerCase());
+                    // Troisième cadran : niveau de charge restant estimé (pas de cadran tant qu'il n'est pas connu).
+                    if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur !== null) {
+                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur, niveauAccueil.km);
+                    }
+                    fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() })
+                        .then(r => r.ok ? r.json() : null)
+                        .then(d => {
+                            const n = (d && d.estimation) ? d.estimation.niveau : null;
+                            const km = d ? d.portee_km : null;
+                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n && niveauAccueil.km === km) return;
+                            niveauAccueil = { velo: veloActifId, valeur: n, km: km };
+                            dessinerAccueil();
+                        })
+                        .catch(() => {});
                 }
                 // Anneaux : compteurs et cadrans forment un seul bloc.
                 const unSeulBloc = styleAccueil() === 'anneaux';
@@ -14250,19 +15029,41 @@ def accueil():
                     dessinerAnneaux(velo.querySelector('.accueil-compteur'), jauges);
                     velo.appendChild(jauges);
                 }
+                // Thème Maillons : le compteur et le chronomètre se rangent dans la face de montre, avec les cadrans.
+                const faceMontre = !unSeulBloc && faceMontreActive();
+                if (faceMontre) {
+                    const compteur = velo.querySelector('.accueil-compteur');
+                    if (compteur) jauges.appendChild(compteur);
+                    if (historiqueDonnees.length) jauges.appendChild(anneeFace());
+                    jauges.appendChild(semaineFace());
+                    velo.appendChild(jauges);
+                    activerDeplacementFace(jauges);
+                }
                 // Ordre d'origine : le compteur en haut, puis les cadrans (modifiable avec « Organiser »).
                 velo.dataset.partie = 'compteur';
                 urgent.dataset.partie = 'cadrans';
                 tableau.append(velo);
-                if (!unSeulBloc) tableau.append(urgent);
+                if (!unSeulBloc && !faceMontre) tableau.append(urgent);
+
+                // Autonomie par mode (vélo relié à Bosch), sur le fond du thème.
+                const modes = etatResume.batterie && etatResume.batterie.modes;
+                if (Array.isArray(modes) && modes.length) {
+                    const autonomie = blocAccueil('Autonomie', 'reglages');
+                    autonomie.appendChild(ecranPurion(modes));
+                    autonomie.dataset.partie = 'autonomie';
+                    tableau.appendChild(autonomie);
+                }
 
                 // 3. Sorties : synthèse par semaine, mois ou année, avec graphique ou calendrier.
                 const sorties = blocAccueil('Mon activité', 'sorties');
                 const activite = document.createElement('div');
                 sorties.appendChild(activite);
                 sorties.dataset.partie = 'activite';
-                tableau.appendChild(sorties);
-                dessinerActivite(activite);
+                // Avec la face de montre (thème Maillons), l'activité et les interventions sont dans la face : ces blocs ne sont plus posés.
+                if (!faceMontre) {
+                    tableau.appendChild(sorties);
+                    dessinerActivite(activite);
+                }
 
                 // 4. Bilan des interventions du carnet : ce mois-ci, cette année et depuis le début (nombre et coût).
                 const carnet = blocAccueil('Bilan des interventions', 'historique');
@@ -14279,15 +15080,64 @@ def accueil():
                         if (jour.slice(0, 4) === aujourdhui.slice(0, 4)) ajouter(totaux.annee);
                         if (jour.slice(0, 7) === aujourdhui.slice(0, 7)) ajouter(totaux.mois);
                     });
-                    const texteTotal = (t) => t.n === 0
-                        ? 'aucune'
-                        : t.n + (t.n > 1 ? ' interventions' : ' intervention') + (t.cout > 0 ? ' · ' + bilanHistEuros(t.cout) : '');
-                    ligneAccueil(carnet, 'Ce mois-ci', texteTotal(totaux.mois), () => { location.hash = 'historique'; });
-                    ligneAccueil(carnet, 'Cette année', texteTotal(totaux.annee), () => { location.hash = 'historique'; });
-                    ligneAccueil(carnet, 'Depuis le début', texteTotal(totaux.tout), () => { location.hash = 'historique'; });
+                    const euros = (m) => Number(m).toLocaleString('fr-FR', { minimumFractionDigits: m >= 1000 ? 0 : 2, maximumFractionDigits: m >= 1000 ? 0 : 2 }) + ' €';
+                    const bouton = document.createElement('button');
+                    bouton.type = 'button';
+                    bouton.className = 'accueil-bilan';
+                    bouton.addEventListener('click', () => { location.hash = 'historique'; });
+                    const tuiles = document.createElement('div');
+                    tuiles.className = 'bilan-tuiles';
+                    [['Ce mois-ci', totaux.mois, true], ['Cette année', totaux.annee, false], ['Depuis le début', totaux.tout, false]].forEach(c => {
+                        const t = document.createElement('div');
+                        t.className = 'bilan-t' + (c[2] ? ' fort' : '');
+                        const l = document.createElement('small');
+                        l.textContent = c[0];
+                        const n = document.createElement('b');
+                        n.textContent = String(c[1].n);
+                        const u = document.createElement('em');
+                        u.textContent = c[1].n > 1 ? 'interventions' : 'intervention';
+                        const e = document.createElement('span');
+                        e.textContent = c[1].cout > 0 ? euros(c[1].cout) : '—';
+                        t.append(l, n, u, e);
+                        tuiles.appendChild(t);
+                    });
+                    bouton.appendChild(tuiles);
+                    // Frise : coût de chacun des 12 derniers mois (le mois en cours est en couleur vive).
+                    const parMois = {};
+                    historiqueDonnees.forEach(h => {
+                        const cle = String(h.date_remplacement || '').slice(0, 7);
+                        parMois[cle] = (parMois[cle] || 0) + (Number(h.cout) || 0);
+                    });
+                    const mois = [];
+                    const an = Number(aujourdhui.slice(0, 4)), mm = Number(aujourdhui.slice(5, 7));
+                    for (let k = 11; k >= 0; k--) {
+                        const d = new Date(an, mm - 1 - k, 1, 12);
+                        mois.push({ cle: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), lettre: d.toLocaleDateString('fr-FR', { month: 'short' }).slice(0, 1) });
+                    }
+                    const maxi = Math.max(1, ...mois.map(m => parMois[m.cle] || 0));
+                    const frise = document.createElement('div');
+                    frise.className = 'bilan-frise';
+                    frise.setAttribute('aria-hidden', 'true');
+                    mois.forEach((m, i) => {
+                        const col = document.createElement('i');
+                        if (i === mois.length - 1) col.className = 'mois-en-cours';
+                        const barre = document.createElement('u');
+                        barre.style.height = Math.round(8 + 80 * (parMois[m.cle] || 0) / maxi) + '%';
+                        barre.style.animationDelay = (i * 40) + 'ms';
+                        const lettre = document.createElement('small');
+                        lettre.textContent = m.lettre;
+                        col.append(barre, lettre);
+                        frise.appendChild(col);
+                    });
+                    bouton.appendChild(frise);
+                    const legende = document.createElement('p');
+                    legende.className = 'bilan-legende';
+                    legende.textContent = 'Coût des 12 derniers mois';
+                    bouton.appendChild(legende);
+                    carnet.appendChild(bouton);
                 }
                 carnet.dataset.partie = 'carnet';
-                tableau.appendChild(carnet);
+                if (!faceMontre) tableau.appendChild(carnet);
 
                 // 5. Nouveautés : sorties à vérifier ou arrivées depuis la dernière visite.
                 const neuf = blocAccueil('Nouveautés', 'sorties');
@@ -14296,7 +15146,7 @@ def accueil():
                 if (aVerifier) ligneAccueil(neuf, 'Sorties à vérifier (bon vélo ?)', String(aVerifier), () => { location.hash = 'sorties'; }, 'bientot');
                 if (nouvelles) ligneAccueil(neuf, 'Nouvelles sorties', String(nouvelles), () => { location.hash = 'sorties'; });
                 neuf.dataset.partie = 'nouveautes';
-                if (aVerifier || nouvelles) tableau.appendChild(neuf);
+                if (!faceMontre && (aVerifier || nouvelles)) tableau.appendChild(neuf);
                 rangerAccueil(zone, tableau);
             }
 
@@ -15880,11 +16730,11 @@ def accueil():
                 for (let i = 0; i < trace.length; i += pas) points.push(trace[i]);
                 points.push(trace[trace.length - 1]);
                 const texte = points.map(p => (mx(p[1], z) - ox).toFixed(1) + ',' + (my(p[0], z) - oy).toFixed(1)).join(' ');
-                [['#ffffff', '4'], ['#3b82f6', '2']].forEach(style => {
+                [['#ffffff', '4'], ['var(--accent)', '2']].forEach(style => {
                     const ligne = document.createElementNS(ns, 'polyline');
                     ligne.setAttribute('points', texte);
                     ligne.setAttribute('fill', 'none');
-                    ligne.setAttribute('stroke', style[0]);
+                    ligne.style.stroke = style[0];
                     ligne.setAttribute('stroke-width', style[1]);
                     ligne.setAttribute('stroke-linejoin', 'round');
                     ligne.setAttribute('stroke-linecap', 'round');
@@ -25068,6 +25918,9 @@ def consommation_wh_km(releves, wh_total=None, odometre_m=None):
     return None, None, 0
 
 
+RENDEMENT_ENERGIE_DELIVREE = 0.85
+
+
 def estimer_niveau_batterie(repere, dernier, capacite_wh, cycles_total):
     """Niveau de charge estimé (%) depuis le repère : + l'énergie rechargée (cycles) − l'énergie délivrée.
 
@@ -25076,7 +25929,9 @@ def estimer_niveau_batterie(repere, dernier, capacite_wh, cycles_total):
     if not repere or not dernier or not capacite_wh:
         return None
     sante = max(0.5, 1 - 0.0002 * float(cycles_total or 0))
-    utile = capacite_wh * sante
+    # Bosch compte l'énergie délivrée au moteur : la batterie en fournit un peu plus (pertes). Réglé sur deux relevés Flow
+    # (37 % le 04/12 et 26 % le 09/12) : environ 85 % de la capacité nominale, en énergie délivrée.
+    utile = capacite_wh * sante * RENDEMENT_ENERGIE_DELIVREE
     dwh = (dernier.get("wh") or 0) - (repere.get("wh") or 0)
     dcycles = (dernier.get("cycles") or 0) - (repere.get("cycles") or 0)
     niveau = float(repere["niveau"]) + 100.0 * dcycles - 100.0 * dwh / utile
@@ -25088,6 +25943,34 @@ def estimer_niveau_batterie(repere, dernier, capacite_wh, cycles_total):
         "cycles_depuis": round(dcycles, 2),
         "charge_detectee": dcycles > 0,
     }
+
+
+# Portées par mode annoncées par Bosch à 100 % (relevé de Math, 09/12/2026), en km.
+PORTEES_BATTERIE_PLEINE = {"Eco": 54, "Tour+": 35, "eMTB": 25, "Turbo": 25}
+# Abaque relevé par Math : (portées en % de celles de la batterie pleine, % affiché par eBike Flow au même moment).
+ABAQUE_PORTEES_FLOW = [(0, 0), (25, 26), (40, 37), (48, 60), (68, 77), (100, 100)]
+
+
+def pourcentage_depuis_portees(modes):
+    """% de batterie retrouvé avec les portées par mode (comparées à celles de la batterie pleine) et l'abaque de Math.
+    Indicatif : Bosch calcule ces portées avec la consommation récente. Renvoie None si aucun mode connu."""
+    rapports = []
+    for m in (modes if isinstance(modes, list) else []):
+        if not isinstance(m, dict):
+            continue
+        pleine = PORTEES_BATTERIE_PLEINE.get(m.get("nom"))
+        km = m.get("km")
+        if pleine and isinstance(km, (int, float)) and not isinstance(km, bool) and km >= 0:
+            rapports.append(100.0 * km / pleine)
+    if not rapports:
+        return None
+    rapport = min(100.0, sum(rapports) / len(rapports))
+    niveau = 100.0
+    for (x0, y0), (x1, y1) in zip(ABAQUE_PORTEES_FLOW, ABAQUE_PORTEES_FLOW[1:]):
+        if rapport <= x1:
+            niveau = y0 + (y1 - y0) * (rapport - x0) / (x1 - x0)
+            break
+    return {"niveau": int(round(niveau)), "rapport": int(round(rapport)), "modes": len(rapports)}
 
 
 def lire_niveau_batterie(cursor, velo_id):
@@ -25123,6 +26006,7 @@ def lire_niveau_batterie(cursor, velo_id):
         "conso_source": source,
         "conso_km": km_conso,
         "portee_km": portee,
+        "niveau_portees": pourcentage_depuis_portees((bat or {}).get("modes")),
         "releves": releves[-12:][::-1],
     }
 

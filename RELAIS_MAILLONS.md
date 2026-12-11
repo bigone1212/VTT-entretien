@@ -1,47 +1,275 @@
-# Mise à jour — 07/12/2026 — Accueil : « Bilan des interventions » à la place de « Dernier entretien »
+# Envoi — 11/12/2026 — vers `main` (vraie version)
+
+- À la demande de Math (« Deploie et envoie »), le contenu de la branche de test (e8df9b6) est envoyé sur `main` en un seul commit posé sur main (les deux branches avaient des historiques séparés, mais des fichiers presque identiques : main + les évolutions de la branche de test). Les mentions « Pas déployé, pas envoyé sur main » plus bas sont dépassées pour tout ce qui précède.
+- Contenu notable : encart Autonomie sur l'Accueil (km par mode, couleurs du Purion 200), km restants dans le cadran batterie, thèmes et réorganisation de l'Accueil.
+
+# Mise à jour — 11/12/2026 — Maillons : noms des modes sous les barres (version test)
+
+- Demande de Math : le nom du mode sous chaque barre, de la même couleur que le mode. `ecranPurion()` : ajout de `.purion-nom` (Turbo rouge, eMTB violet, Tour+ bleu, Eco vert), mêmes couleurs que les barres.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices, nuit, jour et 6 thèmes, aucune erreur JavaScript, aucun backslash ajouté. Rouge et violet un peu sombres sur les fonds foncés (Montagne, Anneaux, Noël).
+- Pas déployé, pas envoyé sur `main`.
+
+# Déploiement — 11/12/2026 — version test
+
+- À la demande de Math (« Deploie »), le commit 3985702 (encart Autonomie sur l'Accueil) est « live » sur maillons-test-2026 (dep-dce5g65g1s2s73aq7p6g). Rien envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : encart Autonomie déplacé sur l'Accueil (version test)
+
+- Demande de Math : mot « Autonomie » au-dessus des barres, et l'encart sur l'onglet Accueil avec le fond du thème.
+- `main.py` : l'encart est retiré de la fiche « Batterie Bosch » (Réglages). Nouvelle partie `autonomie` de l'Accueil (titre « Autonomie », flèche vers Réglages), placée sous les cadrans, réorganisable avec « Organiser ma page » (un ordre déjà enregistré la reçoit sous les cadrans). Visible seulement si le vélo est relié à Bosch. Fond de bloc identique à Mon activité / Bilan, y compris jour et nuit (thème Maillons) ; les autres thèmes gardent leur propre fond. Le fond noir de l'écran Purion est supprimé.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices : nuit, jour et 6 thèmes (Sportif, Numérique, Épuré, Montagne, Anneaux, Noël) ; aucune erreur JavaScript, aucun backslash ajouté.
+- Pas déployé, pas envoyé sur `main`.
+
+# Déploiement — 11/12/2026 — version test
+
+- À la demande de Math (« Deploie »), le commit da2ed9b (écran Purion réduit aux km et barres de couleur) est « live » sur maillons-test-2026 (dep-dcduk1gu01pc73bp2fo0). Rien envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : écran Purion réduit au bas (version test)
+
+- Demande de Math : seulement ce qui est sous « AUTONOMIE », sans « km ». `ecranPurion()` : fond noir, une colonne par mode (km en blanc, barre de couleur), Turbo à gauche, Eco à droite. Plus de %, de nom de mode, de titre ni de toucher (remplace l'entrée précédente sur ces points).
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : portées présentées comme l'écran du Purion 200 (version test)
+
+- Demande de Math, avec photo de l'écran « Autonomie » du Purion 200. `main.py`, `ecranPurion()` : dans « Batterie Bosch », écran noir avec % estimé et nom du mode en haut, « AUTONOMIE », « km », une colonne par mode (Turbo rouge à gauche, eMTB violet, Tour+ bleu, Eco vert à droite). Toucher une colonne l'affiche en blanc avec son nom (Turbo par défaut : l'appli ne connaît pas le mode actif du vélo). Remplace la liste à noms colorés. Même rendu nuit, jour et tous thèmes.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices (nuit, jour, thème Sportif, toucher Eco), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas déployé, pas envoyé sur `main`.
+
+# Déploiement — 11/12/2026 — version test
+
+- À la demande de Math (« Deploie »), le commit fb3a0a3 (modes en couleur, km restants dans le cadran batterie, et changements précédents de la branche) est « live » sur maillons-test-2026 (dep-dcdu8pt6e07s73ad3r9g). Les mentions « Pas déployé » plus bas sont dépassées. Rien envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : kilomètres restants dans le cadran batterie (version test)
+
+- Demande de Math. `main.py`, cadran batterie de l'Accueil : sous le %, « ≈ 42 km » remplace « restante » (`portee_km` de `/api/bosch/niveau` : énergie restante divisée par la consommation habituelle). Sans consommation connue, « restante » reste affiché. Vaut pour tous les thèmes.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec valeurs factices, thème Maillons nuit et jour, 6 autres thèmes de nuit ; aucune erreur JavaScript, aucun backslash ajouté. Non vu avec les vraies données Bosch.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : noms des modes en couleur comme le Purion 200 (version test)
+
+- Demande de Math : le texte des modes de la portée estimée comme sur son Purion 200 (Eco en vert vers Turbo en rouge).
+- `main.py`, fiche « Batterie Bosch », bloc « Portée estimée par mode » : seul le nom du mode est coloré (Eco vert, Tour+ bleu, eMTB violet, Turbo rouge ; teintes plus foncées en mode jour). Couleurs standard Bosch Smart System, à confirmer par Math sur son écran.
+- Essais : tous les `tests/test_*.py` réussis ; aperçu navigateur 390x844 nuit et jour avec des données factices ; aucune erreur JavaScript, aucun backslash ajouté. Non vu avec les vraies données Bosch.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : cadrans indépendants avec ombres et ordre d'empilement (version test)
+
+- Suite du déplacement par appui long. Demande de Math : bouger les cadrans indépendamment les uns des autres « avec la gestion des ombres » (interprété : quand deux cadrans se recouvrent, celui qu'on vient de déplacer passe devant et projette son ombre sur l'autre).
+- `main.py`. Chaque cadran se déplace seul (clés `jauge-entretien`, `jauge-verifs`, `jauge-batterie`). Ombre portée sous chaque cadran (`drop-shadow`, noire en nuit, teintée encre en jour manuel ; plus forte pendant le déplacement avec le halo de la couleur d'accent). Ordre d'empilement mémorisé : le dernier élément déplacé est devant (liste `z` dans `maillon_face_pos`, z-index 10 et plus ; pendant le déplacement, 40). « Ordre et disposition d’origine » efface aussi cet ordre.
+- Essais : navigateur 390x844 nuit et jour, cadran Entretien glissé sur Vérifications : il passe devant avec son ombre, position et ordre gardés, aucune erreur JavaScript, aucun backslash ajouté. Non essayé au doigt. En mode jour automatique (téléphone en clair, réglage Auto), l'ombre est celle de la nuit (plus sombre) : non vu, à ajuster si Math le voit.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : déplacer librement les éléments de l'Accueil par appui long (version test)
+
+- Demande de Math : en appuyant 2 à 3 secondes sur un élément de l'Accueil, pouvoir le bouger comme il veut dans l'encart. `main.py`, thème Maillons (face de montre) seulement : `activerDeplacementFace`. Éléments déplaçables : les 3 cadrans (Entretien, Vérifications, Batterie), le compteur km, les heures, « Cette semaine », « Interventions et coût de l'année ».
+- Fonctionnement : appui de 2 s sans bouger (l'élément s'éclaircit pendant l'attente, vibration courte au déclenchement) puis l'élément suit le doigt avec un halo ; il reste dans le panneau ; relâcher le pose. Position enregistrée sur le téléphone (`localStorage`, clé `maillon_face_pos`, en unités cqw, pas sur le serveur ni dans Neon). Un toucher court garde son rôle (ouvrir un cadran, aller à Sorties) ; après un déplacement, le toucher de fin n'ouvre rien. Le balayage d'onglets est coupé pendant un déplacement.
+- Retour à la disposition d'origine : menu ⋮ de l'Accueil > « Ordre et disposition d’origine » (efface l'ordre des blocs et les positions de la montre).
+- Essais : navigateur 390x844 avec souris (appui 2,3 s puis glissement) sur un cadran et sur « Cette semaine » : position changée, gardée après rechargement, aucun dialogue ni changement d'onglet après le déplacement, clic court sur la semaine mène toujours à Sorties, aucune erreur JavaScript, aucun backslash ajouté. NON essayé au doigt sur un vrai téléphone. Pas de garde-fou contre le chevauchement : deux éléments peuvent se recouvrir.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : « Mes records » comme le bilan, miniature du parcours à la couleur choisie (version test)
+
+- `main.py`. « Mes records » (onglet Sorties) reprend le design de « Bilan de mes sorties » : les 59 règles CSS du bilan (nuit, jour manuel, jour auto) s'appliquent aussi à `#recordsSorties` (même panneau, titre, tuiles).
+- La miniature du parcours (liste des sorties repliées, `dessinerTraceAvecFond`) trace sa ligne avec la couleur d'accent choisie dans Paramètres > Apparence (`var(--accent)`, au lieu du bleu fixe `#3b82f6`) ; le liseré blanc dessous est gardé ; la couleur suit le changement de palette sans recharger. Le tracé coloré vitesse/puissance de la fiche n'est pas touché.
+- Essais : navigateur 390x844, nuit et jour ; records ressemblant au bilan (avec tuiles de test injectées, la base de test n'a pas de données Bosch) ; ligne de la miniature = bleu, orange, rose selon la palette ; aucune erreur JavaScript, aucun backslash ajouté. La carte satellite elle-même n'a pas pu se charger dans l'essai (réseau bloqué) : le tracé a été contrôlé sans fond.
+- Pas déployé (le déploiement du fond des encarts, 5b0ae7f, est en cours), pas envoyé sur `main`.
+
+# Mise à jour — 11/12/2026 — Maillons : fond de l'Accueil sur TOUS les encarts des onglets (version test)
+
+- Suite de la demande de Math (« le fond des encarts de chaque onglet comme celui de l'encart de l'Accueil »). `main.py`, CSS seulement, thème Maillons : en plus des grands panneaux et des cartes d'Entretien (déjà faits), les encarts intérieurs et ceux de Paramètres et Mon compte prennent le même fond (rayures + dégradé vert sombre, ou fond clair vitré en mode jour) : `.sync-card` (sauf les bilans, déjà faits), `.velo-ligne`, `.fiche-technique-velo`, `.connexion-carte`, `.apparence`, `.mes-reglages` (hors panneau principal de Mon vélo). 3 copies : nuit, jour manuel, jour auto. Les 6 autres thèmes ne changent pas.
+- Essais : navigateur 390x844, nuit et jour, onglets Mon vélo, Sorties, Paramètres, Mon compte, Historique, Entretien, aucune erreur JavaScript, aucun backslash ajouté.
+- Le déploiement précédent (c8becac, fond des grands panneaux) est « live » sur maillons-test-2026. Celui-ci n'est pas déployé ni envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons : fond de l'Accueil repris sur les autres onglets (version test)
+
+- Demande de Math : que les fonds de tous les onglets soient comme celui de l'Accueil. `main.py`, CSS seulement, thème Maillons uniquement (les 6 autres thèmes ne changent pas) : le grand panneau de Historique, Sorties (`.history-section`) et Mon vélo (`#blocAjouterVelo`) prend le fond du panneau de l'Accueil (rayures + dégradé vert sombre, cadre acier, halo) ; les cartes de l'onglet Entretien (`#page-entretien .card`) prennent le même dégradé sans cadre. Version jour : le fond clair vitré de l'Accueil (3 copies : nuit, jour manuel, jour auto). Les rubriques imbriquées de Mon vélo gardent leur style.
+- Essais : navigateur 390x844, nuit et jour, 5 onglets, aucune erreur JavaScript, aucun backslash ajouté. Non vus : Mon compte et Paramètres (pas touchés), l'onglet Entretien en mode Vérifications.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons : compteurs km et heures un peu plus gros (version test)
+
+- `main.py`, CSS seulement : chiffres des compteurs km et heures de la face de l'Accueil agrandis d'environ 12 % (5.4 à 6.1 cqw de large, 8.2 à 9.2 de haut), même taille pour les deux. Essais : navigateur 390x844, jour et nuit, aucune erreur, aucun backslash ajouté ; compteur à 4 chiffres et heures « 127:45 » alignés, sans toucher les cadrans. Non vu : compteur à 6 chiffres.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons : trio centré, semaine cliquable, balayage entre onglets (version test)
+
+- `main.py`. Face de l'Accueil (thème Maillons) : le trio de cadrans est centré dans le panneau (marges gauche et droite égales, et centré en hauteur entre le compteur et le bas) ; batterie 58, Entretien et Vérifications 42 (en unités cqw). Sans batterie, les deux cadrans restent centrés.
+- « Cette semaine » (km + barres) est un lien : un toucher ouvre l'onglet Sorties (`location.hash = 'sorties'`, aussi au clavier).
+- Balayage du doigt gauche/droite pour changer d'onglet, dans l'ordre de la barre : Accueil, Entretien, Historique, Réglages, Sorties. Ignoré si une fenêtre est ouverte, sur la carte/3D (canvas), les curseurs, les champs, les zones qui défilent en largeur, et pendant la réorganisation de l'Accueil. Geste d'au moins 80 px, surtout horizontal, en moins de 0,7 s.
+- Essais : navigateur 390x844, aucune erreur JavaScript, aucun backslash ajouté ; toucher sur la semaine puis balayages simulés (Accueil, Entretien, Réglages, Sorties) corrects. Non essayé sur un vrai téléphone.
+- Pas déployé, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons : fenêtres km et heures claires en mode jour (version test)
+
+- Demande de Math : le fond des compteurs kilomètres et heures était noir en mode jour. `main.py`, CSS seulement : en mode jour (Réglages Jour, ou Auto avec téléphone en clair), les fenêtres km et heures passent en gris-blanc vitré avec chiffres en encre foncée (2 copies : jour manuel et jour auto). Le mode nuit ne change pas.
+- Essais : navigateur 390x844 en jour et en nuit, aucune erreur JavaScript, aucun backslash ajouté. La fenêtre des heures n'a pas pu être vue (pas de données Bosch dans la base de test), mais elle reçoit les mêmes règles.
+- Déployé sur maillons-test-2026, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons : cadran batterie en échelle 0 à 100 % (correction, version test)
+
+- Demande de Math : une batterie ne peut pas être en dessous de 0 ni au-dessus de 100 %. Cela corrige l'entrée précédente (échelle de -10 % à 110 %), qui est ANNULÉE sur ce point.
+- `main.py`. Le cadran batterie de la face de montre reste COMPLET (il comble le vide entre les trois cadrans), mais l'échelle va de 0 à 100 % sur 270° : zones rouge (0-20), orange (20-40), vert (40-100), partie allumée jusqu'au niveau, le reste teinté en pâle ; repères « 0 » et « 100 » aux deux bouts ; graduations standard des autres cadrans (repères tous les 25 %). Plus de zone bleue ni rouge foncé, plus de valeur négative ou supérieure à 100 à l'écran : le chiffre est le `niveau` de `/api/bosch/niveau`, déjà limité à 0-100 côté serveur.
+- Nettoyage : `niveauAccueil` revient à `{ velo, valeur }` et `anneauAccueil` à 5 paramètres (`estimation.brut` n'est plus lu côté Accueil, il reste dans la réponse du serveur) ; les 3 règles CSS de graduations spéciales (`.echelle ::after`, nuit et jour) sont retirées. La correction du plantage sur chiffre négatif (valeur limitée à 0 minimum pour l'écran à segments) est gardée, par prudence.
+- Essais faits : navigateur 390x844 en nuit et en jour, batterie à 72, 100, 15 et 0 %, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons, version jour : effet vitre bien visible (version test)
+
+- Demande de Math : mettre un effet vitre sur le mode jour, car on ne le voyait pas (le reflet blanc de la nuit disparaissait sur les cadrans clairs).
+- `main.py`, CSS seul, mode jour seulement (`:root[data-theme="light"]` et `@media (prefers-color-scheme: light)` en Auto, même mécanique que le bloc « version JOUR »). Nouveau bloc « effet vitre » juste après le bloc jour. Le mode nuit n'est pas touché.
+- Cadrans : le verre est maintenant teinté (bords légèrement bleu-vert), avec un reflet net en haut à gauche (adouci après un premier essai qui blanchissait trop le haut des arcs), une diagonale claire, un filet blanc intérieur et une ombre en bas à droite ; le fond du cadran est un peu plus gris (`#f4fafa` vers `#b3ccd0`) pour que le reflet blanc ressorte. Panneau de la face et panneaux des bilans Sorties et Historique : même fond un peu plus gris avec un reflet diagonal en haut à gauche.
+- Essais faits : navigateur 390x844 en mode jour, face de montre (batterie à 72, 105, 15 et -4 %) et bilan des sorties, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons : version jour, cadran batterie complet gradué de -10 % à 110 %, interventions au milieu (version test)
+
+- Demande de Math : une version JOUR de la montre (tout noir seulement pour la nuit) ; les interventions alignées sur le milieu de la partie kilomètres ; compléter le cadran batterie (vide entre les 3 cadrans) avec une échelle qui accepte plus de 100 % et moins de 0 %. Pas d'envoi sur `main` pour l'instant.
+- Cadran batterie (`anneauAccueil`, `main.py`) : en face de montre il n'est plus un demi-cadran mais un cadran COMPLET comme les deux autres (les anciennes règles CSS `.demi` sont supprimées). Échelle de -10 % à 110 % sur 270° (0 et 100 écrits dans le cadran, repères principaux tous les 20 %) ; zones colorées : sous 0 rouge foncé, 0-20 rouge, 20-40 orange, 40-100 vert, au-dessus de 100 bleu ; la partie allumée va jusqu'au niveau, le reste de l'échelle reste teinté en pâle ; aiguille et chiffre suivent la valeur réelle, par exemple « 105 % » ou « -4 % ». La valeur réelle vient de `estimation.brut` de `/api/bosch/niveau` (non limitée à 0-100 ; `niveau` reste limité) : `niveauAccueil` garde maintenant `brut` et `anneauAccueil` reçoit un 6e paramètre `brut`. Piège corrigé : un chiffre négatif faisait planter l'écran à segments (`ecranSegments`), la valeur passée est limitée à 0 minimum. Les autres thèmes gardent leur cadran batterie inchangé (vérifié, 6 thèmes).
+- Mise en page : batterie d = 60 cqw à gauche (`left: 1cqw`), Entretien et Vérifications d = 44 cqw à droite (`left: 54cqw`) : la fin de l'échelle reste visible entre les deux cadrans. « Cette année » (interventions et coût) est centrée verticalement par rapport au bloc « Cette semaine ».
+- Version JOUR (CSS seul, thème Maillons) : montre claire (fond blanc-menthe rayé, cadre acier, cadrans blancs à graduations foncées, aiguilles foncées, textes bleu-vert foncé, fenêtres km et heures restées sombres comme des écrans) et les deux bilans (Sorties, Historique) en version claire. S'applique avec `:root[data-theme="light"]` (Réglages : Jour) et, en Auto, avec `@media (prefers-color-scheme: light)` quand `data-theme` n'est pas posé. Bloc « version JOUR » juste après le bloc nuit dans le CSS.
+- Essais faits : navigateur 390x844 en jour et en nuit, batterie à 72 %, 105 %, 15 % et -4 %, bilans Sorties et Historique en jour et en nuit, aucune erreur JavaScript, aucun backslash ajouté, `tests/test_niveau_batterie.py` relancé.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Accueil Maillons : la face prend tout l'écran, plus de Nouveautés (version test)
+
+- Demande de Math : enlever les Nouveautés et agrandir le reste pour que l'Accueil remplisse l'écran du téléphone ; question : existe-t-il un mode jour ?
+- Nouveautés : dans `dessinerAccueil`, le bloc `nouveautes` n'est plus posé quand `faceMontre` est vrai (thème Maillons seulement ; les autres thèmes le gardent). Les pastilles rouges des onglets ne changent pas.
+- Mise en page (CSS seul, thème Maillons, bloc `@supports (width: 1cqw)`) : la face passe en HAUTEUR. Largeur = `min(100%, (100dvh - 310px) * 100 / 158)` avec `aspect-ratio: 100 / 158`, donc elle remplit l'espace entre la barre du haut et la barre d'onglets (vérifié à 390x844 et 360x740, aucun défilement ajouté). La carte claire autour du panneau est retirée (le panneau sombre est la carte) ; marges du panneau 6 px. De haut en bas : km au compteur et heures côte à côte (même taille, chiffres 5,4 cqw) ; trio de cadrans agrandi (Batterie d = 60 cqw à gauche, Entretien et Vérifications d = 46 cqw à droite) ; en bas « Cette semaine » (km et barres) à gauche et « Cette année » (interventions et coût) à droite, titres alignés. Sans cadran Batterie, Entretien et Vérifications se centrent (`:has(.demi)`).
+- Mode jour : il existe déjà. Réglages, boutons Auto / Jour / Nuit (`#segmentsTheme`, mémorisé dans `maillon_theme`) ; Auto suit le réglage du téléphone. En jour, fond de l'appli clair et face de montre restée sombre (carte claire retirée autour).
+- Essais faits : navigateur en jour et en nuit (390x844) et petit téléphone (360x740), cadran batterie et chrono des heures ajoutés à la main, aucune erreur JavaScript, aucun backslash ajouté. Non vérifié : un compteur à 6 chiffres.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 10/12/2026 — Maillons : Mon activité et Bilan des interventions retirés de l'Accueil, design repris dans Sorties et Historique (version test)
+
+- Demande de Math : plus besoin du bloc « Mon activité » sur l'Accueil ; mettre ce design dans « Bilan de mes sorties » (onglet Sorties) ; pareil pour « Bilan des interventions » (onglet Historique).
+- `main.py`, affichage seulement. Accueil : dans `dessinerAccueil`, quand `faceMontre` est vrai (thème Maillons, style d'Accueil « maillons », `cqw` géré), les blocs « Mon activité » et « Bilan des interventions » ne sont plus posés (`if (!faceMontre)`). Le résumé de la semaine et celui de l'année sont déjà dans la face de montre. Les 6 autres thèmes gardent les deux blocs (vérifié) ; les clés `activite` et `carnet` restent dans `ACCUEIL_PARTIES`, donc l'ordre déjà choisi par Math n'est pas perdu.
+- Sorties et Historique : nouvelles règles CSS préfixées `:root:not([data-amb]) #bilanSorties` et `#bilanHistorique` (thème Maillons seulement, jour et nuit) : même panneau sombre rayé à cadre acier et halo ; titre lumineux espacé ; choix Semaine/Mois/Année (Mois/Année/Depuis le début) en poussoirs d'acier ; tuiles en verre sombre aux chiffres lumineux ; colonnes en segments lumineux dans un creux sombre, colonne choisie en lumineux. Aucun changement de fonctionnement (mêmes boutons, mêmes chiffres, même repli).
+- Essais faits : navigateur 390 px avec base locale inventée, Accueil, bilan des sorties et bilan de l'historique vérifiés sur capture, 7 thèmes comptés sur l'Accueil, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : semaine au milieu, année en bas dans la face de montre (version test)
+
+- Demande de Math : inverser la place de « Cette année » (interventions et coût) et de « Cette semaine » (km et barres).
+- `main.py`, CSS seul : `.accueil-semaine` à `top: 21cqw` (`bottom: 13cqw`), `.accueil-annee` à `top: 53cqw`. Rien d'autre changé.
+- Essais faits : navigateur 390 px, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : interventions et coût de l'année dans la face de montre (version test)
+
+- Demande de Math : les interventions et le coût de cette année, dans la face, entre la ligne « km total / heures » et les km de la semaine.
+- `main.py`. Nouvelle fonction `anneeFace()` (avant `semaineFace`) : compte les interventions de l'année en cours dans `historiqueDonnees` et additionne leur coût (même règle que le bloc « Bilan des interventions »). Bouton `.accueil-annee` ajouté dans la face avant le résumé de la semaine, seulement s'il y a des interventions ; toucher = ouvrir l'Historique. Le bloc « Bilan des interventions » en dessous reste inchangé.
+- CSS (bloc `@supports (width: 1cqw)`, thème Maillons seulement) : `.accueil-annee` à `top: 23cqw`, `left: 54cqw` ; le résumé de la semaine descend à `top: 36cqw`.
+- Essais faits : navigateur 390 px (12 interventions inventées, cadran batterie et chrono ajoutés à la main), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : « Bilan des interventions » dans le même panneau (version test)
+
+- Demande de Math : après validation de la face de montre et de Mon activité, passer au bilan des interventions.
+- `main.py`, CSS seul, aucun fonctionnement changé (toucher le bloc ouvre toujours l'Historique, mêmes chiffres). Thème Maillons seulement (`:root:not([data-amb])`), pas pendant « Organiser ma page ».
+- Le bloc `data-partie="carnet"` rejoint le sélecteur du panneau commun (`:is([data-partie="activite"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges))`) : fond sombre rayé, cadre acier, halo, 8 px d'écart avec le bloc du dessus.
+- Habillage : titre lumineux espacé ; trois tuiles en verre sombre à filet de la couleur du thème (« Ce mois-ci » en verre teinté lumineux), chiffres blancs avec lueur, étiquettes à 0,55 rem et interlettrage réduit pour que « Depuis le début » tienne ; frise des 12 mois dans un creux sombre, barres en segments (le mois en cours en lumineux), lettres des mois discrètes.
+- Essais faits : navigateur 390 px avec base locale inventée (13 interventions), aucune erreur JavaScript, aucun débordement des étiquettes mesuré, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 09/12/2026 (nuit) — Accueil Maillons : trio plus à gauche et plus grand, km et heures côte à côte, résumé de la semaine dans le coin (version test)
+
+- Demande de Math : trio de cadrans plus à gauche et légèrement plus grand ; kilomètres totaux décalés à gauche avec les heures totales à côté ; en bas à droite, les km parcourus pendant la semaine et dessous les petites barres des jours de la semaine.
+- `main.py`. Nouvelle petite fonction `semaineFace()` (juste avant `dessinerActivite`) : elle lit les mêmes chiffres que « Mon activité » (`periodeActivite('semaine', 0)`, `totauxActivite`, km par jour, même calcul Bosch) et fabrique un petit bloc `.accueil-semaine` (texte « Cette semaine », km de la semaine, 7 barres L M M J V S D, jour du jour en couleur). Il est ajouté dans la face seulement quand `faceMontre` est vrai, après le compteur. Le bloc « Mon activité » reste inchangé en dessous (semaine, mois, année).
+- CSS (bloc `@supports (width: 1cqw)`, thème Maillons seulement) : zone des cadrans en 100 / 65 ; Entretien et Vérifications d = 30 cqw (`left: 21cqw`, `top: 2cqw` et `33cqw`), Batterie d = 39 cqw (`left: 3cqw`, `top: 12cqw`) ; compteur km (chiffres réduits à 4,2 cqw) à `left: 67cqw`, heures à `left: 90cqw`, même ligne (`top: 5cqw`) ; résumé de la semaine en bas à droite (`left: 54cqw`, `top: 34cqw`), barres en segments lumineux, non touchable.
+- Retouches demandées ensuite : fenêtres des km et des heures à la même hauteur et aux chiffres de même taille (4,4 cqw, interligne 6,6 cqw), donc alignées sur la même ligne ; le résumé de la semaine n'a plus ni contour ni fond propre (il prend le fond du panneau).
+- Essais faits : navigateur 390 px, cadran batterie et chrono des heures ajoutés à la main pour l'essai (l'espace libre n'a pas été vérifié avec un compteur à 5 chiffres), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 09/12/2026 (soir) — Accueil Maillons : plus de boîtier rond, cadrans dans le même panneau que Mon activité (version test)
+
+- Demande de Math : la forme de montre ronde au-dessus de « Mon activité » n'a pas lieu d'être (garder tout l'intérieur), décaler le trio de cadrans un peu à gauche, rapprocher Mon activité du reste de façon logique, plus de vigueur dans les couleurs du niveau de batterie.
+- `main.py`, CSS seul, aucun fonctionnement changé. Tout est dans un bloc `@supports (width: 1cqw)` placé après les règles de Mon activité, thème Maillons seulement (`:root:not([data-amb])`), pas pendant « Organiser ma page ».
+- Boîtier : lunette en acier, fond guilloché et graduations de `.accueil-jauges` supprimés (fond et ombre retirés, `::before` et `::after` cachés). Les cadrans, compteur km et chrono sont gardés tels quels.
+- Mise en page : la zone des cadrans passe de carrée à 100 / 61 (moins de vide) ; toutes les positions remontent de 18 cqw ; trio décalé de 6 cqw vers la gauche (Entretien et Vérifications `left: 28cqw`, Batterie `left: 11cqw`). Compteur km à `top: 7cqw`, chrono à `top: 38cqw`.
+- Intégration : le bloc « compteur » qui contient les cadrans reçoit le même panneau sombre à cadre acier que « Mon activité » (sélecteur `:is([data-partie="activite"], [data-partie="compteur"]:has(> .accueil-jauges))`), avec 8 px d'écart entre les deux.
+- Batterie plus vive : l'assombrissement (`brightness(0.75)`) est retiré, l'arc est saturé et éclairci avec une double lueur dans sa couleur (`--couleur` posée par `habillerJauge`), le pourcentage est en blanc lumineux.
+- Essais faits : navigateur 390 px, sans batterie, à 72 % et à 15 % (cadran ajouté à la main pour l'essai), aucune erreur JavaScript, aucun backslash ajouté. Le chrono des heures ne s'affiche pas dans la base d'essai (pas de données d'heures).
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 09/12/2026 — Refonte de l'Accueil, thème Maillons : bloc « Mon activité » (version test)
+
+- Demande de Math : continuer la refonte graphique de l'Accueil (haut de gamme, façon montre à chronographe) avec le bloc « Mon activité ».
+- `main.py`, CSS seul, aucun fonctionnement changé (mêmes boutons Semaine / Mois / Année, mêmes flèches, mêmes chiffres, même toucher sur un jour). Règles préfixées `:root:not([data-amb])` et `.accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="activite"]` : thème Maillons seulement, et pas pendant « Organiser ma page ».
+- Habillage : panneau sombre vert-bleu aux fines rayures avec cadre acier et halo ; choix Semaine/Mois/Année en poussoirs d'acier (le choisi est en métal brillant) ; total de km dans une fenêtre encastrée aux chiffres lumineux ; trois tuiles (sorties, dénivelé, en selle) en verre sombre ; graphique en barres à SEGMENTS LED lumineux ; calendrier du mois en pastilles rondes lumineuses (jour du jour cerclé, jour touché entouré de blanc).
+- Essais faits : navigateur 390 px avec base locale inventée, vues Semaine, Mois et Année vérifiées sur capture, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 08/12/2026 — Refonte de l'Accueil, thème Maillons : compteur et cadrans (version test)
+
+- Demande de Math : repenser tout l'onglet Accueil côté design, thème par thème ; on commence par Maillons, couleurs gardées ; refaire le compteur et les cercles Vérifications, Entretien et Santé batterie. Les autres thèmes viennent ensuite, un par un.
+- `main.py`, CSS seul, aucun fonctionnement changé. Toutes les règles sont préfixées `:root:not([data-amb])` (= thème Maillons seulement ; les autres thèmes ne bougent pas) et placées juste après `.accueil-jauge-nom`.
+- Compteur : panneau sombre vert-bleu avec halo, anneaux décoratifs, chiffres en tuiles façon horloge à palettes (trait central, reflet, lueur), unité en lettres espacées lumineuses, chiffres centrés.
+- Cadrans (3e version, d'après la photo de montre à chronographe donnée par Math) : tableau de bord. Les cadrans sont posés sur un panneau sombre assorti au compteur (fines rayures, halo). Chaque cadran : lunette métal, fond en creux, graduations sur 3/4 (repères principaux en couleur du thème), arc d'état épais avec lueur (rouge, orange, vert), AIGUILLE avec moyeu métal qui pointe la valeur (part en retard ou bientôt ; position de départ si tout est bon ; santé de la batterie en %), nombre et « SUR N » dans le creux du bas, nom en petites lettres espacées avec un point d'état. L'aiguille réutilise l'élément `.accueil-aiguille` déjà présent (variable `--part`, 0 à 1, posée par `habillerJauge`) et tourne de -135° à +135°. La couleur de la piste non remplie passe par `--cadran-piste` (repli = ancienne couleur : les autres thèmes ne changent pas). Piège : un `clip-path` sur le parent coupe ses enfants, donc la forme de l'aiguille est sur son `::before` et le moyeu sur son `::after`.
+- Cadrans (4e version, d'après la photo annotée de la montre « Custom data » donnée par Math) : les cadrans ne sont plus en rangée mais posés dans une FACE DE MONTRE ronde (diamètre max 340 px, centrée) : lunette striée en métal, fond sombre vert-bleu à fines rayures horizontales, graduations tout autour avec quatre repères en couleur du thème (12, 3, 6, 9 h). Trois sous-cadrans de tailles différentes placés en triangle (Entretien grand à gauche, Vérifications en haut à droite, Batterie en bas). Positions et tailles en `cqw` (unité de conteneur : tout suit la largeur de la face), sous `@supports (width: 1cqw)` ; sans cette prise en charge le navigateur retombe sur la version 3 (rangée sur panneau sombre). Les boutons restent les mêmes éléments (même clic, mêmes données) ; seule leur position change (`:nth-child(1/2/3)` = Entretien, Vérifications, Batterie). Si la batterie manque, la face montre deux cadrans et le bas reste vide.
+- Cadrans (5e version, « je veux du waouh » de Math ; positions gardées) : finition haut de gamme. Lunette de la face en acier poli (dégradé conique brillant + moletage), halo de la couleur du thème ; fond guilloché (cercles fins + rayons) avec reflet de verre ; graduations lumineuses. Chaque sous-cadran : lunette en acier à anneaux, verre avec reflet en diagonale (pseudo-élément `::after` du bouton, dans le bloc `@supports`), arc d'état en SEGMENTS LED (60 segments, masque conique `repeating-conic-gradient`) avec double halo, aiguille qui balaie au chargement (`aiguilleBalaye`) et arc qui apparaît (`arcRevele`) ; animations coupées si `prefers-reduced-motion`.
+- Compteur dans la face (6e version, demande de Math : « intégrer le compteur kilométrique et temps dans le cadran ») : en thème Maillons, `dessinerAccueil` range l'élément `.accueil-compteur` DANS `.accueil-jauges` et supprime le bloc « cadrans » séparé (même principe que le style Anneaux : un seul bloc, clé `compteur`). Condition `faceMontre` : style Accueil « maillons », pas de `data-amb`, et `CSS.supports('width','1cqw')` (sinon ancienne présentation). Côté CSS (dans `@supports`) : `.accueil-compteur` en `display: contents`, chiffres km en haut de la face (tuiles en `cqw`), chronomètre heures au centre entre les deux grands cadrans, Batterie en bas. Nouvelles positions : Entretien (gauche) et Vérifications (droite) d = 30,6 cqw, Batterie d = 27 cqw. Important : le cadran Batterie doit rester ajouté AVANT le compteur dans `.accueil-jauges` (les positions utilisent `:nth-child(1/2/3)`) : le compteur est ajouté en dernier.
+- Habillage du compteur et du chrono (7e version, « faut les modifier pour que ce soit au design ») : le compteur km devient une fenêtre d'affichage encastrée (cadre acier à anneaux, verre sombre avec reflet, chiffres lumineux vert-bleu séparés par de fins traits, plus de tuiles à palettes) ; le chronomètre des heures devient un petit cadran rond en acier (sans couronne ni poussoirs : `chronoAccueil` n'est utilisé que par le style Maillons, sa `viewBox` est maintenant `2 16 96 96`), chiffres en vert-bleu du thème (au lieu du cyan), reflet de verre. Tout est dans le bloc `@supports (width: 1cqw)`, préfixé `.accueil-jauges` : les autres thèmes et l'ancienne présentation ne changent pas.
+- Idée de Math pour plus tard : la photo d'une montre de sport (arcs 3/4 emboîtés, chiffres en gras) pourrait inspirer un thème à part, pas le thème Maillons.
+- Essais faits : captures 390 px en jour et en nuit, avec et sans cadran batterie (ajouté à la main pour l'essai), aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 07/12/2026 — Design par thème, étape 1 : Accueil, bloc « Bilan des interventions » (version test)
+
+- Demande de Math : améliorer le design onglet par onglet en fonction du thème. On avance un onglet à la fois ; étape 1 = Accueil (bilan). Prochains : Entretien, Historique, Sorties, Mon vélo (Réglages).
+- `main.py` seulement, CSS seul (aucun fonctionnement changé). Le thème choisi dans Réglages pose `data-amb` sur la racine ; chaque habillage s'y accroche : Sportif (italique, bandes orange rayées, bord épais), Numérique (écran noir, chiffres cyan lumineux, barres en segments), Épuré (filets fins, chiffres légers, barres minces), Montagne (barres en sommets, mois en cours coiffé de neige), Anneaux (tuiles et barres en anneaux), Noël (rouge et vert). Maillons garde l'habillage de base. Jour et nuit vérifiés pour les 7 thèmes.
+- Piège : dans une règle CSS à plusieurs sélecteurs, chaque sélecteur doit porter le préfixe `:root[data-amb="..."]`, sinon le style fuit sur les autres thèmes.
+- Essais faits : captures 390 px des 7 thèmes en jour et en nuit, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 07/12/2026 — Habillage graphique du bilan des interventions (version test)
+
+- Demande de Math : un vrai design qui donne envie de regarder. Graphisme uniquement : aucun fonctionnement changé (toucher le bloc ouvre toujours l'Historique, mêmes chiffres).
+- `main.py` seulement. Accueil : trois grosses tuiles (Ce mois-ci en dégradé de la couleur du thème, Cette année, Depuis le début) avec le nombre en grand et le coût, puis une frise animée du coût des 12 derniers mois (mois en cours en couleur vive). Historique : nombres plus grands dans la couleur du thème et colonne choisie en dégradé. Couleurs prises dans les variables du thème (jour et nuit, tous les thèmes) ; animation coupée si le téléphone demande moins d'animations.
+- Essais faits : navigateur 390 px, jour et nuit, capture vérifiée, toucher ouvre l'Historique, aucune erreur JavaScript ; aucun backslash ajouté.
+- Pas encore déployé, pas envoyé sur `main`.
+
+# Mise à jour — 07/12/2026 — Accueil : « Bilan des interventions » à la place de « Dernier entretien » (version test)
 
 - Demande de Math : afficher le bilan de l'historique sur l'Accueil à la place du dernier entretien.
 - `main.py` seulement, affichage uniquement. Le bloc de l'Accueil (même emplacement, même clé interne `carnet`, donc l'ordre choisi par Math est conservé) s'appelle maintenant « Bilan des interventions » et montre trois lignes : Ce mois-ci, Cette année, Depuis le début (nombre d'interventions et coût). Toucher le bloc ouvre l'Historique. Le nom a aussi changé dans le menu « Organiser ma page ».
 - Piège rencontré : dans `dessinerAccueil`, `nombre` est une petite fonction locale différente de la fonction globale `nombre` ; le texte « intervention(s) » est donc composé directement.
 - Essais faits : navigateur 390 px avec base locale inventée (chiffres vérifiés, toucher ouvre l'Historique, aucune erreur JavaScript) ; aucun backslash ajouté.
-- Déployé sur la version test et envoyé sur `main` le 07/12/2026.
+- Pas encore déployé, pas envoyé sur `main`.
 
-
-# Mise à jour — 07/12/2026 — Bilan de l'historique par mois et par année
+# Mise à jour — 07/12/2026 — Bilan de l'historique par mois et par année (version test)
 
 - Demande de Math : en haut de l'onglet Historique, une synthèse comme celle des Sorties, avec le nombre d'interventions et le prix, par mois et par année.
 - `main.py` seulement, uniquement de l'affichage (aucune route ni base touchée). Nouveau bloc repliable « Bilan de mes interventions » au-dessus du total : boutons Mois / Année, deux tuiles (nombre d'interventions, coût) avec le pourcentage d'évolution par rapport à la période d'avant, colonnes de coût touchables pour changer de période. Résumé visible même replié : « Ce mois-ci : N interventions · X € ». Réutilise les fonctions du bilan des Sorties. Compte toutes les interventions du vélo (ignore le filtre de la liste). Caché s'il n'y a aucune intervention.
 - Ajout demandé ensuite : troisième bouton « Depuis le début » (total des interventions et du coût depuis la première intervention du vélo, avec sa date).
 - Essais faits : navigateur 390 px avec base locale inventée (chiffres du mois et de l'année vérifiés à la main, aucune erreur JavaScript) ; aucun backslash ajouté.
-- Déployé sur la version test et envoyé sur `main` le 07/12/2026.
+- Pas encore déployé, pas envoyé sur `main`.
 
-
-# Mise à jour — 07/12/2026 — Pastille rouge « références à confirmer »
+# Mise à jour — 07/12/2026 — Pastille rouge « références à confirmer » (version test)
 
 - Demande de Math : être prévenu par une pastille rouge quand il y a des références proposées par d'autres à confirmer.
 - `main.py` seulement. Nouvelle route `GET /api/pieces-modele/a-confirmer?velo_id=` (passe par `controle_acces`) : renvoie le nombre de pièces « proposées » et leur répartition par famille ; renvoie 0 pour un utilisateur non administrateur.
 - Écran (administrateur seulement) : point rouge sur l'onglet « Mon vélo » (reste tant qu'il y a des propositions, même après visite de l'onglet), pastille « N à confirmer » sur le bouton « Toutes les pièces et références », petit chiffre rouge sur chaque carte concernée (Freins et Transmission regroupent leurs sous-pièces). Tout disparaît quand tout est confirmé ; mis à jour à l'ouverture, au changement de vélo et après chaque confirmation, modification ou suppression.
 - Essais faits : `tests/test_pieces_modele.py` (7 réussis, dont le nouveau compteur) ; navigateur 390 px : Math voit onglet, bouton et cartes, tout disparaît après confirmation, Julie (non admin) ne voit rien, aucune erreur JavaScript. Aucun backslash ajouté.
-- Déployé sur la version test et envoyé sur `main` le 07/12/2026.
+- Pas encore déployé, pas envoyé sur `main`.
 
-
-# Mise à jour — 07/12/2026 — Pièces, joints et références par modèle de vélo (envoyé sur main)
+# Mise à jour — 06/12/2026 — Pièces, joints et références par modèle de vélo (version test)
 
 - Demande de Math : lister toutes les pièces de son VTTAE (joints, kits de joints, dessus de potence, références) et les intégrer à Maillons avec des sous-fenêtres. Choix de Math : pièces modifiables depuis l'appli, partagées entre toutes les personnes qui ont le même modèle (hors remplacements de pièces, qui restent personnels), avec la possibilité de lui donner une référence quand c'est « à vérifier ».
-- `main.py` seulement (la table est créée dans `main.py`, `db.py` n'est pas touché). Nouvelle table `pieces_modele` (clé = marque + modèle + année, sans accents ni parenthèses), créée toute seule au démarrage. 55 pièces de départ pour le Cube Stereo Hybrid ONE44 EXC 800 (2025), ajoutées une seule fois : Fox 36 (803-00-933, outil 398-00-772), Fox Float Rhythm (803-00-816 ; 803-00-142 à vérifier), freins Shimano XT M8120 (écrou, olive, banjo, joints, purgeur), jeu de direction Acros AZF-1034 (bouchon, partie haute et basse à vérifier), transmission, roues, selle, etc. Les références non trouvées sont marquées « À vérifier ».
+- `main.py` seulement (la table est créée dans `main.py`, `db.py` n'est pas touché). Nouvelle table `pieces_modele` (clé = marque + modèle + année, sans accents ni parenthèses). 55 pièces de départ pour le Cube Stereo Hybrid ONE44 EXC 800 (2025), ajoutées une seule fois : Fox 36 (803-00-933, outil 398-00-772), Fox Float Rhythm (803-00-816 ; 803-00-142 à vérifier), freins Shimano XT M8120 (écrou, olive, banjo, joints, purgeur), jeu de direction Acros AZF-1034 (bouchon, partie haute et basse à vérifier), transmission, roues, selle, etc. Les références non trouvées sont marquées « À vérifier ».
 - Écran : toutes les cartes de la fiche technique du CUBE sont touchables et ouvrent une fenêtre (Freins et Transmission regroupent leurs sous-pièces) ; nouvelle carte « Direction et cockpit » ; bouton « Toutes les pièces et références » ; bouton équivalent dans la fiche des autres vélos (même modèle = mêmes pièces).
 - Droits : tout utilisateur connecté peut ajouter une pièce ou donner la référence d'une pièce « à vérifier » (elle apparaît pour tous, « Proposée, à confirmer »). Seul l'administrateur modifie une pièce confirmée, confirme, supprime. Bouton « Copier la liste à vérifier » pour envoyer la liste à Claude.
-- Routes : `GET/POST /api/pieces-modele`, `PUT/DELETE /api/pieces-modele/{id}`, `POST /api/pieces-modele/{id}/confirmer` (toutes passent par `controle_acces`). Textes affichés par `textContent`, liens `https://` seulement.
-- Essais faits : `tests/test_pieces_modele.py` (6 réussis) ; tests existants fichier par fichier (réussis) ; navigateur 390 px avec base locale inventée, côté administrateur et côté autre utilisateur, aucune erreur JavaScript. Version test déployée le 07/12 (démarrage vérifié dans les journaux Render). Pas essayé sur un vrai téléphone.
-- Math a dit « Envoie » : envoyé sur `main`.
-- À faire ensuite : Math envoie les références « à vérifier » (bouton « Copier la liste à vérifier »), puis éventuellement sous-pièces des autres cartes (moteur Bosch, tige télescopique).
+- Routes : `GET/POST /api/pieces-modele`, `PUT/DELETE /api/pieces-modele/{id}`, `POST /api/pieces-modele/{id}/confirmer` (toutes passent par `controle_acces`). Textes affichés par `textContent` (données partagées entre utilisateurs), liens `https://` seulement.
+- Essais faits : `tests/test_pieces_modele.py` (6 réussis) ; tests existants fichier par fichier (réussis ; lancés tous ensemble, 5 échouent déjà sans mes changements) ; navigateur 390 px avec base locale inventée, côté administrateur et côté autre utilisateur, aucune erreur JavaScript. Pas essayé sur un vrai téléphone.
+- Pas encore déployé, pas envoyé sur `main`. À faire ensuite : Math envoie les références « à vérifier » (bouton « Copier la liste à vérifier »), puis éventuellement sous-pièces des autres cartes (moteur Bosch, tige télescopique).
 
 
-# Mise à jour — 06/12/2026 — Historique trié par date (envoyé sur main)
+# Mise à jour — 06/12/2026 — Historique trié par date
 
 - Math a demandé que l'historique soit toujours trié de la date la plus récente à la plus ancienne, même si une intervention est ajoutée après coup avec une ancienne date.
-- Cause : l'onglet Historique suivait l'ordre de saisie renvoyé par le serveur. Correction côté affichage seulement (`interventionsVisibles` dans `main.py`) : tri par date, puis par ordre de saisie pour le même jour. Tris « plus ancien » et par coût inchangés. Aucun changement de base de données.
-- Essai fait : tri vérifié sur un jeu de données. Math a dit « Deploie et envoie » : version test déployée, puis envoyé sur `main`.
+- Cause : l'onglet Historique suivait l'ordre de saisie renvoyé par le serveur (`ORDER BY h.id DESC`). Correction côté affichage seulement (`interventionsVisibles` dans `main.py`) : tri par date, puis par ordre de saisie pour le même jour. Les tris « plus ancien » et par coût sont inchangés. Aucun changement de base de données ni du serveur.
+- Essai fait : tri vérifié sur un jeu de données (intervention de mars saisie en dernier, bien rangée après octobre et novembre ; sans date en dernier). Pas d'essai sur un vrai téléphone.
+- Pas encore déployé : en attente du « Deploie » de Math. Pas sur `main`.
 - UptimeRobot (compte de Math) visite la vraie version toutes les 5 minutes pour que Render ne s'endorme plus. Rien dans le dépôt ; ne pas le mettre sur la version test.
 
 
@@ -396,6 +624,30 @@ Déployé sur la version test, puis « Envoie » de Math le 29/11/2026 : appliqu
 # Mise à jour — 15/11/2026 — survol 3D simplifié, bibliothèque fiable, caméra fluide, fusion sur main
 
 Travail validé par Math sur le service de test puis sur la vraie version (« ça marche très bien »).
+
+## Accueil Maillons : plus de relief entre les cadrans (version test)
+- Entretien et Vérifications projettent une ombre portée sur le cadran Batterie, qui est assombri pour paraître en retrait. Apparence seulement.
+
+## Accueil : cadran Batterie = niveau restant seulement, échelle réduite (version test)
+- Le cadran Batterie n'affiche plus la santé : il n'apparaît que si le niveau restant est connu. Son arc passe de 220 à 150 degrés pour que le 0 % et le 100 % restent visibles à côté des deux autres cadrans. Valable pour tous les thèmes pour la donnée ; l'échelle réduite ne concerne que le thème Maillons.
+
+## Accueil Maillons : noms écrits en arc dans les cadrans (version test)
+- Entretien, Vérifications et Batterie portent leur nom en arc de cercle à l'intérieur du cadran, le long des graduations (texte SVG courbe, taille adaptée à la longueur). Les étiquettes sous les cadrans disparaissent dans ce thème. Cadrans un peu plus grands (28). Apparence seulement.
+
+## Accueil Maillons : cadrans serrés, batterie en arc large qui épouse les deux autres (version test)
+- Entretien et Vérifications resserrés ; la Batterie est un grand cadran (arc de 220 degrés) glissé derrière eux, visible à gauche. Le nom Entretien passe au-dessus de son cadran. Apparence seulement, thème Maillons.
+
+## Accueil Maillons : demi-cadran Batterie façon photo (version test)
+- Entretien et Vérifications en deux cadrans ronds l'un sous l'autre ; la Batterie en demi-cadran vertical (arc à gauche, plein en haut) glissé derrière eux, à leur gauche ; compteur km (plus petit) et heures à droite. Propre au thème Maillons, apparence seulement.
+
+## Accueil Maillons : cadrans à gauche, compteurs à droite (version test)
+- Dans la face de montre : Entretien en haut, Batterie en demi-cadran au milieu, Vérifications en bas (colonne de gauche) ; compteur km (un peu plus petit) et heures à droite. Le demi-cadran Batterie est propre au thème Maillons ; les autres thèmes gardent leur disposition. Apparence seulement.
+
+## Accueil : le cadran Batterie montre le niveau restant (version test)
+- Si le niveau restant estimé est connu (repère donné dans les Réglages), le cadran Batterie de l'Accueil affiche ce % avec « RESTANTE » (rouge sous 20 %, orange sous 40 %, vert au-dessus). Sinon il garde la santé de la batterie. Aucune donnée modifiée.
+
+## Accueil Maillons : heures dans une fenêtre assortie au compteur km (version test)
+- Les heures roulées ne sont plus un chrono rond : même fenêtre acier à chiffres lumineux que le compteur km, avec l'étiquette HEURES dessous. Seul le thème Maillons est touché ; aucune donnée ni fonction modifiée.
 
 ## Diagnostic de départ (journaux Render du service de test)
 - OpenStreetMap (Overpass) ne répondait jamais depuis Render : `overpass-api.de` injoignable (réseau), `kumi.systems` et `private.coffee` en dépassement du délai de 4 s. Chaque sortie perdait environ 43 s pour rien.
@@ -1790,3 +2042,14 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Mises à jour du contrôle (.github/workflows/maillons-check.yml) : colonne seuil_heures dans la fausse table composants ; /api/sorties renvoie maintenant une Response (json.loads(...body)) ; liste des routes sans contrôle de vélo complétée (Bosch, notifications, statistiques, manifeste, etc.) et construction des demandes avec velo_id ; réglages d'usure comptés avec len(REGLAGES_PAR_DEFAUT) ; onglets Accueil/Entretien/Historique/Mon vélo/Sorties ; blocs repliables ouverts avant de remplir les champs ; code d'accès gardé sur le téléphone ; message de photo = #messagePhoto ; nouvelle étape qui marque la fenêtre « Quoi de neuf » comme déjà vue (fichier .pth Playwright) pour qu'elle ne bloque pas les clics.
 - Rejoué en local avec une vraie base PostgreSQL 16 : toutes les étapes passent. À confirmer sur GitHub après l'enregistrement.
 - Pas encore envoyé dans main (le contrôle ne tourne que sur les branches reprise/ et les demandes vers main).
+
+## 09/12/2026 — Batterie : capacité utile réglée à 85 % (branche test)
+- Relevés Flow : 37 % (04/12 soir) et 26 % (09/12 avant charge). Le calcul à 800 Wh donnait 40 % et ~30 % (trop haut de 3-4 points). Bosch compte l'énergie délivrée au moteur, la batterie en fournit un peu plus.
+- RENDEMENT_ENERGIE_DELIVREE = 0,85 dans estimer_niveau_batterie : capacité utile ≈ 676 Wh. Résultat sur les vrais relevés : 38 % (Flow 37) ; 26 % (Flow 26) ; la charge de la nuit (+0,7 cycle) donne ~96-100 %. La portée (km) utilise la même capacité utile et la consommation en Wh délivrés/km : cohérent.
+- Portées par mode = km possibles dans un mode (pas l'autonomie) : gardées comme vérification seulement.
+- Relevés d'autonomie de Math (pour mémoire) : 26 % → 6/6/9/14 km ; 100 % → 25/25/35/54 km (Turbo/eMTB+/Tour+/Eco+).
+
+## 09/12/2026 (suite) — Batterie : % d'après les portées par mode (branche test, pas déployé)
+- Idée de Math : quand les portées valent 25 / 25 / 35 / 54 km (Turbo / eMTB+ / Tour+ / Eco+), c'est 100 %. L'abaque n'est pas une droite.
+- pourcentage_depuis_portees : portée de chaque mode ÷ portée à 100 % (PORTEES_BATTERIE_PLEINE), moyenne, puis abaque ABAQUE_PORTEES_FLOW (ratio % → % Flow) : 25→26, 40→37, 48→60, 68→77, 100→100 (relevés de Math), interpolation entre les points.
+- Affiché sous le niveau estimé (« D'après les portées par mode : environ X % »), en indicatif. Le calcul principal reste l'énergie délivrée + cycles (capacité utile 85 %).
