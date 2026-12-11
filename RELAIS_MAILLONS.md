@@ -1,3 +1,7 @@
+# Déploiement — 11/12/2026 — version test
+
+- À la demande de Math (« Deploie »), le commit fb3a0a3 (modes en couleur, km restants dans le cadran batterie, et changements précédents de la branche) est « live » sur maillons-test-2026 (dep-dcdu8pt6e07s73ad3r9g). Les mentions « Pas déployé » plus bas sont dépassées. Rien envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : kilomètres restants dans le cadran batterie (version test)
 
 - Demande de Math. `main.py`, cadran batterie de l'Accueil : sous le %, « ≈ 42 km » remplace « restante » (`portee_km` de `/api/bosch/niveau` : énergie restante divisée par la consommation habituelle). Sans consommation connue, « restante » reste affiché. Vaut pour tous les thèmes.
