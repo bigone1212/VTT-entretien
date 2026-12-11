@@ -2604,21 +2604,10 @@ def accueil():
             :root:not([data-amb]) .accueil-cadran small.bat-km.bat-km { text-transform: none; letter-spacing: 0.02em; font-size: max(10px, calc(var(--d) * 0.085)); color: #e9fbff; }
             :root[data-theme="light"]:not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; }
             @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; } }
-            .purion { --pm: #e30613; background: #07090c; color: #fff; border: 5px solid #2b2e31; border-radius: 16px; padding: 10px 14px 12px; font-weight: 800; line-height: 1.15; }
-            .purion[data-mode="eco"] { --pm: #4cc417; }
-            .purion[data-mode="tour"] { --pm: #1485ff; }
-            .purion[data-mode="emtb"] { --pm: #8a63ff; }
-            .purion[data-mode="autre"] { --pm: #9aa0a6; }
-            .purion .purion-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 1.9rem; border-bottom: 2px solid var(--pm); }
-            .purion .purion-niveau { font-size: 1.6rem; color: #fff; }
-            .purion .purion-nom { font-size: 1.4rem; color: var(--pm); }
-            .purion .purion-titre { margin-top: 6px; font-size: 1.15rem; letter-spacing: 0.04em; color: #b9c0c6; }
-            .purion .purion-unite { text-align: right; font-size: 1.1rem; color: #fff; }
-            .purion .purion-colonnes { display: flex; gap: 5px; }
-            .purion button.purion-mode { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 0; padding: 4px 0 0; width: auto; min-height: 0; background: none; border: 0; border-radius: 0; box-shadow: none; color: #6d747b; font: inherit; cursor: pointer; }
-            .purion button.purion-mode[aria-pressed="true"] { color: #fff; }
+            .purion { display: flex; gap: 5px; background: #07090c; color: #fff; border: 5px solid #2b2e31; border-radius: 16px; padding: 12px 14px; font-weight: 800; line-height: 1.15; }
+            .purion .purion-mode { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
             .purion .purion-km { font-size: 1.6rem; text-align: center; }
-            .purion .purion-barre { display: block; height: 11px; background: #9aa0a6; }
+            .purion .purion-barre { height: 11px; background: #9aa0a6; }
             .purion .purion-turbo .purion-barre { background: #e30613; }
             .purion .purion-emtb .purion-barre { background: #4b12ff; }
             .purion .purion-tour .purion-barre { background: #1485ff; }
@@ -13739,43 +13728,26 @@ def accueil():
             }
 
             // Encadré batterie (données lues chez Bosch, seulement si le vélo est relié à Bosch).
-            // Portées par mode présentées comme l'écran « Autonomie » du Purion 200 : de Turbo (à gauche) à Eco (à droite).
+            // Portées par mode comme le bas de l'écran « Autonomie » du Purion 200 : de Turbo (à gauche) à Eco (à droite).
             function ecranPurion(modes) {
                 const classes = { 'eco': 'eco', 'eco+': 'eco', 'tour': 'tour', 'tour+': 'tour', 'sport': 'emtb', 'emtb': 'emtb', 'emtb+': 'emtb', 'auto': 'emtb', 'turbo': 'turbo' };
-                const bloc = (balise, classe, texte) => {
-                    const e = document.createElement(balise);
+                const bloc = (classe, texte) => {
+                    const e = document.createElement('div');
                     e.className = classe;
                     if (texte) e.textContent = texte;
                     return e;
                 };
-                const ecran = bloc('div', 'purion');
-                const haut = bloc('div', 'purion-haut');
-                const niveau = bloc('span', 'purion-niveau', niveauPurion.velo === veloActifId ? niveauPurion.texte : '');
-                const nom = bloc('span', 'purion-nom');
-                haut.append(niveau, nom);
-                const titre = bloc('div', 'purion-titre', 'AUTONOMIE');
-                const unite = bloc('div', 'purion-unite', 'km');
-                const colonnes = bloc('div', 'purion-colonnes');
-                const choisir = (colonne, mode, classe) => {
-                    colonnes.querySelectorAll('.purion-mode').forEach(c => c.setAttribute('aria-pressed', c === colonne ? 'true' : 'false'));
-                    nom.textContent = String(mode.nom).toUpperCase();
-                    ecran.dataset.mode = classe;
-                };
-                modes.slice().reverse().forEach((m, rang) => {
-                    const classe = classes[String(m.nom).toLowerCase()] || 'autre';
-                    const colonne = bloc('button', 'purion-mode purion-' + classe);
-                    colonne.type = 'button';
+                const ecran = bloc('purion');
+                modes.slice().reverse().forEach(m => {
+                    const colonne = bloc('purion-mode purion-' + (classes[String(m.nom).toLowerCase()] || 'autre'));
+                    colonne.setAttribute('role', 'img');
                     colonne.setAttribute('aria-label', m.nom + ' : environ ' + Math.round(m.km) + ' km');
-                    colonne.append(bloc('span', 'purion-km', String(Math.round(m.km))), bloc('span', 'purion-barre'));
-                    colonne.addEventListener('click', () => choisir(colonne, m, classe));
-                    colonnes.appendChild(colonne);
-                    if (rang === 0) choisir(colonne, m, classe);
+                    colonne.append(bloc('purion-km', String(Math.round(m.km))), bloc('purion-barre'));
+                    ecran.appendChild(colonne);
                 });
-                ecran.append(haut, titre, unite, colonnes);
                 return ecran;
             }
 
-            let niveauPurion = { velo: null, texte: '' };
             function afficherBatterieBosch(b, kmTotal) {
                 const boite = document.getElementById('batterieBosch');
                 if (!boite) return;
@@ -13847,7 +13819,7 @@ def accueil():
                     const aidePortee = document.createElement('div');
                     aidePortee.className = 'form-help';
                     aidePortee.style.cssText = 'margin-top:2px;';
-                    aidePortee.textContent = 'Touche une colonne pour voir le mode. Portée annoncée par Bosch pour chaque mode : indicative, elle dépend du terrain, du poids et de la température.';
+                    aidePortee.textContent = 'Portée annoncée par Bosch pour chaque mode : indicative, elle dépend du terrain, du poids et de la température.';
                     boite.appendChild(aidePortee);
                 }
                 const note = document.createElement('div');
@@ -13888,8 +13860,6 @@ def accueil():
                     zone.appendChild(a);
                 };
                 const est = d.estimation;
-                niveauPurion = { velo: veloActifId, texte: est ? est.niveau + '%' : '' };
-                document.querySelectorAll('.purion-niveau').forEach(n => { n.textContent = niveauPurion.texte; });
                 const haut = document.createElement('div');
                 haut.style.cssText = 'display:flex; justify-content:space-between; align-items:baseline; gap:12px;';
                 const g = document.createElement('span');

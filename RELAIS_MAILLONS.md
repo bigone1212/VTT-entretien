@@ -1,3 +1,9 @@
+# Mise à jour — 11/12/2026 — Maillons : écran Purion réduit au bas (version test)
+
+- Demande de Math : seulement ce qui est sous « AUTONOMIE », sans « km ». `ecranPurion()` : fond noir, une colonne par mode (km en blanc, barre de couleur), Turbo à gauche, Eco à droite. Plus de %, de nom de mode, de titre ni de toucher (remplace l'entrée précédente sur ces points).
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices, aucune erreur JavaScript, aucun backslash ajouté.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : portées présentées comme l'écran du Purion 200 (version test)
 
 - Demande de Math, avec photo de l'écran « Autonomie » du Purion 200. `main.py`, `ecranPurion()` : dans « Batterie Bosch », écran noir avec % estimé et nom du mode en haut, « AUTONOMIE », « km », une colonne par mode (Turbo rouge à gauche, eMTB violet, Tour+ bleu, Eco vert à droite). Toucher une colonne l'affiche en blanc avec son nom (Turbo par défaut : l'appli ne connaît pas le mode actif du vélo). Remplace la liste à noms colorés. Même rendu nuit, jour et tous thèmes.
