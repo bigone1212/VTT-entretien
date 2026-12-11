@@ -2604,7 +2604,7 @@ def accueil():
             :root:not([data-amb]) .accueil-cadran small.bat-km.bat-km { text-transform: none; letter-spacing: 0.02em; font-size: max(10px, calc(var(--d) * 0.085)); color: #e9fbff; }
             :root[data-theme="light"]:not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; }
             @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; } }
-            .purion { display: flex; gap: 5px; background: #07090c; color: #fff; border: 5px solid #2b2e31; border-radius: 16px; padding: 12px 14px; font-weight: 800; line-height: 1.15; }
+            .purion { display: flex; gap: 5px; padding: 4px 2px 8px; font-weight: 800; line-height: 1.15; }
             .purion .purion-mode { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
             .purion .purion-km { font-size: 1.6rem; text-align: center; }
             .purion .purion-barre { height: 11px; background: #9aa0a6; }
@@ -4263,9 +4263,9 @@ def accueil():
             .accueil-bloc button.activite-jour.choisi { outline: 2px solid var(--text-color); }
             .activite-detail { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
             /* Maillons : Mon activité en tableau de bord de chronographe (panneau sombre, cadre acier, chiffres lumineux, barres en segments LED) */
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges)) { position: relative; overflow: hidden; margin-top: 12px; padding: 12px clamp(10px, 3.5vw, 18px) 12px; border-radius: 22px; border-top: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); color: rgba(233,251,255,0.85); }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges))::before { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 16px solid rgba(var(--ac-rgb), 0.09); pointer-events: none; }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges)) > * { position: relative; z-index: 1; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges)) { position: relative; overflow: hidden; margin-top: 12px; padding: 12px clamp(10px, 3.5vw, 18px) 12px; border-radius: 22px; border-top: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); color: rgba(233,251,255,0.85); }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges))::before { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 16px solid rgba(var(--ac-rgb), 0.09); pointer-events: none; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"], [data-partie="compteur"]:has(> .accueil-jauges)) > * { position: relative; z-index: 1; }
             :root:not([data-amb]) .history-section, :root:not([data-amb]) #blocAjouterVelo { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); border: 0; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); }
             :root:not([data-amb]) #page-entretien .card { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); }
             :root:not([data-amb]) .sync-card:not(.bilan-sorties), :root:not([data-amb]) .velo-ligne, :root:not([data-amb]) .fiche-technique-velo, :root:not([data-amb]) .connexion-carte, :root:not([data-amb]) .apparence, :root:not([data-amb]) .mes-reglages:not(#blocAjouterVelo) { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #14414a 0%, #0a232a 52%, #071a20 100%); }
@@ -4321,7 +4321,7 @@ def accueil():
             /* Maillons : plus de boitier rond. Cadrans et compteurs gardes, poses dans le meme panneau que Mon activite, trio decale a gauche, batterie plus vive */
             @supports (width: 1cqw) {
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { padding-top: 8px; padding-bottom: 6px; }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="carnet"]) { margin-top: 8px; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="activite"], [data-partie="autonomie"], [data-partie="carnet"]) { margin-top: 8px; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges { aspect-ratio: 100 / 61; margin: 0 auto; border-radius: 0; background: none; box-shadow: none; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges::before, :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges::after { display: none; }
             :root:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde:nth-child(1) { left: 28cqw; top: 4cqw; }
@@ -4353,6 +4353,7 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 3.6cqw; line-height: 1.1; font-weight: 800; color: rgb(var(--ac-rgb)); text-shadow: 0 0 1.2cqw rgba(var(--ac-rgb), 0.8); }
             :root:not([data-amb]) .accueil-jauges .semaine-barres i.aujourdhui b { color: rgb(var(--ac-rgb)); text-shadow: 0 0 1.2cqw rgba(var(--ac-rgb), 0.9); }
             /* Maillons : Bilan des interventions dans le meme panneau (tuiles de verre, chiffres lumineux, frise en segments) */
+            :root:not([data-amb]) .accueil-bloc[data-partie="autonomie"] button.accueil-titre { color: rgb(var(--ac-rgb)); letter-spacing: 0.24em; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
             :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] button.accueil-titre { color: rgb(var(--ac-rgb)); letter-spacing: 0.24em; text-shadow: 0 0 9px rgba(var(--ac-rgb), 0.55); }
             :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-tuiles { gap: 6px; }
             :root:not([data-amb]) .accueil-bloc[data-partie="carnet"] .accueil-bilan .bilan-t { border: 0; border-radius: 12px; color: rgba(233,251,255,0.80); background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb), 0.35), inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 8px rgba(0,0,0,0.35); }
@@ -4406,7 +4407,7 @@ def accueil():
             }
             /* ===== Maillons, version JOUR : montre claire (suit Réglages : Jour, ou Auto avec téléphone en mode clair) ===== */
             @supports (width: 1cqw) {
-            :root[data-theme="light"]:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
             :root[data-theme="light"]:not([data-amb]) .history-section, :root[data-theme="light"]:not([data-amb]) #blocAjouterVelo { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); border: 0; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); }
             :root[data-theme="light"]:not([data-amb]) #page-entretien .card { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
             :root[data-theme="light"]:not([data-amb]) .sync-card:not(.bilan-sorties), :root[data-theme="light"]:not([data-amb]) .velo-ligne, :root[data-theme="light"]:not([data-amb]) .fiche-technique-velo, :root[data-theme="light"]:not([data-amb]) .connexion-carte, :root[data-theme="light"]:not([data-amb]) .apparence, :root[data-theme="light"]:not([data-amb]) .mes-reglages:not(#blocAjouterVelo) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
@@ -4443,7 +4444,7 @@ def accueil():
             :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-chiffre { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.9); border-left-color: rgba(18,52,59,0.22); }
             :root[data-theme="light"]:not([data-amb]) .accueil-jauges .heures-fenetre strong { color: #0f3a42; text-shadow: 0 1px 0 rgba(255,255,255,0.9); }
             @media (prefers-color-scheme: light) {
-            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #ffffff 0%, #eaf3f3 55%, #d3e4e5 100%); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 0 3px rgba(150,168,174,0.95), 0 0 0 4px rgba(0,0,0,0.30), 0 0 18px 2px rgba(var(--ac-rgb), 0.18), 0 10px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -20px 30px rgba(120,150,155,0.18); color: rgba(18,52,59,0.85); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .history-section, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #blocAjouterVelo { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); border: 0; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 3px rgba(170,184,190,0.55), 0 0 0 4px rgba(0,0,0,0.6), 0 0 22px 3px rgba(var(--ac-rgb), 0.22), 0 12px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -22px 34px rgba(0,0,0,0.30); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) #page-entretien .card { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .sync-card:not(.bilan-sorties), :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .velo-ligne, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .fiche-technique-velo, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .connexion-carte, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .apparence, :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .mes-reglages:not(#blocAjouterVelo) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
@@ -4561,11 +4562,11 @@ def accueil():
             }
             /* Maillons, version JOUR : effet vitre bien visible (reflet net, verre teinté, ombre en bas à droite) */
             @supports (width: 1cqw) {
-            :root[data-theme="light"]:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
             :root[data-theme="light"]:not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #f4fafa 0%, #dbeaec 55%, #b3ccd0 100%); }
             :root[data-theme="light"]:not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { background: radial-gradient(64% 30% at 36% 11%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.38) 50%, transparent 76%), linear-gradient(150deg, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0) 32%), radial-gradient(circle at 50% 50%, rgba(80,140,155,0) 58%, rgba(60,120,135,0.30) 100%), linear-gradient(330deg, rgba(0,70,85,0.24) 0%, transparent 42%); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.95), inset 0 3px 6px rgba(255,255,255,0.85), inset -3px -5px 10px rgba(0,60,75,0.30); }
             @media (prefers-color-scheme: light) {
-            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc[data-partie="compteur"]:has(> .accueil-jauges) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
+            :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-tableau:not(.en-rangement) > .accueil-bloc:is([data-partie="autonomie"], [data-partie="compteur"]:has(> .accueil-jauges)) { background: linear-gradient(118deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.40) 20%, rgba(255,255,255,0) 38%), repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 18% 0%, #f4f9f9 0%, #dfecec 55%, #c6dadc 100%); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-cadran::before { background: radial-gradient(circle at 50% 34%, #f4fafa 0%, #dbeaec 55%, #b3ccd0 100%); }
             :root:not([data-theme="dark"]):not([data-theme="light"]):not([data-amb]) .accueil-bloc button.accueil-jauge-ronde::after { background: radial-gradient(64% 30% at 36% 11%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.38) 50%, transparent 76%), linear-gradient(150deg, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0) 32%), radial-gradient(circle at 50% 50%, rgba(80,140,155,0) 58%, rgba(60,120,135,0.30) 100%), linear-gradient(330deg, rgba(0,70,85,0.24) 0%, transparent 42%); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.95), inset 0 3px 6px rgba(255,255,255,0.85), inset -3px -5px 10px rgba(0,60,75,0.30); }
             }
@@ -13810,18 +13811,6 @@ def accueil():
                     bloc.appendChild(aide);
                     boite.appendChild(bloc);
                 }
-                if (Array.isArray(b.modes) && b.modes.length) {
-                    const sous = document.createElement('div');
-                    sous.className = 'portee-bosch';
-                    sous.style.cssText = 'margin-top:8px; padding-top:8px; border-top:1px solid var(--line);';
-                    sous.appendChild(ecranPurion(b.modes));
-                    boite.appendChild(sous);
-                    const aidePortee = document.createElement('div');
-                    aidePortee.className = 'form-help';
-                    aidePortee.style.cssText = 'margin-top:2px;';
-                    aidePortee.textContent = 'Portée annoncée par Bosch pour chaque mode : indicative, elle dépend du terrain, du poids et de la température.';
-                    boite.appendChild(aidePortee);
-                }
                 const note = document.createElement('div');
                 note.className = 'form-help';
                 note.style.cssText = 'margin-top:6px;';
@@ -14850,8 +14839,8 @@ def accueil():
             }
 
             // ---- Organiser l'accueil : chacun place les parties dans l'ordre qu'il veut (gardé sur le téléphone) ----
-            const ACCUEIL_PARTIES = ['compteur', 'cadrans', 'activite', 'carnet', 'nouveautes'];
-            const ACCUEIL_NOMS = { compteur: 'Compteurs', cadrans: 'Cadrans', activite: 'Mon activité', carnet: 'Bilan des interventions', nouveautes: 'Nouveautés' };
+            const ACCUEIL_PARTIES = ['compteur', 'cadrans', 'autonomie', 'activite', 'carnet', 'nouveautes'];
+            const ACCUEIL_NOMS = { compteur: 'Compteurs', cadrans: 'Cadrans', autonomie: 'Autonomie', activite: 'Mon activité', carnet: 'Bilan des interventions', nouveautes: 'Nouveautés' };
             let accueilOrganise = false;
 
             function ordreAccueil() {
@@ -14859,6 +14848,10 @@ def accueil():
                 try { ordre = JSON.parse(localStorage.getItem('maillons_accueil_ordre') || '[]'); } catch (e) { ordre = []; }
                 if (!Array.isArray(ordre)) ordre = [];
                 ordre = ordre.filter((c, i) => ACCUEIL_PARTIES.includes(c) && ordre.indexOf(c) === i);
+                // Un ordre enregistré avant l'arrivée de l'autonomie : elle se place sous les cadrans.
+                if (ordre.length && !ordre.includes('autonomie')) {
+                    ordre.splice(Math.max(ordre.indexOf('compteur'), ordre.indexOf('cadrans')) + 1, 0, 'autonomie');
+                }
                 return ordre.concat(ACCUEIL_PARTIES.filter(c => !ordre.includes(c)));
             }
 
@@ -15046,6 +15039,15 @@ def accueil():
                 urgent.dataset.partie = 'cadrans';
                 tableau.append(velo);
                 if (!unSeulBloc && !faceMontre) tableau.append(urgent);
+
+                // Autonomie par mode (vélo relié à Bosch), sur le fond du thème.
+                const modes = etatResume.batterie && etatResume.batterie.modes;
+                if (Array.isArray(modes) && modes.length) {
+                    const autonomie = blocAccueil('Autonomie', 'reglages');
+                    autonomie.appendChild(ecranPurion(modes));
+                    autonomie.dataset.partie = 'autonomie';
+                    tableau.appendChild(autonomie);
+                }
 
                 // 3. Sorties : synthèse par semaine, mois ou année, avec graphique ou calendrier.
                 const sorties = blocAccueil('Mon activité', 'sorties');

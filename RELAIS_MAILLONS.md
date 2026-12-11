@@ -1,3 +1,10 @@
+# Mise à jour — 11/12/2026 — Maillons : encart Autonomie déplacé sur l'Accueil (version test)
+
+- Demande de Math : mot « Autonomie » au-dessus des barres, et l'encart sur l'onglet Accueil avec le fond du thème.
+- `main.py` : l'encart est retiré de la fiche « Batterie Bosch » (Réglages). Nouvelle partie `autonomie` de l'Accueil (titre « Autonomie », flèche vers Réglages), placée sous les cadrans, réorganisable avec « Organiser ma page » (un ordre déjà enregistré la reçoit sous les cadrans). Visible seulement si le vélo est relié à Bosch. Fond de bloc identique à Mon activité / Bilan, y compris jour et nuit (thème Maillons) ; les autres thèmes gardent leur propre fond. Le fond noir de l'écran Purion est supprimé.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec données factices : nuit, jour et 6 thèmes (Sportif, Numérique, Épuré, Montagne, Anneaux, Noël) ; aucune erreur JavaScript, aucun backslash ajouté.
+- Pas déployé, pas envoyé sur `main`.
+
 # Déploiement — 11/12/2026 — version test
 
 - À la demande de Math (« Deploie »), le commit da2ed9b (écran Purion réduit aux km et barres de couleur) est « live » sur maillons-test-2026 (dep-dcduk1gu01pc73bp2fo0). Rien envoyé sur `main`.
