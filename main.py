@@ -2600,6 +2600,10 @@ def accueil():
                 opacity: 0.85;
             }
 
+            .accueil-cadran small.bat-km.bat-km { text-transform: none; letter-spacing: 0.02em; font-weight: 800; }
+            :root:not([data-amb]) .accueil-cadran small.bat-km.bat-km { text-transform: none; letter-spacing: 0.02em; font-size: max(10px, calc(var(--d) * 0.085)); color: #e9fbff; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-amb]) .accueil-cadran small.bat-km.bat-km { color: #12343b; } }
             .mode-assist { font-weight: 800; }
             .mode-assist-eco { color: #4ade80; }
             .mode-assist-tour { color: #4cc3ff; }
@@ -14431,7 +14435,7 @@ def accueil():
             }
 
             // Cadran de la batterie : niveau restant estimé si on le connaît, sinon santé repris de l'encadré batterie.
-            function anneauAccueil(rangee, barre, valeur, nom, niveau) {
+            function anneauAccueil(rangee, barre, valeur, nom, niveau, km) {
                 const restant = (niveau !== undefined && niveau !== null);
                 const face = faceMontreActive();
                 // Face de montre : cadran complet gradué de 0 à 100 % (une batterie ne sort jamais de cette plage).
@@ -14452,7 +14456,8 @@ def accueil():
                 jauge.classList.add('batterie');
                 if (echelle) jauge.classList.add('echelle');
                 jauge.dataset.type = 'batterie';
-                jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur);
+                const reste = (restant && km !== null && km !== undefined) ? Math.max(0, Math.round(km)) : null;
+                jauge.setAttribute('aria-label', 'Batterie, ' + nom + ' : ' + valeur + (reste === null ? '' : ', environ ' + reste + ' km restants'));
                 const cadran = document.createElement('span');
                 cadran.className = 'accueil-cadran';
                 const arc = document.createElement('span');
@@ -14478,6 +14483,10 @@ def accueil():
                 chiffre.textContent = morceaux[0].split(' ').join('').replace('≈', '');
                 const sur = document.createElement('small');
                 sur.textContent = restant ? 'restante' : (nom.indexOf('estim') >= 0 ? 'estimée' : 'mesurée');
+                if (reste !== null) {
+                    sur.textContent = '≈ ' + reste + ' km';
+                    sur.classList.add('bat-km');
+                }
                 cadran.append(arc, chiffre, sur);
                 if (echelle) {
                     // Repères 0 et 100 de l'échelle, écrits dans le cadran.
@@ -14965,7 +14974,7 @@ def accueil():
                 });
             }
 
-            let niveauAccueil = { velo: null, valeur: null };
+            let niveauAccueil = { velo: null, valeur: null, km: null };
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone || accueilGlisse) return;
@@ -15000,14 +15009,15 @@ def accueil():
                 if (etatResume.batterie) {
                     // Troisième cadran : niveau de charge restant estimé (pas de cadran tant qu'il n'est pas connu).
                     if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur !== null) {
-                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur);
+                        anneauAccueil(jauges, null, '', '', niveauAccueil.valeur, niveauAccueil.km);
                     }
                     fetch('/api/bosch/niveau?velo_id=' + veloActifId, { headers: getHeaders() })
                         .then(r => r.ok ? r.json() : null)
                         .then(d => {
                             const n = (d && d.estimation) ? d.estimation.niveau : null;
-                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n) return;
-                            niveauAccueil = { velo: veloActifId, valeur: n };
+                            const km = d ? d.portee_km : null;
+                            if (niveauAccueil.velo === veloActifId && niveauAccueil.valeur === n && niveauAccueil.km === km) return;
+                            niveauAccueil = { velo: veloActifId, valeur: n, km: km };
                             dessinerAccueil();
                         })
                         .catch(() => {});

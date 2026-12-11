@@ -1,3 +1,9 @@
+# Mise à jour — 11/12/2026 — Maillons : kilomètres restants dans le cadran batterie (version test)
+
+- Demande de Math. `main.py`, cadran batterie de l'Accueil : sous le %, « ≈ 42 km » remplace « restante » (`portee_km` de `/api/bosch/niveau` : énergie restante divisée par la consommation habituelle). Sans consommation connue, « restante » reste affiché. Vaut pour tous les thèmes.
+- Essais : tous les `tests/test_*.py` réussis ; navigateur 390x844 avec valeurs factices, thème Maillons nuit et jour, 6 autres thèmes de nuit ; aucune erreur JavaScript, aucun backslash ajouté. Non vu avec les vraies données Bosch.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : noms des modes en couleur comme le Purion 200 (version test)
 
 - Demande de Math : le texte des modes de la portée estimée comme sur son Purion 200 (Eco en vert vers Turbo en rouge).
