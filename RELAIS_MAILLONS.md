@@ -1,3 +1,10 @@
+# Mise à jour — 11/12/2026 — Maillons : noms des modes en couleur comme le Purion 200 (version test)
+
+- Demande de Math : le texte des modes de la portée estimée comme sur son Purion 200 (Eco en vert vers Turbo en rouge).
+- `main.py`, fiche « Batterie Bosch », bloc « Portée estimée par mode » : seul le nom du mode est coloré (Eco vert, Tour+ bleu, eMTB violet, Turbo rouge ; teintes plus foncées en mode jour). Couleurs standard Bosch Smart System, à confirmer par Math sur son écran.
+- Essais : tous les `tests/test_*.py` réussis ; aperçu navigateur 390x844 nuit et jour avec des données factices ; aucune erreur JavaScript, aucun backslash ajouté. Non vu avec les vraies données Bosch.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : cadrans indépendants avec ombres et ordre d'empilement (version test)
 
 - Suite du déplacement par appui long. Demande de Math : bouger les cadrans indépendamment les uns des autres « avec la gestion des ombres » (interprété : quand deux cadrans se recouvrent, celui qu'on vient de déplacer passe devant et projette son ombre sur l'autre).

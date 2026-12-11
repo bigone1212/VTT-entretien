@@ -2600,6 +2600,21 @@ def accueil():
                 opacity: 0.85;
             }
 
+            .mode-assist { font-weight: 800; }
+            .mode-assist-eco { color: #4ade80; }
+            .mode-assist-tour { color: #4cc3ff; }
+            .mode-assist-emtb { color: #c99bff; }
+            .mode-assist-turbo { color: #ff6b6b; }
+            :root[data-theme="light"] .mode-assist-eco { color: #15803d; }
+            :root[data-theme="light"] .mode-assist-tour { color: #0369a1; }
+            :root[data-theme="light"] .mode-assist-emtb { color: #7e22ce; }
+            :root[data-theme="light"] .mode-assist-turbo { color: #c81e1e; }
+            @media (prefers-color-scheme: light) {
+                :root:not([data-theme="dark"]) .mode-assist-eco { color: #15803d; }
+                :root:not([data-theme="dark"]) .mode-assist-tour { color: #0369a1; }
+                :root:not([data-theme="dark"]) .mode-assist-emtb { color: #7e22ce; }
+                :root:not([data-theme="dark"]) .mode-assist-turbo { color: #c81e1e; }
+            }
             .sync-card {
                 background: var(--card-bg);
                 padding: 14px;
@@ -13741,6 +13756,7 @@ def accueil():
                     l.appendChild(g);
                     l.appendChild(d);
                     boite.appendChild(l);
+                    return l;
                 };
                 const fmt = (n, dec) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: dec, minimumFractionDigits: 0 });
                 if (typeof b.cycles === 'number') ligne('Cycles de charge', fmt(b.cycles, 1));
@@ -13784,7 +13800,15 @@ def accueil():
                     sous.style.cssText = 'margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:0.9rem; font-weight:700;';
                     sous.textContent = 'Portée estimée par mode';
                     boite.appendChild(sous);
-                    b.modes.forEach(m => ligne(m.nom, '≈ ' + fmt(m.km, 0) + ' km'));
+                    // Couleurs des modes comme sur l'écran Purion 200 : seul le nom du mode est coloré.
+                    const classesMode = { 'eco': 'eco', 'eco+': 'eco', 'tour': 'tour', 'tour+': 'tour', 'sport': 'emtb', 'emtb': 'emtb', 'emtb+': 'emtb', 'auto': 'emtb', 'turbo': 'turbo' };
+                    b.modes.forEach(m => {
+                        const nom = ligne(m.nom, '≈ ' + fmt(m.km, 0) + ' km').firstChild;
+                        const classe = classesMode[String(m.nom).toLowerCase()];
+                        if (!classe) return;
+                        nom.className = 'mode-assist mode-assist-' + classe;
+                        nom.style.opacity = '1';
+                    });
                     const aidePortee = document.createElement('div');
                     aidePortee.className = 'form-help';
                     aidePortee.style.cssText = 'margin-top:2px;';
