@@ -4372,6 +4372,9 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 3cqw; font-size: max(7px, 2.3cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { left: 3cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; padding: 1.6cqw 2cqw 0; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+            :root:not([data-amb]) .accueil-jauges.face-libre :is(button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+            :root:not([data-amb]) .accueil-jauges .face-appui { filter: brightness(1.18); transition: filter 2s ease-in; }
+            :root:not([data-amb]) .accueil-jauges .face-deplace { filter: drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); z-index: 30; cursor: grabbing; transition: none; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(7px, 2.2cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 7cqw; }
             :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(7px, 2.2cqw); }
@@ -8032,11 +8035,13 @@ def accueil():
                     if (cible.closest('input, textarea, select, canvas, dialog, .maplibregl-map, [role="slider"], [draggable="true"], .accueil-organiser')) return;
                     if (document.querySelector('dialog[open]')) return;
                     if (typeof accueilOrganise !== 'undefined' && accueilOrganise) return;
+                    if (window.faceDeplace) return;
                     if (zoneDeDefilement(cible)) return;
                     depart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
                 }, { passive: true });
                 document.addEventListener('touchend', e => {
                     if (!depart || !e.changedTouches.length) return;
+                    if (window.faceDeplace) { depart = null; return; }
                     const dx = e.changedTouches[0].clientX - depart.x;
                     const dy = e.changedTouches[0].clientY - depart.y;
                     const duree = Date.now() - depart.t;
@@ -14278,6 +14283,108 @@ def accueil():
             }
 
             // Vrai si la face de montre du thème Maillons est utilisée (batterie en demi-cadran).
+            // Face de montre : un appui long (2 secondes) sur un élément permet de le déplacer librement dans le panneau.
+            const CLE_FACE_POSITIONS = 'maillon_face_pos';
+            const SELECTEUR_FACE = 'button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee';
+            function lirePositionsFace() {
+                try {
+                    const v = JSON.parse(localStorage.getItem(CLE_FACE_POSITIONS) || '{}');
+                    return v && typeof v === 'object' ? v : {};
+                } catch (e) { return {}; }
+            }
+            function ecrirePositionsFace(positions) {
+                try {
+                    if (positions && Object.keys(positions).length) localStorage.setItem(CLE_FACE_POSITIONS, JSON.stringify(positions));
+                    else localStorage.removeItem(CLE_FACE_POSITIONS);
+                } catch (e) { /* stockage indisponible : la disposition ne sera pas gardée */ }
+            }
+            function cleElementFace(el) {
+                if (el.matches('button.accueil-jauge-ronde')) return 'jauge-' + (el.dataset.type || 'x');
+                if (el.matches('.accueil-groupe.km')) return 'km';
+                if (el.matches('.accueil-temps')) return 'heures';
+                if (el.matches('.accueil-semaine')) return 'semaine';
+                if (el.matches('.accueil-annee')) return 'annee';
+                return null;
+            }
+            function poserElementFace(el, pos) {
+                el.style.left = pos.l.toFixed(2) + 'cqw';
+                el.style.top = pos.t.toFixed(2) + 'cqw';
+                if (typeof pos.h === 'number') {
+                    el.style.bottom = 'auto';
+                    el.style.height = pos.h.toFixed(2) + 'cqw';
+                }
+            }
+            function activerDeplacementFace(jauges) {
+                const positions = lirePositionsFace();
+                jauges.querySelectorAll(SELECTEUR_FACE).forEach(el => {
+                    const cle = cleElementFace(el);
+                    const pos = cle ? positions[cle] : null;
+                    if (pos && typeof pos.l === 'number' && typeof pos.t === 'number') poserElementFace(el, pos);
+                });
+                jauges.classList.add('face-libre');
+                let attente = null, actif = null, supprimerClic = false;
+                const finirAttente = () => {
+                    if (attente) { clearTimeout(attente.minuteur); attente.el.classList.remove('face-appui'); attente = null; }
+                };
+                jauges.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest(SELECTEUR_FACE)) e.preventDefault(); });
+                jauges.addEventListener('click', e => {
+                    if (supprimerClic) { e.preventDefault(); e.stopPropagation(); supprimerClic = false; }
+                }, true);
+                jauges.addEventListener('pointerdown', e => {
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+                    const el = e.target.closest ? e.target.closest(SELECTEUR_FACE) : null;
+                    if (!el || !jauges.contains(el)) return;
+                    finirAttente();
+                    el.classList.add('face-appui');
+                    attente = {
+                        el: el, x: e.clientX, y: e.clientY, id: e.pointerId,
+                        minuteur: setTimeout(() => {
+                            const cadre = jauges.getBoundingClientRect();
+                            const r = el.getBoundingClientRect();
+                            const u = cadre.width / 100;
+                            actif = { el: el, id: attente.id, x: attente.x, y: attente.y, l0: (r.left - cadre.left) / u, t0: (r.top - cadre.top) / u, w: r.width / u, h: r.height / u, u: u, h0: r.height / u };
+                            el.classList.remove('face-appui');
+                            el.classList.add('face-deplace');
+                            // Les blocs étirés (semaine, année) gardent leur hauteur une fois détachés du bas.
+                            if (el.matches('.accueil-semaine, .accueil-annee')) { el.style.bottom = 'auto'; el.style.height = actif.h.toFixed(2) + 'cqw'; }
+                            try { el.setPointerCapture(actif.id); } catch (err) { /* sans capture, le doigt reste suivi par le panneau */ }
+                            window.faceDeplace = true;
+                            if (navigator.vibrate) navigator.vibrate(40);
+                            attente = null;
+                        }, 2000)
+                    };
+                });
+                jauges.addEventListener('pointermove', e => {
+                    if (attente && Math.hypot(e.clientX - attente.x, e.clientY - attente.y) > 12) finirAttente();
+                    if (!actif || e.pointerId !== actif.id) return;
+                    e.preventDefault();
+                    const hautMax = 158 - actif.h;
+                    const l = Math.max(0, Math.min(100 - actif.w, actif.l0 + (e.clientX - actif.x) / actif.u));
+                    const t = Math.max(0, Math.min(hautMax, actif.t0 + (e.clientY - actif.y) / actif.u));
+                    actif.l = l; actif.t = t;
+                    actif.el.style.left = l.toFixed(2) + 'cqw';
+                    actif.el.style.top = t.toFixed(2) + 'cqw';
+                });
+                const relacher = () => {
+                    finirAttente();
+                    if (!actif) return;
+                    const el = actif.el;
+                    el.classList.remove('face-deplace');
+                    const cle = cleElementFace(el);
+                    if (cle && typeof actif.l === 'number') {
+                        const toutes = lirePositionsFace();
+                        toutes[cle] = { l: actif.l, t: actif.t };
+                        if (el.matches('.accueil-semaine, .accueil-annee')) toutes[cle].h = actif.h0;
+                        ecrirePositionsFace(toutes);
+                    }
+                    actif = null;
+                    supprimerClic = true;
+                    setTimeout(() => { supprimerClic = false; window.faceDeplace = false; }, 500);
+                };
+                jauges.addEventListener('pointerup', relacher);
+                jauges.addEventListener('pointercancel', relacher);
+            }
+
             function faceMontreActive() {
                 return styleAccueil() === 'maillons' && !document.documentElement.hasAttribute('data-amb')
                     && !!(window.CSS && CSS.supports && CSS.supports('width', '1cqw'));
@@ -14785,7 +14892,7 @@ def accueil():
                 // Menu « trois points », comme dans les autres onglets.
                 ajouterMenuPoints(barre, 'Actions de l’accueil', [
                     { icone: accueilOrganise ? 'valider' : 'echange', texte: accueilOrganise ? 'Terminer' : 'Organiser ma page', action: () => { basculer(); dessinerAccueil(); } },
-                    { icone: 'reinit', texte: 'Ordre d’origine', action: () => { ecrireOrdreAccueil(null); dessinerAccueil(); } }
+                    { icone: 'reinit', texte: 'Ordre et disposition d’origine', action: () => { ecrireOrdreAccueil(null); ecrirePositionsFace(null); dessinerAccueil(); } }
                 ]);
                 zone.insertBefore(barre, tableau);
 
@@ -14879,6 +14986,7 @@ def accueil():
                     if (historiqueDonnees.length) jauges.appendChild(anneeFace());
                     jauges.appendChild(semaineFace());
                     velo.appendChild(jauges);
+                    activerDeplacementFace(jauges);
                 }
                 // Ordre d'origine : le compteur en haut, puis les cadrans (modifiable avec « Organiser »).
                 velo.dataset.partie = 'compteur';

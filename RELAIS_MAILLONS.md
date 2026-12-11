@@ -1,3 +1,11 @@
+# Mise à jour — 11/12/2026 — Maillons : déplacer librement les éléments de l'Accueil par appui long (version test)
+
+- Demande de Math : en appuyant 2 à 3 secondes sur un élément de l'Accueil, pouvoir le bouger comme il veut dans l'encart. `main.py`, thème Maillons (face de montre) seulement : `activerDeplacementFace`. Éléments déplaçables : les 3 cadrans (Entretien, Vérifications, Batterie), le compteur km, les heures, « Cette semaine », « Interventions et coût de l'année ».
+- Fonctionnement : appui de 2 s sans bouger (l'élément s'éclaircit pendant l'attente, vibration courte au déclenchement) puis l'élément suit le doigt avec un halo ; il reste dans le panneau ; relâcher le pose. Position enregistrée sur le téléphone (`localStorage`, clé `maillon_face_pos`, en unités cqw, pas sur le serveur ni dans Neon). Un toucher court garde son rôle (ouvrir un cadran, aller à Sorties) ; après un déplacement, le toucher de fin n'ouvre rien. Le balayage d'onglets est coupé pendant un déplacement.
+- Retour à la disposition d'origine : menu ⋮ de l'Accueil > « Ordre et disposition d’origine » (efface l'ordre des blocs et les positions de la montre).
+- Essais : navigateur 390x844 avec souris (appui 2,3 s puis glissement) sur un cadran et sur « Cette semaine » : position changée, gardée après rechargement, aucun dialogue ni changement d'onglet après le déplacement, clic court sur la semaine mène toujours à Sorties, aucune erreur JavaScript, aucun backslash ajouté. NON essayé au doigt sur un vrai téléphone. Pas de garde-fou contre le chevauchement : deux éléments peuvent se recouvrir.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : « Mes records » comme le bilan, miniature du parcours à la couleur choisie (version test)
 
 - `main.py`. « Mes records » (onglet Sorties) reprend le design de « Bilan de mes sorties » : les 59 règles CSS du bilan (nuit, jour manuel, jour auto) s'appliquent aussi à `#recordsSorties` (même panneau, titre, tuiles).
