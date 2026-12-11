@@ -1,3 +1,10 @@
+# Mise à jour — 11/12/2026 — Maillons : cadrans indépendants avec ombres et ordre d'empilement (version test)
+
+- Suite du déplacement par appui long. Demande de Math : bouger les cadrans indépendamment les uns des autres « avec la gestion des ombres » (interprété : quand deux cadrans se recouvrent, celui qu'on vient de déplacer passe devant et projette son ombre sur l'autre).
+- `main.py`. Chaque cadran se déplace seul (clés `jauge-entretien`, `jauge-verifs`, `jauge-batterie`). Ombre portée sous chaque cadran (`drop-shadow`, noire en nuit, teintée encre en jour manuel ; plus forte pendant le déplacement avec le halo de la couleur d'accent). Ordre d'empilement mémorisé : le dernier élément déplacé est devant (liste `z` dans `maillon_face_pos`, z-index 10 et plus ; pendant le déplacement, 40). « Ordre et disposition d’origine » efface aussi cet ordre.
+- Essais : navigateur 390x844 nuit et jour, cadran Entretien glissé sur Vérifications : il passe devant avec son ombre, position et ordre gardés, aucune erreur JavaScript, aucun backslash ajouté. Non essayé au doigt. En mode jour automatique (téléphone en clair, réglage Auto), l'ombre est celle de la nuit (plus sombre) : non vu, à ajuster si Math le voit.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : déplacer librement les éléments de l'Accueil par appui long (version test)
 
 - Demande de Math : en appuyant 2 à 3 secondes sur un élément de l'Accueil, pouvoir le bouger comme il veut dans l'encart. `main.py`, thème Maillons (face de montre) seulement : `activerDeplacementFace`. Éléments déplaçables : les 3 cadrans (Entretien, Vérifications, Batterie), le compteur km, les heures, « Cette semaine », « Interventions et coût de l'année ».

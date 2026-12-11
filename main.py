@@ -4374,7 +4374,12 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
             :root:not([data-amb]) .accueil-jauges.face-libre :is(button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
             :root:not([data-amb]) .accueil-jauges .face-appui { filter: brightness(1.18); transition: filter 2s ease-in; }
-            :root:not([data-amb]) .accueil-jauges .face-deplace { filter: drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); z-index: 30; cursor: grabbing; transition: none; }
+            :root:not([data-amb]) .accueil-jauges .face-deplace { filter: drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); z-index: 40 !important; cursor: grabbing; transition: none; }
+            :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(0, 0, 0, 0.55)); }
+            :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde.face-appui { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(0, 0, 0, 0.55)) brightness(1.18); }
+            :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde.face-deplace { filter: drop-shadow(0 3cqw 3.2cqw rgba(0, 0, 0, 0.6)) drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(18, 52, 59, 0.38)); }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde.face-deplace { filter: drop-shadow(0 3cqw 3.2cqw rgba(18, 52, 59, 0.45)) drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine small { font-size: max(7px, 2.2cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine strong { font-size: 7cqw; }
             :root:not([data-amb]) .accueil-jauges .semaine-barres b { font-size: max(7px, 2.2cqw); }
@@ -14316,10 +14321,14 @@ def accueil():
             }
             function activerDeplacementFace(jauges) {
                 const positions = lirePositionsFace();
+                const ordre = Array.isArray(positions.z) ? positions.z : [];
                 jauges.querySelectorAll(SELECTEUR_FACE).forEach(el => {
                     const cle = cleElementFace(el);
                     const pos = cle ? positions[cle] : null;
                     if (pos && typeof pos.l === 'number' && typeof pos.t === 'number') poserElementFace(el, pos);
+                    // Le dernier élément déplacé passe devant les autres.
+                    const rang = cle ? ordre.indexOf(cle) : -1;
+                    if (rang >= 0) el.style.zIndex = String(10 + rang);
                 });
                 jauges.classList.add('face-libre');
                 let attente = null, actif = null, supprimerClic = false;
@@ -14375,6 +14384,13 @@ def accueil():
                         const toutes = lirePositionsFace();
                         toutes[cle] = { l: actif.l, t: actif.t };
                         if (el.matches('.accueil-semaine, .accueil-annee')) toutes[cle].h = actif.h0;
+                        const ordre = (Array.isArray(toutes.z) ? toutes.z : []).filter(c => c !== cle);
+                        ordre.push(cle);
+                        toutes.z = ordre;
+                        jauges.querySelectorAll(SELECTEUR_FACE).forEach(x => {
+                            const rang = ordre.indexOf(cleElementFace(x));
+                            if (rang >= 0) x.style.zIndex = String(10 + rang);
+                        });
                         ecrirePositionsFace(toutes);
                     }
                     actif = null;
