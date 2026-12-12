@@ -2065,3 +2065,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - 12/12/2026 : dans la carte Batterie de Mon vélo, le libellé est simplement « Santé ». Pas encore déployé.
 - 12/12/2026 19h45 : « Deploie » → en ligne sur maillons-test-2026 (commit 2b5731c). Pas sur main.
 - 12/12/2026 : bouton « i » plus petit (19 px, zone tactile élargie). Pas encore déployé.
+- 12/12/2026 21h10 : « Deploie » → petit « i » en ligne sur maillons-test-2026 (commit 3b067db). Pas sur main.
