@@ -14255,7 +14255,11 @@ def accueil():
                 // Dans la carte Batterie de la fiche : titre, valeur et jauge.
                 document.querySelectorAll('.ftv-sante').forEach(zone => {
                     zone.replaceChildren();
-                    if (sante) zone.appendChild(blocSante(sante));
+                    if (!sante) return;
+                    const bloc = blocSante(sante);
+                    // Dans la carte, le titre « Batterie » est déjà là : « Santé » suffit.
+                    bloc.querySelector('.sante-carte-nom').textContent = 'Santé';
+                    zone.appendChild(bloc);
                 });
             }
 
