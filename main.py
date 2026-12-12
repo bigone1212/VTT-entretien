@@ -3299,7 +3299,8 @@ def accueil():
 
             .explication { display: none !important; }
             .info-ligne { display: flex; justify-content: flex-end; margin: 4px 0; }
-            button.info-i, .accueil-bloc button.info-i { flex: 0 0 auto; width: 26px; height: 26px; min-width: 26px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--field); color: var(--accent); font: italic 700 0.95rem/1 Georgia, serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: none; }
+            button.info-i, .accueil-bloc button.info-i { flex: 0 0 auto; width: 19px; height: 19px; min-width: 19px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; border: 1px solid var(--accent); background: var(--field); color: var(--accent); font: italic 700 0.72rem/1 Georgia, serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative; box-shadow: none; }
+            button.info-i::after { content: ''; position: absolute; inset: -9px; }
             .info-rond { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font: italic 700 0.85rem/1 Georgia, serif; margin-right: 8px; }
             #corpsFenetreInfo { line-height: 1.55; font-size: 0.92rem; }
             #corpsFenetreInfo p { margin: 10px 0 0; }
