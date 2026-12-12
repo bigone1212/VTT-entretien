@@ -2063,3 +2063,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - 12/12/2026 19h : « Deploie » → santé de la batterie et « i » en ligne sur maillons-test-2026 (commit 18e6213). Pas sur main.
 - 12/12/2026 (soir) : retour de Math : libellé « Santé de la batterie » partout ; dans Mon vélo, la santé (valeur, jauge, i) est dans la carte Batterie de la fiche, plus sous les photos. Pas encore déployé.
 - 12/12/2026 : dans la carte Batterie de Mon vélo, le libellé est simplement « Santé ». Pas encore déployé.
+- 12/12/2026 19h45 : « Deploie » → en ligne sur maillons-test-2026 (commit 2b5731c). Pas sur main.
