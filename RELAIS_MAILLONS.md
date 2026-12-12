@@ -2056,3 +2056,7 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Contrôle GitHub adapté (les tests « administration » ouvrent `#admin`).
 - Testé en navigateur avec de fausses données (geste simulé). À essayer sur un vrai téléphone.
 - 12/12/2026 : « Deploie » → onglet Administration en ligne sur maillons-test-2026 (commit e59eb03). Pas sur main. À essayer sur téléphone (geste à 2 doigts).
+
+## 12/12/2026 — Santé de la batterie + explications derrière un « i » (branche test, pas déployé)
+- Santé (estimée d'après les cycles, ou mesurée si un vélociste l'a mesurée) affichée aussi : Entretien > Vérifications (sous les pastilles et dans le détail de « Batterie »), Mon vélo (sous la photo et dans la carte Batterie de la fiche technique), Accueil (bloc Autonomie).
+- Explications : bouton « i » rond qui ouvre la fenêtre `#fenetreInfo` (style `fenetre-velo`, donc suit les thèmes). Balise fixe : attribut `data-explication="Titre"` ; en JavaScript : `boutonInfo(titre, source)`. Les messages d'état, avertissements et modes d'emploi pas à pas restent affichés.

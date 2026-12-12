@@ -3297,6 +3297,18 @@ def accueil():
                 margin: -4px 0 10px;
             }
 
+            .explication { display: none !important; }
+            .info-ligne { display: flex; justify-content: flex-end; margin: 4px 0; }
+            button.info-i, .accueil-bloc button.info-i { flex: 0 0 auto; width: 26px; height: 26px; min-width: 26px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--field); color: var(--accent); font: italic 700 0.95rem/1 Georgia, serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: none; }
+            .info-rond { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font: italic 700 0.85rem/1 Georgia, serif; margin-right: 8px; }
+            #corpsFenetreInfo { line-height: 1.55; font-size: 0.92rem; }
+            #corpsFenetreInfo p { margin: 10px 0 0; }
+            .sante-carte { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+            .sante-carte-haut { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+            .sante-carte-haut strong { margin-left: auto; }
+            .sante-carte-piste { display: block; height: 8px; border-radius: 999px; background: var(--field); margin-top: 6px; overflow: hidden; }
+            .sante-carte-piste span { display: block; height: 100%; border-radius: 999px; }
+            #santeVerifs:empty, .zone-sante:empty { display: none; }
             .admin-titre { margin: 4px 0 14px; }
             #adminNomsMessage { margin-top: 10px; }
             .admin-noms-liste { max-height: 50vh; overflow-y: auto; }
@@ -6757,6 +6769,7 @@ def accueil():
             <div class="verifs-titre"><strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vérifications</span></strong><span class="form-help" id="verifsInfo"></span></div>
             <div class="chips" id="verifsChips"></div>
             <div class="verif-detail" id="verifDetail" style="display:none;"></div>
+            <div id="santeVerifs" class="zone-sante"></div>
         </section>
 
         <div id="composantsList" class="grid">
@@ -6801,7 +6814,7 @@ def accueil():
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7M9 6h3"/></svg><span>Mes vélos</span></strong>
                 <div id="ajoutVeloMenuZone"></div>
             </div>
-            <p class="form-help">Touche un vélo ou sa flèche pour déplier sa fiche technique et ses réglages. Ses trois petits points donnent sa fiche ou sa suppression ; ceux de la photo ajoutent des photos à sa galerie (la photo principale se gère dans l’onglet Entretien) ; ceux d'en haut ajoutent un vélo.</p>
+            <p data-explication="Mes vélos" class="form-help">Touche un vélo ou sa flèche pour déplier sa fiche technique et ses réglages. Ses trois petits points donnent sa fiche ou sa suppression ; ceux de la photo ajoutent des photos à sa galerie (la photo principale se gère dans l’onglet Entretien) ; ceux d'en haut ajoutent un vélo.</p>
             <ul class="liste-mes-velos" id="listeMesVelos"></ul>
             <p class="form-help" id="messageMesVelos" aria-live="polite"></p>
         </section>
@@ -6812,7 +6825,7 @@ def accueil():
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="titreFormVelo">Ajouter un vélo</span></strong>
                 <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetreVelo" aria-label="Fermer sans enregistrer">✕</button>
             </div>
-            <p class="form-help">Chaque vélo a ses sorties, ses kilomètres et son carnet d'entretien séparés.</p>
+            <p data-explication="Ajouter un vélo" class="form-help">Chaque vélo a ses sorties, ses kilomètres et son carnet d'entretien séparés.</p>
             <form id="formAjouterVelo">
                 <label for="nouveauVeloNom">Nom du vélo</label>
                 <input id="nouveauVeloNom" name="nom" type="text" maxlength="80" placeholder="Ex. : Mon gravel" required>
@@ -6883,7 +6896,7 @@ def accueil():
                     <option value="chaine">Chaîne et dérailleur</option>
                     <option value="courroie">Courroie</option>
                 </select>
-                <div class="form-help">Les caractéristiques trouvées sont proposées, jamais appliquées sans vérification. Les entretiens dépendant d'un équipement non confirmé seront adaptés après validation.</div>
+                <div data-explication="Caractéristiques trouvées" class="form-help">Les caractéristiques trouvées sont proposées, jamais appliquées sans vérification. Les entretiens dépendant d'un équipement non confirmé seront adaptés après validation.</div>
                 <div id="champsElectriques">
                     <label for="nouveauVeloMoteur">Moteur (vélo électrique uniquement)</label>
                     <input id="nouveauVeloMoteur" name="moteur" type="text" maxlength="120">
@@ -6900,7 +6913,7 @@ def accueil():
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span id="titreFenetrePieces">Pièces et références</span></strong>
                 <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetrePieces" aria-label="Fermer">✕</button>
             </div>
-            <p class="form-help" id="aidePieces"></p>
+            <p data-explication="Pièces et références" class="form-help" id="aidePieces"></p>
             <div id="vuePiecesListe">
                 <div id="listePieces"></div>
                 <div class="pieces-actions">
@@ -6982,7 +6995,7 @@ def accueil():
                 </div>
                 <div class="ftv-item" data-cat="batterie">
                     <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="27" height="29" rx="4"/><path d="M18 6h11v4M37 19h4v11h-4"/><path d="M24 15l-6 11h6l-2 8 9-13h-6l2-6"/></svg></span>
-                    <span><span class="ftv-libelle">Batterie</span><span class="ftv-valeur">Bosch PowerTube</span><span class="ftv-libelle">Capacité 800 Wh</span></span>
+                    <span><span class="ftv-libelle">Batterie</span><span class="ftv-valeur">Bosch PowerTube</span><span class="ftv-libelle">Capacité 800 Wh</span><span class="ftv-libelle ftv-sante"></span></span>
                 </div>
                 <div class="ftv-item" data-cat="fourche">
                     <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5v8M13 13h22M18 13v12M30 13v12"/><rect x="15" y="25" width="6" height="13" rx="2"/><rect x="27" y="25" width="6" height="13" rx="2"/><circle cx="18" cy="43" r="2"/><circle cx="30" cy="43" r="2"/></svg></span>
@@ -7085,8 +7098,8 @@ def accueil():
                     <span><span class="ftv-libelle">Direction et cockpit</span><span class="ftv-valeur">Acros AZF-1034 · potence Cube</span><span class="ftv-libelle">Jeu de direction, potence, cintre, poignées</span></span>
                 </div>
             </div>
-            <p class="ftv-note">Caractéristiques du modèle 2025. Les équipements peuvent varier selon la version et la taille du vélo.</p>
-            <p class="ftv-note">Touche une carte pour voir ses pièces, ses joints et leurs références.</p>
+            <p data-explication="Fiche technique" class="ftv-note">Caractéristiques du modèle 2025. Les équipements peuvent varier selon la version et la taille du vélo.<br><br>Touche une carte pour voir ses pièces, ses joints et leurs références.</p>
+            
             <button type="button" class="btn-primary ftv-bouton-pieces" id="boutonPiecesCube">Toutes les pièces et références</button>
             <div class="ftv-bosch" style="display:none;"></div>
         </details>
@@ -7193,7 +7206,7 @@ def accueil():
                 <input id="profilPoids" type="text" inputmode="decimal" maxlength="6" placeholder="Ex. : 80">
                 <label for="profilPoidsSac">Poids du sac (kg)</label>
                 <input id="profilPoidsSac" type="text" inputmode="decimal" maxlength="6" placeholder="2,5">
-                <p class="form-help">Ces deux poids servent à calculer les pressions conseillées de ta fourche et de ton amortisseur. Toi seul les vois.</p>
+                <p data-explication="Poids" class="form-help">Ces deux poids servent à calculer les pressions conseillées de ta fourche et de ton amortisseur. Toi seul les vois.</p>
                 <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;">Enregistrer mon profil</button>
                 <p class="form-help" id="messageProfil" aria-live="polite"></p>
             </form>
@@ -7225,7 +7238,7 @@ def accueil():
                     <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span id="titreFenetreBosch">Données de mon vélo Bosch</span></strong>
                     <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetreBosch" aria-label="Fermer">✕</button>
                 </div>
-                <p class="form-help">Tout ce que Bosch partage avec Maillons (lecture seule).</p>
+                <p data-explication="Données Bosch" class="form-help">Tout ce que Bosch partage avec Maillons (lecture seule).</p>
                 <div id="boschContenu"></div>
                 <div id="boschLiens"></div>
                 <div class="bosch-section" id="boschSortiesBloc">
@@ -7303,7 +7316,7 @@ def accueil():
                 </button>
             </div>
             <div class="mr-corps" id="blocPersonnesCorps">
-            <p class="form-help">Chaque personne a son code secret, ses vélos et ses réglages. Seul toi vois ce bloc.</p>
+            <p data-explication="Personnes" class="form-help">Chaque personne a son code secret, ses vélos et ses réglages. Seul toi vois ce bloc.</p>
             <div id="listePersonnes"></div>
             <div class="code-affiche" id="codeAffiche" style="display:none;">
                 <div id="codeAfficheTitre"></div>
@@ -7333,7 +7346,7 @@ def accueil():
             </form>
             <div class="invitations-bloc">
                 <strong>Inviter quelqu'un</strong>
-                <p class="form-help">Crée un code d'invitation à usage unique (valable 7 jours). La personne s'inscrit toute seule avec son e-mail et son mot de passe.</p>
+                <p data-explication="Inviter quelqu’un" class="form-help">Crée un code d'invitation à usage unique (valable 7 jours). La personne s'inscrit toute seule avec son e-mail et son mot de passe.</p>
                 <form id="formInviter">
                     <label for="invitationPour">Pour qui ? (facultatif, pour t'y retrouver)</label>
                     <input id="invitationPour" type="text" maxlength="60" placeholder="Ex. : Julie">
@@ -7348,7 +7361,7 @@ def accueil():
         <section class="mes-reglages" id="blocAdminUsure">
             <div class="mr-titre"><strong class="titre-pastille"><span>Réglages d’usure proposés</span></strong></div>
             <div id="zoneStatsUsure">
-                <p class="form-help">Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
+                <p data-explication="Réglages proposés" class="form-help">Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
                 <div id="listeStatsUsure"></div>
                 <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
             </div>
@@ -7423,7 +7436,7 @@ def accueil():
                 </button>
             </div>
             <div class="mr-corps" id="blocUnitesCorps">
-            <p class="form-help" style="margin:0 0 12px;">Choisis les unités utilisées pour afficher les sorties. Les données enregistrées restent inchangées.</p>
+            <p data-explication="Unités" class="form-help" style="margin:0 0 12px;">Choisis les unités utilisées pour afficher les sorties. Les données enregistrées restent inchangées.</p>
             <div class="mr-ligne">
                 <label for="unitesDistance">Distance</label>
                 <select id="unitesDistance">
@@ -7474,7 +7487,7 @@ def accueil():
                 <span>Recevoir les notifications sur ce téléphone</span>
                 <input type="checkbox" role="switch" class="interrupteur" id="caseNotifications">
             </label>
-            <p class="form-help">Pour être prévenu des nouveautés et des informations importantes.</p>
+            <p data-explication="Notifications" class="form-help">Pour être prévenu des nouveautés et des informations importantes.</p>
             <p class="form-help" id="messageNotifications" aria-live="polite"></p>
             <button type="button" id="boutonRevoirInstallation" class="btn-primary" style="width:100%; margin-bottom:12px;" hidden>Installer Maillons sur ce téléphone</button>
             </div>
@@ -7494,11 +7507,11 @@ def accueil():
                 <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
                 <input type="checkbox" role="switch" class="interrupteur" id="casePartageStats">
             </label>
-            <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
+            <p data-explication="Statistiques d’usure" class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
             <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
                 </div>
 
-                <details class="guide">
+                <details class="guide" data-explication="Comment ça marche">
                     <summary>Comment ça marche</summary>
                     <p>
                         Chaque sortie fait vieillir tes pièces plus ou moins vite
@@ -7544,13 +7557,9 @@ def accueil():
                     <label for="regPuissance">Puissance habituelle (W)</label>
                     <input type="text" inputmode="decimal" id="regPuissance">
                 </div>
-                <p class="form-help" style="margin:0 0 8px;">
-                    Plus ta puissance moyenne mesurée par Bosch dépasse ta puissance habituelle, plus la chaîne, la cassette et le plateau comptent d'usure (et moins quand tu pédales doucement) ; une cadence basse (sous 60 tours par minute) les use aussi davantage. Poids de l'effort : 0 = ignoré, 0,5 = effet modéré (par défaut), 1 = effet complet. Sans chiffres Bosch, la sortie compte normalement. Laisse la puissance habituelle à 100 pour que Maillons la calcule d'après tes sorties. Les galets ne dépendent ni de l'effort ni des montées.
+                <p data-explication="Effort et usure par pièce" class="form-help" style="margin:0 0 8px;">
+                    Plus ta puissance moyenne mesurée par Bosch dépasse ta puissance habituelle, plus la chaîne, la cassette et le plateau comptent d'usure (et moins quand tu pédales doucement) ; une cadence basse (sous 60 tours par minute) les use aussi davantage. Poids de l'effort : 0 = ignoré, 0,5 = effet modéré (par défaut), 1 = effet complet. Sans chiffres Bosch, la sortie compte normalement. Laisse la puissance habituelle à 100 pour que Maillons la calcule d'après tes sorties. Les galets ne dépendent ni de l'effort ni des montées.<br><br>L'usure est aussi adaptée à chaque pièce : les pneus et les plaquettes s'usent moins sur route, la fourche presque pas, la chaîne souffre des montées, de l'effort et d'une cadence basse, la pluie (lue automatiquement sur la météo de chaque sortie) use surtout les plaquettes et la chaîne, la chaleur use un peu plus les plaquettes, et ton poids total ainsi que les sauts pèsent sur les freins, la fourche, les roues et les pneus.
                 </p>
-                <p class="form-help" style="margin:0 0 8px;">
-                    L'usure est aussi adaptée à chaque pièce : les pneus et les plaquettes s'usent moins sur route, la fourche presque pas, la chaîne souffre des montées, de l'effort et d'une cadence basse, la pluie (lue automatiquement sur la météo de chaque sortie) use surtout les plaquettes et la chaîne, la chaleur use un peu plus les plaquettes, et ton poids total ainsi que les sauts pèsent sur les freins, la fourche, les roues et les pneus.
-                </p>
-
                 <button
                     class="btn-primary"
                     style="width:100%; margin-top: 10px;"
@@ -7678,7 +7687,7 @@ def accueil():
                 multiple
             >
 
-            <p class="form-help">
+            <p data-explication="Importer des sorties" class="form-help">
                 Plusieurs fichiers d'un coup sont possibles (30 maximum).
                 Le terrain et la note choisis ci-dessous s'appliquent à toutes
                 les sorties ; tu pourras corriger le terrain de chacune ensuite.
@@ -7848,6 +7857,13 @@ def accueil():
             </form>
         </dialog>
 
+        <dialog id="fenetreInfo" class="fenetre-velo" aria-labelledby="titreFenetreInfo">
+            <div class="fenetre-velo-entete">
+                <strong class="titre-pastille"><span class="info-rond" aria-hidden="true">i</span><span id="titreFenetreInfo">Explication</span></strong>
+                <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetreInfo" aria-label="Fermer">✕</button>
+            </div>
+            <div id="corpsFenetreInfo"></div>
+        </dialog>
         <dialog id="fenetreNouveautes" class="fenetre-velo" aria-labelledby="titreFenetreNouveautes">
             <div class="fenetre-velo-entete">
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.2 8 13.8 3 9.5 9.5 9z"/></svg><span id="titreFenetreNouveautes">Quoi de neuf</span></strong>
@@ -8872,10 +8888,15 @@ def accueil():
                         zoneGalerie.id = 'galerieVelo';
                         corps.appendChild(zoneGalerie);
                         remplirGalerieVelo(zoneGalerie);
+                        const zoneSante = document.createElement('div');
+                        zoneSante.className = 'zone-sante zone-sante-velo';
+                        zoneSante.id = 'santeVelo';
+                        corps.appendChild(zoneSante);
                         pieces.forEach(p => corps.appendChild(p));
                         ligne.appendChild(corps);
                     }
                     liste.appendChild(ligne);
+                    if (deplie) dessinerSantes();
                     ajouterMenuPoints(zone, actif ? 'Actions du vélo' : 'Actions de « ' + court + ' »', [
                         { icone: 'crayon', texte: 'Modifier la fiche de « ' + court + ' »', action: sur(modifierFicheVelo) },
                         { icone: 'poubelle', texte: 'Supprimer « ' + court + ' »', danger: true, desactive: estCube, action: sur(supprimerVelo) }
@@ -9033,6 +9054,11 @@ def accueil():
                     valeur.textContent = carte.nom;
                     corps.appendChild(libelle);
                     corps.appendChild(valeur);
+                    if (carte.categorie === 'batterie') {
+                        const sante = document.createElement('span');
+                        sante.className = 'ftv-libelle ftv-sante';
+                        corps.appendChild(sante);
+                    }
                     if (carte.trouve) {
                         const info = document.createElement('span');
                         info.className = 'ftv-libelle';
@@ -13679,6 +13705,11 @@ def accueil():
                 detail.appendChild(nom);
                 detail.appendChild(info);
 
+                if (v.nom.indexOf('Batterie') === 0) {
+                    const sante = santeActuelle();
+                    if (sante) detail.appendChild(blocSante(sante));
+                }
+
                 detail.appendChild(blocGuide(v.nom));
 
                 const bFait = document.createElement('button');
@@ -13973,11 +14004,13 @@ def accueil():
                     const aide = document.createElement('div');
                     aide.className = 'form-help sante-aide';
                     aide.style.cssText = 'margin-top:6px;';
-                    aide.textContent = e.extrapole
-                        ? "Estimation à partir des cycles de charge. Tu dépasses les 1 000 cycles annoncés par Bosch : la valeur est une extrapolation."
-                        : "Estimation à partir des cycles de charge : Bosch annonce 80 % de capacité après 1 000 cycles (essai en laboratoire). Le vieillissement dû au temps, à la chaleur ou aux décharges complètes n'est pas compté : la vraie valeur peut être plus basse.";
+                    aide.textContent = texteSanteEstimee(e);
                     bloc.appendChild(haut);
                     bloc.appendChild(piste);
+                    aide.classList.add('explication');
+                    haut.insertBefore(boutonInfo('Santé de la batterie', aide), v);
+                    haut.style.cssText = 'display:flex; align-items:center; gap:8px; font-size:0.9rem;';
+                    v.style.marginLeft = 'auto';
                     bloc.appendChild(aide);
                     boite.appendChild(bloc);
                 }
@@ -13985,6 +14018,8 @@ def accueil():
                 note.className = 'form-help';
                 note.style.cssText = 'margin-top:6px;';
                 note.textContent = "Chiffres lus chez Bosch, mis à jour à l'ouverture de l'appli.";
+                note.classList.add('explication');
+                boite.appendChild(ligneInfo(boutonInfo('Batterie Bosch', note)));
                 boite.appendChild(note);
                 chargerCapaciteBosch(boite);
             }
@@ -14054,7 +14089,9 @@ def accueil():
                     aide("Pour démarrer le calcul, indique le % affiché par eBike Flow, juste après avoir ouvert eBike Flow près du vélo.");
                 }
                 if (d.niveau_portees) {
-                    aide("D'après les portées par mode : environ " + d.niveau_portees.niveau + ' % (portées à ' + d.niveau_portees.rapport + ' % de celles de la batterie pleine). Indicatif : Bosch calcule ces portées avec ta conduite récente.');
+                    aide("D'après les portées par mode : environ " + d.niveau_portees.niveau + ' %');
+                    zone.lastChild.appendChild(document.createTextNode(' '));
+                    zone.lastChild.appendChild(boutonInfo('Portées par mode', 'Tes portées sont à ' + d.niveau_portees.rapport + ' % de celles de la batterie pleine. Ce % est indicatif : Bosch calcule ces portées avec ta conduite récente.'));
                 }
                 if (d.conso_wh_km && !est) {
                     aide('Ta consommation réelle : ' + fmt(d.conso_wh_km, 1) + ' Wh/km.');
@@ -14112,6 +14149,111 @@ def accueil():
                     });
                     zone.appendChild(det);
                 }
+            }
+
+            // ---- Explications : un « i » dans un rond ouvre une fenêtre ----
+            function boutonInfo(titre, source) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'info-i';
+                b.textContent = 'i';
+                b.setAttribute('aria-label', 'Explication : ' + titre);
+                b.addEventListener('click', event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const corps = document.getElementById('corpsFenetreInfo');
+                    corps.replaceChildren();
+                    if (typeof source === 'string') {
+                        const p = document.createElement('p');
+                        p.textContent = source;
+                        corps.appendChild(p);
+                    } else {
+                        const p = document.createElement('p');
+                        Array.from(source.childNodes).forEach(n => {
+                            if (n.nodeName !== 'SUMMARY') p.appendChild(n.cloneNode(true));
+                        });
+                        // Un guide contient déjà ses paragraphes.
+                        if (p.querySelector('p, ul, ol')) corps.append(...p.childNodes);
+                        else corps.appendChild(p);
+                    }
+                    document.getElementById('titreFenetreInfo').textContent = titre;
+                    document.getElementById('fenetreInfo').showModal();
+                });
+                return b;
+            }
+
+            function ligneInfo(bouton) {
+                const ligne = document.createElement('div');
+                ligne.className = 'info-ligne';
+                ligne.appendChild(bouton);
+                return ligne;
+            }
+
+            function installerExplications() {
+                document.querySelectorAll('[data-explication]').forEach(source => {
+                    source.classList.add('explication');
+                    source.parentNode.insertBefore(ligneInfo(boutonInfo(source.dataset.explication, source)), source);
+                });
+                document.getElementById('boutonFermerFenetreInfo').addEventListener('click', () => document.getElementById('fenetreInfo').close());
+                document.getElementById('fenetreInfo').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+            }
+            installerExplications();
+
+            // ---- Santé de la batterie : la même valeur partout ----
+            var santeMesuree = null;
+
+            function texteSanteEstimee(e) {
+                return e.extrapole
+                    ? "Estimation à partir des cycles de charge. Tu dépasses les 1 000 cycles annoncés par Bosch : la valeur est une extrapolation."
+                    : "Estimation à partir des cycles de charge : Bosch annonce 80 % de capacité après 1 000 cycles (essai en laboratoire). Le vieillissement dû au temps, à la chaleur ou aux décharges complètes n'est pas compté : la vraie valeur peut être plus basse.";
+            }
+
+            function santeActuelle() {
+                const b = etatResume && etatResume.batterie;
+                if (santeMesuree && santeMesuree.velo === veloActifId) {
+                    const m = santeBatterieNiveau(santeMesuree.pct, false);
+                    m.nom = 'Santé mesurée';
+                    m.texte = 'Mesure faite par un vélociste avec le testeur de capacité Bosch le ' + santeMesuree.date.split('-').reverse().join('/') + '.';
+                    m.valeur = m.pct + ' %';
+                    return m;
+                }
+                if (!b || typeof b.cycles !== 'number') return null;
+                const e = santeBatterieEstimee(b.cycles / Math.max(1, Number(b.nb) || 1));
+                e.nom = 'Santé estimée';
+                e.texte = texteSanteEstimee(e);
+                e.valeur = '≈ ' + e.pct + ' %';
+                return e;
+            }
+
+            function blocSante(sante) {
+                const element = (classe, texte, balise) => {
+                    const n = document.createElement(balise || 'span');
+                    n.className = classe;
+                    if (texte) n.textContent = texte;
+                    return n;
+                };
+                const bloc = element('sante-carte');
+                const haut = element('sante-carte-haut');
+                haut.append(element('sante-carte-nom', sante.nom), boutonInfo('Santé de la batterie', sante.texte),
+                    element('sante-carte-valeur', sante.valeur + ' : ' + sante.libelle, 'strong'));
+                const piste = element('sante-carte-piste');
+                const barre = element('');
+                barre.style.width = sante.pct + '%';
+                barre.style.background = sante.couleur;
+                piste.appendChild(barre);
+                bloc.append(haut, piste);
+                return bloc;
+            }
+
+            function dessinerSantes() {
+                const sante = santeActuelle();
+                document.querySelectorAll('.zone-sante').forEach(zone => {
+                    zone.replaceChildren();
+                    if (sante) zone.appendChild(blocSante(sante));
+                });
+                document.querySelectorAll('.ftv-sante').forEach(n => {
+                    n.textContent = sante ? sante.nom + ' : ' + sante.valeur : '';
+                });
             }
 
             // Tendance de la santé de la batterie, d'après les cycles de charge : Bosch annonce 80 % de la capacité d'origine
@@ -14176,6 +14318,8 @@ def accueil():
                                 aid.textContent = 'Mesure faite par un vélociste avec le testeur de capacité Bosch le ' + m.date.split('-').reverse().join('/') + " : elle remplace l'estimation.";
                                 aid.classList.add('sante-mesuree');
                             }
+                            santeMesuree = { velo: veloActifId, pct: mes.pct, date: m.date };
+                            dessinerSantes();
                         }
                         v.textContent = fmt(m.mesuree_wh, 0) + ' Wh' + pct + ' le ' + m.date.split('-').reverse().join('/');
                     } else if (bat.statut === 200) {
@@ -15215,6 +15359,8 @@ def accueil():
                 if (Array.isArray(modes) && modes.length) {
                     const autonomie = blocAccueil('Autonomie', 'reglages');
                     autonomie.appendChild(ecranPurion(modes));
+                    const santeAccueil = santeActuelle();
+                    if (santeAccueil) autonomie.appendChild(blocSante(santeAccueil));
                     autonomie.dataset.partie = 'autonomie';
                     tableau.appendChild(autonomie);
                 }
@@ -15345,6 +15491,7 @@ def accueil():
 
                     afficherBatterieBosch(data.batterie, data.km_total);
                     afficherFicheBosch(data.composants_bosch);
+                    dessinerSantes();
 
                     const container =
                         document.getElementById('composantsList');
