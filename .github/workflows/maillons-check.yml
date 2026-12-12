@@ -4229,7 +4229,7 @@ jobs:
 
                   pg.on("dialog", gerer_dialogue)
                   pg.route("http://localhost/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
-                  pg.goto("http://localhost/#compte"); pg.wait_for_timeout(1200)
+                  pg.goto("http://localhost/#admin"); pg.wait_for_timeout(1200)
                   return pg
 
               texte = lambda pg, sel: pg.eval_on_selector(sel, "e => e.textContent.trim()")
@@ -4237,7 +4237,7 @@ jobs:
 
               # 1) Math : le bloc est là, la liste aussi.
               pg = ouvrir(True)
-              assert visible(pg, "#blocPersonnes") and visible(pg, "#page-compte")
+              assert visible(pg, "#blocPersonnes") and visible(pg, "#page-admin")
               assert texte(pg, "#headerBienvenue") == "Bienvenue Math" and visible(pg, "#headerBienvenue")
               assert "Math (administrateur)" in texte(pg, "#listePersonnes") and "1 vélo" in texte(pg, "#listePersonnes")
               assert not visible(pg, "#codeAffiche")
@@ -4630,7 +4630,7 @@ jobs:
 
               pg.on("dialog", dialogue)
               pg.route("http://localhost/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
-              pg.goto("http://localhost/#compte"); pg.wait_for_timeout(900)
+              pg.goto("http://localhost/#admin"); pg.wait_for_timeout(900)
 
               # 1) Les personnes : e-mail visible ; mot de passe provisoire pour Julie, nouveau code pour l'ami.
               lignes = pg.query_selector_all("#listePersonnes .personne-ligne")
@@ -4704,7 +4704,7 @@ jobs:
               pg = ctx.new_page()
               pg.on("pageerror", lambda e: erreurs.append(str(e)[:200]))
               pg.route("http://localhost/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
-              pg.goto("http://localhost/#compte"); pg.wait_for_timeout(900)
+              pg.goto("http://localhost/#admin"); pg.wait_for_timeout(900)
               assert not visible(pg, "#blocPersonnes")
               assert not [x for x in requetes if x[0] in ("/api/invitations", "/api/personnes")], requetes
               nav.close()

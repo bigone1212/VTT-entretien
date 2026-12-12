@@ -3297,6 +3297,10 @@ def accueil():
                 margin: -4px 0 10px;
             }
 
+            .admin-titre { margin: 4px 0 14px; }
+            #adminNomsMessage { margin-top: 10px; }
+            .admin-noms-liste { max-height: 50vh; overflow-y: auto; }
+            .admin-noms-liste > div { padding: 8px 0; border-top: 1px solid var(--line); }
             #blocPersonnes .personne-ligne {
                 padding: 10px 0;
                 border-top: 1px solid var(--line);
@@ -7235,6 +7239,7 @@ def accueil():
                 <button type="button" id="boschActualiser" class="btn-primary" style="width:100%; margin-top:10px;">Actualiser depuis Bosch</button>
                 <p class="form-help" id="boschMessageFenetre" aria-live="polite"></p>
             </dialog>
+            <button type="button" id="boutonAdministration" class="btn-primary" style="width:100%; margin-top:8px;" onclick="location.hash='admin'" hidden>Administration</button>
             <button type="button" id="boutonDeconnexion" class="btn-primary" style="width:100%; margin-top:8px;">Se déconnecter</button>
             <p class="form-help compte-version" id="compteVersion"></p>
         </section>
@@ -7273,6 +7278,21 @@ def accueil():
                     </details>
                 </div>
             </div>
+        </section>
+
+        </div>
+
+        <div class="page" id="page-admin" style="display:none;">
+        <div class="fermeture-page">
+            <button type="button" class="bouton-retour" aria-label="Fermer" title="Fermer" onclick="quitterParametres()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <h2 class="admin-titre">Administration</h2>
+
+        <section class="mes-reglages" id="blocAdminEtat">
+            <div class="mr-titre"><strong class="titre-pastille"><span>État de l’appli</span></strong></div>
+            <p class="form-help" id="adminVersion"></p>
+            <p class="form-help" id="adminReleve"></p>
+            <p class="form-help" id="adminComptes"></p>
         </section>
 
         <section class="mes-reglages mr-repliable" id="blocPersonnes" style="display:none;">
@@ -7324,6 +7344,36 @@ def accueil():
             <p class="form-help" id="messagePersonnes" aria-live="polite"></p>
             </div>
         </section>
+
+        <section class="mes-reglages" id="blocAdminUsure">
+            <div class="mr-titre"><strong class="titre-pastille"><span>Réglages d’usure proposés</span></strong></div>
+            <div id="zoneStatsUsure">
+                <p class="form-help">Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
+                <div id="listeStatsUsure"></div>
+                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="mes-reglages" id="blocAdminMessage">
+            <div class="mr-titre"><strong class="titre-pastille"><span>Message à tous</span></strong></div>
+            <div class="envoi-notification" id="zoneEnvoiNotification">
+                <label for="texteNotification">Envoyer un message à tous les abonnés</label>
+                <textarea id="texteNotification" maxlength="200"></textarea>
+                <button type="button" id="boutonEnvoiNotification" class="btn-primary" style="width:100%; margin-top:8px;">Envoyer</button>
+                <p class="form-help" id="messageEnvoiNotification" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="mes-reglages" id="blocAdminNoms">
+            <div class="mr-titre"><strong class="titre-pastille"><span>Noms des lieux du survol 3D</span></strong></div>
+            <label for="adminSortie">Sortie (du vélo affiché)</label>
+            <select id="adminSortie"></select>
+            <button type="button" id="adminRelancer" class="btn-primary" style="width:100%; margin-top:8px;">Relancer les noms</button>
+            <button type="button" id="adminDiagnostic" class="btn-primary" style="width:100%; margin-top:8px;">Diagnostic des noms</button>
+            <p class="form-help" id="adminNomsMessage" aria-live="polite"></p>
+            <div id="adminNomsListe" class="admin-noms-liste"></div>
+        </section>
+
         </div>
 
         <div class="page" id="page-parametres" style="display:none;">
@@ -7427,12 +7477,6 @@ def accueil():
             <p class="form-help">Pour être prévenu des nouveautés et des informations importantes.</p>
             <p class="form-help" id="messageNotifications" aria-live="polite"></p>
             <button type="button" id="boutonRevoirInstallation" class="btn-primary" style="width:100%; margin-bottom:12px;" hidden>Installer Maillons sur ce téléphone</button>
-            <div class="envoi-notification" id="zoneEnvoiNotification" style="display:none;">
-                <label for="texteNotification">Envoyer un message à tous les abonnés</label>
-                <textarea id="texteNotification" maxlength="200"></textarea>
-                <button type="button" id="boutonEnvoiNotification" class="btn-primary" style="width:100%; margin-top:8px;">Envoyer</button>
-                <p class="form-help" id="messageEnvoiNotification" aria-live="polite"></p>
-            </div>
             </div>
         </section>
 
@@ -7452,11 +7496,6 @@ def accueil():
             </label>
             <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
             <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
-            <div id="zoneStatsUsure" style="display:none;">
-                <p class="form-help">Visible par toi seul. Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
-                <div id="listeStatsUsure"></div>
-                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
-            </div>
                 </div>
 
                 <details class="guide">
@@ -7819,7 +7858,7 @@ def accueil():
         </dialog>
 
         <script>
-            const PAGES = ['accueil', 'entretien', 'historique', 'reglages', 'sorties', 'parametres', 'compte'];
+            const PAGES = ['accueil', 'entretien', 'historique', 'reglages', 'sorties', 'parametres', 'compte', 'admin'];
 
             // Bouton « retour » des paramètres : revient à la page d'avant (Entretien si on n'en connaît pas).
             let pageAvantParametres = 'accueil';
@@ -7835,7 +7874,7 @@ def accueil():
                     nom = 'accueil';
                 }
 
-                if (nom !== 'parametres' && nom !== 'compte') pageAvantParametres = nom;
+                if (nom !== 'parametres' && nom !== 'compte' && nom !== 'admin') pageAvantParametres = nom;
                 PAGES.forEach(p => {
                     document.getElementById('page-' + p).style.display =
                         p === nom ? 'block' : 'none';
@@ -8028,7 +8067,7 @@ def accueil():
                     if (methode !== 'GET' && !authentification.some(p => url === p || url.startsWith(p + '?'))) {
                         derniereModifLocale = Date.now();
                     }
-                    const globales = ['/api/velos', '/api/sauvegarde', '/api/reglages', '/api/statistiques-usure', '/api/notifications/cle', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer', '/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe'];
+                    const globales = ['/api/velos', '/api/sauvegarde', '/api/reglages', '/api/statistiques-usure', '/api/admin/etat', '/api/notifications/cle', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer', '/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe'];
                     if (!globales.some(p => url === p || url.startsWith(p + '?'))) {
                         const separateur = url.includes('?') ? '&' : '?';
                         cible = url + separateur + 'velo_id=' + encodeURIComponent(veloActifId);
@@ -11800,7 +11839,7 @@ def accueil():
                     });
                     if (!res.ok) throw new Error('refus');
                     message.textContent = coche.checked ? 'Merci, c’est enregistré.' : 'C’est enregistré.';
-                    if (document.getElementById('zoneStatsUsure').style.display !== 'none') chargerStatsUsure();
+                    if (estAdminMoi) chargerStatsUsure();
                 } catch (e) {
                     coche.checked = !coche.checked;
                     message.textContent = 'Enregistrement impossible.';
@@ -12008,6 +12047,131 @@ def accueil():
                 bouton.disabled = false;
             });
 
+            // ---- Onglet Administration (réservé à l'administrateur, vérifié aussi par le serveur) ----
+            let estAdminMoi = false;
+
+            function ouvrirAdmin() {
+                if (!estAdminMoi) return;
+                chargerStatsUsure();
+                chargerEtatAdmin();
+                chargerPersonnes();
+                chargerInvitations();
+                remplirSortiesAdmin();
+            }
+
+            window.addEventListener('hashchange', () => {
+                if (location.hash !== '#admin') return;
+                if (estAdminMoi) ouvrirAdmin();
+                else location.hash = 'accueil';
+            });
+
+            async function chargerEtatAdmin() {
+                const version = document.getElementById('adminVersion');
+                const releve = document.getElementById('adminReleve');
+                const comptes = document.getElementById('adminComptes');
+                try {
+                    const res = await fetch('/api/admin/etat', { headers: getHeaders() });
+                    if (!res.ok) throw new Error('refus');
+                    const d = await res.json();
+                    version.textContent = 'Version : ' + d.version;
+                    releve.textContent = 'Dernier relevé du compteur Bosch : '
+                        + (d.dernier_releve ? d.dernier_releve.split('-').reverse().join('/') : 'aucun');
+                    comptes.textContent = d.personnes + ' personne(s), ' + d.velos + ' vélo(s).';
+                } catch (e) {
+                    version.textContent = 'État indisponible pour le moment.';
+                    releve.textContent = '';
+                    comptes.textContent = '';
+                }
+            }
+
+            function remplirSortiesAdmin() {
+                const choix = document.getElementById('adminSortie');
+                const avant = choix.value;
+                choix.textContent = '';
+                sortiesConnues.filter(o => Array.isArray(o.trace) && o.trace.length >= 2).forEach(o => {
+                    const option = document.createElement('option');
+                    option.value = o.id;
+                    const jour = String(o.debut || '').slice(0, 10).split('-').reverse().join('/');
+                    option.textContent = (jour ? jour + ' · ' : '') + (o.nom || 'Sortie ' + o.id);
+                    choix.appendChild(option);
+                });
+                if (avant) choix.value = avant;
+                if (!choix.options.length) document.getElementById('adminNomsMessage').textContent = 'Aucune sortie avec un tracé pour ce vélo.';
+            }
+
+            async function actionNomsAdmin(chemin, options, suite) {
+                const id = document.getElementById('adminSortie').value;
+                const message = document.getElementById('adminNomsMessage');
+                const liste = document.getElementById('adminNomsListe');
+                liste.textContent = '';
+                if (!id) { message.textContent = 'Choisis une sortie.'; return; }
+                message.textContent = 'Un instant…';
+                try {
+                    const res = await fetch('/api/sorties/' + encodeURIComponent(id) + chemin, Object.assign({ headers: getHeaders() }, options));
+                    const d = await res.json();
+                    if (!res.ok) throw new Error(d.detail || 'Indisponible pour le moment.');
+                    suite(d, message, liste);
+                } catch (e) {
+                    message.textContent = e.message || 'Indisponible pour le moment.';
+                }
+            }
+
+            document.getElementById('adminRelancer').addEventListener('click', () => {
+                actionNomsAdmin('/lieux/rechercher', { method: 'POST' }, (d, message) => {
+                    message.textContent = d.message || 'Recherche relancée.';
+                });
+            });
+
+            document.getElementById('adminDiagnostic').addEventListener('click', () => {
+                actionNomsAdmin('/lieux/diagnostic', {}, (d, message, liste) => {
+                    const etats = {
+                        affiche: 'affiché', limite: 'non affiché : limite de noms atteinte',
+                        doublon: 'non affiché : doublon', trop_loin: 'non affiché : trop loin du tracé',
+                        non_affiche_genre: 'non affiché : lieu-dit ou autre type'
+                    };
+                    const lieux = Array.isArray(d.lieux) ? d.lieux : [];
+                    message.textContent = lieux.length + ' lieux proches, dont ' + lieux.filter(l => l.etat === 'affiche').length + ' affichés.';
+                    lieux.forEach(l => {
+                        const ligne = document.createElement('div');
+                        const nom = document.createElement('strong');
+                        nom.textContent = l.nom;
+                        const detail = document.createElement('div');
+                        detail.className = 'form-help';
+                        detail.textContent = (l.genre || 'type inconnu') + ' · à ' + Math.round(l.ec) + ' m · ' + (etats[l.etat] || l.etat);
+                        ligne.append(nom, detail);
+                        liste.appendChild(ligne);
+                    });
+                });
+            });
+
+            // Ouverture discrète : deux doigts glissés du bas vers le haut.
+            (function () {
+                let depart = null;
+                document.addEventListener('touchstart', e => {
+                    depart = null;
+                    if (!estAdminMoi || e.touches.length !== 2) return;
+                    const cible = e.target;
+                    if (cible && cible.closest && cible.closest('canvas, dialog, .maplibregl-map')) return;
+                    if (document.querySelector('dialog[open]')) return;
+                    const t = Array.from(e.touches);
+                    if (t.some(d => d.clientY < window.innerHeight / 2)) return;
+                    depart = t.map(d => ({ id: d.identifier, x: d.clientX, y: d.clientY }));
+                }, { passive: true });
+                document.addEventListener('touchmove', e => {
+                    if (!depart) return;
+                    if (e.touches.length !== 2) { depart = null; return; }
+                    const fin = depart.map(d => Array.from(e.touches).find(t => t.identifier === d.id));
+                    if (fin.some(t => !t)) return;
+                    // Les deux doigts montent ensemble (un zoom à deux doigts les écarte : ignoré).
+                    const montent = fin.every((t, i) => depart[i].y - t.clientY > 90 && Math.abs(t.clientX - depart[i].x) < 80);
+                    if (!montent) return;
+                    const avant = Math.hypot(depart[0].x - depart[1].x, depart[0].y - depart[1].y);
+                    const apres = Math.hypot(fin[0].clientX - fin[1].clientX, fin[0].clientY - fin[1].clientY);
+                    depart = null;
+                    if (Math.abs(apres - avant) < 70) location.hash = 'admin';
+                }, { passive: true });
+            })();
+
             async function chargerMoi() {
                 let admin = false;
                 try {
@@ -12028,11 +12192,12 @@ def accueil():
                     majBlocCompte('');
                     majProfilCompte(null);
                 }
+                estAdminMoi = admin;
                 const bloc = document.getElementById('blocPersonnes');
                 if (bloc) bloc.style.display = admin ? '' : 'none';
-                document.getElementById('zoneStatsUsure').style.display = admin ? '' : 'none';
-                document.getElementById('zoneEnvoiNotification').style.display = admin ? '' : 'none';
-                if (admin) chargerStatsUsure();
+                document.getElementById('boutonAdministration').hidden = !admin;
+                if (!admin && location.hash === '#admin') location.hash = 'accueil';
+                if (admin && location.hash === '#admin') ouvrirAdmin();
                 if (admin) {
                     await chargerPersonnes();
                     await chargerInvitations();
@@ -27173,6 +27338,24 @@ def version_appli():
     """Date de version, suivie du début du numéro de commit quand Render le donne."""
     commit = (os.environ.get("RENDER_GIT_COMMIT") or "").strip()[:7]
     return VERSION_APPLI + (" (" + commit + ")" if commit else "")
+
+
+@app.get("/api/admin/etat")
+def etat_administration(x_code_acces: Optional[str] = Header(default=None)):
+    """Réservé à l'administrateur : version, dernier relevé Bosch, nombre de personnes et de vélos."""
+    exiger_admin(x_code_acces)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT MAX(jour) FROM bosch_odometre_jours")
+        dernier = cursor.fetchone()[0]
+        cursor.execute("SELECT COUNT(*) FROM personnes")
+        personnes = cursor.fetchone()[0]
+        cursor.execute("SELECT COUNT(*) FROM velos")
+        velos = cursor.fetchone()[0]
+        return {"version": version_appli(), "dernier_releve": dernier, "personnes": personnes, "velos": velos}
+    finally:
+        conn.close()
 
 
 class PartageStatsRequest(BaseModel):

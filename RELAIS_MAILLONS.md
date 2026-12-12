@@ -2048,3 +2048,10 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Idée de Math : quand les portées valent 25 / 25 / 35 / 54 km (Turbo / eMTB+ / Tour+ / Eco+), c'est 100 %. L'abaque n'est pas une droite.
 - pourcentage_depuis_portees : portée de chaque mode ÷ portée à 100 % (PORTEES_BATTERIE_PLEINE), moyenne, puis abaque ABAQUE_PORTEES_FLOW (ratio % → % Flow) : 25→26, 40→37, 48→60, 68→77, 100→100 (relevés de Math), interpolation entre les points.
 - Affiché sous le niveau estimé (« D'après les portées par mode : environ X % »), en indicatif. Le calcul principal reste l'énergie délivrée + cycles (capacité utile 85 %).
+
+## 12/12/2026 — Onglet Administration (branche test, pas déployé)
+- Demande de Math : un onglet administrateur pour lui seul, ouvert en glissant 2 doigts du bas vers le haut (départ dans la moitié basse ; un zoom à 2 doigts est ignoré ; pas sur les cartes).
+- Secours : bouton « Administration » dans Mon compte, visible par l'administrateur seulement.
+- Page `#admin` : État de l'appli (nouvelle route `GET /api/admin/etat`, réservée à l'admin), Personnes et invitations (déplacées de Mon compte), Réglages d'usure proposés et Message à tous (déplacés des Paramètres), Noms des lieux (choix d'une sortie du vélo affiché, Relancer, Diagnostic).
+- Contrôle GitHub adapté (les tests « administration » ouvrent `#admin`).
+- Testé en navigateur avec de fausses données (geste simulé). À essayer sur un vrai téléphone.
