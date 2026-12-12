@@ -3303,12 +3303,17 @@ def accueil():
             .info-rond { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font: italic 700 0.85rem/1 Georgia, serif; margin-right: 8px; }
             #corpsFenetreInfo { line-height: 1.55; font-size: 0.92rem; }
             #corpsFenetreInfo p { margin: 10px 0 0; }
+            .ftv-sante, .ftv-sante span, .ftv-sante strong { display: block; }
+            .ftv-sante .sante-carte { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: 0.82rem; }
+            .ftv-sante .sante-carte-haut { display: contents; }
+            .ftv-sante .sante-carte-piste { align-self: stretch; order: 2; margin: 0; }
+            .ftv-sante .info-i { order: 3; display: inline-flex; }
             .sante-carte { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
             .sante-carte-haut { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
             .sante-carte-haut strong { margin-left: auto; }
             .sante-carte-piste { display: block; height: 8px; border-radius: 999px; background: var(--field); margin-top: 6px; overflow: hidden; }
             .sante-carte-piste span { display: block; height: 100%; border-radius: 999px; }
-            #santeVerifs:empty, .zone-sante:empty { display: none; }
+            .zone-sante:empty, .ftv-sante:empty { display: none; }
             .admin-titre { margin: 4px 0 14px; }
             #adminNomsMessage { margin-top: 10px; }
             .admin-noms-liste { max-height: 50vh; overflow-y: auto; }
@@ -6995,7 +7000,7 @@ def accueil():
                 </div>
                 <div class="ftv-item" data-cat="batterie">
                     <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="27" height="29" rx="4"/><path d="M18 6h11v4M37 19h4v11h-4"/><path d="M24 15l-6 11h6l-2 8 9-13h-6l2-6"/></svg></span>
-                    <span><span class="ftv-libelle">Batterie</span><span class="ftv-valeur">Bosch PowerTube</span><span class="ftv-libelle">Capacité 800 Wh</span><span class="ftv-libelle ftv-sante"></span></span>
+                    <span><span class="ftv-libelle">Batterie</span><span class="ftv-valeur">Bosch PowerTube</span><span class="ftv-libelle">Capacité 800 Wh</span><span class="ftv-sante"></span></span>
                 </div>
                 <div class="ftv-item" data-cat="fourche">
                     <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5v8M13 13h22M18 13v12M30 13v12"/><rect x="15" y="25" width="6" height="13" rx="2"/><rect x="27" y="25" width="6" height="13" rx="2"/><circle cx="18" cy="43" r="2"/><circle cx="30" cy="43" r="2"/></svg></span>
@@ -8888,10 +8893,6 @@ def accueil():
                         zoneGalerie.id = 'galerieVelo';
                         corps.appendChild(zoneGalerie);
                         remplirGalerieVelo(zoneGalerie);
-                        const zoneSante = document.createElement('div');
-                        zoneSante.className = 'zone-sante zone-sante-velo';
-                        zoneSante.id = 'santeVelo';
-                        corps.appendChild(zoneSante);
                         pieces.forEach(p => corps.appendChild(p));
                         ligne.appendChild(corps);
                     }
@@ -9056,7 +9057,7 @@ def accueil():
                     corps.appendChild(valeur);
                     if (carte.categorie === 'batterie') {
                         const sante = document.createElement('span');
-                        sante.className = 'ftv-libelle ftv-sante';
+                        sante.className = 'ftv-sante';
                         corps.appendChild(sante);
                     }
                     if (carte.trouve) {
@@ -13989,7 +13990,7 @@ def accueil():
                     const g = document.createElement('span');
                     g.className = 'sante-nom';
                     g.style.opacity = '0.75';
-                    g.textContent = 'Santé estimée';
+                    g.textContent = 'Santé de la batterie';
                     const v = document.createElement('strong');
                     v.className = 'sante-valeur';
                     v.textContent = '≈ ' + e.pct + ' % : ' + e.libelle;
@@ -14212,14 +14213,14 @@ def accueil():
                 const b = etatResume && etatResume.batterie;
                 if (santeMesuree && santeMesuree.velo === veloActifId) {
                     const m = santeBatterieNiveau(santeMesuree.pct, false);
-                    m.nom = 'Santé mesurée';
+                    m.nom = 'Santé de la batterie (mesurée)';
                     m.texte = 'Mesure faite par un vélociste avec le testeur de capacité Bosch le ' + santeMesuree.date.split('-').reverse().join('/') + '.';
                     m.valeur = m.pct + ' %';
                     return m;
                 }
                 if (!b || typeof b.cycles !== 'number') return null;
                 const e = santeBatterieEstimee(b.cycles / Math.max(1, Number(b.nb) || 1));
-                e.nom = 'Santé estimée';
+                e.nom = 'Santé de la batterie';
                 e.texte = texteSanteEstimee(e);
                 e.valeur = '≈ ' + e.pct + ' %';
                 return e;
@@ -14251,8 +14252,10 @@ def accueil():
                     zone.replaceChildren();
                     if (sante) zone.appendChild(blocSante(sante));
                 });
-                document.querySelectorAll('.ftv-sante').forEach(n => {
-                    n.textContent = sante ? sante.nom + ' : ' + sante.valeur : '';
+                // Dans la carte Batterie de la fiche : titre, valeur et jauge.
+                document.querySelectorAll('.ftv-sante').forEach(zone => {
+                    zone.replaceChildren();
+                    if (sante) zone.appendChild(blocSante(sante));
                 });
             }
 
@@ -14311,7 +14314,7 @@ def accueil():
                             const bar = boite.querySelector('.sante-barre');
                             const aid = boite.querySelector('.sante-aide');
                             if (nom && val && bar && aid) {
-                                nom.textContent = 'Santé mesurée';
+                                nom.textContent = 'Santé de la batterie (mesurée)';
                                 val.textContent = mes.pct + ' % : ' + mes.libelle;
                                 bar.style.width = mes.pct + '%';
                                 bar.style.background = mes.couleur;
