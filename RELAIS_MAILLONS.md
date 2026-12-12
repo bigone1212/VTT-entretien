@@ -2055,3 +2055,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Page `#admin` : État de l'appli (nouvelle route `GET /api/admin/etat`, réservée à l'admin), Personnes et invitations (déplacées de Mon compte), Réglages d'usure proposés et Message à tous (déplacés des Paramètres), Noms des lieux (choix d'une sortie du vélo affiché, Relancer, Diagnostic).
 - Contrôle GitHub adapté (les tests « administration » ouvrent `#admin`).
 - Testé en navigateur avec de fausses données (geste simulé). À essayer sur un vrai téléphone.
+- 12/12/2026 : « Deploie » → onglet Administration en ligne sur maillons-test-2026 (commit e59eb03). Pas sur main. À essayer sur téléphone (geste à 2 doigts).
