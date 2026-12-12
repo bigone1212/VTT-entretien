@@ -2062,3 +2062,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Explications : bouton « i » rond qui ouvre la fenêtre `#fenetreInfo` (style `fenetre-velo`, donc suit les thèmes). Balise fixe : attribut `data-explication="Titre"` ; en JavaScript : `boutonInfo(titre, source)`. Les messages d'état, avertissements et modes d'emploi pas à pas restent affichés.
 - 12/12/2026 19h : « Deploie » → santé de la batterie et « i » en ligne sur maillons-test-2026 (commit 18e6213). Pas sur main.
 - 12/12/2026 (soir) : retour de Math : libellé « Santé de la batterie » partout ; dans Mon vélo, la santé (valeur, jauge, i) est dans la carte Batterie de la fiche, plus sous les photos. Pas encore déployé.
+- 12/12/2026 : dans la carte Batterie de Mon vélo, le libellé est simplement « Santé ». Pas encore déployé.
