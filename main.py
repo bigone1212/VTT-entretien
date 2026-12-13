@@ -3297,6 +3297,28 @@ def accueil():
                 margin: -4px 0 10px;
             }
 
+            .explication { display: none !important; }
+            .info-ligne { display: flex; justify-content: flex-end; margin: 4px 0; }
+            button.info-i, .accueil-bloc button.info-i { flex: 0 0 auto; width: 19px; height: 19px; min-width: 19px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; border: 1px solid var(--accent); background: var(--field); color: var(--accent); font: italic 700 0.72rem/1 Georgia, serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative; box-shadow: none; }
+            button.info-i::after { content: ''; position: absolute; inset: -9px; }
+            .info-rond { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font: italic 700 0.85rem/1 Georgia, serif; margin-right: 8px; }
+            #corpsFenetreInfo { line-height: 1.55; font-size: 0.92rem; }
+            #corpsFenetreInfo p { margin: 10px 0 0; }
+            .ftv-sante, .ftv-sante span, .ftv-sante strong { display: block; }
+            .ftv-sante .sante-carte { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: 0.82rem; }
+            .ftv-sante .sante-carte-haut { display: contents; }
+            .ftv-sante .sante-carte-piste { align-self: stretch; order: 2; margin: 0; }
+            .ftv-sante .info-i { order: 3; display: inline-flex; }
+            .sante-carte { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+            .sante-carte-haut { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+            .sante-carte-haut strong { margin-left: auto; }
+            .sante-carte-piste { display: block; height: 8px; border-radius: 999px; background: var(--field); margin-top: 6px; overflow: hidden; }
+            .sante-carte-piste span { display: block; height: 100%; border-radius: 999px; }
+            .zone-sante:empty, .ftv-sante:empty { display: none; }
+            .admin-titre { margin: 4px 0 14px; }
+            #adminNomsMessage { margin-top: 10px; }
+            .admin-noms-liste { max-height: 50vh; overflow-y: auto; }
+            .admin-noms-liste > div { padding: 8px 0; border-top: 1px solid var(--line); }
             #blocPersonnes .personne-ligne {
                 padding: 10px 0;
                 border-top: 1px solid var(--line);
@@ -4390,7 +4412,7 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 3cqw; font-size: max(7px, 2.3cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { left: 3cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; padding: 1.6cqw 2cqw 0; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-            :root:not([data-amb]) .accueil-jauges.face-libre :is(button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+            :root:not([data-amb]) .accueil-jauges.face-libre :is(button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee, .accueil-modes) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
             :root:not([data-amb]) .accueil-jauges .face-appui { filter: brightness(1.18); transition: filter 2s ease-in; }
             :root:not([data-amb]) .accueil-jauges .face-deplace { filter: drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); z-index: 40 !important; cursor: grabbing; transition: none; }
             :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(0, 0, 0, 0.55)); }
@@ -4405,9 +4427,22 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-annee small { font-size: max(7px, 2.2cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-annee strong { font-size: 4.4cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 6.6cqw; }
+            /* Kilomètres par mode dans la face : elle s’allonge un peu pour les loger. */
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges.avec-modes { width: min(100%, calc((100vh - 280px) * 100 / 170)); width: min(100%, calc((100dvh - 280px) * 100 / 170)); aspect-ratio: 100 / 170; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes { position: absolute; left: 3cqw; top: 119cqw; width: 94cqw; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion { padding: 0; gap: 1.6cqw; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-mode { gap: 0.8cqw; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-km { font-size: 5.6cqw; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-barre { height: 1.8cqw; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-nom { font-size: max(8px, 2.6cqw); }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges.avec-modes .accueil-semaine, :root:not([data-amb]) .accueil-bloc .accueil-jauges.avec-modes button.accueil-annee { top: 134cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: brightness(0.92) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.5) brightness(1.2) drop-shadow(0 0 0.6cqw var(--couleur)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: #ffffff; font-weight: 800; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-anneau { position: absolute; z-index: 1; inset: 31.5%; border-radius: 50%; background: conic-gradient(from 250deg, var(--sante) 0 var(--plein), rgba(128,128,128,0.28) 0 220deg, transparent 0); -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 87%); mask: radial-gradient(closest-side, transparent 86%, #000 87%); pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { position: absolute; z-index: 1; left: 50%; top: 61%; transform: translate(-50%, -50%); white-space: nowrap; font-size: max(9px, calc(var(--d) * 0.062)); font-weight: 700; line-height: 1; color: rgba(233,251,255,0.85); pointer-events: none; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { color: #12343b; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { color: #12343b; } }
             :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-size: max(7px, calc(var(--d) * 0.062)); font-weight: 800; line-height: 1; color: rgba(233,251,255,0.72); pointer-events: none; }
             }
             /* ===== Maillons, version JOUR : montre claire (suit Réglages : Jour, ou Auto avec téléphone en mode clair) ===== */
@@ -6753,6 +6788,7 @@ def accueil():
             <div class="verifs-titre"><strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vérifications</span></strong><span class="form-help" id="verifsInfo"></span></div>
             <div class="chips" id="verifsChips"></div>
             <div class="verif-detail" id="verifDetail" style="display:none;"></div>
+            <div id="santeVerifs" class="zone-sante"></div>
         </section>
 
         <div id="composantsList" class="grid">
@@ -6797,7 +6833,7 @@ def accueil():
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7M9 6h3"/></svg><span>Mes vélos</span></strong>
                 <div id="ajoutVeloMenuZone"></div>
             </div>
-            <p class="form-help">Touche un vélo ou sa flèche pour déplier sa fiche technique et ses réglages. Ses trois petits points donnent sa fiche ou sa suppression ; ceux de la photo ajoutent des photos à sa galerie (la photo principale se gère dans l’onglet Entretien) ; ceux d'en haut ajoutent un vélo.</p>
+            <p data-explication="Mes vélos" class="form-help">Touche un vélo ou sa flèche pour déplier sa fiche technique et ses réglages. Ses trois petits points donnent sa fiche ou sa suppression ; ceux de la photo ajoutent des photos à sa galerie (la photo principale se gère dans l’onglet Entretien) ; ceux d'en haut ajoutent un vélo.</p>
             <ul class="liste-mes-velos" id="listeMesVelos"></ul>
             <p class="form-help" id="messageMesVelos" aria-live="polite"></p>
         </section>
@@ -6808,7 +6844,7 @@ def accueil():
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="titreFormVelo">Ajouter un vélo</span></strong>
                 <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetreVelo" aria-label="Fermer sans enregistrer">✕</button>
             </div>
-            <p class="form-help">Chaque vélo a ses sorties, ses kilomètres et son carnet d'entretien séparés.</p>
+            <p data-explication="Ajouter un vélo" class="form-help">Chaque vélo a ses sorties, ses kilomètres et son carnet d'entretien séparés.</p>
             <form id="formAjouterVelo">
                 <label for="nouveauVeloNom">Nom du vélo</label>
                 <input id="nouveauVeloNom" name="nom" type="text" maxlength="80" placeholder="Ex. : Mon gravel" required>
@@ -6879,7 +6915,7 @@ def accueil():
                     <option value="chaine">Chaîne et dérailleur</option>
                     <option value="courroie">Courroie</option>
                 </select>
-                <div class="form-help">Les caractéristiques trouvées sont proposées, jamais appliquées sans vérification. Les entretiens dépendant d'un équipement non confirmé seront adaptés après validation.</div>
+                <div data-explication="Caractéristiques trouvées" class="form-help">Les caractéristiques trouvées sont proposées, jamais appliquées sans vérification. Les entretiens dépendant d'un équipement non confirmé seront adaptés après validation.</div>
                 <div id="champsElectriques">
                     <label for="nouveauVeloMoteur">Moteur (vélo électrique uniquement)</label>
                     <input id="nouveauVeloMoteur" name="moteur" type="text" maxlength="120">
@@ -6896,7 +6932,7 @@ def accueil():
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span id="titreFenetrePieces">Pièces et références</span></strong>
                 <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetrePieces" aria-label="Fermer">✕</button>
             </div>
-            <p class="form-help" id="aidePieces"></p>
+            <p data-explication="Pièces et références" class="form-help" id="aidePieces"></p>
             <div id="vuePiecesListe">
                 <div id="listePieces"></div>
                 <div class="pieces-actions">
@@ -6978,7 +7014,7 @@ def accueil():
                 </div>
                 <div class="ftv-item" data-cat="batterie">
                     <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="27" height="29" rx="4"/><path d="M18 6h11v4M37 19h4v11h-4"/><path d="M24 15l-6 11h6l-2 8 9-13h-6l2-6"/></svg></span>
-                    <span><span class="ftv-libelle">Batterie</span><span class="ftv-valeur">Bosch PowerTube</span><span class="ftv-libelle">Capacité 800 Wh</span></span>
+                    <span><span class="ftv-libelle">Batterie</span><span class="ftv-valeur">Bosch PowerTube</span><span class="ftv-libelle">Capacité 800 Wh</span><span class="ftv-sante"></span></span>
                 </div>
                 <div class="ftv-item" data-cat="fourche">
                     <span class="ftv-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5v8M13 13h22M18 13v12M30 13v12"/><rect x="15" y="25" width="6" height="13" rx="2"/><rect x="27" y="25" width="6" height="13" rx="2"/><circle cx="18" cy="43" r="2"/><circle cx="30" cy="43" r="2"/></svg></span>
@@ -7081,8 +7117,8 @@ def accueil():
                     <span><span class="ftv-libelle">Direction et cockpit</span><span class="ftv-valeur">Acros AZF-1034 · potence Cube</span><span class="ftv-libelle">Jeu de direction, potence, cintre, poignées</span></span>
                 </div>
             </div>
-            <p class="ftv-note">Caractéristiques du modèle 2025. Les équipements peuvent varier selon la version et la taille du vélo.</p>
-            <p class="ftv-note">Touche une carte pour voir ses pièces, ses joints et leurs références.</p>
+            <p data-explication="Fiche technique" class="ftv-note">Caractéristiques du modèle 2025. Les équipements peuvent varier selon la version et la taille du vélo.<br><br>Touche une carte pour voir ses pièces, ses joints et leurs références.</p>
+            
             <button type="button" class="btn-primary ftv-bouton-pieces" id="boutonPiecesCube">Toutes les pièces et références</button>
             <div class="ftv-bosch" style="display:none;"></div>
         </details>
@@ -7189,7 +7225,7 @@ def accueil():
                 <input id="profilPoids" type="text" inputmode="decimal" maxlength="6" placeholder="Ex. : 80">
                 <label for="profilPoidsSac">Poids du sac (kg)</label>
                 <input id="profilPoidsSac" type="text" inputmode="decimal" maxlength="6" placeholder="2,5">
-                <p class="form-help">Ces deux poids servent à calculer les pressions conseillées de ta fourche et de ton amortisseur. Toi seul les vois.</p>
+                <p data-explication="Poids" class="form-help">Ces deux poids servent à calculer les pressions conseillées de ta fourche et de ton amortisseur. Toi seul les vois.</p>
                 <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;">Enregistrer mon profil</button>
                 <p class="form-help" id="messageProfil" aria-live="polite"></p>
             </form>
@@ -7221,7 +7257,7 @@ def accueil():
                     <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span id="titreFenetreBosch">Données de mon vélo Bosch</span></strong>
                     <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetreBosch" aria-label="Fermer">✕</button>
                 </div>
-                <p class="form-help">Tout ce que Bosch partage avec Maillons (lecture seule).</p>
+                <p data-explication="Données Bosch" class="form-help">Tout ce que Bosch partage avec Maillons (lecture seule).</p>
                 <div id="boschContenu"></div>
                 <div id="boschLiens"></div>
                 <div class="bosch-section" id="boschSortiesBloc">
@@ -7235,6 +7271,7 @@ def accueil():
                 <button type="button" id="boschActualiser" class="btn-primary" style="width:100%; margin-top:10px;">Actualiser depuis Bosch</button>
                 <p class="form-help" id="boschMessageFenetre" aria-live="polite"></p>
             </dialog>
+            <button type="button" id="boutonAdministration" class="btn-primary" style="width:100%; margin-top:8px;" onclick="location.hash='admin'" hidden>Administration</button>
             <button type="button" id="boutonDeconnexion" class="btn-primary" style="width:100%; margin-top:8px;">Se déconnecter</button>
             <p class="form-help compte-version" id="compteVersion"></p>
         </section>
@@ -7275,6 +7312,21 @@ def accueil():
             </div>
         </section>
 
+        </div>
+
+        <div class="page" id="page-admin" style="display:none;">
+        <div class="fermeture-page">
+            <button type="button" class="bouton-retour" aria-label="Fermer" title="Fermer" onclick="quitterParametres()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <h2 class="admin-titre">Administration</h2>
+
+        <section class="mes-reglages" id="blocAdminEtat">
+            <div class="mr-titre"><strong class="titre-pastille"><span>État de l’appli</span></strong></div>
+            <p class="form-help" id="adminVersion"></p>
+            <p class="form-help" id="adminReleve"></p>
+            <p class="form-help" id="adminComptes"></p>
+        </section>
+
         <section class="mes-reglages mr-repliable" id="blocPersonnes" style="display:none;">
             <div class="mr-titre">
                 <button type="button" class="mr-entete" aria-expanded="false" aria-controls="blocPersonnesCorps">
@@ -7283,7 +7335,7 @@ def accueil():
                 </button>
             </div>
             <div class="mr-corps" id="blocPersonnesCorps">
-            <p class="form-help">Chaque personne a son code secret, ses vélos et ses réglages. Seul toi vois ce bloc.</p>
+            <p data-explication="Personnes" class="form-help">Chaque personne a son code secret, ses vélos et ses réglages. Seul toi vois ce bloc.</p>
             <div id="listePersonnes"></div>
             <div class="code-affiche" id="codeAffiche" style="display:none;">
                 <div id="codeAfficheTitre"></div>
@@ -7313,7 +7365,7 @@ def accueil():
             </form>
             <div class="invitations-bloc">
                 <strong>Inviter quelqu'un</strong>
-                <p class="form-help">Crée un code d'invitation à usage unique (valable 7 jours). La personne s'inscrit toute seule avec son e-mail et son mot de passe.</p>
+                <p data-explication="Inviter quelqu’un" class="form-help">Crée un code d'invitation à usage unique (valable 7 jours). La personne s'inscrit toute seule avec son e-mail et son mot de passe.</p>
                 <form id="formInviter">
                     <label for="invitationPour">Pour qui ? (facultatif, pour t'y retrouver)</label>
                     <input id="invitationPour" type="text" maxlength="60" placeholder="Ex. : Julie">
@@ -7324,6 +7376,36 @@ def accueil():
             <p class="form-help" id="messagePersonnes" aria-live="polite"></p>
             </div>
         </section>
+
+        <section class="mes-reglages" id="blocAdminUsure">
+            <div class="mr-titre"><strong class="titre-pastille"><span>Réglages d’usure proposés</span></strong></div>
+            <div id="zoneStatsUsure">
+                <p data-explication="Réglages proposés" class="form-help">Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
+                <div id="listeStatsUsure"></div>
+                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="mes-reglages" id="blocAdminMessage">
+            <div class="mr-titre"><strong class="titre-pastille"><span>Message à tous</span></strong></div>
+            <div class="envoi-notification" id="zoneEnvoiNotification">
+                <label for="texteNotification">Envoyer un message à tous les abonnés</label>
+                <textarea id="texteNotification" maxlength="200"></textarea>
+                <button type="button" id="boutonEnvoiNotification" class="btn-primary" style="width:100%; margin-top:8px;">Envoyer</button>
+                <p class="form-help" id="messageEnvoiNotification" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="mes-reglages" id="blocAdminNoms">
+            <div class="mr-titre"><strong class="titre-pastille"><span>Noms des lieux du survol 3D</span></strong></div>
+            <label for="adminSortie">Sortie (du vélo affiché)</label>
+            <select id="adminSortie"></select>
+            <button type="button" id="adminRelancer" class="btn-primary" style="width:100%; margin-top:8px;">Relancer les noms</button>
+            <button type="button" id="adminDiagnostic" class="btn-primary" style="width:100%; margin-top:8px;">Diagnostic des noms</button>
+            <p class="form-help" id="adminNomsMessage" aria-live="polite"></p>
+            <div id="adminNomsListe" class="admin-noms-liste"></div>
+        </section>
+
         </div>
 
         <div class="page" id="page-parametres" style="display:none;">
@@ -7373,7 +7455,7 @@ def accueil():
                 </button>
             </div>
             <div class="mr-corps" id="blocUnitesCorps">
-            <p class="form-help" style="margin:0 0 12px;">Choisis les unités utilisées pour afficher les sorties. Les données enregistrées restent inchangées.</p>
+            <p data-explication="Unités" class="form-help" style="margin:0 0 12px;">Choisis les unités utilisées pour afficher les sorties. Les données enregistrées restent inchangées.</p>
             <div class="mr-ligne">
                 <label for="unitesDistance">Distance</label>
                 <select id="unitesDistance">
@@ -7424,15 +7506,9 @@ def accueil():
                 <span>Recevoir les notifications sur ce téléphone</span>
                 <input type="checkbox" role="switch" class="interrupteur" id="caseNotifications">
             </label>
-            <p class="form-help">Pour être prévenu des nouveautés et des informations importantes.</p>
+            <p data-explication="Notifications" class="form-help">Pour être prévenu des nouveautés et des informations importantes.</p>
             <p class="form-help" id="messageNotifications" aria-live="polite"></p>
             <button type="button" id="boutonRevoirInstallation" class="btn-primary" style="width:100%; margin-bottom:12px;" hidden>Installer Maillons sur ce téléphone</button>
-            <div class="envoi-notification" id="zoneEnvoiNotification" style="display:none;">
-                <label for="texteNotification">Envoyer un message à tous les abonnés</label>
-                <textarea id="texteNotification" maxlength="200"></textarea>
-                <button type="button" id="boutonEnvoiNotification" class="btn-primary" style="width:100%; margin-top:8px;">Envoyer</button>
-                <p class="form-help" id="messageEnvoiNotification" aria-live="polite"></p>
-            </div>
             </div>
         </section>
 
@@ -7450,16 +7526,11 @@ def accueil():
                 <span>Mes remplacements de pièces servent à rendre le calcul d’usure plus juste</span>
                 <input type="checkbox" role="switch" class="interrupteur" id="casePartageStats">
             </label>
-            <p class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
+            <p data-explication="Statistiques d’usure" class="form-help">Seuls des chiffres regroupés sont calculés : personne ne consulte ton historique.</p>
             <p class="form-help" id="messagePartageStats" aria-live="polite"></p>
-            <div id="zoneStatsUsure" style="display:none;">
-                <p class="form-help">Visible par toi seul. Un conseil apparaît à partir de 3 remplacements d’une même sorte. Les kilomètres comptés sont les kilomètres d’usure (terrain, effort, météo compris).</p>
-                <div id="listeStatsUsure"></div>
-                <p class="form-help" id="messageStatsUsure" aria-live="polite"></p>
-            </div>
                 </div>
 
-                <details class="guide">
+                <details class="guide" data-explication="Comment ça marche">
                     <summary>Comment ça marche</summary>
                     <p>
                         Chaque sortie fait vieillir tes pièces plus ou moins vite
@@ -7505,13 +7576,9 @@ def accueil():
                     <label for="regPuissance">Puissance habituelle (W)</label>
                     <input type="text" inputmode="decimal" id="regPuissance">
                 </div>
-                <p class="form-help" style="margin:0 0 8px;">
-                    Plus ta puissance moyenne mesurée par Bosch dépasse ta puissance habituelle, plus la chaîne, la cassette et le plateau comptent d'usure (et moins quand tu pédales doucement) ; une cadence basse (sous 60 tours par minute) les use aussi davantage. Poids de l'effort : 0 = ignoré, 0,5 = effet modéré (par défaut), 1 = effet complet. Sans chiffres Bosch, la sortie compte normalement. Laisse la puissance habituelle à 100 pour que Maillons la calcule d'après tes sorties. Les galets ne dépendent ni de l'effort ni des montées.
+                <p data-explication="Effort et usure par pièce" class="form-help" style="margin:0 0 8px;">
+                    Plus ta puissance moyenne mesurée par Bosch dépasse ta puissance habituelle, plus la chaîne, la cassette et le plateau comptent d'usure (et moins quand tu pédales doucement) ; une cadence basse (sous 60 tours par minute) les use aussi davantage. Poids de l'effort : 0 = ignoré, 0,5 = effet modéré (par défaut), 1 = effet complet. Sans chiffres Bosch, la sortie compte normalement. Laisse la puissance habituelle à 100 pour que Maillons la calcule d'après tes sorties. Les galets ne dépendent ni de l'effort ni des montées.<br><br>L'usure est aussi adaptée à chaque pièce : les pneus et les plaquettes s'usent moins sur route, la fourche presque pas, la chaîne souffre des montées, de l'effort et d'une cadence basse, la pluie (lue automatiquement sur la météo de chaque sortie) use surtout les plaquettes et la chaîne, la chaleur use un peu plus les plaquettes, et ton poids total ainsi que les sauts pèsent sur les freins, la fourche, les roues et les pneus.
                 </p>
-                <p class="form-help" style="margin:0 0 8px;">
-                    L'usure est aussi adaptée à chaque pièce : les pneus et les plaquettes s'usent moins sur route, la fourche presque pas, la chaîne souffre des montées, de l'effort et d'une cadence basse, la pluie (lue automatiquement sur la météo de chaque sortie) use surtout les plaquettes et la chaîne, la chaleur use un peu plus les plaquettes, et ton poids total ainsi que les sauts pèsent sur les freins, la fourche, les roues et les pneus.
-                </p>
-
                 <button
                     class="btn-primary"
                     style="width:100%; margin-top: 10px;"
@@ -7639,7 +7706,7 @@ def accueil():
                 multiple
             >
 
-            <p class="form-help">
+            <p data-explication="Importer des sorties" class="form-help">
                 Plusieurs fichiers d'un coup sont possibles (30 maximum).
                 Le terrain et la note choisis ci-dessous s'appliquent à toutes
                 les sorties ; tu pourras corriger le terrain de chacune ensuite.
@@ -7809,6 +7876,13 @@ def accueil():
             </form>
         </dialog>
 
+        <dialog id="fenetreInfo" class="fenetre-velo" aria-labelledby="titreFenetreInfo">
+            <div class="fenetre-velo-entete">
+                <strong class="titre-pastille"><span class="info-rond" aria-hidden="true">i</span><span id="titreFenetreInfo">Explication</span></strong>
+                <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetreInfo" aria-label="Fermer">✕</button>
+            </div>
+            <div id="corpsFenetreInfo"></div>
+        </dialog>
         <dialog id="fenetreNouveautes" class="fenetre-velo" aria-labelledby="titreFenetreNouveautes">
             <div class="fenetre-velo-entete">
                 <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.2 8 13.8 3 9.5 9.5 9z"/></svg><span id="titreFenetreNouveautes">Quoi de neuf</span></strong>
@@ -7819,7 +7893,7 @@ def accueil():
         </dialog>
 
         <script>
-            const PAGES = ['accueil', 'entretien', 'historique', 'reglages', 'sorties', 'parametres', 'compte'];
+            const PAGES = ['accueil', 'entretien', 'historique', 'reglages', 'sorties', 'parametres', 'compte', 'admin'];
 
             // Bouton « retour » des paramètres : revient à la page d'avant (Entretien si on n'en connaît pas).
             let pageAvantParametres = 'accueil';
@@ -7835,7 +7909,7 @@ def accueil():
                     nom = 'accueil';
                 }
 
-                if (nom !== 'parametres' && nom !== 'compte') pageAvantParametres = nom;
+                if (nom !== 'parametres' && nom !== 'compte' && nom !== 'admin') pageAvantParametres = nom;
                 PAGES.forEach(p => {
                     document.getElementById('page-' + p).style.display =
                         p === nom ? 'block' : 'none';
@@ -8028,7 +8102,7 @@ def accueil():
                     if (methode !== 'GET' && !authentification.some(p => url === p || url.startsWith(p + '?'))) {
                         derniereModifLocale = Date.now();
                     }
-                    const globales = ['/api/velos', '/api/sauvegarde', '/api/reglages', '/api/statistiques-usure', '/api/notifications/cle', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer', '/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe'];
+                    const globales = ['/api/velos', '/api/sauvegarde', '/api/reglages', '/api/statistiques-usure', '/api/admin/etat', '/api/notifications/cle', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer', '/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe'];
                     if (!globales.some(p => url === p || url.startsWith(p + '?'))) {
                         const separateur = url.includes('?') ? '&' : '?';
                         cible = url + separateur + 'velo_id=' + encodeURIComponent(veloActifId);
@@ -8837,6 +8911,7 @@ def accueil():
                         ligne.appendChild(corps);
                     }
                     liste.appendChild(ligne);
+                    if (deplie) dessinerSantes();
                     ajouterMenuPoints(zone, actif ? 'Actions du vélo' : 'Actions de « ' + court + ' »', [
                         { icone: 'crayon', texte: 'Modifier la fiche de « ' + court + ' »', action: sur(modifierFicheVelo) },
                         { icone: 'poubelle', texte: 'Supprimer « ' + court + ' »', danger: true, desactive: estCube, action: sur(supprimerVelo) }
@@ -8994,6 +9069,11 @@ def accueil():
                     valeur.textContent = carte.nom;
                     corps.appendChild(libelle);
                     corps.appendChild(valeur);
+                    if (carte.categorie === 'batterie') {
+                        const sante = document.createElement('span');
+                        sante.className = 'ftv-sante';
+                        corps.appendChild(sante);
+                    }
                     if (carte.trouve) {
                         const info = document.createElement('span');
                         info.className = 'ftv-libelle';
@@ -11800,7 +11880,7 @@ def accueil():
                     });
                     if (!res.ok) throw new Error('refus');
                     message.textContent = coche.checked ? 'Merci, c’est enregistré.' : 'C’est enregistré.';
-                    if (document.getElementById('zoneStatsUsure').style.display !== 'none') chargerStatsUsure();
+                    if (estAdminMoi) chargerStatsUsure();
                 } catch (e) {
                     coche.checked = !coche.checked;
                     message.textContent = 'Enregistrement impossible.';
@@ -12008,6 +12088,131 @@ def accueil():
                 bouton.disabled = false;
             });
 
+            // ---- Onglet Administration (réservé à l'administrateur, vérifié aussi par le serveur) ----
+            let estAdminMoi = false;
+
+            function ouvrirAdmin() {
+                if (!estAdminMoi) return;
+                chargerStatsUsure();
+                chargerEtatAdmin();
+                chargerPersonnes();
+                chargerInvitations();
+                remplirSortiesAdmin();
+            }
+
+            window.addEventListener('hashchange', () => {
+                if (location.hash !== '#admin') return;
+                if (estAdminMoi) ouvrirAdmin();
+                else location.hash = 'accueil';
+            });
+
+            async function chargerEtatAdmin() {
+                const version = document.getElementById('adminVersion');
+                const releve = document.getElementById('adminReleve');
+                const comptes = document.getElementById('adminComptes');
+                try {
+                    const res = await fetch('/api/admin/etat', { headers: getHeaders() });
+                    if (!res.ok) throw new Error('refus');
+                    const d = await res.json();
+                    version.textContent = 'Version : ' + d.version;
+                    releve.textContent = 'Dernier relevé du compteur Bosch : '
+                        + (d.dernier_releve ? d.dernier_releve.split('-').reverse().join('/') : 'aucun');
+                    comptes.textContent = d.personnes + ' personne(s), ' + d.velos + ' vélo(s).';
+                } catch (e) {
+                    version.textContent = 'État indisponible pour le moment.';
+                    releve.textContent = '';
+                    comptes.textContent = '';
+                }
+            }
+
+            function remplirSortiesAdmin() {
+                const choix = document.getElementById('adminSortie');
+                const avant = choix.value;
+                choix.textContent = '';
+                sortiesConnues.filter(o => Array.isArray(o.trace) && o.trace.length >= 2).forEach(o => {
+                    const option = document.createElement('option');
+                    option.value = o.id;
+                    const jour = String(o.debut || '').slice(0, 10).split('-').reverse().join('/');
+                    option.textContent = (jour ? jour + ' · ' : '') + (o.nom || 'Sortie ' + o.id);
+                    choix.appendChild(option);
+                });
+                if (avant) choix.value = avant;
+                if (!choix.options.length) document.getElementById('adminNomsMessage').textContent = 'Aucune sortie avec un tracé pour ce vélo.';
+            }
+
+            async function actionNomsAdmin(chemin, options, suite) {
+                const id = document.getElementById('adminSortie').value;
+                const message = document.getElementById('adminNomsMessage');
+                const liste = document.getElementById('adminNomsListe');
+                liste.textContent = '';
+                if (!id) { message.textContent = 'Choisis une sortie.'; return; }
+                message.textContent = 'Un instant…';
+                try {
+                    const res = await fetch('/api/sorties/' + encodeURIComponent(id) + chemin, Object.assign({ headers: getHeaders() }, options));
+                    const d = await res.json();
+                    if (!res.ok) throw new Error(d.detail || 'Indisponible pour le moment.');
+                    suite(d, message, liste);
+                } catch (e) {
+                    message.textContent = e.message || 'Indisponible pour le moment.';
+                }
+            }
+
+            document.getElementById('adminRelancer').addEventListener('click', () => {
+                actionNomsAdmin('/lieux/rechercher', { method: 'POST' }, (d, message) => {
+                    message.textContent = d.message || 'Recherche relancée.';
+                });
+            });
+
+            document.getElementById('adminDiagnostic').addEventListener('click', () => {
+                actionNomsAdmin('/lieux/diagnostic', {}, (d, message, liste) => {
+                    const etats = {
+                        affiche: 'affiché', limite: 'non affiché : limite de noms atteinte',
+                        doublon: 'non affiché : doublon', trop_loin: 'non affiché : trop loin du tracé',
+                        non_affiche_genre: 'non affiché : lieu-dit ou autre type'
+                    };
+                    const lieux = Array.isArray(d.lieux) ? d.lieux : [];
+                    message.textContent = lieux.length + ' lieux proches, dont ' + lieux.filter(l => l.etat === 'affiche').length + ' affichés.';
+                    lieux.forEach(l => {
+                        const ligne = document.createElement('div');
+                        const nom = document.createElement('strong');
+                        nom.textContent = l.nom;
+                        const detail = document.createElement('div');
+                        detail.className = 'form-help';
+                        detail.textContent = (l.genre || 'type inconnu') + ' · à ' + Math.round(l.ec) + ' m · ' + (etats[l.etat] || l.etat);
+                        ligne.append(nom, detail);
+                        liste.appendChild(ligne);
+                    });
+                });
+            });
+
+            // Ouverture discrète : deux doigts glissés du bas vers le haut.
+            (function () {
+                let depart = null;
+                document.addEventListener('touchstart', e => {
+                    depart = null;
+                    if (!estAdminMoi || e.touches.length !== 2) return;
+                    const cible = e.target;
+                    if (cible && cible.closest && cible.closest('canvas, dialog, .maplibregl-map')) return;
+                    if (document.querySelector('dialog[open]')) return;
+                    const t = Array.from(e.touches);
+                    if (t.some(d => d.clientY < window.innerHeight / 2)) return;
+                    depart = t.map(d => ({ id: d.identifier, x: d.clientX, y: d.clientY }));
+                }, { passive: true });
+                document.addEventListener('touchmove', e => {
+                    if (!depart) return;
+                    if (e.touches.length !== 2) { depart = null; return; }
+                    const fin = depart.map(d => Array.from(e.touches).find(t => t.identifier === d.id));
+                    if (fin.some(t => !t)) return;
+                    // Les deux doigts montent ensemble (un zoom à deux doigts les écarte : ignoré).
+                    const montent = fin.every((t, i) => depart[i].y - t.clientY > 90 && Math.abs(t.clientX - depart[i].x) < 80);
+                    if (!montent) return;
+                    const avant = Math.hypot(depart[0].x - depart[1].x, depart[0].y - depart[1].y);
+                    const apres = Math.hypot(fin[0].clientX - fin[1].clientX, fin[0].clientY - fin[1].clientY);
+                    depart = null;
+                    if (Math.abs(apres - avant) < 70) location.hash = 'admin';
+                }, { passive: true });
+            })();
+
             async function chargerMoi() {
                 let admin = false;
                 try {
@@ -12028,11 +12233,12 @@ def accueil():
                     majBlocCompte('');
                     majProfilCompte(null);
                 }
+                estAdminMoi = admin;
                 const bloc = document.getElementById('blocPersonnes');
                 if (bloc) bloc.style.display = admin ? '' : 'none';
-                document.getElementById('zoneStatsUsure').style.display = admin ? '' : 'none';
-                document.getElementById('zoneEnvoiNotification').style.display = admin ? '' : 'none';
-                if (admin) chargerStatsUsure();
+                document.getElementById('boutonAdministration').hidden = !admin;
+                if (!admin && location.hash === '#admin') location.hash = 'accueil';
+                if (admin && location.hash === '#admin') ouvrirAdmin();
                 if (admin) {
                     await chargerPersonnes();
                     await chargerInvitations();
@@ -13514,6 +13720,11 @@ def accueil():
                 detail.appendChild(nom);
                 detail.appendChild(info);
 
+                if (v.nom.indexOf('Batterie') === 0) {
+                    const sante = santeActuelle();
+                    if (sante) detail.appendChild(blocSante(sante));
+                }
+
                 detail.appendChild(blocGuide(v.nom));
 
                 const bFait = document.createElement('button');
@@ -13735,6 +13946,18 @@ def accueil():
 
             // Encadré batterie (données lues chez Bosch, seulement si le vélo est relié à Bosch).
             // Portées par mode comme le bas de l'écran « Autonomie » du Purion 200 : de Turbo (à gauche) à Eco (à droite).
+            // Face de montre : les kilomètres restants par mode, déplaçables comme les cadrans (la santé est dans le cadran batterie).
+            function ajouterBatterieFace(jauges) {
+                const modes = etatResume.batterie && etatResume.batterie.modes;
+                if (Array.isArray(modes) && modes.length) {
+                    const cadre = document.createElement('div');
+                    cadre.className = 'accueil-modes';
+                    cadre.appendChild(ecranPurion(modes));
+                    jauges.appendChild(cadre);
+                    jauges.classList.add('avec-modes');
+                }
+            }
+
             function ecranPurion(modes) {
                 const classes = { 'eco': 'eco', 'eco+': 'eco', 'tour': 'tour', 'tour+': 'tour', 'sport': 'emtb', 'emtb': 'emtb', 'emtb+': 'emtb', 'auto': 'emtb', 'turbo': 'turbo' };
                 const bloc = (classe, texte) => {
@@ -13793,7 +14016,7 @@ def accueil():
                     const g = document.createElement('span');
                     g.className = 'sante-nom';
                     g.style.opacity = '0.75';
-                    g.textContent = 'Santé estimée';
+                    g.textContent = 'Santé de la batterie';
                     const v = document.createElement('strong');
                     v.className = 'sante-valeur';
                     v.textContent = '≈ ' + e.pct + ' % : ' + e.libelle;
@@ -13808,11 +14031,13 @@ def accueil():
                     const aide = document.createElement('div');
                     aide.className = 'form-help sante-aide';
                     aide.style.cssText = 'margin-top:6px;';
-                    aide.textContent = e.extrapole
-                        ? "Estimation à partir des cycles de charge. Tu dépasses les 1 000 cycles annoncés par Bosch : la valeur est une extrapolation."
-                        : "Estimation à partir des cycles de charge : Bosch annonce 80 % de capacité après 1 000 cycles (essai en laboratoire). Le vieillissement dû au temps, à la chaleur ou aux décharges complètes n'est pas compté : la vraie valeur peut être plus basse.";
+                    aide.textContent = texteSanteEstimee(e);
                     bloc.appendChild(haut);
                     bloc.appendChild(piste);
+                    aide.classList.add('explication');
+                    haut.insertBefore(boutonInfo('Santé de la batterie', aide), v);
+                    haut.style.cssText = 'display:flex; align-items:center; gap:8px; font-size:0.9rem;';
+                    v.style.marginLeft = 'auto';
                     bloc.appendChild(aide);
                     boite.appendChild(bloc);
                 }
@@ -13820,6 +14045,8 @@ def accueil():
                 note.className = 'form-help';
                 note.style.cssText = 'margin-top:6px;';
                 note.textContent = "Chiffres lus chez Bosch, mis à jour à l'ouverture de l'appli.";
+                note.classList.add('explication');
+                boite.appendChild(ligneInfo(boutonInfo('Batterie Bosch', note)));
                 boite.appendChild(note);
                 chargerCapaciteBosch(boite);
             }
@@ -13889,7 +14116,9 @@ def accueil():
                     aide("Pour démarrer le calcul, indique le % affiché par eBike Flow, juste après avoir ouvert eBike Flow près du vélo.");
                 }
                 if (d.niveau_portees) {
-                    aide("D'après les portées par mode : environ " + d.niveau_portees.niveau + ' % (portées à ' + d.niveau_portees.rapport + ' % de celles de la batterie pleine). Indicatif : Bosch calcule ces portées avec ta conduite récente.');
+                    aide("D'après les portées par mode : environ " + d.niveau_portees.niveau + ' %');
+                    zone.lastChild.appendChild(document.createTextNode(' '));
+                    zone.lastChild.appendChild(boutonInfo('Portées par mode', 'Tes portées sont à ' + d.niveau_portees.rapport + ' % de celles de la batterie pleine. Ce % est indicatif : Bosch calcule ces portées avec ta conduite récente.'));
                 }
                 if (d.conso_wh_km && !est) {
                     aide('Ta consommation réelle : ' + fmt(d.conso_wh_km, 1) + ' Wh/km.');
@@ -13949,6 +14178,127 @@ def accueil():
                 }
             }
 
+            // ---- Explications : un « i » dans un rond ouvre une fenêtre ----
+            function boutonInfo(titre, source) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'info-i';
+                b.textContent = 'i';
+                b.setAttribute('aria-label', 'Explication : ' + titre);
+                b.addEventListener('click', event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const corps = document.getElementById('corpsFenetreInfo');
+                    corps.replaceChildren();
+                    if (typeof source === 'string') {
+                        const p = document.createElement('p');
+                        p.textContent = source;
+                        corps.appendChild(p);
+                    } else {
+                        const p = document.createElement('p');
+                        Array.from(source.childNodes).forEach(n => {
+                            if (n.nodeName !== 'SUMMARY') p.appendChild(n.cloneNode(true));
+                        });
+                        // Un guide contient déjà ses paragraphes.
+                        if (p.querySelector('p, ul, ol')) corps.append(...p.childNodes);
+                        else corps.appendChild(p);
+                    }
+                    document.getElementById('titreFenetreInfo').textContent = titre;
+                    document.getElementById('fenetreInfo').showModal();
+                });
+                return b;
+            }
+
+            function ligneInfo(bouton) {
+                const ligne = document.createElement('div');
+                ligne.className = 'info-ligne';
+                ligne.appendChild(bouton);
+                return ligne;
+            }
+
+            function installerExplications() {
+                document.querySelectorAll('[data-explication]').forEach(source => {
+                    source.classList.add('explication');
+                    source.parentNode.insertBefore(ligneInfo(boutonInfo(source.dataset.explication, source)), source);
+                });
+                document.getElementById('boutonFermerFenetreInfo').addEventListener('click', () => document.getElementById('fenetreInfo').close());
+                document.getElementById('fenetreInfo').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+            }
+            installerExplications();
+
+            // ---- Santé de la batterie : la même valeur partout ----
+            var santeMesuree = null;
+
+            function texteSanteEstimee(e) {
+                return e.extrapole
+                    ? "Estimation à partir des cycles de charge. Tu dépasses les 1 000 cycles annoncés par Bosch : la valeur est une extrapolation."
+                    : "Estimation à partir des cycles de charge : Bosch annonce 80 % de capacité après 1 000 cycles (essai en laboratoire). Le vieillissement dû au temps, à la chaleur ou aux décharges complètes n'est pas compté : la vraie valeur peut être plus basse.";
+            }
+
+            function santeActuelle() {
+                const b = etatResume && etatResume.batterie;
+                if (santeMesuree && santeMesuree.velo === veloActifId) {
+                    const m = santeBatterieNiveau(santeMesuree.pct, false);
+                    m.nom = 'Santé de la batterie (mesurée)';
+                    m.texte = 'Mesure faite par un vélociste avec le testeur de capacité Bosch le ' + santeMesuree.date.split('-').reverse().join('/') + '.';
+                    m.valeur = m.pct + ' %';
+                    return m;
+                }
+                if (!b || typeof b.cycles !== 'number') return null;
+                const e = santeBatterieEstimee(b.cycles / Math.max(1, Number(b.nb) || 1));
+                e.nom = 'Santé de la batterie';
+                e.texte = texteSanteEstimee(e);
+                e.valeur = '≈ ' + e.pct + ' %';
+                return e;
+            }
+
+            function blocSante(sante) {
+                const element = (classe, texte, balise) => {
+                    const n = document.createElement(balise || 'span');
+                    n.className = classe;
+                    if (texte) n.textContent = texte;
+                    return n;
+                };
+                const bloc = element('sante-carte');
+                const haut = element('sante-carte-haut');
+                haut.append(element('sante-carte-nom', sante.nom), boutonInfo('Santé de la batterie', sante.texte),
+                    element('sante-carte-valeur', sante.valeur + ' : ' + sante.libelle, 'strong'));
+                const piste = element('sante-carte-piste');
+                const barre = element('');
+                barre.style.width = sante.pct + '%';
+                barre.style.background = sante.couleur;
+                piste.appendChild(barre);
+                bloc.append(haut, piste);
+                return bloc;
+            }
+
+            function ecrireSanteCadran(cadran, sante) {
+                const anneau = cadran.querySelector('.bat-anneau');
+                const guichet = cadran.querySelector('.bat-sante');
+                if (!anneau || !guichet) return;
+                anneau.style.setProperty('--sante', sante.couleur);
+                anneau.style.setProperty('--plein', (220 * Math.max(0, Math.min(100, sante.pct)) / 100) + 'deg');
+                guichet.textContent = 'santé ' + sante.valeur;
+            }
+
+            function dessinerSantes() {
+                const sante = santeActuelle();
+                if (sante) document.querySelectorAll('.accueil-jauge-ronde.batterie .accueil-cadran').forEach(c => ecrireSanteCadran(c, sante));
+                document.querySelectorAll('.zone-sante').forEach(zone => {
+                    zone.replaceChildren();
+                    if (sante) zone.appendChild(blocSante(sante));
+                });
+                // Dans la carte Batterie de la fiche : titre, valeur et jauge.
+                document.querySelectorAll('.ftv-sante').forEach(zone => {
+                    zone.replaceChildren();
+                    if (!sante) return;
+                    const bloc = blocSante(sante);
+                    // Dans la carte, le titre « Batterie » est déjà là : « Santé » suffit.
+                    bloc.querySelector('.sante-carte-nom').textContent = 'Santé';
+                    zone.appendChild(bloc);
+                });
+            }
+
             // Tendance de la santé de la batterie, d'après les cycles de charge : Bosch annonce 80 % de la capacité d'origine
             // après 1 000 cycles (essai en laboratoire), soit environ 0,02 % de perte par cycle. Estimation indicative, pas une mesure.
             function santeBatterieEstimee(cycles) {
@@ -14004,13 +14354,15 @@ def accueil():
                             const bar = boite.querySelector('.sante-barre');
                             const aid = boite.querySelector('.sante-aide');
                             if (nom && val && bar && aid) {
-                                nom.textContent = 'Santé mesurée';
+                                nom.textContent = 'Santé de la batterie (mesurée)';
                                 val.textContent = mes.pct + ' % : ' + mes.libelle;
                                 bar.style.width = mes.pct + '%';
                                 bar.style.background = mes.couleur;
                                 aid.textContent = 'Mesure faite par un vélociste avec le testeur de capacité Bosch le ' + m.date.split('-').reverse().join('/') + " : elle remplace l'estimation.";
                                 aid.classList.add('sante-mesuree');
                             }
+                            santeMesuree = { velo: veloActifId, pct: mes.pct, date: m.date };
+                            dessinerSantes();
                         }
                         v.textContent = fmt(m.mesuree_wh, 0) + ' Wh' + pct + ' le ' + m.date.split('-').reverse().join('/');
                     } else if (bat.statut === 200) {
@@ -14315,7 +14667,7 @@ def accueil():
             // Vrai si la face de montre du thème Maillons est utilisée (batterie en demi-cadran).
             // Face de montre : un appui long (2 secondes) sur un élément permet de le déplacer librement dans le panneau.
             const CLE_FACE_POSITIONS = 'maillon_face_pos';
-            const SELECTEUR_FACE = 'button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee';
+            const SELECTEUR_FACE = 'button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee, .accueil-modes';
             function lirePositionsFace() {
                 try {
                     const v = JSON.parse(localStorage.getItem(CLE_FACE_POSITIONS) || '{}');
@@ -14334,6 +14686,7 @@ def accueil():
                 if (el.matches('.accueil-temps')) return 'heures';
                 if (el.matches('.accueil-semaine')) return 'semaine';
                 if (el.matches('.accueil-annee')) return 'annee';
+                if (el.matches('.accueil-modes')) return 'modes';
                 return null;
             }
             function poserElementFace(el, pos) {
@@ -14392,7 +14745,7 @@ def accueil():
                     if (attente && Math.hypot(e.clientX - attente.x, e.clientY - attente.y) > 12) finirAttente();
                     if (!actif || e.pointerId !== actif.id) return;
                     e.preventDefault();
-                    const hautMax = 158 - actif.h;
+                    const hautMax = jauges.getBoundingClientRect().height / actif.u - actif.h;
                     const l = Math.max(0, Math.min(100 - actif.w, actif.l0 + (e.clientX - actif.x) / actif.u));
                     const t = Math.max(0, Math.min(hautMax, actif.t0 + (e.clientY - actif.y) / actif.u));
                     actif.l = l; actif.t = t;
@@ -14496,6 +14849,17 @@ def accueil():
                         rep.style.top = (50 - 27 * Math.cos(ang)).toFixed(1) + '%';
                         cadran.appendChild(rep);
                     });
+                }
+                // Face de montre : la santé est un anneau intérieur qui se remplit, avec sa valeur sous l’axe de l’aiguille.
+                const sante = echelle ? santeActuelle() : null;
+                if (sante) {
+                    const anneau = document.createElement('span');
+                    anneau.className = 'bat-anneau';
+                    const guichet = document.createElement('span');
+                    guichet.className = 'bat-sante';
+                    cadran.append(anneau, guichet);
+                    ecrireSanteCadran(cadran, sante);
+                    jauge.setAttribute('aria-label', jauge.getAttribute('aria-label') + ', santé ' + sante.valeur);
                 }
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
@@ -15036,6 +15400,7 @@ def accueil():
                     if (compteur) jauges.appendChild(compteur);
                     if (historiqueDonnees.length) jauges.appendChild(anneeFace());
                     jauges.appendChild(semaineFace());
+                    ajouterBatterieFace(jauges);
                     velo.appendChild(jauges);
                     activerDeplacementFace(jauges);
                 }
@@ -15047,9 +15412,11 @@ def accueil():
 
                 // Autonomie par mode (vélo relié à Bosch), sur le fond du thème.
                 const modes = etatResume.batterie && etatResume.batterie.modes;
-                if (Array.isArray(modes) && modes.length) {
+                if (!faceMontre && Array.isArray(modes) && modes.length) {
                     const autonomie = blocAccueil('Autonomie', 'reglages');
                     autonomie.appendChild(ecranPurion(modes));
+                    const santeAccueil = santeActuelle();
+                    if (santeAccueil) autonomie.appendChild(blocSante(santeAccueil));
                     autonomie.dataset.partie = 'autonomie';
                     tableau.appendChild(autonomie);
                 }
@@ -15180,6 +15547,7 @@ def accueil():
 
                     afficherBatterieBosch(data.batterie, data.km_total);
                     afficherFicheBosch(data.composants_bosch);
+                    dessinerSantes();
 
                     const container =
                         document.getElementById('composantsList');
@@ -27173,6 +27541,24 @@ def version_appli():
     """Date de version, suivie du début du numéro de commit quand Render le donne."""
     commit = (os.environ.get("RENDER_GIT_COMMIT") or "").strip()[:7]
     return VERSION_APPLI + (" (" + commit + ")" if commit else "")
+
+
+@app.get("/api/admin/etat")
+def etat_administration(x_code_acces: Optional[str] = Header(default=None)):
+    """Réservé à l'administrateur : version, dernier relevé Bosch, nombre de personnes et de vélos."""
+    exiger_admin(x_code_acces)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT MAX(jour) FROM bosch_odometre_jours")
+        dernier = cursor.fetchone()[0]
+        cursor.execute("SELECT COUNT(*) FROM personnes")
+        personnes = cursor.fetchone()[0]
+        cursor.execute("SELECT COUNT(*) FROM velos")
+        velos = cursor.fetchone()[0]
+        return {"version": version_appli(), "dernier_releve": dernier, "personnes": personnes, "velos": velos}
+    finally:
+        conn.close()
 
 
 class PartageStatsRequest(BaseModel):

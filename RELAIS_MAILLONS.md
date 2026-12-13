@@ -2057,3 +2057,30 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Idée de Math : quand les portées valent 25 / 25 / 35 / 54 km (Turbo / eMTB+ / Tour+ / Eco+), c'est 100 %. L'abaque n'est pas une droite.
 - pourcentage_depuis_portees : portée de chaque mode ÷ portée à 100 % (PORTEES_BATTERIE_PLEINE), moyenne, puis abaque ABAQUE_PORTEES_FLOW (ratio % → % Flow) : 25→26, 40→37, 48→60, 68→77, 100→100 (relevés de Math), interpolation entre les points.
 - Affiché sous le niveau estimé (« D'après les portées par mode : environ X % »), en indicatif. Le calcul principal reste l'énergie délivrée + cycles (capacité utile 85 %).
+
+## 12/12/2026 — Onglet Administration (branche test, pas déployé)
+- Demande de Math : un onglet administrateur pour lui seul, ouvert en glissant 2 doigts du bas vers le haut (départ dans la moitié basse ; un zoom à 2 doigts est ignoré ; pas sur les cartes).
+- Secours : bouton « Administration » dans Mon compte, visible par l'administrateur seulement.
+- Page `#admin` : État de l'appli (nouvelle route `GET /api/admin/etat`, réservée à l'admin), Personnes et invitations (déplacées de Mon compte), Réglages d'usure proposés et Message à tous (déplacés des Paramètres), Noms des lieux (choix d'une sortie du vélo affiché, Relancer, Diagnostic).
+- Contrôle GitHub adapté (les tests « administration » ouvrent `#admin`).
+- Testé en navigateur avec de fausses données (geste simulé). À essayer sur un vrai téléphone.
+- 12/12/2026 : « Deploie » → onglet Administration en ligne sur maillons-test-2026 (commit e59eb03). Pas sur main. À essayer sur téléphone (geste à 2 doigts).
+
+## 12/12/2026 — Santé de la batterie + explications derrière un « i » (branche test, pas déployé)
+- Santé (estimée d'après les cycles, ou mesurée si un vélociste l'a mesurée) affichée aussi : Entretien > Vérifications (sous les pastilles et dans le détail de « Batterie »), Mon vélo (sous la photo et dans la carte Batterie de la fiche technique), Accueil (bloc Autonomie).
+- Explications : bouton « i » rond qui ouvre la fenêtre `#fenetreInfo` (style `fenetre-velo`, donc suit les thèmes). Balise fixe : attribut `data-explication="Titre"` ; en JavaScript : `boutonInfo(titre, source)`. Les messages d'état, avertissements et modes d'emploi pas à pas restent affichés.
+- 12/12/2026 19h : « Deploie » → santé de la batterie et « i » en ligne sur maillons-test-2026 (commit 18e6213). Pas sur main.
+- 12/12/2026 (soir) : retour de Math : libellé « Santé de la batterie » partout ; dans Mon vélo, la santé (valeur, jauge, i) est dans la carte Batterie de la fiche, plus sous les photos. Pas encore déployé.
+- 12/12/2026 : dans la carte Batterie de Mon vélo, le libellé est simplement « Santé ». Pas encore déployé.
+- 12/12/2026 19h45 : « Deploie » → en ligne sur maillons-test-2026 (commit 2b5731c). Pas sur main.
+- 12/12/2026 : bouton « i » plus petit (19 px, zone tactile élargie). Pas encore déployé.
+- 12/12/2026 21h10 : « Deploie » → petit « i » en ligne sur maillons-test-2026 (commit 3b067db). Pas sur main.
+- 12/12/2026 : Accueil thème Maillons : santé de la batterie et km par mode dans le cadre des cadrans (classes accueil-santebat, accueil-modes), déplaçables par appui de 2 s comme les cadrans ; le bloc Autonomie séparé disparaît dans ce thème. Positions déjà enregistrées : « Ordre et disposition d’origine » si chevauchement. Pas encore déployé.
+- 12/12/2026 21h37 : « Deploie » → santé et modes dans le cadre de l'Accueil en ligne sur maillons-test-2026 (commit 55ff5ac). Pas sur main.
+- 13/12/2026 : Accueil thème Maillons : la santé de la batterie est écrite dans le cadran Batterie (classe bat-sante), sous l’axe de l’aiguille ; l’ancienne barre santé du panneau est retirée. Testé en local. Sur la branche de test, pas encore déployé, pas sur main. Cette disposition n’existe que dans le thème Maillons.
+- 13/12/2026 : Math choisit l’option A (anneau intérieur) pour la santé dans le cadran Batterie (classes bat-anneau et bat-sante). Testé en local, sur la branche de test, pas encore déployé, pas sur main.
+
+# Envoi — 13/12/2026 — vers `main` (vraie version)
+
+- À la demande de Math (« Deploie et envoie ») : test 480ede4 (contrôle GitHub réussi, mise en ligne test « live ») envoyé sur `main` en un seul commit.
+- Contenu : onglet Administration (deux doigts de bas en haut), santé de la batterie (anneau dans le cadran Batterie, Vérifications, Mon vélo), explications derrière un « i », km par mode dans le cadre des cadrans (thème Maillons).
