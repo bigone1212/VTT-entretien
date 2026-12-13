@@ -2076,3 +2076,10 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - 13/12/2026 : envoi (2) vérifié : vraie version « live » (main 810121c, dep-dcf594ou01pc73av0teg), test « live » (005d6a0).
 - 13/12/2026 : la saisie du kilométrage et « Télécharger ma sauvegarde » passent de l’onglet Entretien à Mon compte, avec un message après l’enregistrement des km. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
 - 13/12/2026 : envoi (3) vérifié : vraie version « live » (main 086e256, dep-dcf5faou01pc73av6ctg), test « live » (3b28934).
+
+## 13/12/2026 — Affichage des données plus rapide (branche test, pas déployé)
+- Demande de Math : données lentes à arriver (3 s pour les premières, 5 à 6 s pour les dernières).
+- Causes trouvées : serveur Render gratuit limité à 0,15 processeur ; historique, sorties et réglages demandés l’un après l’autre ; liste des vélos demandée deux fois à l’ouverture ; répartition route/chemin/sentier recalculée à chaque /api/etat (204 sorties, environ 117 000 points).
+- Corrections (main.py) : les quatre lectures partent ensemble ; une seule demande des vélos à l’ouverture ; la répartition du terrain est gardée en mémoire par le serveur. Contrôle GitHub adapté.
+- Essai en local avec des données factices et 0,6 s de délai ajouté par demande : dernières données à 2,3 s au lieu de 5 s. Pas mesuré sur Render.
+- Pistes non faites : afficher tout de suite les dernières données gardées sur le téléphone ; réutiliser la connexion à la base (db.py, accord nécessaire) ; formule Render payante.

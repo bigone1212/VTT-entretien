@@ -460,7 +460,27 @@ def facteur_chaleur(famille, temperature):
 PLUIE_SORTIE_MOUILLEE_MM = 3.0
 
 
+# La répartition route / chemin / sentier d'un tracé ne change pas : elle est calculée une fois puis gardée
+# en mémoire (le serveur gratuit est lent en calcul).
+PARTS_TERRAIN_MEMOIRE = {}
+PARTS_TERRAIN_MEMOIRE_MAXI = 5000
+
+
 def parts_terrain_sortie(trace_json, surfaces, terrain):
+    if not surfaces:
+        return calculer_parts_terrain(trace_json, surfaces, terrain)
+    contenu = f"{terrain}|{surfaces}|{trace_json}"
+    cle = hashlib.sha1(contenu.encode("utf-8")).digest()
+    connu = PARTS_TERRAIN_MEMOIRE.get(cle)
+    if connu is None:
+        connu = calculer_parts_terrain(trace_json, surfaces, terrain)
+        if len(PARTS_TERRAIN_MEMOIRE) >= PARTS_TERRAIN_MEMOIRE_MAXI:
+            PARTS_TERRAIN_MEMOIRE.clear()
+        PARTS_TERRAIN_MEMOIRE[cle] = connu
+    return dict(connu[0]), connu[1]
+
+
+def calculer_parts_terrain(trace_json, surfaces, terrain):
     """Part de route / chemin / sentier d'une sortie (somme = 1) et si elle vient d'une analyse du type de chemin.
     Les parties inconnues, ou toute la sortie sans analyse, suivent la répartition du terrain choisi."""
     repartition = REPARTITION_TERRAIN.get(terrain or "mixte", REPARTITION_TERRAIN["mixte"])
@@ -8173,9 +8193,10 @@ def accueil():
                 electrique: 'VTT électrique'
             };
 
-            async function chargerVelos() {
+            async function chargerVelos(dejaRecu) {
                 try {
-                    const res = await fetch('/api/velos', { headers: getHeaders() });
+                    // À l'ouverture, la réponse qui a servi à vérifier l'accès est réutilisée.
+                    const res = dejaRecu || await fetch('/api/velos', { headers: getHeaders() });
                     if (!res.ok) throw new Error();
                     velosDisponibles = await res.json();
                     if (!velosDisponibles.length) throw new Error();
@@ -10408,7 +10429,7 @@ def accueil():
                         // l'application installée ne le redemande plus à chaque ouverture.
                         memoriserSession(code);
                         document.getElementById('authScreen').style.display = 'none';
-                        await chargerVelos();
+                        await chargerVelos(res);
                         prechargerBilanBosch();
                         chargerEtat();
                         chargerMoi();
@@ -10439,7 +10460,7 @@ def accueil():
                 fetch('/api/velos', { headers: getHeaders() }).then(async res => {
                     if (res.ok) {
                         document.getElementById('authScreen').style.display = 'none';
-                        await chargerVelos();
+                        await chargerVelos(res);
                         // Démarrage plus rapide : le bilan Bosch (km par jour) et le compte (photo) partent tout de suite,
                         // sans attendre que la liste des sorties soit affichée.
                         prechargerBilanBosch();
@@ -15814,10 +15835,8 @@ def accueil():
                     majBoutonDeplier();
 
                     afficherCoefsPieces(data.composants);
-                    await chargerReglagesVelo();
-                    await chargerHistorique();
-                    await chargerSorties();
-                    await chargerReglages();
+                    // Les quatre lectures partent en même temps (au lieu d'attendre l'une après l'autre).
+                    await Promise.all([chargerReglagesVelo(), chargerHistorique(), chargerSorties(), chargerReglages()]);
                     actualiserPastilles();
 
                 } catch (e) {
