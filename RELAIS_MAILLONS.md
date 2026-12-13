@@ -2075,3 +2075,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - 13/12/2026 : la barre de santé n’est plus en bas de l’encart Vérifications (onglet Entretien). Le détail de la vérification « Batterie » la montre toujours. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
 - 13/12/2026 : envoi (2) vérifié : vraie version « live » (main 810121c, dep-dcf594ou01pc73av0teg), test « live » (005d6a0).
 - 13/12/2026 : la saisie du kilométrage et « Télécharger ma sauvegarde » passent de l’onglet Entretien à Mon compte, avec un message après l’enregistrement des km. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
+- 13/12/2026 : envoi (3) vérifié : vraie version « live » (main 086e256, dep-dcf5faou01pc73av6ctg), test « live » (3b28934).
