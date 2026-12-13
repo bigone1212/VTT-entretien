@@ -2084,3 +2084,8 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Essai en local avec des données factices et 0,6 s de délai ajouté par demande : dernières données à 2,3 s au lieu de 5 s. Pas mesuré sur Render.
 - Pistes non faites : afficher tout de suite les dernières données gardées sur le téléphone ; réutiliser la connexion à la base (db.py, accord nécessaire) ; formule Render payante.
 - 13/12/2026 18h27 : « Deploie » → en ligne sur maillons-test-2026 (commit dd1fa11, dep-dcfda9eq1p3s73db1au0 « live »). Pas sur main. Gain à confirmer par Math sur son téléphone.
+
+## 13/12/2026 (soir) — Données gardées sur le téléphone (branche test, pas déployé)
+- Math : « Un peu plus vite, y a pas moyen de faire mieux ».
+- À l’ouverture, l’appli affiche d’abord les dernières données gardées sur le téléphone (Cache « maillons-donnees », clé propre à la personne connectée), puis les remplace par les données à jour. Effacé à la déconnexion. La page n’est retéléchargée que si elle a changé (ETag, réponse 304).
+- Essai local, données factices, 1,5 s de délai par demande : 2e ouverture affichée en 0,4 s au lieu de 5,4 s ; les nouvelles valeurs remplacent bien les anciennes. Pas mesuré sur Render ni sur téléphone.

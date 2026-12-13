@@ -2189,7 +2189,7 @@ class SupprimerPlusieursRequest(BaseModel):
 # ============================================================
 
 @app.get("/", response_class=HTMLResponse)
-def accueil():
+def accueil(request: Request = None):
     html_content = """
     <!DOCTYPE html>
     <html lang="fr">
@@ -8128,8 +8128,62 @@ def accueil():
                         cible = url + separateur + 'velo_id=' + encodeURIComponent(veloActifId);
                     }
                 }
-                return fetchOriginal(cible, options);
+                const methodeLue = String((options && options.method) || 'GET').toUpperCase();
+                if (methodeLue !== 'GET' || typeof url !== 'string' || !DONNEES_GARDEES.includes(url.split('?')[0])) {
+                    return fetchOriginal(cible, options);
+                }
+                const cle = cleGardee(cible);
+                // Premier affichage à l'ouverture : on lit seulement la copie gardée sur le téléphone.
+                if (lectureTelephone) {
+                    return lireGarde(cle).then(copie => copie || new Response('', { status: 504 }));
+                }
+                return fetchOriginal(cible, options).then(reponse => {
+                    if (reponse.ok) garderDonnees(cle, reponse.clone());
+                    return reponse;
+                });
             };
+
+            // ----- Dernières données gardées sur le téléphone, pour les afficher tout de suite à l'ouverture -----
+            const NOM_GARDE = 'maillons-donnees';
+            const DONNEES_GARDEES = ['/api/velos', '/api/etat', '/api/historique', '/api/sorties', '/api/mes-reglages', '/api/reglages', '/api/bosch/bilan', '/api/bosch/niveau'];
+            let lectureTelephone = false;
+
+            // La clé dépend de la personne connectée : une autre personne ne voit jamais ces données.
+            function cleGardee(cible) {
+                const code = sessionStorage.getItem('vtt_code') || '';
+                let empreinte = 5381;
+                for (let i = 0; i < code.length; i++) empreinte = ((empreinte * 33) ^ code.charCodeAt(i)) >>> 0;
+                return '/memoire/' + empreinte.toString(36) + cible;
+            }
+
+            function lireGarde(cle) {
+                if (!window.caches) return Promise.resolve(undefined);
+                return caches.open(NOM_GARDE).then(c => c.match(cle)).catch(() => undefined);
+            }
+
+            function garderDonnees(cle, reponse) {
+                if (!window.caches) return;
+                caches.open(NOM_GARDE).then(c => c.put(cle, reponse)).catch(() => {});
+            }
+
+            function oublierDonneesGardees() {
+                if (window.caches) caches.delete(NOM_GARDE).catch(() => {});
+            }
+
+            async function afficherDepuisTelephone() {
+                try {
+                    if (!(await lireGarde(cleGardee('/api/velos')))) return;
+                    lectureTelephone = true;
+                    await chargerVelos();
+                    if (!(await lireGarde(cleGardee('/api/etat?velo_id=' + veloActifId)))) return;
+                    document.getElementById('authScreen').style.display = 'none';
+                    await chargerEtat();
+                } catch (e) {
+                    console.error(e);
+                } finally {
+                    lectureTelephone = false;
+                }
+            }
 
             window.addEventListener('hashchange', afficherPage);
 
@@ -10310,6 +10364,7 @@ def accueil():
             }
 
             function oublierSession() {
+                oublierDonneesGardees();
                 sessionStorage.removeItem('vtt_code');
                 sessionStorage.removeItem('maillons_velo_id');
                 sessionStorage.removeItem('maillons_mdp_provisoire');
@@ -10457,7 +10512,8 @@ def accueil():
                 if (gardee) sessionStorage.setItem('vtt_code', gardee);
             }
             if (sessionStorage.getItem('vtt_code')) {
-                fetch('/api/velos', { headers: getHeaders() }).then(async res => {
+                const verification = fetch('/api/velos', { headers: getHeaders() });
+                afficherDepuisTelephone().then(() => verification).then(async res => {
                     if (res.ok) {
                         document.getElementById('authScreen').style.display = 'none';
                         await chargerVelos(res);
@@ -10470,6 +10526,7 @@ def accueil():
                         traiterPartageRecu();
                     } else if (res.status === 401) {
                         oublierSession();
+                        document.getElementById('authScreen').style.display = 'flex';
                     }
                 });
             }
@@ -15837,7 +15894,7 @@ def accueil():
                     afficherCoefsPieces(data.composants);
                     // Les quatre lectures partent en même temps (au lieu d'attendre l'une après l'autre).
                     await Promise.all([chargerReglagesVelo(), chargerHistorique(), chargerSorties(), chargerReglages()]);
-                    actualiserPastilles();
+                    if (!lectureTelephone) actualiserPastilles();
 
                 } catch (e) {
                     console.error(e);
@@ -18797,6 +18854,7 @@ def accueil():
                 if (bilanBosch && bilanBosch.velo !== velo) afficherRecordsSorties();
                 if (bilanBosch && bilanBosch.velo === velo && Date.now() - bilanBosch.t < 10 * 60 * 1000) { afficherRecordsSorties(); return; }
                 bilanBoschEnCours = true;
+                const depuisTelephone = lectureTelephone;
                 try {
                     let d = null;
                     const avance = bilanBoschAvance;
@@ -18811,7 +18869,7 @@ def accueil():
                     if (!d) return;
                     const items = d && d.lie && Array.isArray(d.activites) ? d.activites : [];
                     const premiereLecture = !bilanBosch || bilanBosch.velo !== velo;
-                    bilanBosch = { velo: velo, t: Date.now(), items: items, compteurM: d && d.compteur_m ? Number(d.compteur_m) : 0, releves: d && Array.isArray(d.releves) ? d.releves : [] };
+                    bilanBosch = { velo: velo, t: depuisTelephone ? 0 : Date.now(), items: items, compteurM: d && d.compteur_m ? Number(d.compteur_m) : 0, releves: d && Array.isArray(d.releves) ? d.releves : [] };
                     if (items.length && velo === veloActifId) { afficherBilanSorties(bilanSorties); dessinerAccueil(); }
                     if (velo === veloActifId) afficherRecordsSorties();
                     // Les chiffres de la liste passent à ceux de Bosch dès qu'ils sont connus.
@@ -24854,7 +24912,13 @@ def accueil():
     </html>
     """
 
-    return html_content
+    if request is None:
+        return html_content
+    empreinte = 'W/"' + hashlib.sha1(html_content.encode("utf-8")).hexdigest() + '"'
+    entetes = {"ETag": empreinte, "Cache-Control": "no-cache"}
+    if request.headers.get("if-none-match") == empreinte:
+        return Response(status_code=304, headers=entetes)
+    return HTMLResponse(html_content, headers=entetes)
 
 
 # ============================================================
