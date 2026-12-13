@@ -2083,3 +2083,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Corrections (main.py) : les quatre lectures partent ensemble ; une seule demande des vélos à l’ouverture ; la répartition du terrain est gardée en mémoire par le serveur. Contrôle GitHub adapté.
 - Essai en local avec des données factices et 0,6 s de délai ajouté par demande : dernières données à 2,3 s au lieu de 5 s. Pas mesuré sur Render.
 - Pistes non faites : afficher tout de suite les dernières données gardées sur le téléphone ; réutiliser la connexion à la base (db.py, accord nécessaire) ; formule Render payante.
+- 13/12/2026 18h27 : « Deploie » → en ligne sur maillons-test-2026 (commit dd1fa11, dep-dcfda9eq1p3s73db1au0 « live »). Pas sur main. Gain à confirmer par Math sur son téléphone.
