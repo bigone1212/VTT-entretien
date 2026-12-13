@@ -2092,3 +2092,10 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 
 - À la demande de Math (« Deploie et envoie ») : test 005d6a0 (contrôle GitHub réussi) envoyé sur `main`.
 - Contenu : Batterie Bosch dans l’onglet Administration ; santé de la batterie retirée du bas de l’encart Vérifications.
+- 13/12/2026 : envoi (2) vérifié : vraie version « live » (main 810121c, dep-dcf594ou01pc73av0teg), test « live » (005d6a0).
+- 13/12/2026 : la saisie du kilométrage et « Télécharger ma sauvegarde » passent de l’onglet Entretien à Mon compte, avec un message après l’enregistrement des km. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
+
+# Envoi — 13/12/2026 (3) — vers `main` (vraie version)
+
+- À la demande de Math (« Deploie et envoie ») : test 3b28934 (contrôle GitHub réussi) envoyé sur `main`.
+- Contenu : kilométrage total et « Télécharger ma sauvegarde » déplacés dans Mon compte.

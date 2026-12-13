@@ -6794,34 +6794,6 @@ def accueil():
             <div class="loading">Chargement des composants...</div>
         </div>
 
-        <div class="sync-card">
-            <label for="kmInput">Kilométrage total du VTTAE (saisie en km)</label>
-
-            <div class="sync-row">
-                <input
-                    type="number"
-                    id="kmInput"
-                    min="0"
-                    step="1"
-                    placeholder="Ex. : 2700"
-                >
-
-                <button class="btn-primary" onclick="syncKm()">
-                    Mettre à jour
-                </button>
-            </div>
-        </div>
-
-        <div style="max-width: 600px; margin: 0 auto 20px auto; text-align: right;">
-            <button
-                class="btn-action"
-                style="width: auto; padding: 6px 12px;"
-                onclick="telechargerSauvegarde()"
-            >
-                💾 Télécharger ma sauvegarde
-            </button>
-        </div>
-
         </div>
 
         <div class="page" id="page-reglages" style="display:none;">
@@ -7272,6 +7244,35 @@ def accueil():
             <button type="button" id="boutonDeconnexion" class="btn-primary" style="width:100%; margin-top:8px;">Se déconnecter</button>
             <p class="form-help compte-version" id="compteVersion"></p>
         </section>
+
+        <div class="sync-card">
+            <label for="kmInput">Kilométrage total du VTTAE (saisie en km)</label>
+
+            <div class="sync-row">
+                <input
+                    type="number"
+                    id="kmInput"
+                    min="0"
+                    step="1"
+                    placeholder="Ex. : 2700"
+                >
+
+                <button class="btn-primary" onclick="syncKm()">
+                    Mettre à jour
+                </button>
+            </div>
+            <p class="form-help" id="kmMessage" aria-live="polite" style="margin-top:14px;"></p>
+        </div>
+
+        <div style="max-width: 600px; margin: 0 auto 20px auto; text-align: right;">
+            <button
+                class="btn-action"
+                style="width: auto; padding: 6px 12px;"
+                onclick="telechargerSauvegarde()"
+            >
+                💾 Télécharger ma sauvegarde
+            </button>
+        </div>
 
         <section class="mes-reglages" id="blocConnexions">
             <div class="mr-titre">
@@ -16852,6 +16853,7 @@ def accueil():
                     if (!res.ok) throw new Error(data.detail);
 
                     input.value = '';
+                    document.getElementById('kmMessage').textContent = 'Kilométrage enregistré : ' + km + ' km.';
                     await chargerEtat();
 
                 } catch (e) {
