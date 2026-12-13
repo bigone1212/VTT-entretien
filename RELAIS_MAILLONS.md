@@ -2091,3 +2091,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Essai local, données factices, 1,5 s de délai par demande : 2e ouverture affichée en 0,4 s au lieu de 5,4 s ; les nouvelles valeurs remplacent bien les anciennes. Pas mesuré sur Render ni sur téléphone.
 - 13/12/2026 18h44 : « Deploie » → données gardées sur le téléphone en ligne sur maillons-test-2026 (commit b698243, dep-dcfdifom7kps73e1t4mg « live »). Pas sur main. À confirmer par Math.
 - 13/12/2026 (soir) : retour de Math : « Cette semaine » et le coût des interventions encore lents. Corrigé sur la branche test : accueil redessiné dès que l’historique arrive ; semaine et interventions lues sur le téléphone avant le premier dessin. Délai non reproduit à la 2e ouverture en local (données factices). Pas encore déployé.
+- 13/12/2026 19h04 : « Deploie » → correction semaine / interventions en ligne sur maillons-test-2026 (commit abf82ae, dep-dcfdrft6e07s73ce8cm0 « live »). Pas sur main. À confirmer par Math.
