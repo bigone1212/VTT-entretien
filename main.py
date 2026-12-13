@@ -8177,6 +8177,8 @@ def accueil(request: Request = None):
                     await chargerVelos();
                     if (!(await lireGarde(cleGardee('/api/etat?velo_id=' + veloActifId)))) return;
                     document.getElementById('authScreen').style.display = 'none';
+                    // La semaine et les interventions sont lues avant le premier dessin de l'accueil.
+                    await Promise.all([chargerBilanBosch(), chargerHistorique()]);
                     await chargerEtat();
                 } catch (e) {
                     console.error(e);
@@ -10520,9 +10522,10 @@ def accueil(request: Request = None):
                         // Démarrage plus rapide : le bilan Bosch (km par jour) et le compte (photo) partent tout de suite,
                         // sans attendre que la liste des sorties soit affichée.
                         prechargerBilanBosch();
+                        const historiqueCharge = chargerHistorique();
                         const etatCharge = chargerEtat();
                         chargerMoi();
-                        await etatCharge;
+                        await Promise.all([historiqueCharge, etatCharge]);
                         traiterPartageRecu();
                     } else if (res.status === 401) {
                         oublierSession();
@@ -16436,6 +16439,8 @@ def accueil(request: Request = None):
                     });
 
                     afficherHistorique();
+                    // L'accueil montre les interventions et le coût de l'année : il est redessiné dès qu'ils arrivent.
+                    if (etatResume) dessinerAccueil();
 
                 } catch (e) {
                     console.error(e);
