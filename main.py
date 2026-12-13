@@ -4439,8 +4439,8 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: brightness(0.92) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.5) brightness(1.2) drop-shadow(0 0 0.6cqw var(--couleur)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: #ffffff; font-weight: 800; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); }
-            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { position: absolute; z-index: 1; left: 50%; top: 59%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.35em; white-space: nowrap; font-size: max(9px, calc(var(--d) * 0.064)); font-weight: 700; line-height: 1; color: rgba(233,251,255,0.85); pointer-events: none; }
-            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante i { width: 0.6em; height: 0.6em; border-radius: 50%; }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-anneau { position: absolute; z-index: 1; inset: 31.5%; border-radius: 50%; background: conic-gradient(from 250deg, var(--sante) 0 var(--plein), rgba(128,128,128,0.28) 0 220deg, transparent 0); -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 87%); mask: radial-gradient(closest-side, transparent 86%, #000 87%); pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { position: absolute; z-index: 1; left: 50%; top: 61%; transform: translate(-50%, -50%); white-space: nowrap; font-size: max(9px, calc(var(--d) * 0.062)); font-weight: 700; line-height: 1; color: rgba(233,251,255,0.85); pointer-events: none; }
             :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { color: #12343b; }
             @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { color: #12343b; } }
             :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-size: max(7px, calc(var(--d) * 0.062)); font-weight: 800; line-height: 1; color: rgba(233,251,255,0.72); pointer-events: none; }
@@ -14272,15 +14272,18 @@ def accueil():
                 return bloc;
             }
 
-            function ecrireSanteCadran(guichet, sante) {
-                const point = document.createElement('i');
-                point.style.background = sante.couleur;
-                guichet.replaceChildren(point, 'Santé ' + sante.valeur);
+            function ecrireSanteCadran(cadran, sante) {
+                const anneau = cadran.querySelector('.bat-anneau');
+                const guichet = cadran.querySelector('.bat-sante');
+                if (!anneau || !guichet) return;
+                anneau.style.setProperty('--sante', sante.couleur);
+                anneau.style.setProperty('--plein', (220 * Math.max(0, Math.min(100, sante.pct)) / 100) + 'deg');
+                guichet.textContent = 'santé ' + sante.valeur;
             }
 
             function dessinerSantes() {
                 const sante = santeActuelle();
-                if (sante) document.querySelectorAll('.bat-sante').forEach(g => ecrireSanteCadran(g, sante));
+                if (sante) document.querySelectorAll('.accueil-jauge-ronde.batterie .accueil-cadran').forEach(c => ecrireSanteCadran(c, sante));
                 document.querySelectorAll('.zone-sante').forEach(zone => {
                     zone.replaceChildren();
                     if (sante) zone.appendChild(blocSante(sante));
@@ -14847,13 +14850,15 @@ def accueil():
                         cadran.appendChild(rep);
                     });
                 }
-                // Face de montre : la santé est écrite dans le cadran, juste sous l’axe de l’aiguille.
+                // Face de montre : la santé est un anneau intérieur qui se remplit, avec sa valeur sous l’axe de l’aiguille.
                 const sante = echelle ? santeActuelle() : null;
                 if (sante) {
+                    const anneau = document.createElement('span');
+                    anneau.className = 'bat-anneau';
                     const guichet = document.createElement('span');
                     guichet.className = 'bat-sante';
-                    ecrireSanteCadran(guichet, sante);
-                    cadran.appendChild(guichet);
+                    cadran.append(anneau, guichet);
+                    ecrireSanteCadran(cadran, sante);
                     jauge.setAttribute('aria-label', jauge.getAttribute('aria-label') + ', santé ' + sante.valeur);
                 }
                 const titre = document.createElement('span');
