@@ -6795,8 +6795,6 @@ def accueil():
             <div class="loading">Chargement des composants...</div>
         </div>
 
-        <section class="sync-card" id="batterieBosch" style="display:none;" aria-label="Batterie Bosch"></section>
-
         <div class="sync-card">
             <label for="kmInput">Kilométrage total du VTTAE (saisie en km)</label>
 
@@ -7326,6 +7324,8 @@ def accueil():
             <p class="form-help" id="adminReleve"></p>
             <p class="form-help" id="adminComptes"></p>
         </section>
+
+        <section class="sync-card" id="batterieBosch" style="display:none;" aria-label="Batterie Bosch"></section>
 
         <section class="mes-reglages mr-repliable" id="blocPersonnes" style="display:none;">
             <div class="mr-titre">
@@ -14868,7 +14868,8 @@ def accueil():
                 jauge.append(cadran, titre);
                 const part = pct / 100;
                 habillerJauge(jauge, part, fond, String(Math.max(0, Math.round(parseFloat(chiffre.textContent.split(',').join('.')) || pct))));
-                jauge.addEventListener('click', () => { location.hash = 'entretien'; });
+                // Le détail de la batterie Bosch est dans l’onglet Administration ; les autres personnes restent sur Entretien.
+                jauge.addEventListener('click', () => { location.hash = estAdminMoi ? 'admin' : 'entretien'; });
                 rangee.appendChild(jauge);
             }
 
