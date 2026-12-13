@@ -2104,3 +2104,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Retour de Math : le kilométrage total affiche 0000 pendant 2 à 3 s.
 - Cause : les rouleaux partaient de zéro à l’ouverture, et le téléphone occupé retardait leur animation.
 - compteurAccueil : à l’ouverture la valeur s’affiche directement ; les rouleaux tournent seulement quand la valeur change, depuis les anciens chiffres. Testé en navigateur (données factices).
+- 13/12/2026 20h58 : « Deploie » → compteur sans 0000 en ligne sur maillons-test-2026 (commit 6ae49db, dep-dcffguo473hc73aghq80 « live »). Pas sur main. À confirmer par Math.
