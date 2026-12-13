@@ -2098,3 +2098,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Accord de Math (« Oui ») pour modifier db.py.
 - db.py : en PostgreSQL, close() annule ce qui n’est pas validé puis garde la connexion (4 au plus) pour la demande suivante ; vérifiée après 5 s de repos, rouverte après 240 s ou si elle est coupée. SQLite inchangé. Aucune donnée modifiée.
 - Essais : test ajouté tests/test_reutilisation_connexion.py ; avec un PostgreSQL 16 local : 0 nouvelle connexion pour 70 demandes, 280 demandes simultanées sans erreur, reprise après coupure par le serveur, aucune transaction laissée ouverte. Gain non mesuré sur Render/Neon.
+- 13/12/2026 20h01 : « Deploie » → connexions réutilisées en ligne sur maillons-test-2026 (commit 9873c2c, dep-dcfem9mq1p3s73depvjg « live »). Pas sur main. À essayer par Math.
