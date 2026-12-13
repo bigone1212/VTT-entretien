@@ -14494,6 +14494,8 @@ def accueil(request: Request = None):
 
             // Compteur kilométrique : un rouleau par chiffre, qui tourne jusqu'à la valeur.
             let compteurAccueilVu = '';
+            // Derniers chiffres affichés : les rouleaux tournent depuis eux, jamais depuis zéro à l'ouverture.
+            let compteurAccueilAvant = '';
             function chiffresSegments(texte) {
                 // Segments d'un chiffre de 20 sur 36 : haut, haut droit, bas droit, bas, bas gauche, haut gauche, milieu.
                 const segments = ['M4 2H16', 'M18 4V16', 'M18 20V32', 'M4 34H16', 'M2 20V32', 'M2 4V16', 'M4 18H16'];
@@ -14579,7 +14581,8 @@ def accueil(request: Request = None):
                 cadre.setAttribute('aria-label', 'Kilométrage total : ' + texte + (temps ? ', temps roulé : ' + temps + ' h' : ''));
                 const style = styleAccueil();
                 const cle = veloActifId + ':' + valeur + ':' + temps + ':' + style;
-                const anime = compteurAccueilVu !== cle
+                const anime = compteurAccueilVu !== ''
+                    && compteurAccueilVu !== cle
                     && document.getElementById('page-accueil').style.display !== 'none';
                 const aTourner = [];
                 const groupe = (chiffres, legende, classe) => {
@@ -14587,6 +14590,8 @@ def accueil(request: Request = None):
                     boite.className = 'accueil-groupe ' + classe;
                     const rouleaux = document.createElement('div');
                     rouleaux.className = 'accueil-rouleaux';
+                    const avant = Array.from(compteurAccueilAvant).filter(c => '0123456789'.indexOf(c) >= 0);
+                    let rang = Array.from(chiffres).filter(c => '0123456789'.indexOf(c) >= 0).length;
                     Array.from(chiffres).forEach(car => {
                         const chiffre = '0123456789'.indexOf(car);
                         if (chiffre < 0) {
@@ -14607,7 +14612,14 @@ def accueil(request: Request = None):
                             bande.appendChild(x);
                         }
                         const arrivee = 'translateY(' + (-10 * chiffre) + '%)';
-                        if (anime) aTourner.push([bande, arrivee]); else bande.style.transform = arrivee;
+                        const ancien = Number(avant[avant.length - rang] || 0);
+                        rang -= 1;
+                        if (anime && ancien !== chiffre) {
+                            bande.style.transform = 'translateY(' + (-10 * ancien) + '%)';
+                            aTourner.push([bande, arrivee]);
+                        } else {
+                            bande.style.transform = arrivee;
+                        }
                         case_.appendChild(bande);
                         rouleaux.appendChild(case_);
                     });
@@ -14658,8 +14670,11 @@ def accueil(request: Request = None):
                     }
                 }
                 bloc.appendChild(cadre);
-                if (aTourner.length) {
+                if (document.getElementById('page-accueil').style.display !== 'none') {
                     compteurAccueilVu = cle;
+                    compteurAccueilAvant = valeur;
+                }
+                if (aTourner.length) {
                     setTimeout(() => aTourner.forEach(a => { a[0].style.transform = a[1]; }), 60);
                 }
             }
