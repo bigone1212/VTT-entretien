@@ -64,9 +64,9 @@ jobs:
           debut = source.index(marqueur)
           fin = source.index("const MR_GROUPES", debut)
           initialisation = source[debut:fin]
-          assert "await chargerVelos();" in initialisation, "Le sélecteur n'est pas chargé à la reconnexion"
+          assert "await chargerVelos(res);" in initialisation, "Le sélecteur n'est pas chargé à la reconnexion"
           assert "await chargerEtat();" in initialisation, "L'état du vélo n'est pas chargé au démarrage"
-          assert initialisation.index("await chargerVelos();") < initialisation.index("await chargerEtat();"), "L'état est chargé avant la liste des vélos"
+          assert initialisation.index("await chargerVelos(res);") < initialisation.index("chargerEtat();"), "L'état est chargé avant la liste des vélos"
           print("OK: reconnexion automatique, sélecteur multi-vélos chargé avant l'état du vélo.")
 
           import re
