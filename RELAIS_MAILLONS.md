@@ -2084,3 +2084,11 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 
 - À la demande de Math (« Deploie et envoie ») : test 480ede4 (contrôle GitHub réussi, mise en ligne test « live ») envoyé sur `main` en un seul commit.
 - Contenu : onglet Administration (deux doigts de bas en haut), santé de la batterie (anneau dans le cadran Batterie, Vérifications, Mon vélo), explications derrière un « i », km par mode dans le cadre des cadrans (thème Maillons).
+- 13/12/2026 : vérifié : vraie version « live » (commit main 48a6fa0, dep-dcf4qo15efls73eamskg), version test « live » (480ede4). Aucune erreur dans les journaux juste après la mise en ligne.
+- 13/12/2026 : la partie Batterie Bosch passe de l’onglet Entretien à l’onglet Administration (elle n’est donc plus visible des autres personnes) ; le cadran Batterie y mène pour l’administrateur. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
+- 13/12/2026 : la barre de santé n’est plus en bas de l’encart Vérifications (onglet Entretien). Le détail de la vérification « Batterie » la montre toujours. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
+
+# Envoi — 13/12/2026 (2) — vers `main` (vraie version)
+
+- À la demande de Math (« Deploie et envoie ») : test 005d6a0 (contrôle GitHub réussi) envoyé sur `main`.
+- Contenu : Batterie Bosch dans l’onglet Administration ; santé de la batterie retirée du bas de l’encart Vérifications.
