@@ -2093,3 +2093,8 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - 13/12/2026 (soir) : retour de Math : « Cette semaine » et le coût des interventions encore lents. Corrigé sur la branche test : accueil redessiné dès que l’historique arrive ; semaine et interventions lues sur le téléphone avant le premier dessin. Délai non reproduit à la 2e ouverture en local (données factices). Pas encore déployé.
 - 13/12/2026 19h04 : « Deploie » → correction semaine / interventions en ligne sur maillons-test-2026 (commit abf82ae, dep-dcfdrft6e07s73ce8cm0 « live »). Pas sur main. À confirmer par Math.
 - 13/12/2026 19h35 : « Envoie » → affichage plus rapide envoyé sur main (commit 89d9f61, dep-dcfe9mt9el5s73aagud0 « live »).
+
+## 13/12/2026 — Connexions à la base réutilisées (branche test, pas déployé)
+- Accord de Math (« Oui ») pour modifier db.py.
+- db.py : en PostgreSQL, close() annule ce qui n’est pas validé puis garde la connexion (4 au plus) pour la demande suivante ; vérifiée après 5 s de repos, rouverte après 240 s ou si elle est coupée. SQLite inchangé. Aucune donnée modifiée.
+- Essais : test ajouté tests/test_reutilisation_connexion.py ; avec un PostgreSQL 16 local : 0 nouvelle connexion pour 70 demandes, 280 demandes simultanées sans erreur, reprise après coupure par le serveur, aucune transaction laissée ouverte. Gain non mesuré sur Render/Neon.
