@@ -2070,3 +2070,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - 12/12/2026 21h37 : « Deploie » → santé et modes dans le cadre de l'Accueil en ligne sur maillons-test-2026 (commit 55ff5ac). Pas sur main.
 - 13/12/2026 : Accueil thème Maillons : la santé de la batterie est écrite dans le cadran Batterie (classe bat-sante), sous l’axe de l’aiguille ; l’ancienne barre santé du panneau est retirée. Testé en local. Sur la branche de test, pas encore déployé, pas sur main. Cette disposition n’existe que dans le thème Maillons.
 - 13/12/2026 : Math choisit l’option A (anneau intérieur) pour la santé dans le cadran Batterie (classes bat-anneau et bat-sante). Testé en local, sur la branche de test, pas encore déployé, pas sur main.
+- 13/12/2026 : vérifié : vraie version « live » (commit main 48a6fa0, dep-dcf4qo15efls73eamskg), version test « live » (480ede4). Aucune erreur dans les journaux juste après la mise en ligne.
