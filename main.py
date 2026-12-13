@@ -3314,7 +3314,7 @@ def accueil():
             .sante-carte-haut strong { margin-left: auto; }
             .sante-carte-piste { display: block; height: 8px; border-radius: 999px; background: var(--field); margin-top: 6px; overflow: hidden; }
             .sante-carte-piste span { display: block; height: 100%; border-radius: 999px; }
-            .zone-sante:empty, .ftv-sante:empty { display: none; }
+            .ftv-sante:empty { display: none; }
             .admin-titre { margin: 4px 0 14px; }
             #adminNomsMessage { margin-top: 10px; }
             .admin-noms-liste { max-height: 50vh; overflow-y: auto; }
@@ -6788,7 +6788,6 @@ def accueil():
             <div class="verifs-titre"><strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vérifications</span></strong><span class="form-help" id="verifsInfo"></span></div>
             <div class="chips" id="verifsChips"></div>
             <div class="verif-detail" id="verifDetail" style="display:none;"></div>
-            <div id="santeVerifs" class="zone-sante"></div>
         </section>
 
         <div id="composantsList" class="grid">
@@ -14284,10 +14283,6 @@ def accueil():
             function dessinerSantes() {
                 const sante = santeActuelle();
                 if (sante) document.querySelectorAll('.accueil-jauge-ronde.batterie .accueil-cadran').forEach(c => ecrireSanteCadran(c, sante));
-                document.querySelectorAll('.zone-sante').forEach(zone => {
-                    zone.replaceChildren();
-                    if (sante) zone.appendChild(blocSante(sante));
-                });
                 // Dans la carte Batterie de la fiche : titre, valeur et jauge.
                 document.querySelectorAll('.ftv-sante').forEach(zone => {
                     zone.replaceChildren();
