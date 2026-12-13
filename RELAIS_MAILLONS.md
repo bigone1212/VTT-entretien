@@ -2089,3 +2089,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Math : « Un peu plus vite, y a pas moyen de faire mieux ».
 - À l’ouverture, l’appli affiche d’abord les dernières données gardées sur le téléphone (Cache « maillons-donnees », clé propre à la personne connectée), puis les remplace par les données à jour. Effacé à la déconnexion. La page n’est retéléchargée que si elle a changé (ETag, réponse 304).
 - Essai local, données factices, 1,5 s de délai par demande : 2e ouverture affichée en 0,4 s au lieu de 5,4 s ; les nouvelles valeurs remplacent bien les anciennes. Pas mesuré sur Render ni sur téléphone.
+- 13/12/2026 18h44 : « Deploie » → données gardées sur le téléphone en ligne sur maillons-test-2026 (commit b698243, dep-dcfdifom7kps73e1t4mg « live »). Pas sur main. À confirmer par Math.
