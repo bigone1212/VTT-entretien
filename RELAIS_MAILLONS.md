@@ -2073,3 +2073,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - 13/12/2026 : vérifié : vraie version « live » (commit main 48a6fa0, dep-dcf4qo15efls73eamskg), version test « live » (480ede4). Aucune erreur dans les journaux juste après la mise en ligne.
 - 13/12/2026 : la partie Batterie Bosch passe de l’onglet Entretien à l’onglet Administration (elle n’est donc plus visible des autres personnes) ; le cadran Batterie y mène pour l’administrateur. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
 - 13/12/2026 : la barre de santé n’est plus en bas de l’encart Vérifications (onglet Entretien). Le détail de la vérification « Batterie » la montre toujours. Testé en local. Sur la branche de test, pas encore déployé, pas sur main.
+- 13/12/2026 : envoi (2) vérifié : vraie version « live » (main 810121c, dep-dcf594ou01pc73av0teg), test « live » (005d6a0).
