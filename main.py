@@ -4412,7 +4412,7 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-groupe.km .accueil-unite, :root:not([data-amb]) .accueil-jauges .accueil-temps.chrono .accueil-unite { margin-top: 3cqw; font-size: max(7px, 2.3cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { left: 3cqw; right: auto; width: 46cqw; top: 122cqw; bottom: 1cqw; padding: 1.6cqw 2cqw 0; }
             :root:not([data-amb]) .accueil-jauges .accueil-semaine { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-            :root:not([data-amb]) .accueil-jauges.face-libre :is(button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee, .accueil-santebat, .accueil-modes) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+            :root:not([data-amb]) .accueil-jauges.face-libre :is(button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee, .accueil-modes) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
             :root:not([data-amb]) .accueil-jauges .face-appui { filter: brightness(1.18); transition: filter 2s ease-in; }
             :root:not([data-amb]) .accueil-jauges .face-deplace { filter: drop-shadow(0 0 2.2cqw rgba(var(--ac-rgb), 0.95)) brightness(1.12); z-index: 40 !important; cursor: grabbing; transition: none; }
             :root:not([data-amb]) .accueil-jauges.face-libre button.accueil-jauge-ronde { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(0, 0, 0, 0.55)); }
@@ -4427,21 +4427,22 @@ def accueil():
             :root:not([data-amb]) .accueil-jauges .accueil-annee small { font-size: max(7px, 2.2cqw); }
             :root:not([data-amb]) .accueil-jauges .accueil-annee strong { font-size: 4.4cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-annee span { font-size: 6.6cqw; }
-            /* Santé de la batterie et kilomètres par mode, dans la face : la face s’allonge un peu pour les loger. */
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges.avec-modes { width: min(100%, calc((100vh - 270px) * 100 / 172)); width: min(100%, calc((100dvh - 270px) * 100 / 172)); aspect-ratio: 100 / 172; }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-santebat { position: absolute; left: 4cqw; top: 106cqw; width: 45cqw; margin: 0; padding: 0; border: 0; }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-santebat .sante-carte-haut { gap: 1.4cqw; font-size: max(9px, 2.8cqw); white-space: nowrap; }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-santebat .sante-carte-piste { height: 1.8cqw; margin-top: 1.4cqw; }
+            /* Kilomètres par mode dans la face : elle s’allonge un peu pour les loger. */
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges.avec-modes { width: min(100%, calc((100vh - 280px) * 100 / 170)); width: min(100%, calc((100dvh - 280px) * 100 / 170)); aspect-ratio: 100 / 170; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes { position: absolute; left: 3cqw; top: 119cqw; width: 94cqw; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion { padding: 0; gap: 1.6cqw; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-mode { gap: 0.8cqw; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-km { font-size: 5.6cqw; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-barre { height: 1.8cqw; }
             :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges .accueil-modes .purion-nom { font-size: max(8px, 2.6cqw); }
-            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges.avec-modes .accueil-semaine, :root:not([data-amb]) .accueil-bloc .accueil-jauges.avec-modes button.accueil-annee { top: 136cqw; }
+            :root:not([data-amb]) .accueil-tableau:not(.en-rangement) .accueil-jauges.avec-modes .accueil-semaine, :root:not([data-amb]) .accueil-bloc .accueil-jauges.avec-modes button.accueil-annee { top: 134cqw; }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran { filter: brightness(0.92) drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.5)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-arc { filter: saturate(1.5) brightness(1.2) drop-shadow(0 0 0.6cqw var(--couleur)); }
             :root:not([data-amb]) .accueil-jauges .accueil-jauge-ronde.batterie .accueil-cadran strong.accueil-sante { color: #ffffff; font-weight: 800; text-shadow: 0 0 1.2cqw var(--couleur), 0 0 3.2cqw var(--couleur), 0 2px 3px rgba(0,0,0,0.6); }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { position: absolute; z-index: 1; left: 50%; top: 59%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.35em; white-space: nowrap; font-size: max(9px, calc(var(--d) * 0.064)); font-weight: 700; line-height: 1; color: rgba(233,251,255,0.85); pointer-events: none; }
+            :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante i { width: 0.6em; height: 0.6em; border-radius: 50%; }
+            :root[data-theme="light"]:not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { color: #12343b; }
+            @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-amb]) .accueil-jauges .accueil-cadran .bat-sante { color: #12343b; } }
             :root:not([data-amb]) .accueil-jauges .accueil-cadran .bat-rep { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-size: max(7px, calc(var(--d) * 0.062)); font-weight: 800; line-height: 1; color: rgba(233,251,255,0.72); pointer-events: none; }
             }
             /* ===== Maillons, version JOUR : montre claire (suit Réglages : Jour, ou Auto avec téléphone en mode clair) ===== */
@@ -13945,16 +13946,8 @@ def accueil():
 
             // Encadré batterie (données lues chez Bosch, seulement si le vélo est relié à Bosch).
             // Portées par mode comme le bas de l'écran « Autonomie » du Purion 200 : de Turbo (à gauche) à Eco (à droite).
-            // Face de montre : la santé de la batterie et les kilomètres restants par mode, déplaçables comme les cadrans.
+            // Face de montre : les kilomètres restants par mode, déplaçables comme les cadrans (la santé est dans le cadran batterie).
             function ajouterBatterieFace(jauges) {
-                const sante = santeActuelle();
-                if (sante) {
-                    const bloc = blocSante(sante);
-                    bloc.classList.add('accueil-santebat');
-                    bloc.querySelector('.sante-carte-nom').textContent = 'Santé batterie';
-                    bloc.querySelector('.sante-carte-valeur').textContent = sante.valeur;
-                    jauges.appendChild(bloc);
-                }
                 const modes = etatResume.batterie && etatResume.batterie.modes;
                 if (Array.isArray(modes) && modes.length) {
                     const cadre = document.createElement('div');
@@ -14279,8 +14272,15 @@ def accueil():
                 return bloc;
             }
 
+            function ecrireSanteCadran(guichet, sante) {
+                const point = document.createElement('i');
+                point.style.background = sante.couleur;
+                guichet.replaceChildren(point, 'Santé ' + sante.valeur);
+            }
+
             function dessinerSantes() {
                 const sante = santeActuelle();
+                if (sante) document.querySelectorAll('.bat-sante').forEach(g => ecrireSanteCadran(g, sante));
                 document.querySelectorAll('.zone-sante').forEach(zone => {
                     zone.replaceChildren();
                     if (sante) zone.appendChild(blocSante(sante));
@@ -14664,7 +14664,7 @@ def accueil():
             // Vrai si la face de montre du thème Maillons est utilisée (batterie en demi-cadran).
             // Face de montre : un appui long (2 secondes) sur un élément permet de le déplacer librement dans le panneau.
             const CLE_FACE_POSITIONS = 'maillon_face_pos';
-            const SELECTEUR_FACE = 'button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee, .accueil-santebat, .accueil-modes';
+            const SELECTEUR_FACE = 'button.accueil-jauge-ronde, .accueil-groupe.km, .accueil-temps, .accueil-semaine, .accueil-annee, .accueil-modes';
             function lirePositionsFace() {
                 try {
                     const v = JSON.parse(localStorage.getItem(CLE_FACE_POSITIONS) || '{}');
@@ -14683,7 +14683,6 @@ def accueil():
                 if (el.matches('.accueil-temps')) return 'heures';
                 if (el.matches('.accueil-semaine')) return 'semaine';
                 if (el.matches('.accueil-annee')) return 'annee';
-                if (el.matches('.accueil-santebat')) return 'sante';
                 if (el.matches('.accueil-modes')) return 'modes';
                 return null;
             }
@@ -14847,6 +14846,15 @@ def accueil():
                         rep.style.top = (50 - 27 * Math.cos(ang)).toFixed(1) + '%';
                         cadran.appendChild(rep);
                     });
+                }
+                // Face de montre : la santé est écrite dans le cadran, juste sous l’axe de l’aiguille.
+                const sante = echelle ? santeActuelle() : null;
+                if (sante) {
+                    const guichet = document.createElement('span');
+                    guichet.className = 'bat-sante';
+                    ecrireSanteCadran(guichet, sante);
+                    cadran.appendChild(guichet);
+                    jauge.setAttribute('aria-label', jauge.getAttribute('aria-label') + ', santé ' + sante.valeur);
                 }
                 const titre = document.createElement('span');
                 titre.className = 'accueil-jauge-nom';
