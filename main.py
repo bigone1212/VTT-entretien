@@ -8178,7 +8178,7 @@ def accueil(request: Request = None):
                     if (!(await lireGarde(cleGardee('/api/etat?velo_id=' + veloActifId)))) return;
                     document.getElementById('authScreen').style.display = 'none';
                     // La semaine et les interventions sont lues avant le premier dessin de l'accueil.
-                    await Promise.all([chargerBilanBosch(), chargerHistorique()]);
+                    await Promise.all([chargerBilanBosch(), chargerHistorique(), lireNiveauAccueil()]);
                     await chargerEtat();
                 } catch (e) {
                     console.error(e);
@@ -10523,6 +10523,7 @@ def accueil(request: Request = None):
                         // sans attendre que la liste des sorties soit affichée.
                         prechargerBilanBosch();
                         const historiqueCharge = chargerHistorique();
+                        lireNiveauAccueil().then(() => { if (etatResume) dessinerAccueil(); });
                         const etatCharge = chargerEtat();
                         chargerMoi();
                         await Promise.all([historiqueCharge, etatCharge]);
@@ -15433,6 +15434,17 @@ def accueil(request: Request = None):
             }
 
             let niveauAccueil = { velo: null, valeur: null, km: null };
+
+            // Niveau de batterie lu avant de dessiner l'accueil : le cadran Batterie apparaît avec les autres.
+            async function lireNiveauAccueil() {
+                const velo = veloActifId;
+                try {
+                    const r = await fetch('/api/bosch/niveau?velo_id=' + velo, { headers: getHeaders() });
+                    if (!r.ok) return;
+                    const d = await r.json();
+                    niveauAccueil = { velo: velo, valeur: d && d.estimation ? d.estimation.niveau : null, km: d ? d.portee_km : null };
+                } catch (e) { /* le cadran arrivera avec la mise à jour */ }
+            }
             function dessinerAccueil() {
                 const zone = document.getElementById('accueilContenu');
                 if (!zone || accueilGlisse) return;

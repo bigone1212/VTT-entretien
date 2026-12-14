@@ -2105,3 +2105,8 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Cause : les rouleaux partaient de zéro à l’ouverture, et le téléphone occupé retardait leur animation.
 - compteurAccueil : à l’ouverture la valeur s’affiche directement ; les rouleaux tournent seulement quand la valeur change, depuis les anciens chiffres. Testé en navigateur (données factices).
 - 13/12/2026 20h58 : « Deploie » → compteur sans 0000 en ligne sur maillons-test-2026 (commit 6ae49db, dep-dcffguo473hc73aghq80 « live »). Pas sur main. À confirmer par Math.
+
+## 14/12/2026 — Cadran Batterie affiché avec les autres (branche test, pas déployé)
+- Retour de Math : le cadran Batterie met 2 à 3 s à s’afficher.
+- lireNiveauAccueil() : niveau lu sur le téléphone avant le premier dessin de l’accueil, et demandé au serveur sans attendre l’état.
+- Essai en navigateur ralenti, données factices : 2e ouverture, cadran à 1,1 s en même temps que les autres (avant : 2,8 s contre 1,3 s). Pas mesuré sur téléphone.
