@@ -2110,3 +2110,4 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 - Retour de Math : le cadran Batterie met 2 à 3 s à s’afficher.
 - lireNiveauAccueil() : niveau lu sur le téléphone avant le premier dessin de l’accueil, et demandé au serveur sans attendre l’état.
 - Essai en navigateur ralenti, données factices : 2e ouverture, cadran à 1,1 s en même temps que les autres (avant : 2,8 s contre 1,3 s). Pas mesuré sur téléphone.
+- 14/12/2026 19h12 : « Deploie » → cadran Batterie en ligne sur maillons-test-2026 (commit 7cb12cf, dep-dcg32c2fngtc73bfu3i0 « live »). Pas sur main. À confirmer par Math.
