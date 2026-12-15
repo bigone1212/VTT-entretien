@@ -2104,3 +2104,8 @@ REPRISE PAR CHATGPT — 26/10/2026 :
 
 - À la demande de Math (« C'est bon, envoie ») : version test abf82ae (contrôle GitHub réussi, essayée par Math) envoyée sur `main`.
 - Contenu (affichage plus rapide) : lectures en parallèle ; une seule demande des vélos ; répartition route/chemin/sentier gardée en mémoire par le serveur ; dernières données gardées sur le téléphone et affichées dès l'ouverture (effacées à la déconnexion) ; page retéléchargée seulement si elle change ; « Cette semaine » et interventions affichées sans attendre.
+
+# Envoi — 15/12/2026 — vers `main` (vraie version)
+
+- À la demande de Math (« Envoie ») : version test 7cb12cf (contrôle GitHub réussi, essayée par Math) envoyée sur `main`.
+- Contenu : connexions à la base réutilisées (db.py + tests/test_reutilisation_connexion.py) ; compteur sans 0000 à l'ouverture ; cadran Batterie affiché avec les autres cadrans.
