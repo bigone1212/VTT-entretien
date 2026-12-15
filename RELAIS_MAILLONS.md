@@ -1,3 +1,10 @@
+# Mise à jour — 15/12/2026 (après-midi) — Maillons : vignettes des pièces à l'échelle (version test)
+
+- Demande de Math : les photos doivent se mettre à l'échelle de la petite image de l'onglet Mon vélo (avant, elles étaient rognées pour remplir la vignette).
+- `main.py` (CSS seulement) : vignettes des cartes de la fiche et des sous-pièces en `object-fit: contain` avec 2 px de marge sur fond blanc : l'image entière est visible, bandes blanches possibles sur les photos non carrées. Aucun changement de fonctionnement.
+- Essais : tous les `tests/test_*.py` réussis (un par un) ; navigateur avec une image large (900x300, bords bleu et rouge) : les deux bords sont visibles sur la carte (42 px) et sur la ligne (64 px).
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 15/12/2026 (après-midi) — Maillons : même image pour la carte et sa pièce principale (version test)
 
 - Constat de Math : dans la fenêtre « Transmission », le dérailleur (etc.) existe déjà comme carte de la fiche ; il fallait coller deux fois la même image.

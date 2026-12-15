@@ -6488,7 +6488,7 @@ def accueil(request: Request = None):
 
             .ftv-icone.avec-image { width: 42px; height: 42px; padding: 0; overflow: hidden; background: #ffffff; cursor: zoom-in; border-color: var(--line); }
             .ftv-icone.avec-image svg { display: none; }
-            .ftv-icone.avec-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+            .ftv-icone.avec-image img { display: block; width: 100%; height: 100%; box-sizing: border-box; padding: 2px; object-fit: contain; }
             .image-piece-apercu { display: grid; place-items: center; min-height: 140px; margin: 8px 0; border: 1px dashed var(--line); border-radius: 12px; overflow: hidden; background: var(--fill); text-align: center; padding: 6px; }
             .image-piece-apercu img { display: block; max-width: 100%; max-height: 260px; border-radius: 8px; }
             .image-piece-coller { min-height: 44px; margin: 8px 0; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; font-size: 0.9rem; }
@@ -6510,7 +6510,7 @@ def accueil(request: Request = None):
             .piece-ligne { position: relative; display: flow-root; background: var(--fill); border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
             .piece-ligne .piece-nom { padding-right: 34px; }
             .piece-ligne .menu-sortie-btn { top: 4px; right: 4px; }
-            .piece-vignette { float: left; width: 64px; height: 64px; object-fit: cover; border-radius: 10px; margin: 0 10px 6px 0; background: #ffffff; border: 1px solid var(--line2); cursor: zoom-in; }
+            .piece-vignette { float: left; width: 64px; height: 64px; box-sizing: border-box; padding: 2px; object-fit: contain; border-radius: 10px; margin: 0 10px 6px 0; background: #ffffff; border: 1px solid var(--line2); cursor: zoom-in; }
             .piece-nom { font-weight: 700; color: var(--strong); overflow-wrap: anywhere; }
             .piece-ref { margin-top: 3px; color: var(--text-muted); overflow-wrap: anywhere; }
             .piece-ref strong { color: var(--strong); user-select: all; }
