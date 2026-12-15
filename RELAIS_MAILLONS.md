@@ -1,3 +1,8 @@
+# Envoi — 15/12/2026 (soir) — vers `main` (vraie version) : vignettes des pièces à l'échelle
+
+- À la demande de Math (« Envoie »), reprise sur `main` du dernier changement de la version test : les vignettes des cartes de la fiche et des sous-pièces affichent la photo en entier (`object-fit: contain`, marge de 2 px sur fond blanc) au lieu de la rogner. Deux lignes de CSS dans `main.py`, aucun changement de fonctionnement ni de base de données.
+- Essais avant envoi : tous les `tests/test_*.py` réussis, un par un ; navigateur avec une image large (900x300, bords bleu et rouge) : les deux bords sont visibles sur la carte et sur la ligne.
+
 # Envoi — 15/12/2026 — vers `main` (vraie version) : images et achat des sous-pièces
 
 - À la demande de Math (« Envoie »), reprise sur `main` des trois évolutions faites sur la version test depuis l'envoi précédent : (1) images et « Chercher à l'achat » sur les sous-pièces de la fenêtre « Pièces et références » ; (2) menu trois points sur chaque ligne (Copier la référence, Chercher à l'achat, Image de la pièce, puis Modifier / Confirmer / Supprimer pour l'administrateur ou « Je connais la référence » pour les autres) ; (3) même image pour la carte de la fiche et la première pièce de sa catégorie du catalogue (ex. dérailleur).
