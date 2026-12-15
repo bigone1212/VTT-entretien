@@ -1,3 +1,9 @@
+# Envoi — 15/12/2026 — vers `main` (vraie version) : images et achat des sous-pièces
+
+- À la demande de Math (« Envoie »), reprise sur `main` des trois évolutions faites sur la version test depuis l'envoi précédent : (1) images et « Chercher à l'achat » sur les sous-pièces de la fenêtre « Pièces et références » ; (2) menu trois points sur chaque ligne (Copier la référence, Chercher à l'achat, Image de la pièce, puis Modifier / Confirmer / Supprimer pour l'administrateur ou « Je connais la référence » pour les autres) ; (3) même image pour la carte de la fiche et la première pièce de sa catégorie du catalogue (ex. dérailleur).
+- Détails dans les entrées de la version test du même jour. Seul `main.py` change (affichage), aucune nouvelle route ni table : la table `pieces_images` existe depuis l'envoi du matin. Le chargement des images se fait par paquets de 80.
+- Essais avant envoi : tous les `tests/test_*.py` réussis, un par un. Les images de pièces partagées avec un vrai deuxième compte n'ont pas encore été vues (couvert par les essais automatiques).
+
 # Envoi — 15/12/2026 — vers `main` (vraie version)
 
 - À la demande de Math (« Envoie »), images des pièces partagées envoyées sur `main` : table `pieces_images`, routes `/api/pieces-images`, menu « Image de la pièce » sur les cartes de la fiche technique de Mon vélo (photo, image collée ou lien). Une image par pièce, partagée entre toutes les personnes qui ont la même pièce ; seul l'administrateur peut la remplacer ou la retirer. Détails dans l'entrée « Maillons : images des pièces partagées » du même jour. Essayée par Math sur la version test (ajout) ; le partage avec un autre compte est couvert par les essais automatiques, pas encore vu sur un vrai deuxième compte.

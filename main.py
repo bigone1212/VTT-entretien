@@ -6507,7 +6507,10 @@ def accueil(request: Request = None):
                 border: 1px solid var(--field-line); background: var(--field); color: var(--strong); font-weight: 600;
             }
             .pieces-groupe-titre { margin: 14px 0 6px; font-weight: 800; color: var(--strong); }
-            .piece-ligne { background: var(--fill); border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+            .piece-ligne { position: relative; display: flow-root; background: var(--fill); border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+            .piece-ligne .piece-nom { padding-right: 34px; }
+            .piece-ligne .menu-sortie-btn { top: 4px; right: 4px; }
+            .piece-vignette { float: left; width: 64px; height: 64px; object-fit: cover; border-radius: 10px; margin: 0 10px 6px 0; background: #ffffff; border: 1px solid var(--line2); cursor: zoom-in; }
             .piece-nom { font-weight: 700; color: var(--strong); overflow-wrap: anywhere; }
             .piece-ref { margin-top: 3px; color: var(--text-muted); overflow-wrap: anywhere; }
             .piece-ref strong { color: var(--strong); user-select: all; }
@@ -9248,6 +9251,7 @@ def accueil(request: Request = None):
                       action: () => retablirComposantOrigine(velo, categorie) });
                 }
                 ajouterMenuPoints(item, 'Actions pour ' + libelle, actions);
+                item.dataset.imageCat = categorie;
                 imagePieceDemander(item, velo, nom, libelle);
             }
 
@@ -9260,6 +9264,26 @@ def accueil(request: Request = None):
             }
 
             function imagePieceAppliquer(item, nom) {
+                if (item.classList.contains('piece-ligne')) {
+                    const adresse = imagesPieces.cache[cleImagePiece(nom)] || '';
+                    let vignette = item.querySelector('img.piece-vignette');
+                    if (!adresse) {
+                        if (vignette) vignette.remove();
+                        return;
+                    }
+                    if (!vignette) {
+                        vignette = document.createElement('img');
+                        vignette.className = 'piece-vignette';
+                        vignette.alt = '';
+                        vignette.addEventListener('click', ev => {
+                            ev.stopPropagation();
+                            if (item.imagePieceOuvrir) item.imagePieceOuvrir();
+                        });
+                        item.insertBefore(vignette, item.firstChild);
+                    }
+                    if (vignette.getAttribute('src') !== adresse) vignette.src = adresse;
+                    return;
+                }
                 const icone = item.querySelector('.ftv-icone');
                 if (!icone) return;
                 const url = imagesPieces.cache[cleImagePiece(nom)] || '';
@@ -9284,7 +9308,7 @@ def accueil(request: Request = None):
             }
 
             function imagePiecesReappliquer() {
-                document.querySelectorAll('.ftv-item[data-image-nom]').forEach(item => imagePieceAppliquer(item, item.dataset.imageNom));
+                document.querySelectorAll('.ftv-item[data-image-nom], .piece-ligne[data-image-nom]').forEach(item => imagePieceAppliquer(item, item.dataset.imageNom));
             }
 
             function imagePieceDemander(item, velo, nom, libelle) {
@@ -9299,21 +9323,34 @@ def accueil(request: Request = None):
             }
 
             async function imagePiecesChargerLot() {
-                const noms = Array.from(imagesPieces.attente.keys()).slice(0, 80);
+                const tous = Array.from(imagesPieces.attente.keys());
                 imagesPieces.attente.clear();
-                if (!noms.length || !veloActifId) return;
-                try {
-                    const res = await fetch('/api/pieces-images/lire', {
-                        method: 'POST',
-                        headers: getHeaders(),
-                        body: JSON.stringify({ velo_id: Number(veloActifId), noms: noms })
-                    });
-                    if (!res.ok) return;
-                    const data = await res.json();
-                    imagesPieces.estAdmin = !!data.est_admin;
-                    noms.forEach(nom => { imagesPieces.cache[cleImagePiece(nom)] = (data.images && data.images[nom]) || ''; });
-                    imagePiecesReappliquer();
-                } catch (e) { /* pas d'image affichée : l'icône reste */ }
+                if (!tous.length || !veloActifId) return;
+                for (let debut = 0; debut < tous.length; debut += 80) {
+                    const noms = tous.slice(debut, debut + 80);
+                    try {
+                        const res = await fetch('/api/pieces-images/lire', {
+                            method: 'POST',
+                            headers: getHeaders(),
+                            body: JSON.stringify({ velo_id: Number(veloActifId), noms: noms })
+                        });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        imagesPieces.estAdmin = !!data.est_admin;
+                        noms.forEach(nom => { imagesPieces.cache[cleImagePiece(nom)] = (data.images && data.images[nom]) || ''; });
+                        imagePiecesReappliquer();
+                    } catch (e) { /* pas d'image affichée : la ligne reste sans vignette */ }
+                }
+            }
+
+            // La première pièce d'une catégorie est la pièce de la carte de la fiche (ex. le dérailleur) : même image des deux côtés.
+            function imageNomCartePrincipale(p) {
+                const memes = piecesEtat.pieces.filter(x => x.categorie === p.categorie);
+                if (!memes.length) return '';
+                memes.sort((a, b) => (a.ordre - b.ordre) || (a.id - b.id));
+                if (memes[0].id !== p.id) return '';
+                const carte = document.querySelector('.ftv-item[data-image-cat="' + p.categorie + '"]');
+                return carte ? (carte.dataset.imageNom || '') : '';
             }
 
             function imagePieceMessage(texte) {
@@ -9555,7 +9592,11 @@ def accueil(request: Request = None):
 
             function piecesCopier(texte, bouton) {
                 const fini = () => {
-                    if (!bouton) return;
+                    if (!bouton) {
+                        piecesMessage('Référence copiée ✓');
+                        setTimeout(() => piecesMessage(''), 1800);
+                        return;
+                    }
                     const avant = bouton.dataset.texte || bouton.textContent;
                     bouton.dataset.texte = avant;
                     bouton.textContent = 'Copié ✓';
@@ -9636,17 +9677,24 @@ def accueil(request: Request = None):
                 badge.className = 'piece-badge ' + p.statut;
                 badge.textContent = (p.statut === 'ok' && !p.reference) ? 'Pièce confirmée' : (BADGES_PIECES[p.statut] || p.statut);
                 ligne.appendChild(badge);
-                const actions = document.createElement('div');
-                actions.className = 'piece-actions';
-                if (p.reference) actions.appendChild(piecesBouton('Copier la référence', '', function () { piecesCopier(p.reference, this); }));
+                const requeteAchat = [p.marque, p.nom, p.reference].filter(Boolean).join(' ');
+                const nomImage = imageNomCartePrincipale(p) || requeteAchat;
+                const actions = [];
+                if (p.reference) actions.push({ icone: 'cle', texte: 'Copier la référence', action: () => piecesCopier(p.reference, null) });
+                actions.push({ icone: 'panier', texte: "Chercher à l'achat",
+                    action: () => ouvrirAdresse('https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(requeteAchat)) });
+                actions.push({ icone: 'appareil', texte: 'Image de la pièce',
+                    action: () => ouvrirImagePiece({ id: veloActifId }, p.nom, nomImage) });
                 if (piecesEtat.estAdmin) {
-                    actions.appendChild(piecesBouton('Modifier', '', () => piecesOuvrirFormulaire(p)));
-                    if (p.statut === 'propose') actions.appendChild(piecesBouton('Confirmer', '', () => piecesConfirmer(p)));
-                    actions.appendChild(piecesBouton('Supprimer', 'danger', () => piecesSupprimer(p)));
+                    actions.push({ icone: 'crayon', texte: 'Modifier', action: () => piecesOuvrirFormulaire(p) });
+                    if (p.statut === 'propose') actions.push({ icone: 'valider', texte: 'Confirmer', action: () => piecesConfirmer(p) });
+                    actions.push({ icone: 'poubelle', texte: 'Supprimer', danger: true, action: () => piecesSupprimer(p) });
                 } else if (p.statut !== 'ok') {
-                    actions.appendChild(piecesBouton(p.statut === 'propose' ? 'Corriger la référence' : 'Je connais la référence', '', () => piecesOuvrirFormulaire(p)));
+                    actions.push({ icone: 'crayon', texte: (p.statut === 'propose' ? 'Corriger la référence' : 'Je connais la référence'),
+                        action: () => piecesOuvrirFormulaire(p) });
                 }
-                ligne.appendChild(actions);
+                ajouterMenuPoints(ligne, 'Actions pour ' + p.nom, actions);
+                imagePieceDemander(ligne, { id: veloActifId }, nomImage, p.nom);
                 return ligne;
             }
 
