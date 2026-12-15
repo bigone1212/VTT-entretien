@@ -1,3 +1,7 @@
+# Envoi — 15/12/2026 — vers `main` (vraie version)
+
+- À la demande de Math (« Envoie »), images des pièces partagées envoyées sur `main` : table `pieces_images`, routes `/api/pieces-images`, menu « Image de la pièce » sur les cartes de la fiche technique de Mon vélo (photo, image collée ou lien). Une image par pièce, partagée entre toutes les personnes qui ont la même pièce ; seul l'administrateur peut la remplacer ou la retirer. Détails dans l'entrée « Maillons : images des pièces partagées » du même jour. Essayée par Math sur la version test (ajout) ; le partage avec un autre compte est couvert par les essais automatiques, pas encore vu sur un vrai deuxième compte.
+
 # Vérification — 11/12/2026 — vraie version
 
 - Commit e8b7101 sur `main`, mise en ligne « live » sur vtt-entretien.onrender.com (dep-dce5ku6q1p3s73a5cv60). La version test (e8df9b6, dep-dce5k1t6e07s73dhc5vg) est aussi « live ». Les deux ont le même code.
