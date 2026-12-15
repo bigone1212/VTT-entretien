@@ -1,3 +1,10 @@
+# Mise à jour — 15/12/2026 (après-midi) — Maillons : menu trois points sur les sous-pièces (version test)
+
+- Demande de Math : un menu à trois petits points sur les sous-pièces, comme sur les cartes principales.
+- `main.py` (affichage seulement) : dans « Pièces et références », les boutons de chaque ligne sont remplacés par un menu trois points : Copier la référence (message « Référence copiée ✓ »), Chercher à l'achat, Image de la pièce, puis Modifier / Confirmer / Supprimer pour l'administrateur, ou « Je connais la référence » / « Corriger la référence » pour les autres. Aucun changement de fonctionnement ni de base de données.
+- Essais : tous les `tests/test_*.py` réussis (un par un) ; navigateur 390x844 : menu, copie, image, vignette, rechargement. Menu des non-administrateurs non essayé dans le navigateur (même code, autres entrées).
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 15/12/2026 (midi) — Maillons : images et achat pour les sous-pièces (version test)
 
 - Demande de Math : même chose que pour la pièce principale, mais pour les sous-pièces (kits joints, fourche, etc.) : image + endroit où acheter.

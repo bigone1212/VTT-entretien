@@ -6507,7 +6507,9 @@ def accueil(request: Request = None):
                 border: 1px solid var(--field-line); background: var(--field); color: var(--strong); font-weight: 600;
             }
             .pieces-groupe-titre { margin: 14px 0 6px; font-weight: 800; color: var(--strong); }
-            .piece-ligne { display: flow-root; background: var(--fill); border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+            .piece-ligne { position: relative; display: flow-root; background: var(--fill); border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+            .piece-ligne .piece-nom { padding-right: 34px; }
+            .piece-ligne .menu-sortie-btn { top: 4px; right: 4px; }
             .piece-vignette { float: left; width: 64px; height: 64px; object-fit: cover; border-radius: 10px; margin: 0 10px 6px 0; background: #ffffff; border: 1px solid var(--line2); cursor: zoom-in; }
             .piece-nom { font-weight: 700; color: var(--strong); overflow-wrap: anywhere; }
             .piece-ref { margin-top: 3px; color: var(--text-muted); overflow-wrap: anywhere; }
@@ -9579,7 +9581,11 @@ def accueil(request: Request = None):
 
             function piecesCopier(texte, bouton) {
                 const fini = () => {
-                    if (!bouton) return;
+                    if (!bouton) {
+                        piecesMessage('Référence copiée ✓');
+                        setTimeout(() => piecesMessage(''), 1800);
+                        return;
+                    }
                     const avant = bouton.dataset.texte || bouton.textContent;
                     bouton.dataset.texte = avant;
                     bouton.textContent = 'Copié ✓';
@@ -9660,20 +9666,22 @@ def accueil(request: Request = None):
                 badge.className = 'piece-badge ' + p.statut;
                 badge.textContent = (p.statut === 'ok' && !p.reference) ? 'Pièce confirmée' : (BADGES_PIECES[p.statut] || p.statut);
                 ligne.appendChild(badge);
-                const actions = document.createElement('div');
-                actions.className = 'piece-actions';
-                if (p.reference) actions.appendChild(piecesBouton('Copier la référence', '', function () { piecesCopier(p.reference, this); }));
                 const nomImage = [p.marque, p.nom, p.reference].filter(Boolean).join(' ');
-                actions.appendChild(piecesBouton("Chercher à l'achat", '', () => ouvrirAdresse('https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(nomImage))));
-                actions.appendChild(piecesBouton('Image', '', () => ouvrirImagePiece({ id: veloActifId }, p.nom, nomImage)));
+                const actions = [];
+                if (p.reference) actions.push({ icone: 'cle', texte: 'Copier la référence', action: () => piecesCopier(p.reference, null) });
+                actions.push({ icone: 'panier', texte: "Chercher à l'achat",
+                    action: () => ouvrirAdresse('https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(nomImage)) });
+                actions.push({ icone: 'appareil', texte: 'Image de la pièce',
+                    action: () => ouvrirImagePiece({ id: veloActifId }, p.nom, nomImage) });
                 if (piecesEtat.estAdmin) {
-                    actions.appendChild(piecesBouton('Modifier', '', () => piecesOuvrirFormulaire(p)));
-                    if (p.statut === 'propose') actions.appendChild(piecesBouton('Confirmer', '', () => piecesConfirmer(p)));
-                    actions.appendChild(piecesBouton('Supprimer', 'danger', () => piecesSupprimer(p)));
+                    actions.push({ icone: 'crayon', texte: 'Modifier', action: () => piecesOuvrirFormulaire(p) });
+                    if (p.statut === 'propose') actions.push({ icone: 'valider', texte: 'Confirmer', action: () => piecesConfirmer(p) });
+                    actions.push({ icone: 'poubelle', texte: 'Supprimer', danger: true, action: () => piecesSupprimer(p) });
                 } else if (p.statut !== 'ok') {
-                    actions.appendChild(piecesBouton(p.statut === 'propose' ? 'Corriger la référence' : 'Je connais la référence', '', () => piecesOuvrirFormulaire(p)));
+                    actions.push({ icone: 'crayon', texte: (p.statut === 'propose' ? 'Corriger la référence' : 'Je connais la référence'),
+                        action: () => piecesOuvrirFormulaire(p) });
                 }
-                ligne.appendChild(actions);
+                ajouterMenuPoints(ligne, 'Actions pour ' + p.nom, actions);
                 imagePieceDemander(ligne, { id: veloActifId }, nomImage, p.nom);
                 return ligne;
             }
