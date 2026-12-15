@@ -1,3 +1,11 @@
+# Mise à jour — 15/12/2026 (midi) — Maillons : images et achat pour les sous-pièces (version test)
+
+- Demande de Math : même chose que pour la pièce principale, mais pour les sous-pièces (kits joints, fourche, etc.) : image + endroit où acheter.
+- `main.py` (affichage seulement, aucune nouvelle route) : chaque ligne de la fenêtre « Pièces et références » a maintenant « Chercher à l'achat » (Google Shopping : marque + nom + référence) et « Image » ; vignette 64 px à gauche, la toucher ouvre l'image en grand. Même système et même table `pieces_images` que la pièce principale, clé = marque + nom + référence (pour ne pas mélanger deux kits différents qui portent le même nom). Mêmes règles : tout le monde peut ajouter, seul l'administrateur remplace ou retire.
+- Correction au passage : le chargement des images se fait par paquets de 80 (avant, au-delà de 80 pièces, les suivantes n'étaient pas chargées).
+- Essais : tous les `tests/test_*.py` réussis (un par un) ; navigateur 390x844 : ajout d'une image sur une sous-pièce, vignette, rechargement, toucher la vignette ; la fenêtre des pièces reste ouverte derrière. L'ouverture de la page Google n'a pas pu être vue (réseau bloqué ici).
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 15/12/2026 — Maillons : images des pièces partagées (version test)
 
 - Demande de Math : mettre une image (depuis un lien ou une copie) sur les pièces de l'onglet Mon vélo, partagée quand c'est la même pièce chez un autre utilisateur.
