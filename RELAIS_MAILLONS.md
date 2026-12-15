@@ -1,3 +1,11 @@
+# Mise à jour — 15/12/2026 (après-midi) — Maillons : même image pour la carte et sa pièce principale (version test)
+
+- Constat de Math : dans la fenêtre « Transmission », le dérailleur (etc.) existe déjà comme carte de la fiche ; il fallait coller deux fois la même image.
+- `main.py` (affichage seulement) : la première pièce de chaque catégorie du catalogue (ex. « Dérailleur XT 12 vitesses SGS ») prend la même image que la carte de la fiche de cette catégorie (clé = nom de la carte). Poser l'image d'un côté la fait apparaître de l'autre. Les autres pièces (kits joints, outils, etc.) gardent leur image propre (clé = marque + nom + référence). Aucune nouvelle route, aucun changement de base de données.
+- Limite connue : pour les cartes de synthèse (Freins, Direction, Cadre), la première pièce de la catégorie (étrier, jeu de direction, cadre) partage l'image de la carte.
+- Essais : tous les `tests/test_*.py` réussis (un par un) ; navigateur 390x844 : carte Dérailleur -> ligne du dérailleur ; ligne Cassette -> carte Cassette ; les pièces de la fourche restent sans image.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 15/12/2026 (après-midi) — Maillons : menu trois points sur les sous-pièces (version test)
 
 - Demande de Math : un menu à trois petits points sur les sous-pièces, comme sur les cartes principales.

@@ -9251,6 +9251,7 @@ def accueil(request: Request = None):
                       action: () => retablirComposantOrigine(velo, categorie) });
                 }
                 ajouterMenuPoints(item, 'Actions pour ' + libelle, actions);
+                item.dataset.imageCat = categorie;
                 imagePieceDemander(item, velo, nom, libelle);
             }
 
@@ -9340,6 +9341,16 @@ def accueil(request: Request = None):
                         imagePiecesReappliquer();
                     } catch (e) { /* pas d'image affichée : la ligne reste sans vignette */ }
                 }
+            }
+
+            // La première pièce d'une catégorie est la pièce de la carte de la fiche (ex. le dérailleur) : même image des deux côtés.
+            function imageNomCartePrincipale(p) {
+                const memes = piecesEtat.pieces.filter(x => x.categorie === p.categorie);
+                if (!memes.length) return '';
+                memes.sort((a, b) => (a.ordre - b.ordre) || (a.id - b.id));
+                if (memes[0].id !== p.id) return '';
+                const carte = document.querySelector('.ftv-item[data-image-cat="' + p.categorie + '"]');
+                return carte ? (carte.dataset.imageNom || '') : '';
             }
 
             function imagePieceMessage(texte) {
@@ -9666,11 +9677,12 @@ def accueil(request: Request = None):
                 badge.className = 'piece-badge ' + p.statut;
                 badge.textContent = (p.statut === 'ok' && !p.reference) ? 'Pièce confirmée' : (BADGES_PIECES[p.statut] || p.statut);
                 ligne.appendChild(badge);
-                const nomImage = [p.marque, p.nom, p.reference].filter(Boolean).join(' ');
+                const requeteAchat = [p.marque, p.nom, p.reference].filter(Boolean).join(' ');
+                const nomImage = imageNomCartePrincipale(p) || requeteAchat;
                 const actions = [];
                 if (p.reference) actions.push({ icone: 'cle', texte: 'Copier la référence', action: () => piecesCopier(p.reference, null) });
                 actions.push({ icone: 'panier', texte: "Chercher à l'achat",
-                    action: () => ouvrirAdresse('https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(nomImage)) });
+                    action: () => ouvrirAdresse('https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(requeteAchat)) });
                 actions.push({ icone: 'appareil', texte: 'Image de la pièce',
                     action: () => ouvrirImagePiece({ id: veloActifId }, p.nom, nomImage) });
                 if (piecesEtat.estAdmin) {
