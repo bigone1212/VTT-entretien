@@ -1,3 +1,12 @@
+# Mise à jour — 15/12/2026 — Maillons : images des pièces partagées (version test)
+
+- Demande de Math : mettre une image (depuis un lien ou une copie) sur les pièces de l'onglet Mon vélo, partagée quand c'est la même pièce chez un autre utilisateur.
+- `main.py` : nouvelle table `pieces_images` (une image par pièce, clé = nom sans accents ni ponctuation, donc partagée entre tous les vélos qui ont la même pièce). Routes `POST /api/pieces-images/lire`, `PUT /api/pieces-images`, `DELETE /api/pieces-images`. Image JPEG réduite à 600 px sur le téléphone, 300 000 caractères au plus.
+- Écran : menu des trois points d'une carte de la fiche technique (Cube et autres vélos) > « Image de la pièce » : photo du téléphone, image copiée-collée, ou lien (page produit ou image, via `/api/photo-depuis-lien` déjà existant). La vignette remplace l'icône de la carte ; la toucher ouvre l'image en grand.
+- Règles : tout le monde peut ajouter l'image d'une pièce qui n'en a pas ; seul l'administrateur peut la remplacer ou la retirer.
+- Essais : tous les `tests/test_*.py` réussis (nouveau `tests/test_pieces_images.py`) ; navigateur 390x844 : ajout par fichier, collage, vignette, rechargement, retrait ; aucune erreur JavaScript, aucun backslash ajouté. La récupération par lien n'a pas pu être essayée ici (réseau bloqué) : elle réutilise le code de la photo du vélo depuis un lien.
+- Pas déployé, pas envoyé sur `main`.
+
 # Mise à jour — 11/12/2026 — Maillons : noms des modes sous les barres (version test)
 
 - Demande de Math : le nom du mode sous chaque barre, de la même couleur que le mode. `ecranPurion()` : ajout de `.purion-nom` (Turbo rouge, eMTB violet, Tour+ bleu, Eco vert), mêmes couleurs que les barres.

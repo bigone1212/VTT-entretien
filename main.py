@@ -1994,6 +1994,17 @@ def init_db():
         )
     """)
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_pieces_modele_cle ON pieces_modele (cle_modele)")
+    # Images des pièces : une seule image par pièce (même nom normalisé), partagée entre toutes les personnes.
+    cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS pieces_images (
+            id {db.AUTO_ID},
+            cle_piece TEXT NOT NULL UNIQUE,
+            nom TEXT,
+            image TEXT NOT NULL,
+            ajoute_par INTEGER,
+            maj_le TEXT
+        )
+    """)
     semer_pieces_depart(cursor)
     conn.commit()
     conn.close()
@@ -6475,6 +6486,16 @@ def accueil(request: Request = None):
                 stroke-linejoin: round;
             }
 
+            .ftv-icone.avec-image { width: 42px; height: 42px; padding: 0; overflow: hidden; background: #ffffff; cursor: zoom-in; border-color: var(--line); }
+            .ftv-icone.avec-image svg { display: none; }
+            .ftv-icone.avec-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+            .image-piece-apercu { display: grid; place-items: center; min-height: 140px; margin: 8px 0; border: 1px dashed var(--line); border-radius: 12px; overflow: hidden; background: var(--fill); text-align: center; padding: 6px; }
+            .image-piece-apercu img { display: block; max-width: 100%; max-height: 260px; border-radius: 8px; }
+            .image-piece-coller { min-height: 44px; margin: 8px 0; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; font-size: 0.9rem; }
+            .image-piece-coller:empty::before { content: attr(data-aide); opacity: 0.6; }
+            #fenetreImagePiece input { width: 100%; }
+            .image-piece-btn { width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 12px; cursor: pointer; border: 1px solid var(--field-line); background: var(--field); color: var(--strong); font-weight: 600; }
+            #imagePieceRetirer { color: var(--danger); }
             .ftv-item { position: relative; }
             /* ---- Pièces, joints et références du modèle ---- */
             .ftv-item[data-cat] { cursor: pointer; }
@@ -6562,6 +6583,7 @@ def accueil(request: Request = None):
                 .ftv-item { gap: 7px; padding: 9px 7px; }
                 .ftv-icone { width: 32px; height: 32px; border-radius: 8px; }
                 .ftv-icone svg { width: 24px; height: 24px; }
+                .ftv-icone.avec-image { width: 36px; height: 36px; }
                 .ftv-valeur { font-size: 0.79rem; }
             }
 
@@ -6973,6 +6995,26 @@ def accueil(request: Request = None):
             </form>
         </dialog>
 
+
+        <dialog id="fenetreImagePiece" class="fenetre-velo" aria-labelledby="titreFenetreImagePiece">
+            <div class="fenetre-velo-entete">
+                <strong class="titre-pastille"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span id="titreFenetreImagePiece">Image de la pièce</span></strong>
+                <button type="button" class="fenetre-velo-fermer" id="boutonFermerFenetreImagePiece" aria-label="Fermer">✕</button>
+            </div>
+            <p class="form-help" id="aideFenetreImagePiece"></p>
+            <div class="image-piece-apercu" id="apercuImagePiece"></div>
+            <div id="zoneChoixImagePiece">
+                <input type="file" id="imagePieceFichier" accept="image/*" style="display:none;">
+                <button type="button" class="image-piece-btn" id="imagePieceChoisir">Choisir ou prendre une photo</button>
+                <div class="image-piece-coller" id="imagePieceColler" contenteditable="true" role="textbox" aria-label="Coller une image copiée" data-aide="Ou colle ici une image copiée (appui long, puis Coller)"></div>
+                <label for="imagePieceLien">Ou le lien d'une image ou d'une page produit (https://)</label>
+                <input id="imagePieceLien" type="url" maxlength="400" autocomplete="off" placeholder="https://...">
+                <button type="button" class="image-piece-btn" id="imagePieceChercher" style="margin-top:8px;">Aller chercher l'image</button>
+            </div>
+            <button class="btn-primary" type="button" id="imagePieceEnregistrer" style="width:100%; margin-top:8px;" disabled>Enregistrer pour tous</button>
+            <button type="button" class="image-piece-btn" id="imagePieceRetirer" style="margin-top:8px; display:none;">Retirer l'image</button>
+            <p class="form-help" id="messageImagePiece" aria-live="polite"></p>
+        </dialog>
 
         <div id="reserveFicheVelo">
         <details class="fiche-technique-velo" id="ficheTechniqueCube">
@@ -8359,12 +8401,12 @@ def accueil(request: Request = None):
             }
 
             // Réduit la photo sur le téléphone (1200 px maxi, JPEG) avant de l'envoyer.
-            function reduirePhoto(fichier) {
+            function reduirePhoto(fichier, tailleMaxi) {
                 return new Promise((resolve, reject) => {
                     const url = URL.createObjectURL(fichier);
                     const img = new Image();
                     img.onload = () => {
-                        const maxi = 1200;
+                        const maxi = tailleMaxi || 1200;
                         const echelle = Math.min(1, maxi / Math.max(img.naturalWidth, img.naturalHeight));
                         const canvas = document.createElement('canvas');
                         canvas.width = Math.max(1, Math.round(img.naturalWidth * echelle));
@@ -9196,6 +9238,8 @@ def accueil(request: Request = None):
                       action: () => ouvrirAdresse('https://www.google.com/search?q=' + requete + '+fiche+technique') },
                     { icone: 'panier', texte: "Chercher à l'achat",
                       action: () => ouvrirAdresse('https://www.google.com/search?tbm=shop&q=' + requete) },
+                    { icone: 'appareil', texte: 'Image de la pièce',
+                      action: () => ouvrirImagePiece(velo, libelle, nom) },
                     { icone: 'crayon', texte: 'Modifier ce composant',
                       action: () => ouvrirModifComposant(velo, categorie, libelle, nom) }
                 ];
@@ -9204,7 +9248,205 @@ def accueil(request: Request = None):
                       action: () => retablirComposantOrigine(velo, categorie) });
                 }
                 ajouterMenuPoints(item, 'Actions pour ' + libelle, actions);
+                imagePieceDemander(item, velo, nom, libelle);
             }
+
+            // ---- Images des pièces : une image par pièce, partagée avec toutes les personnes qui ont la même ----
+            const imagesPieces = { cache: {}, attente: new Map(), minuteur: null, estAdmin: false };
+            let imagePieceEdition = null;
+
+            function cleImagePiece(nom) {
+                return sansAccents(nom).replace(/[^a-z0-9]+/g, ' ').trim();
+            }
+
+            function imagePieceAppliquer(item, nom) {
+                const icone = item.querySelector('.ftv-icone');
+                if (!icone) return;
+                const url = imagesPieces.cache[cleImagePiece(nom)] || '';
+                let img = icone.querySelector('img.ftv-image');
+                if (!url) {
+                    if (img) img.remove();
+                    icone.classList.remove('avec-image');
+                    return;
+                }
+                icone.classList.add('avec-image');
+                if (!img) {
+                    img = document.createElement('img');
+                    img.className = 'ftv-image';
+                    img.alt = '';
+                    img.addEventListener('click', ev => {
+                        ev.stopPropagation();
+                        if (item.imagePieceOuvrir) item.imagePieceOuvrir();
+                    });
+                    icone.appendChild(img);
+                }
+                if (img.getAttribute('src') !== url) img.src = url;
+            }
+
+            function imagePiecesReappliquer() {
+                document.querySelectorAll('.ftv-item[data-image-nom]').forEach(item => imagePieceAppliquer(item, item.dataset.imageNom));
+            }
+
+            function imagePieceDemander(item, velo, nom, libelle) {
+                item.dataset.imageNom = nom;
+                item.imagePieceOuvrir = () => ouvrirImagePiece(velo, libelle, nom);
+                const cle = cleImagePiece(nom);
+                if (!cle) return;
+                if (cle in imagesPieces.cache) { imagePieceAppliquer(item, nom); return; }
+                imagesPieces.attente.set(nom, true);
+                clearTimeout(imagesPieces.minuteur);
+                imagesPieces.minuteur = setTimeout(imagePiecesChargerLot, 80);
+            }
+
+            async function imagePiecesChargerLot() {
+                const noms = Array.from(imagesPieces.attente.keys()).slice(0, 80);
+                imagesPieces.attente.clear();
+                if (!noms.length || !veloActifId) return;
+                try {
+                    const res = await fetch('/api/pieces-images/lire', {
+                        method: 'POST',
+                        headers: getHeaders(),
+                        body: JSON.stringify({ velo_id: Number(veloActifId), noms: noms })
+                    });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    imagesPieces.estAdmin = !!data.est_admin;
+                    noms.forEach(nom => { imagesPieces.cache[cleImagePiece(nom)] = (data.images && data.images[nom]) || ''; });
+                    imagePiecesReappliquer();
+                } catch (e) { /* pas d'image affichée : l'icône reste */ }
+            }
+
+            function imagePieceMessage(texte) {
+                document.getElementById('messageImagePiece').textContent = texte || '';
+            }
+
+            function imagePieceMontrer(url) {
+                const zone = document.getElementById('apercuImagePiece');
+                zone.replaceChildren();
+                if (url) {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.alt = 'Image de la pièce';
+                    zone.appendChild(img);
+                } else {
+                    zone.textContent = "Pas encore d'image pour cette pièce.";
+                }
+            }
+
+            function ouvrirImagePiece(velo, libelle, nom) {
+                imagePieceEdition = { veloId: Number(velo.id), nom: nom, nouvelle: '' };
+                const existante = imagesPieces.cache[cleImagePiece(nom)] || '';
+                const verrouille = !!existante && !imagesPieces.estAdmin;
+                document.getElementById('titreFenetreImagePiece').textContent = 'Image : ' + libelle;
+                document.getElementById('aideFenetreImagePiece').textContent = nom + '. Cette image est partagée avec toutes les personnes qui ont la même pièce.';
+                imagePieceMontrer(existante);
+                document.getElementById('zoneChoixImagePiece').style.display = verrouille ? 'none' : '';
+                document.getElementById('imagePieceEnregistrer').style.display = verrouille ? 'none' : '';
+                document.getElementById('imagePieceEnregistrer').disabled = true;
+                document.getElementById('imagePieceRetirer').style.display = (existante && imagesPieces.estAdmin) ? '' : 'none';
+                document.getElementById('imagePieceLien').value = '';
+                document.getElementById('imagePieceColler').textContent = '';
+                imagePieceMessage(verrouille ? "Cette pièce a déjà une image. Seul l'administrateur peut la changer." : '');
+                const fenetre = document.getElementById('fenetreImagePiece');
+                if (typeof fenetre.showModal === 'function') fenetre.showModal();
+                else fenetre.setAttribute('open', '');
+            }
+
+            async function imagePiecePrendre(fichier) {
+                if (!imagePieceEdition) return;
+                try {
+                    imagePieceMessage("Préparation de l'image…");
+                    const url = await reduirePhoto(fichier, 600);
+                    imagePieceEdition.nouvelle = url;
+                    imagePieceMontrer(url);
+                    document.getElementById('imagePieceEnregistrer').disabled = false;
+                    imagePieceMessage('');
+                } catch (e) {
+                    imagePieceMessage(e.message || 'Image illisible.');
+                }
+            }
+
+            async function imagePieceDepuisLien() {
+                const lien = document.getElementById('imagePieceLien').value.trim();
+                if (!lien) { imagePieceMessage("Colle d'abord un lien."); return; }
+                try {
+                    imagePieceMessage("Recherche de l'image…");
+                    const res = await fetch('/api/photo-depuis-lien', {
+                        method: 'POST',
+                        headers: getHeaders(),
+                        body: JSON.stringify({ url: lien })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(data.detail || 'Image introuvable.');
+                    await imagePiecePrendre(dataUrlEnFichier(data.photo));
+                } catch (e) {
+                    imagePieceMessage(e.message || 'Image introuvable.');
+                }
+            }
+
+            async function imagePieceEnregistrer() {
+                const edition = imagePieceEdition;
+                if (!edition || !edition.nouvelle) return;
+                try {
+                    imagePieceMessage('Enregistrement…');
+                    const res = await fetch('/api/pieces-images', {
+                        method: 'PUT',
+                        headers: getHeaders(),
+                        body: JSON.stringify({ velo_id: edition.veloId, nom: edition.nom, image: edition.nouvelle })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(data.detail || 'Enregistrement impossible.');
+                    imagesPieces.cache[cleImagePiece(edition.nom)] = edition.nouvelle;
+                    imagePiecesReappliquer();
+                    document.getElementById('fenetreImagePiece').close();
+                } catch (e) {
+                    imagePieceMessage(e.message || 'Enregistrement impossible.');
+                }
+            }
+
+            async function imagePieceRetirer() {
+                const edition = imagePieceEdition;
+                if (!edition) return;
+                if (!confirm("Retirer l'image de cette pièce pour tout le monde ?")) return;
+                try {
+                    const res = await fetch('/api/pieces-images?velo_id=' + encodeURIComponent(edition.veloId) + '&nom=' + encodeURIComponent(edition.nom), {
+                        method: 'DELETE',
+                        headers: getHeaders()
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(data.detail || 'Action impossible.');
+                    imagesPieces.cache[cleImagePiece(edition.nom)] = '';
+                    imagePiecesReappliquer();
+                    document.getElementById('fenetreImagePiece').close();
+                } catch (e) {
+                    imagePieceMessage(e.message || 'Action impossible.');
+                }
+            }
+
+            (function brancherImagesPieces() {
+                const fenetre = document.getElementById('fenetreImagePiece');
+                const champ = document.getElementById('imagePieceFichier');
+                const zoneColler = document.getElementById('imagePieceColler');
+                document.getElementById('boutonFermerFenetreImagePiece').addEventListener('click', () => fenetre.close());
+                document.getElementById('imagePieceChoisir').addEventListener('click', () => champ.click());
+                champ.addEventListener('change', () => {
+                    if (champ.files && champ.files[0]) imagePiecePrendre(champ.files[0]);
+                    champ.value = '';
+                });
+                fenetre.addEventListener('paste', ev => {
+                    const elements = (ev.clipboardData && ev.clipboardData.items) || [];
+                    for (const element of elements) {
+                        if (element.type && element.type.indexOf('image/') === 0) {
+                            const fichier = element.getAsFile();
+                            if (fichier) { ev.preventDefault(); imagePiecePrendre(fichier); return; }
+                        }
+                    }
+                });
+                zoneColler.addEventListener('input', () => { zoneColler.textContent = ''; });
+                document.getElementById('imagePieceChercher').addEventListener('click', imagePieceDepuisLien);
+                document.getElementById('imagePieceEnregistrer').addEventListener('click', imagePieceEnregistrer);
+                document.getElementById('imagePieceRetirer').addEventListener('click', imagePieceRetirer);
+            })();
 
             function ouvrirModifComposant(velo, categorie, libelle, nom) {
                 composantEnEdition = { veloId: Number(velo.id), categorie: categorie, libelle: libelle };
@@ -27556,6 +27798,103 @@ def supprimer_piece_modele(piece_id: int, velo_id: int, x_code_acces: Optional[s
         cle, _ = pieces_cle_du_velo(cursor, velo_id)
         piece_du_modele(cursor, piece_id, cle)
         cursor.execute("DELETE FROM pieces_modele WHERE id = ?", (piece_id,))
+        conn.commit()
+        return {"ok": True}
+    finally:
+        conn.close()
+
+
+# ---------------------------------------------------------------------------
+# Images des pièces : partagées entre toutes les personnes qui ont la même pièce
+# ---------------------------------------------------------------------------
+
+IMAGE_PIECE_MAX_CHARS = 300000
+
+
+def cle_piece_image(nom):
+    """Clé commune à toutes les personnes qui ont la même pièce (sans accents, majuscules ni ponctuation)."""
+    texte = unicodedata.normalize("NFKD", str(nom or "").lower())
+    texte = "".join(c for c in texte if not unicodedata.combining(c))
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", texte).split())[:120]
+
+
+class ImagesPiecesLireRequest(BaseModel):
+    velo_id: int
+    noms: List[str] = Field(default_factory=list, max_length=80)
+
+
+class ImagePieceRequest(BaseModel):
+    velo_id: int
+    nom: str = Field(min_length=1, max_length=120)
+    image: str = Field(min_length=30, max_length=IMAGE_PIECE_MAX_CHARS)
+
+
+@app.post("/api/pieces-images/lire")
+def lire_images_pieces(data: ImagesPiecesLireRequest, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, data.velo_id)
+    cles = {}
+    for nom in data.noms:
+        cle = cle_piece_image(nom)
+        if cle:
+            cles.setdefault(cle, []).append(nom)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        images = {}
+        for cle, noms in cles.items():
+            cursor.execute("SELECT image FROM pieces_images WHERE cle_piece = ?", (cle,))
+            ligne = cursor.fetchone()
+            if ligne:
+                for nom in noms:
+                    images[nom] = ligne[0]
+        return {"est_admin": pieces_est_admin(cursor, personne_id), "images": images}
+    finally:
+        conn.close()
+
+
+@app.put("/api/pieces-images")
+def enregistrer_image_piece(data: ImagePieceRequest, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, data.velo_id)
+    cle = cle_piece_image(data.nom)
+    if not cle:
+        raise HTTPException(status_code=400, detail="Donne le nom de la pièce.")
+    verifier_photo(data.image, IMAGE_PIECE_MAX_CHARS)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        maintenant = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        cursor.execute("SELECT id FROM pieces_images WHERE cle_piece = ?", (cle,))
+        existante = cursor.fetchone()
+        if existante:
+            if not pieces_est_admin(cursor, personne_id):
+                raise HTTPException(
+                    status_code=403,
+                    detail="Cette pièce a déjà une image. Seul l'administrateur peut la remplacer."
+                )
+            cursor.execute(
+                "UPDATE pieces_images SET image = ?, nom = ?, ajoute_par = ?, maj_le = ? WHERE id = ?",
+                (data.image, texte_court(data.nom, 120), personne_id, maintenant, existante[0])
+            )
+        else:
+            cursor.execute(
+                "INSERT INTO pieces_images (cle_piece, nom, image, ajoute_par, maj_le) VALUES (?, ?, ?, ?, ?)",
+                (cle, texte_court(data.nom, 120), data.image, personne_id, maintenant)
+            )
+        conn.commit()
+        return {"ok": True}
+    finally:
+        conn.close()
+
+
+@app.delete("/api/pieces-images")
+def retirer_image_piece(velo_id: int, nom: str, x_code_acces: Optional[str] = Header(default=None)):
+    personne_id = controle_acces(x_code_acces, velo_id)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        if not pieces_est_admin(cursor, personne_id):
+            raise HTTPException(status_code=403, detail="Réservé à l'administrateur.")
+        cursor.execute("DELETE FROM pieces_images WHERE cle_piece = ?", (cle_piece_image(nom),))
         conn.commit()
         return {"ok": True}
     finally:
