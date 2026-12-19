@@ -1,3 +1,11 @@
+# Panne — 19/12/2026 (matin) — base Neon bloquée (quota dépassé) : vraie version et version test touchées
+
+- Le « Deploie » du commit 1de0b78 (alertes automatiques) sur `maillons-test-2026` a échoué (`update_failed`, dep-dcj4356k1f9s73a16n4g) : au démarrage, `init_db()` n'arrive pas à se connecter à Neon (« Your account or project has exceeded the quota »). Ce n'est pas le code. Render a gardé l'ancienne version test (642f015) en ligne.
+- La vraie version est touchée aussi : ses relevés de nuit (releve-nuit) échouent avec la même erreur depuis le 19/12 vers 00 h 30 UTC.
+- Constat Neon (lecture seule) : projet `vtt-entretien`, plan gratuit (free_v3), les deux branches (`production` et `maillons-test`) sont à l'état « archived » depuis le 18/12. Données sortantes du mois : environ 5,55 Go (branche test 3,2 Go, production 2,35 Go) ; remise à zéro le 01/01/2027. Taille réelle des données : environ 46 Mo par branche. Cause probable : limite mensuelle de données sortantes du plan gratuit (environ 5 Go, à vérifier dans la console Neon).
+- Rien n'a été modifié côté Neon ni Render. Décision à prendre par Math : passer le projet sur un plan payant (déblocage immédiat) ou attendre le 01/01. À faire ensuite : mesurer ce qui lit autant de données (piste : `/api/etat` relit toutes les sorties du vélo, traces comprises, à chaque ouverture).
+- Ajustement des alertes : le contrôle ne calcule plus qu'une fois par jour et par moment (ligne `controle:matin` / `controle:soir` dans `notifications_auto`, personne 0), sauf si un envoi a raté ; le deuxième essai de GitHub ne relit donc rien. Essais : `tests/test_alertes_auto.py` passe à 14 essais ; tous réussis un par un.
+
 # Mise à jour — 19/12/2026 — Maillons : alertes automatiques sur le téléphone (version test)
 
 - Demande de Math : être prévenu automatiquement quand un entretien ou une vérification arrive, et pour la batterie « le soir ou en fin d'après-midi, pour pouvoir la recharger : il faut toute la nuit pour une charge complète ». Option choisie : vraie notification sur le téléphone (le tuyau existait déjà : abonnement, clé d'envoi, service worker, message manuel « Message à tous »).

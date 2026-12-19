@@ -28593,7 +28593,26 @@ def notifications_controle(moment: str = "matin"):
         if time.time() - CONTROLE_NOTIF_DERNIER[moment] < 20 * 60:
             return {"statut": "deja_fait"}
         CONTROLE_NOTIF_DERNIER[moment] = time.time()
+    # Le calcul relit toutes les sorties de chaque vélo : une fois par jour et par moment suffit. Le deuxième essai
+    # de GitHub ne refait rien si le premier a tout envoyé.
+    try:
+        from zoneinfo import ZoneInfo
+        aujourdhui = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    except Exception:
+        aujourdhui = datetime.now(timezone.utc).date().isoformat()
+    cle_jour = "controle:" + moment
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT valeur FROM notifications_auto WHERE personne_id = 0 AND cle = ?", (cle_jour,))
+        ligne = cursor.fetchone()
+    finally:
+        conn.close()
+    if ligne is not None and ligne[0] == aujourdhui:
+        return {"statut": "deja_fait"}
     resume = lancer_controle_notifications(moment)
+    if resume["envoyes"] == resume["messages"]:
+        noter_alertes(0, [(cle_jour, aujourdhui)])
     return {"statut": "ok", "messages": resume["envoyes"]}
 
 

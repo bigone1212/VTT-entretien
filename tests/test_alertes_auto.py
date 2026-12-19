@@ -252,6 +252,25 @@ def test_route_de_controle(client):
     assert client.post("/api/notifications/controle?moment=soir").json()["statut"] == "ok"
 
 
+def test_un_seul_calcul_par_jour_sauf_si_un_envoi_a_rate(client, monkeypatch):
+    abonner(client)
+    ETAT["composants"] = [piece(1, "Chaîne", 105)]
+    appels = []
+    vrai = main.preparer_alertes_matin
+    monkeypatch.setattr(main, "preparer_alertes_matin", lambda personne_id, forcer=False: appels.append(1) or vrai(personne_id, forcer))
+
+    RESULTAT["v"] = "echec"  # envoi raté : le deuxième essai doit refaire le calcul
+    assert client.post("/api/notifications/controle?moment=matin").json()["statut"] == "ok"
+    main.CONTROLE_NOTIF_DERNIER["matin"] = 0.0
+    RESULTAT["v"] = "ok"
+    assert client.post("/api/notifications/controle?moment=matin").json() == {"statut": "ok", "messages": 1}
+    assert len(appels) == 2
+
+    main.CONTROLE_NOTIF_DERNIER["matin"] = 0.0  # tout est parti : le troisième essai ne calcule plus rien
+    assert client.post("/api/notifications/controle?moment=matin").json() == {"statut": "deja_fait"}
+    assert len(appels) == 2
+
+
 def test_route_d_essai_reservee_a_l_administrateur(client):
     personne = client.post("/api/personnes", headers=ENTETE, json={"nom": "Autre invité"}).json()
     invite = {"x-code-acces": personne["code"]}
