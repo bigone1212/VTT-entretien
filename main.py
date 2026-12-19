@@ -1648,6 +1648,16 @@ def init_db():
             cree_le TEXT NOT NULL
         )
     """)
+    # Alertes automatiques : ce qui a déjà été signalé à chaque personne, pour ne pas la prévenir deux fois.
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS notifications_auto (
+            personne_id INTEGER NOT NULL,
+            cle TEXT NOT NULL,
+            valeur TEXT,
+            envoye_le TEXT NOT NULL,
+            PRIMARY KEY (personne_id, cle)
+        )
+    """)
 
     # Invitations : code à usage unique donné par Math pour accéder au formulaire d'inscription.
     cursor.execute(f"""
@@ -7458,6 +7468,8 @@ def accueil(request: Request = None):
                 <textarea id="texteNotification" maxlength="200"></textarea>
                 <button type="button" id="boutonEnvoiNotification" class="btn-primary" style="width:100%; margin-top:8px;">Envoyer</button>
                 <p class="form-help" id="messageEnvoiNotification" aria-live="polite"></p>
+                <button type="button" id="boutonEssaiAlertes" class="btn-primary" style="width:100%; margin-top:8px;">Essayer les alertes automatiques sur mon téléphone</button>
+                <p class="form-help" id="messageEssaiAlertes" aria-live="polite"></p>
             </div>
         </section>
 
@@ -8163,11 +8175,11 @@ def accueil(request: Request = None):
                 let cible = url;
                 if (typeof url === 'string' && url.startsWith('/api/')) {
                     const methode = String((options && options.method) || 'GET').toUpperCase();
-                    const authentification = ['/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer'];
+                    const authentification = ['/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer', '/api/notifications/controle-test'];
                     if (methode !== 'GET' && !authentification.some(p => url === p || url.startsWith(p + '?'))) {
                         derniereModifLocale = Date.now();
                     }
-                    const globales = ['/api/velos', '/api/sauvegarde', '/api/reglages', '/api/statistiques-usure', '/api/admin/etat', '/api/notifications/cle', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer', '/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe'];
+                    const globales = ['/api/velos', '/api/sauvegarde', '/api/reglages', '/api/statistiques-usure', '/api/admin/etat', '/api/notifications/cle', '/api/notifications/abonnement', '/api/notifications/retirer', '/api/notifications/envoyer', '/api/notifications/controle-test', '/api/connexion', '/api/inscription', '/api/deconnexion', '/api/mot-de-passe'];
                     if (!globales.some(p => url === p || url.startsWith(p + '?'))) {
                         const separateur = url.includes('?') ? '&' : '?';
                         cible = url + separateur + 'velo_id=' + encodeURIComponent(veloActifId);
@@ -12433,6 +12445,22 @@ def accueil(request: Request = None):
                     messageNotif(e && e.bloque
                         ? 'Les notifications sont bloquées : autorise-les dans les réglages du téléphone pour Maillons.'
                         : 'Impossible pour le moment. Réessaie plus tard.');
+                }
+                bouton.disabled = false;
+            });
+
+            document.getElementById('boutonEssaiAlertes').addEventListener('click', async event => {
+                const bouton = event.currentTarget;
+                const retour = document.getElementById('messageEssaiAlertes');
+                bouton.disabled = true;
+                retour.textContent = 'Essai en cours...';
+                try {
+                    const r = await fetch('/api/notifications/controle-test', { method: 'POST', headers: getHeaders() });
+                    const d = await r.json();
+                    if (!r.ok) throw new Error(d.detail || 'refus');
+                    retour.textContent = d.lignes.length ? 'Envoyé : ' + d.lignes.join(' / ') : 'Rien n’a pu être envoyé.';
+                } catch (e) {
+                    retour.textContent = e && e.message ? e.message : 'Impossible pour le moment. Réessaie plus tard.';
                 }
                 bouton.disabled = false;
             });
@@ -28255,6 +28283,345 @@ def notifications_envoyer(data: MessageNotifRequest, x_code_acces: Optional[str]
     return {"envoyes": envoyes, "echecs": echecs}
 
 
+# ============================================================
+# NOTIFICATIONS AUTOMATIQUES : entretiens, vérifications, batterie
+# ============================================================
+
+SEUIL_ALERTE_ORANGE = 85
+SEUIL_ALERTE_ROUGE = 100
+# Batterie : on prévient quand le niveau estimé passe à ce seuil ou en dessous (assez tôt pour la charger pendant la
+# nuit), puis on ne reprévient qu'après une recharge au-dessus du seuil de réarmement.
+SEUIL_BATTERIE_BASSE = 30
+SEUIL_BATTERIE_REARME = 40
+CONTROLE_NOTIF_DERNIER = {"matin": 0.0, "soir": 0.0}
+CONTROLE_NOTIF_VERROU = threading.Lock()
+
+
+def nombre_et_mot(n, mot, etat):
+    """« 1 entretien à faire », « 2 entretiens à faire »."""
+    return "%d %s%s %s" % (n, mot, "s" if n > 1 else "", etat)
+
+
+def abonnes_notifications(cursor, personne_id=None):
+    """Téléphones abonnés des personnes actives : {personne_id: [(adresse, p256dh, auth), ...]}."""
+    requete = (
+        "SELECT a.personne_id, a.endpoint, a.p256dh, a.auth FROM abonnements_notif a "
+        "JOIN personnes p ON p.id = a.personne_id WHERE p.actif = 1"
+    )
+    parametres = ()
+    if personne_id is not None:
+        requete += " AND a.personne_id = ?"
+        parametres = (personne_id,)
+    cursor.execute(requete, parametres)
+    resultat = {}
+    for ligne in cursor.fetchall():
+        resultat.setdefault(ligne[0], []).append((ligne[1], ligne[2], ligne[3]))
+    return resultat
+
+
+def envoyer_a_telephones(telephones, titre, texte):
+    """Envoie un message à une liste de téléphones. Renvoie (nombre d'envois réussis, adresses disparues)."""
+    cle_privee = cle_notifications()[0]
+    contenu = json.dumps({"titre": titre, "texte": texte}, ensure_ascii=False)
+    envoyes, disparus = 0, []
+    for endpoint, p256dh, auth in telephones:
+        resultat = envoyer_une_notification(
+            {"endpoint": endpoint, "keys": {"p256dh": p256dh, "auth": auth}}, contenu, cle_privee)
+        if resultat == "ok":
+            envoyes += 1
+        elif resultat == "disparu":
+            disparus.append(endpoint)
+    return envoyes, disparus
+
+
+def retirer_telephones(adresses):
+    if not adresses:
+        return
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        for endpoint in adresses:
+            cursor.execute("DELETE FROM abonnements_notif WHERE endpoint = ?", (endpoint,))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def alertes_deja_envoyees(cursor, personne_id):
+    cursor.execute("SELECT cle, valeur FROM notifications_auto WHERE personne_id = ?", (personne_id,))
+    return {ligne[0]: ligne[1] for ligne in cursor.fetchall()}
+
+
+def noter_alertes(personne_id, couples):
+    """Retient ce qui vient d'être signalé : liste de (clé, valeur)."""
+    if not couples:
+        return
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        maintenant = datetime.now(timezone.utc).isoformat()
+        for cle, valeur in couples:
+            cursor.execute(
+                "INSERT INTO notifications_auto (personne_id, cle, valeur, envoye_le) VALUES (?, ?, ?, ?) "
+                "ON CONFLICT (personne_id, cle) DO UPDATE SET valeur = excluded.valeur, envoye_le = excluded.envoye_le",
+                (personne_id, cle, valeur, maintenant))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def oublier_alertes(personne_id, cles):
+    """Réarme des alertes (la pièce a été entretenue, la batterie rechargée) : elles pourront être renvoyées."""
+    if not cles:
+        return
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        for cle in cles:
+            cursor.execute("DELETE FROM notifications_auto WHERE personne_id = ? AND cle = ?", (personne_id, cle))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def preparer_alertes_matin(personne_id, forcer=False):
+    """Messages du matin pour une personne : entretiens et vérifications qui passent à l'orange (à prévoir) ou au rouge
+    (à faire), et, pour un administrateur, références de pièces à confirmer.
+    Renvoie une liste de {"titre", "texte", "notes"} ; « notes » est ce qu'il faudra retenir une fois le message parti.
+    Avec forcer=True (essai), tout ce qui est en cours est signalé, même déjà signalé."""
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        deja = alertes_deja_envoyees(cursor, personne_id)
+        cursor.execute("SELECT id, nom FROM velos WHERE personne_id = ? AND actif = 1 ORDER BY id", (personne_id,))
+        velos = [(ligne[0], ligne[1] or "Vélo") for ligne in cursor.fetchall()]
+        cursor.execute("SELECT est_admin FROM personnes WHERE id = ?", (personne_id,))
+        ligne = cursor.fetchone()
+        est_admin = bool(ligne and ligne[0])
+        nb_references = 0
+        if est_admin:
+            cursor.execute("SELECT COUNT(*) FROM pieces_modele WHERE statut = 'propose'")
+            nb_references = cursor.fetchone()[0] or 0
+    finally:
+        conn.close()
+
+    messages = []
+    actives = set()
+    calcules = set()
+    for velo_id, velo_nom in velos:
+        try:
+            etat = calculer_etat_velo(velo_id, personne_id)
+        except Exception:
+            continue
+        nouveaux = {"rouge": {False: [], True: []}, "orange": {False: [], True: []}}
+        notes = []
+        for c in etat.get("composants", []):
+            calcules.add(c["id"])
+            pourcentage = c.get("pourcentage_usure") or 0
+            if pourcentage < SEUIL_ALERTE_ORANGE:
+                continue
+            cle_orange = "c%d:orange" % c["id"]
+            cle_rouge = "c%d:rouge" % c["id"]
+            palier = "rouge" if pourcentage >= SEUIL_ALERTE_ROUGE else "orange"
+            cles = [cle_orange] + ([cle_rouge] if palier == "rouge" else [])
+            actives.update(cles)
+            if not forcer and (cle_rouge if palier == "rouge" else cle_orange) in deja:
+                continue
+            nouveaux[palier][bool(c.get("verification"))].append(c.get("nom") or "Pièce")
+            notes.extend((cle, "") for cle in cles)
+        total = sum(len(noms) for par_type in nouveaux.values() for noms in par_type.values())
+        if not total:
+            continue
+        if total == 1:
+            texte = ""
+            for palier, par_type in nouveaux.items():
+                for verification, noms in par_type.items():
+                    for nom in noms:
+                        texte = "%s : %s %s" % (
+                            nom, "vérification" if verification else "entretien",
+                            "à faire" if palier == "rouge" else "à prévoir")
+        else:
+            parties = []
+            for palier, mot_etat in (("rouge", "à faire"), ("orange", "à prévoir")):
+                for verification, mot in ((False, "entretien"), (True, "vérification")):
+                    n = len(nouveaux[palier][verification])
+                    if n:
+                        parties.append(nombre_et_mot(n, mot, mot_etat))
+            texte = ", ".join(parties)
+        titre = "Maillons · " + velo_nom if len(velos) > 1 else "Maillons"
+        messages.append({"titre": titre, "texte": texte, "notes": notes})
+
+    if not forcer:
+        # Une pièce entretenue repasse sous le seuil : son alerte est réarmée.
+        perimees = []
+        for cle in deja:
+            if cle.startswith("c") and ":" in cle:
+                try:
+                    numero = int(cle[1:cle.index(":")])
+                except ValueError:
+                    continue
+                if numero in calcules and cle not in actives:
+                    perimees.append(cle)
+        oublier_alertes(personne_id, perimees)
+
+    if est_admin:
+        precedent = deja.get("references")
+        try:
+            precedent_n = int(precedent) if precedent is not None else None
+        except ValueError:
+            precedent_n = None
+        if nb_references == 0:
+            if precedent is not None and not forcer:
+                oublier_alertes(personne_id, ["references"])
+        elif forcer or precedent_n is None or nb_references > precedent_n:
+            messages.append({
+                "titre": "Maillons",
+                "texte": "%d référence%s de pièce%s à confirmer" % (
+                    nb_references, "s" if nb_references > 1 else "", "s" if nb_references > 1 else ""),
+                "notes": [("references", str(nb_references))],
+            })
+        elif nb_references < precedent_n and not forcer:
+            noter_alertes(personne_id, [("references", str(nb_references))])
+    return messages
+
+
+def preparer_alertes_soir(personne_id, forcer=False):
+    """Messages de fin d'après-midi : batterie basse, pour avoir la nuit devant soi pour la recharger.
+    Même format que preparer_alertes_matin."""
+    conn = db.connect()
+    cursor = conn.cursor()
+    messages = []
+    rearmer = []
+    try:
+        deja = alertes_deja_envoyees(cursor, personne_id)
+        cursor.execute("SELECT id, nom FROM velos WHERE personne_id = ? AND actif = 1 ORDER BY id", (personne_id,))
+        velos = [(ligne[0], ligne[1] or "Vélo") for ligne in cursor.fetchall()]
+        for velo_id, velo_nom in velos:
+            try:
+                estimation = lire_niveau_batterie(cursor, velo_id).get("estimation")
+            except Exception:
+                continue
+            if not estimation:
+                continue
+            niveau = estimation["niveau"]
+            cle = "v%d:batterie" % velo_id
+            if niveau <= SEUIL_BATTERIE_BASSE:
+                if forcer or cle not in deja:
+                    sujet = "Batterie du " + velo_nom if len(velos) > 1 else "Batterie"
+                    messages.append({
+                        "titre": "Maillons",
+                        "texte": "%s à environ %d %% : branche-la ce soir, une charge complète prend toute la nuit." % (sujet, niveau),
+                        "notes": [(cle, str(niveau))],
+                    })
+            elif niveau >= SEUIL_BATTERIE_REARME and cle in deja and not forcer:
+                rearmer.append(cle)
+    finally:
+        conn.close()
+    oublier_alertes(personne_id, rearmer)
+    return messages
+
+
+def rafraichir_bosch(personnes):
+    """Relit chez Bosch les vélos reliés des personnes données (comme le relevé du soir), pour que le niveau de batterie
+    soit à jour au moment de l'alerte."""
+    for personne_id in personnes:
+        try:
+            acces = bosch_jeton_valide(personne_id)
+            if not acces:
+                continue
+            _, velos_bosch = bosch_lire_velos(acces)
+            conn = db.connect()
+            cursor = conn.cursor()
+            try:
+                cursor.execute(
+                    "SELECT id, bosch_bike_id, bosch_odometre_m FROM velos WHERE personne_id = ? AND bosch_bike_id IS NOT NULL AND actif = 1",
+                    (personne_id,))
+                bosch_mettre_a_jour_velos(cursor, cursor.fetchall(), velos_bosch)
+                conn.commit()
+            except Exception:
+                conn.rollback()
+            finally:
+                conn.close()
+        except Exception:
+            continue
+
+
+def lancer_controle_notifications(moment, forcer=False, seulement_personne=None):
+    """Prépare et envoie les alertes du « matin » (entretiens, vérifications) ou du « soir » (batterie) à chaque
+    personne qui a un téléphone abonné. Un message n'est retenu comme envoyé que s'il est vraiment parti."""
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        abonnes = abonnes_notifications(cursor, seulement_personne)
+    finally:
+        conn.close()
+    if moment == "soir":
+        rafraichir_bosch(list(abonnes))
+    resume = {"personnes": 0, "messages": 0, "envoyes": 0, "lignes": []}
+    for personne_id, telephones in abonnes.items():
+        try:
+            if moment == "soir":
+                messages = preparer_alertes_soir(personne_id, forcer)
+            else:
+                messages = preparer_alertes_matin(personne_id, forcer)
+        except Exception:
+            continue
+        resume["personnes"] += 1
+        for message in messages:
+            resume["messages"] += 1
+            try:
+                envoyes, disparus = envoyer_a_telephones(telephones, message["titre"], message["texte"])
+            except Exception:
+                continue
+            retirer_telephones(disparus)
+            if envoyes:
+                resume["envoyes"] += 1
+                resume["lignes"].append(message["texte"])
+                if not forcer:
+                    noter_alertes(personne_id, message["notes"])
+    return resume
+
+
+@app.post("/api/notifications/controle")
+def notifications_controle(moment: str = "matin"):
+    """Contrôle automatique lancé par une tâche planifiée GitHub : le matin pour les entretiens et vérifications,
+    en fin d'après-midi pour la batterie. Sans code d'accès : ne renvoie aucune donnée personnelle, n'envoie que
+    ce qui n'a pas déjà été signalé, et au plus une fois par 20 minutes pour chaque moment."""
+    if moment not in ("matin", "soir"):
+        raise HTTPException(status_code=400, detail="Moment inconnu.")
+    with CONTROLE_NOTIF_VERROU:
+        if time.time() - CONTROLE_NOTIF_DERNIER[moment] < 20 * 60:
+            return {"statut": "deja_fait"}
+        CONTROLE_NOTIF_DERNIER[moment] = time.time()
+    resume = lancer_controle_notifications(moment)
+    return {"statut": "ok", "messages": resume["envoyes"]}
+
+
+@app.post("/api/notifications/controle-test")
+def notifications_controle_test(x_code_acces: Optional[str] = Header(default=None)):
+    """Réservé à l'administrateur : essai des alertes sur son propre téléphone. Signale tout ce qui est en cours,
+    même déjà signalé, et ne retient rien (les vraies alertes ne sont pas consommées)."""
+    personne_id = exiger_admin(x_code_acces)
+    conn = db.connect()
+    cursor = conn.cursor()
+    try:
+        telephones = abonnes_notifications(cursor, personne_id).get(personne_id, [])
+    finally:
+        conn.close()
+    if not telephones:
+        raise HTTPException(status_code=409, detail="Aucun téléphone abonné : active d'abord les notifications ci-dessus.")
+    lignes = []
+    for moment in ("matin", "soir"):
+        lignes.extend(lancer_controle_notifications(moment, forcer=True, seulement_personne=personne_id)["lignes"])
+    if not lignes:
+        texte = "Essai des alertes : rien à signaler pour le moment."
+        envoyes, disparus = envoyer_a_telephones(telephones, "Maillons", texte)
+        retirer_telephones(disparus)
+        if envoyes:
+            lignes.append(texte)
+    return {"lignes": lignes}
+
+
 @app.get("/api/statistiques-usure")
 def obtenir_statistiques_usure(x_code_acces: Optional[str] = Header(default=None)):
     exiger_admin(x_code_acces)
@@ -30165,6 +30532,12 @@ def obtenir_etat(
     x_code_acces: Optional[str] = Header(default=None)
 ):
     personne_id = controle_acces(x_code_acces, velo_id)
+    return calculer_etat_velo(velo_id, personne_id)
+
+
+def calculer_etat_velo(velo_id, personne_id):
+    """État de chaque pièce d'un vélo (pourcentage d'usure, alertes). Sert à l'appli et aux notifications
+    automatiques : le contrôle d'accès est fait avant, par l'appelant."""
     conn = db.connect()
     cursor = conn.cursor()
 

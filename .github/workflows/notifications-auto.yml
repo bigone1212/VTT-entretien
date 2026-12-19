@@ -1,0 +1,45 @@
+# Alertes automatiques de Maillons sur le téléphone, même si personne n'ouvre l'appli.
+# - Le matin : entretiens et vérifications qui passent à l'orange ou au rouge, références de pièces à confirmer.
+# - En fin d'après-midi : batterie basse, pour avoir la nuit devant soi pour la recharger.
+# GitHub lance parfois ces tâches avec du retard : deux essais par moment. Le serveur retient ce qu'il a déjà
+# signalé, donc un deuxième essai n'envoie rien de plus.
+# Seulement la vraie version : la version test a ses propres abonnés et ferait des doublons.
+name: Alertes automatiques Maillons
+
+on:
+  schedule:
+    # Le matin : 07h07 et 08h07 UTC, soit 08h07 et 09h07 à Paris en hiver (une heure de plus en été).
+    - cron: "7 7 * * *"
+    - cron: "7 8 * * *"
+    # Fin d'après-midi : 15h17 et 16h17 UTC, soit 16h17 et 17h17 à Paris en hiver (une heure de plus en été).
+    - cron: "17 15 * * *"
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+    inputs:
+      moment:
+        description: "matin (entretiens, vérifications) ou soir (batterie)"
+        required: true
+        default: "matin"
+        type: choice
+        options:
+          - matin
+          - soir
+
+jobs:
+  alertes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Version reelle
+        env:
+          PLANNING: ${{ github.event.schedule }}
+          CHOIX: ${{ github.event.inputs.moment }}
+        run: |
+          moment="$CHOIX"
+          if [ -z "$moment" ]; then
+            case "$PLANNING" in
+              "17 15 * * *"|"17 16 * * *") moment=soir ;;
+              *) moment=matin ;;
+            esac
+          fi
+          echo "Moment : $moment"
+          curl -s -X POST --max-time 150 --retry 2 --retry-delay 30 "https://vtt-entretien.onrender.com/api/notifications/controle?moment=$moment" || true
