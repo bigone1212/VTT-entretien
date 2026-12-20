@@ -1,3 +1,14 @@
+# Mise à jour — 20/12/2026 — Maillons : le calcul d'usure ne relit plus tout à chaque appel (version test, étape 1 du diagnostic Neon)
+
+- Demande de Math (« Ok » à l'étape 1 proposée) : réduire les données lues dans Neon. Seule la façon de lire change : aucun changement de ce qui s'affiche ni de la façon de calculer l'usure.
+- `lire_sorties_preparees(cursor, velo_id, reglages)` (nouveau, avant `surplus_usure`) : lit d'abord seulement de petits champs (numéro, date, distance, dénivelés, terrain, surfaces, pluie, température, et les LONGUEURS du tracé et des données Bosch). Si cette empreinte et les réglages sont ceux de la fois précédente, elle réutilise les sorties déjà préparées, gardées en mémoire du serveur (`SORTIES_USURE_MEMOIRE`, une entrée par vélo, sans le tracé ni les surfaces ni les données Bosch). Sinon elle relit tout, comme avant, et remplace l'entrée.
+- Utilisée par `calculer_etat_velo` (route `/api/etat`, alertes automatiques) et par les statistiques d'usure de l'administrateur. Les anciennes requêtes lourdes sont retirées de ces deux endroits.
+- Le tracé n'est jamais modifié après l'import dans le code actuel : sa longueur suffit à le surveiller. Les autres colonnes modifiables (terrain, surfaces, pluie, température, données Bosch) sont dans l'empreinte. Si un jour une route modifie le tracé sans changer sa longueur, il faudra l'ajouter à l'empreinte.
+- La mémoire est perdue à chaque redémarrage de Render : le premier appel après un réveil relit tout une fois.
+- Mesure sur une base d'essai de 150 sorties (tracés de 1 500 points) : environ 8,9 Mo lus par appel avant, environ 233 Ko après quand rien n'a changé ; durée 0,21 s puis 0,02 s. Pas encore vu sur les vraies données (Neon bloqué).
+- Essais : nouveau `tests/test_etat_memoire.py` (13 essais : même résultat avec et sans mémoire, une seule lecture si rien ne change, relecture après changement de terrain, surfaces, pluie, température, données Bosch, distance, suppression, nouvelle sortie, réglage) ; tous les `tests/test_*.py` réussis, un par un.
+- Reste à faire (étape 2) : `/api/sorties` relit encore les photos en entier et le tracé de chaque sortie. Pas de déploiement ni d'envoi sur `main` pour l'instant ; la version test attend toujours que Neon soit débloqué.
+
 # Diagnostic — 20/12/2026 — pourquoi la base Neon lit autant de données (lecture du code, aucune modification)
 
 - Neon compte les données qui sortent de la base vers Render. Les données ne pèsent que 46 Mo par branche : ce sont les lectures répétées qui coûtent. Base bloquée, donc rien mesuré sur les vraies données : ce qui suit vient du code et d'estimations.

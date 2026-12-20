@@ -664,6 +664,41 @@ def preparer_sorties_usure(sorties, reglages):
     ]
 
 
+# Sorties déjà préparées pour le calcul d'usure, gardées en mémoire du serveur (une entrée par vélo).
+# Le tracé, les surfaces et les données Bosch de toutes les sorties pèsent lourd à relire dans la base :
+# on ne les relit que si une sortie a changé (nouvelle, supprimée, terrain, surfaces, pluie, données Bosch)
+# ou si les réglages ont changé. Le tracé n'est jamais modifié après l'import : sa longueur suffit à le surveiller.
+SORTIES_USURE_MEMOIRE = {}
+
+
+def lire_sorties_preparees(cursor, velo_id, reglages):
+    """Même résultat que preparer_sorties_usure sur toutes les sorties du vélo, sans relire les gros champs
+    quand rien n'a changé depuis la dernière fois."""
+    cursor.execute(
+        "SELECT id, debut, distance_km, denivele_pos, denivele_neg, terrain, surfaces, pluie_mm, temperature_c, "
+        "LENGTH(trace), LENGTH(donnees_bosch) FROM sorties WHERE velo_id = ? ORDER BY id",
+        (velo_id,)
+    )
+    empreinte = (tuple(tuple(ligne) for ligne in cursor.fetchall()), tuple(sorted(reglages.items())))
+    memo = SORTIES_USURE_MEMOIRE.get(velo_id)
+    if memo is not None and memo[0] == empreinte:
+        return memo[1]
+    cursor.execute("""
+        SELECT debut, distance_km, denivele_pos, denivele_neg, terrain,
+               trace, surfaces, donnees_bosch, pluie_mm, temperature_c
+        FROM sorties WHERE velo_id = ?
+    """, (velo_id,))
+    preparees = preparer_sorties_usure(cursor.fetchall(), reglages)
+    # Allégé pour la mémoire : le calcul d'usure n'a plus besoin du tracé, des surfaces ni des données Bosch
+    # (positions 5, 6 et 7), tout ce qui en dépend est déjà calculé.
+    legeres = [
+        (tuple(None if i in (5, 6, 7) else valeur for i, valeur in enumerate(sortie)), parts, effort, cadence, chocs)
+        for sortie, parts, effort, cadence, chocs in preparees
+    ]
+    SORTIES_USURE_MEMOIRE[velo_id] = (empreinte, legeres)
+    return legeres
+
+
 def surplus_usure(preparees, famille, reglages, charge, depuis=None, jusque=None):
     """Km d'usure en plus (ou en moins) des km réels, pour les sorties faites entre deux dates (AAAA-MM-JJ)."""
     surplus = 0.0
@@ -733,12 +768,7 @@ def statistiques_usure(cursor):
         # « electrique » : ancien nom du type VTT électrique (premier vélo).
         velo_id, type_velo = velo[0], "vtt_electrique" if velo[1] == "electrique" else velo[1] or ""
         reglages = lire_reglages(cursor, velo[2])
-        cursor.execute("""
-            SELECT debut, distance_km, denivele_pos, denivele_neg, terrain,
-                   trace, surfaces, donnees_bosch, pluie_mm, temperature_c
-            FROM sorties WHERE velo_id = ?
-        """, (velo_id,))
-        preparees = preparer_sorties_usure(cursor.fetchall(), reglages)
+        preparees = lire_sorties_preparees(cursor, velo_id, reglages)
         cursor.execute(
             "SELECT id, nom, seuil_alerte, coef_usure FROM composants WHERE velo_id = ? AND seuil_alerte > 0 "
             "AND categorie = 'piece' AND COALESCE(verification, 0) = 0", (velo_id,)
@@ -30627,17 +30657,10 @@ def calculer_etat_velo(velo_id, personne_id):
         reglages = lire_reglages(cursor, personne_id)
         aujourdhui = date.today()
 
-        cursor.execute("""
-            SELECT debut, distance_km, denivele_pos, denivele_neg, terrain,
-                   trace, surfaces, donnees_bosch, pluie_mm, temperature_c
-            FROM sorties
-            WHERE velo_id = ?
-        """, (velo_id,))
-        sorties = cursor.fetchall()
         cursor.execute("SELECT poids_kg, poids_sac_kg FROM personnes WHERE id = ?", (personne_id,))
         ligne_poids = cursor.fetchone()
         charge_cycliste = (ligne_poids[0], ligne_poids[1]) if ligne_poids else (None, None)
-        preparees = preparer_sorties_usure(sorties, reglages)
+        preparees = lire_sorties_preparees(cursor, velo_id, reglages)
         lancer_lecture_pluie()
 
         cursor.execute("""
