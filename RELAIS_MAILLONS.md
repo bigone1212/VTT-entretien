@@ -1,3 +1,12 @@
+# Diagnostic — 20/12/2026 — pourquoi la base Neon lit autant de données (lecture du code, aucune modification)
+
+- Neon compte les données qui sortent de la base vers Render. Les données ne pèsent que 46 Mo par branche : ce sont les lectures répétées qui coûtent. Base bloquée, donc rien mesuré sur les vraies données : ce qui suit vient du code et d'estimations.
+- Cause 1 — `GET /api/etat` (`calculer_etat_velo`) : à chaque appel, relit pour TOUTES les sorties du vélo le tracé (`trace`, jusqu'à 1 500 points, environ 56 Ko), `surfaces` et `donnees_bosch`, pour recalculer l'usure. La page l'appelle à l'ouverture, au retour dans l'appli après 1 minute, et après presque chaque action (une vingtaine d'endroits : `chargerEtat`). Estimation : 150 sorties x environ 60 Ko = environ 9 Mo par appel.
+- Cause 2 — `GET /api/sorties` (`lister_sorties`) : `SELECT *` sur toutes les sorties, donc aussi la colonne `photos` en entier (jusqu'à 8 photos de 700 000 caractères par sortie) alors que seules les miniatures (60 000 caractères) partent vers le téléphone, plus le tracé complet. Une sortie avec photos peut peser plusieurs Mo.
+- Causes plus petites : `GET /api/sauvegarde` (tout, à la demande), statistiques d'usure de l'administrateur (même relecture que la cause 1, pour tous les vélos), `remplir_pluie_sorties` (8 tracés au plus par passage, en arrière-plan), démarrage du serveur (une insertion par sortie dans `recherche_lieux_gpx`, très léger en sortie de données).
+- Les alertes automatiques ajoutent au plus un calcul d'état par vélo, par jour et par moment : négligeable.
+- Pistes proposées (rien de fait, à valider par Math) : (1) pour `/api/etat`, ne relire les gros champs que si une sortie a changé, détecté avec une empreinte légère (numéro, date, longueurs des champs, pluie, terrain) ; (2) pour `/api/sorties`, ne plus lire les photos complètes et répondre « rien de changé » avec la même empreinte ; (3) mesurer les vraies tailles dès que Neon est débloqué : nombre de sorties et somme des longueurs de `trace`, `photos`, `donnees_bosch` (lecture seule).
+
 # Panne — 19/12/2026 (matin) — base Neon bloquée (quota dépassé) : vraie version et version test touchées
 
 - Le « Deploie » du commit 1de0b78 (alertes automatiques) sur `maillons-test-2026` a échoué (`update_failed`, dep-dcj4356k1f9s73a16n4g) : au démarrage, `init_db()` n'arrive pas à se connecter à Neon (« Your account or project has exceeded the quota »). Ce n'est pas le code. Render a gardé l'ancienne version test (642f015) en ligne.
